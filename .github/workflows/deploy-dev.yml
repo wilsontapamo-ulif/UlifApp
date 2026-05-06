@@ -29,4 +29,4 @@ jobs:
           REMOTE_HOST: "ftp.sc2lhng6673.universe.wf"
           REMOTE_USER: ${{ secrets.SSH_USER }}
           TARGET: "/home/sc2lhng6673/dev.ulif.app"
-          EXCLUDE: "/.git/, /.github/, /application/cache/, /application/logs/"
+          EXCLUDE: "/.git/, /.github/, /application/cache/, /application/logs/, /application/config/database.php, /application/config/config.php"
