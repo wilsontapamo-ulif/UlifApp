@@ -1,0 +1,2893 @@
+<?php
+
+defined('BASEPATH') or exit('No direct script access allowed');
+
+require APPPATH . 'libraries/REST_Controller.php';
+
+/**
+ * This class deals with all admin interactions with the application
+ *
+ * @package         UserPackage
+ * @category        Controller
+ * @author          @SteveDeSeed
+ * @link            https://gitlab.com/SteveDeSeed
+ */
+class Pages extends REST_Controller
+{
+
+    public $adresse = "www.ulif.app/";
+    public $repertoire_categorie = "categories";
+    public $page = "home";
+    public $url = "www.ulif.app/";
+    public $lg = "fr";
+    private $cookieExpTime = 2678400;
+    protected $token_border = "ULIF2023";
+
+//    paramètres API Paiement
+// DEMO
+
+    protected $Id_api_d = "L3rPdGyWtKLHAxpiTeZLEIZ6W7PSogQjQIj50Rj1wvlCuChBQA2J0nTCxuTrp8sBVmP1BqEoycqiE5v-E5hQ7g";
+    protected $user_api_d = "ban6bV-o5Sz-yRsE0EW0JB0JT8TajotpcPqvlFSpl3gnc5vImFMkvEtLnfHLnuccg5KebYRQUjHl3Ns1Q4fCtg";
+    protected $pass_api_d = "XG8PReIqqN4yAl33Jg3F9dmWCxxCEbtm8G0RwwedVF2-zXGn7r8gTyX2RcmZZPw_NoOH07rgajbJ4tokc6ztA";
+    protected $token_permanent_api_d = "037db80550c64bed074bc92aafd87004d3ff0c40";
+    protected $key_hook_d = "6JIM1idBnqSXFL7JELdj_bEGPcZaKYhyyRpVdUsZ0ZUGrBJ0NXb73JXAyjC04zRym5ULeQVrS83p7-6cITaQyQ";
+
+
+    public $footer;
+
+    public function __construct()
+    {
+        // Construct the parent class
+        parent::__construct();
+        //        $data["user_art"] = $art;
+        $lg = $this->config->item("language");
+        $lga = $this->config->item("language_abbr");
+
+        $this->lg = $lga;
+        $this->adresse = base_url();
+        $this->footer = $this->admin_model->get_settings();
+
+        $this->lang->load('vc', $lg);
+        $this->load->library('pagination');
+        $this->load->library("session");
+        $this->load->helper('url');
+    }
+
+//    cette méthode permet de vérifier s'il y a des cookies et connecte l'utilisateur si c'est le cas
+    public function check_cookie()
+    {
+        if(get_cookie('remember')) {
+            $username = get_cookie('email');
+            $password = get_cookie('password');
+
+            $user = $this->admin_model->existing_account($username);
+            $web = 1;
+
+            if(!$user)
+            {
+
+//                Les cookies existent, mais ce n'est pas le bon compte
+                if($web)
+                {
+//                    $this->session->set_flashdata('message',t('no_data'));
+//                    redirect("connexion");
+//                    return;
+                }else
+                {
+                    $this->reponse->body = t("no_data");
+                    $this->reponse->message = t("no_data");
+                    $this->reponse->code = "104";
+                    $this->reponse->status = "failed";
+                    $this->response($this->reponse, REST_Controller::HTTP_OK);
+                    return;
+                }
+
+            }else
+            {
+                if ($user->etat == 0)
+                {
+                    $this->adresse = base_url();
+                    $data = (array) $user;
+                    //        envoi du mail
+                    $data["lien"] = $this->adresse.$this->lg."/activation/".$user->token;
+                    $_SESSION["user_tmp"] = $user;
+                    //        envoi du mail d'activation de compte
+                    /****** selection de la langue *****/
+                    $langue_defaut = 1;
+                    $titre = t("created_account");;
+                    $template = "account";
+                    //        réponse au client
+
+                    $mail = false;
+                    if (base_url() == "http://localhost/ulif/")
+                    {
+                        $mail = 1;
+                    }else
+                    {
+                        $mail = $this->mailer->sendMail($data["email"], $titre, $data, $template);
+                    }
+
+                    if($web)
+                    {
+//                        $this->session->set_flashdata('message',t('not_activated'));
+//                        redirect("connexion");
+//                        return;
+                    }else
+                    {
+                        $this->reponse->body = t("not_activated");
+                        $this->reponse->message = t("not_activated");
+                        $this->reponse->code = "104";
+                        $this->reponse->status = "failed";
+                        $this->response($this->reponse, REST_Controller::HTTP_OK);
+                        return;
+                    }
+
+                }else
+                {
+                    $data["mdp"] = $password;
+
+                    if(($user->mdp == $data['mdp']) || ($user->pass_tmp == $data['mdp']))
+                    {
+                        $data["date_derniere_connexion"] = date("Y-m-d H:i:s");
+//                unset($data["pass"]);
+                        unset($data["mdp"]);
+                        $this->admin_model->connect_user($user->id_user, $data);
+
+                        $user = (array) $user;
+                        $user["logged"] = 1;
+//            session_start();
+//            création de la session + ouverture de l'espace user
+                        $this->session->set_userdata($user);
+
+                        if($web)
+                        {
+                            if($user["type_compte"] == "user")
+                            {
+                                if($user["pass_tmp"] !="")
+                                {
+                                    $this->session->set_flashdata('message',t('update_pass'));
+                                    redirect("u/settings");
+                                    return;
+                                }
+                                $this->session->set_flashdata('message',t('succes'));
+                                redirect("u/dashboard");
+                                return;
+                            }else
+                            {
+                                $this->session->set_flashdata('message',t('succes'));
+                                redirect("a/adashboard");
+                                return;
+                            }
+                        }
+
+                        $this->reponse->body = $user;
+                        $this->reponse->code = "100";
+                        $this->reponse->status = "succes";
+                        $this->reponse->message = t("succes");
+                        $this->response($this->reponse, REST_Controller::HTTP_OK);
+                        return;
+                    }else
+                    {
+                        if($web)
+                        {
+//                            $this->session->set_flashdata('message', t("account_not_found"));
+//                        redirect("connexion");
+//                        return;
+                        }else
+                        {
+                            $this->reponse->body = t("account_not_found");
+                            $this->reponse->message = t("invalid_data");
+                            $this->reponse->code = "104";
+                            $this->reponse->status = "failed";
+                            $this->response($this->reponse, REST_Controller::HTTP_OK);
+                            return;
+                        }
+
+                    }
+
+                }
+
+            }
+
+        }
+        else
+        {
+//            On ne fait rien
+//            Les cookies n'existent pas
+            $cookie =  0;
+        }
+
+    }
+
+    /*** cette méthode permet de visualiser la page d'accueil ***/
+    public function index_get($page = "home", $data=[])
+    {
+        $data["lg"] = $this->lg;
+        $data["title"] = "home";
+        $data["message"] = (isset($_SESSION['message']))? $_SESSION['message']: "";
+        $data["lg"] = $this->lg;
+        $data["footer"] = $this->footer;
+        $this->home_u($page, $data);
+    }
+
+    public function change_language_get($lgn="fr")
+    {
+        $url= $_SERVER['HTTP_REFERER'];
+
+        if($lgn == "en")
+        {
+            $url = str_replace("fr",$lgn ,$url);
+            $this->config->set_item("language", "english");
+        }else
+        {
+            $url = str_replace("en",$lgn ,$url);
+            $this->config->set_item("language", "french");
+        }
+
+        $this->lg = $lgn;
+        $this->lang->load('vc', $this->config->item("language"));
+        redirect($url);
+
+    }
+
+    /*** cette méthode permet de visualiser une page ***/
+    public function views($page = "home", $data = [])
+    {
+        if (!file_exists(APPPATH . 'views/pages/' . $page . '.php')) {
+            // Whoops, we don't have a page for that!
+            echo APPPATH . 'views/pages/' . $page . '.php';
+            show_404();
+        }
+
+        if(!isset($data["lien"]))
+        {
+            $data["lien"] = "femmes";
+        }
+        $data["page"] = $page;
+
+        $data["lg"] = $this->lg;
+        $data["footer"] = $this->footer;
+
+        if($page == "apropos")
+        {
+            $data["team"] = [];
+        }
+
+//        $this->load->view('templates/paiement_error');
+        $this->load->view('templates/header', $data);
+        $this->load->view('templates/menu_p');
+        $this->load->view('templates/menu_cat');
+        $this->load->view('templates/arriere');
+        $this->load->view('pages/' . $page);
+        $this->load->view('templates/app_footer');
+        $this->load->view('templates/footer');
+        return;
+
+    }
+
+    public function home($page = "home", $data = [])
+    {
+        if(!isset($data["lien"]))
+        {
+            $data["lien"] = "femmes";
+        }
+        $data["page"] = $page;
+        $data["lg"] = $this->lg;
+        $data["footer"] = $this->footer;
+
+        $data["lg"] = $this->lg;
+        $data["categories"] = $this->article_model->get_categories_complete(0, 100);
+        $data["recents"] = $this->article_model->get_recents(0, 20);
+        $data["partners"] = $this->article_model->get_partners(0, 1000);
+
+        $art = $this->article_model->get_une(0, 1);
+        if($art->img1 != "")
+            $art->photos[] = $art->img1;
+        if($art->img2 != "")
+            $art->photos[] = $art->img2;
+        if($art->img3 != "")
+            $art->photos[] = $art->img3;
+        if($art->geoloc != "")
+            $art->photos[] = $art->geoloc;
+        $data["art"] = $art;
+
+//        $data["agents"] = $this->article_model->get_agents(0, 4);
+
+        $this->load->view('templates/header', $data);
+//        $this->load->view('templates/paiement_error');
+        $this->load->view('templates/menu_p');
+        $this->load->view('templates/menu_cat');
+        $this->load->view('templates/slide');
+        $this->load->view('templates/recent');
+        $this->load->view('templates/chief');
+        $this->load->view('templates/agent');
+        $this->load->view('templates/playstore');
+        $this->load->view('templates/avantage');
+        $this->load->view('templates/category');
+        $this->load->view('templates/partners');
+        $this->load->view('templates/app_footer');
+        $this->load->view('templates/footer');
+        return;
+
+    }
+
+    public function test_mail_get()
+    {
+
+        $this->adresse = base_url();
+        $user = $this->admin_model->existing_account("nouyepsteve@gmail.com");
+
+        $data = (array) $user;
+        $data["email"] = "nouyepsteve@gmail.com";
+        $data["token"] = time();
+        //        envoi du mail
+        $data["lien"] = $this->adresse."activation/".$data["token"];
+//        $data["lien"] = "";
+
+        //        envoi du mail d'activation de compte
+        /****** selection de la langue *****/
+        $langue_defaut = 1;
+        $titre = t("created_account");
+        $template = "newsletter_add";
+
+        //        réponse au client
+
+        $mail = false;
+
+        if (base_url() == "http://localhost/ulif/")
+        {
+            echo "Déjà ici mail = false 2";
+
+            $mail = 1;
+        }else
+        {
+//            echo "Déjà ici mail = false 3";
+//            print_r($data);
+            $mail = $this->mailer->sendMail("nouyepsteve@gmail.com", $titre, $data, $template);
+            $mail = $this->mailer->sendMail("nouyepsteve@yahoo.fr", $titre, $data, $template);
+//            die();
+        }
+
+//        echo "Déjà ici mail = false 4";
+//        die();
+
+
+        if($mail)
+        {
+//            print_r($user);
+            echo "Mail envoyé les deux";
+            return;
+        }else
+        {
+            print_r($user);
+            return;
+        }
+    }
+
+
+    public function home_u($page = "home", $data = [])
+    {
+        $data["title"] = $page;
+        $data["categories"] = $this->admin_model->get_categories(0, 10);
+        $data["testis"] = $this->admin_model->get_testimonies(0, 10);
+        $data["partners"] = $this->admin_model->get_partners(0, 10);
+        $data["modules"] = $this->admin_model->get_modules(0, 100);
+        $data["citation"] = $this->admin_model->get_citation_today(date("Y-m-d"));
+
+
+        $this->load->view('templates/header', $data);
+        $this->load->view('templates/menu_principal');
+        $this->load->view('templates/section_principal');
+        $this->load->view('templates/section_categories');
+        $this->load->view('templates/section_cours');
+        $this->load->view('templates/section_temoignages');
+        $this->load->view('templates/section_works');
+        $this->load->view('templates/section_citation');
+        $this->load->view('templates/section_partner');
+        $this->load->view('templates/app_footer');
+        $this->load->view('templates/footer');
+        return;
+
+    }
+
+    public function connexion_get($page="connexion")
+    {
+        $this->check_cookie();
+
+//        var_dump($_SESSION['user_tmp']);
+
+        $data["title"] = $page;
+        $data["lg"] = $this->lg;
+        $data["footer"] = $this->footer;
+
+        $this->load->view('templates/header', $data);
+        $this->load->view('templates/menu_principal');
+        $this->load->view('pages/connexion');
+        $this->load->view('templates/app_footer');
+        $this->load->view('templates/footer');
+        return;
+
+    }
+
+//    orienter l'utilisateur vers son plan d'abonnement
+    public function abonnement_get($page="connexion")
+    {
+        $data["title"] = $page;
+        $data["lg"] = $this->lg;
+        $data["footer"] = $this->footer;
+
+
+        if (!isset($_SESSION["id_user"]))
+        {
+            $this->session->set_flashdata('message',t('register_to_subscribe'));
+
+            redirect('connexion');
+
+        }else
+        {
+            if($_SESSION["type_compte"] == "user")
+            {
+                $this->session->set_flashdata('message',t('choose_plan'));
+                $_SESSION["message"] = t('choose_plan');
+                redirect("u/dashboard");
+                return;
+            }else
+            {
+                $this->session->set_flashdata('message',t('admin_dont_need_plan'));
+                $_SESSION["message"] = t('admin_dont_need_plan');
+                redirect("a/adashboard");
+                return;
+            }
+        }
+    }
+
+
+//    préparer le paiement d'un document
+
+//    orienter l'utilisateur vers son plan d'abonnement
+    public function pay_post()
+    {
+        $page = "pay";
+        $data["title"] = $page;
+        $data["lg"] = $this->lg;
+        $data["footer"] = $this->footer;
+
+        if (!isset($_SESSION["id_user"]))
+        {
+            $this->session->set_flashdata('message',t('connect_to_buy'));
+            redirect('connexion');
+            return;
+
+        }else
+        {
+//            débloquer pour les tests (changer == par !=)
+            if($_SESSION["type_compte"] == "user")
+            {
+//                déterminer le type de paiement
+                $data = $this->post();
+                $message = t('check_info_paiement');
+
+/*                if($data["prix"] == 0)
+                {
+                    $message = "Ce cours est gratuit !";
+                    $this->session->set_flashdata('message',$message);
+                    $_SESSION["message"] = $message;
+                    redirect("u/course");
+                }*/
+
+                if ($data["version"] == "adhesion")
+                {
+                    $page = "pay_adhesion";
+                    $message = t('info_adhesion');
+
+                    $this->session->set_flashdata('message',$message);
+                    $_SESSION["message"] = $message;
+
+                    $data["title"] = $page;
+                    $module = $this->admin_model->get_module_data_id($data['data_id']);
+                    $data['module'] = $module;
+                    $data["reduction"] = 0;
+                    $data["version"] = "adhesion";
+
+
+                    $data["lg"] = $this->lg;
+                    $data["footer"] = $this->footer;
+                    $this->load->view('templates/header', $data);
+                    $this->load->view('templates/menu_principal');
+                    $this->load->view('pages/'.$page);
+                    $this->load->view('templates/app_footer');
+                    $this->load->view('templates/footer');
+                    return;
+
+                }else
+                {
+//                    Il s'agit de l'achat d'un livre, d'une vidéo ou d'un audio
+                    $update_abonnement = "";
+                    $reduction = 0;
+                    if($_SESSION["niveau_adhesion"] == 1)
+                    {
+                        $update_abonnement = t('info_adhesion_m');
+                    }else
+                    {
+                        $update_abonnement = t('promo_adhesion');
+                        $reduction = 50;
+                    }
+
+                    $message = $update_abonnement;
+
+
+                    $page = "pay";
+
+                    $this->session->set_flashdata('message',$message);
+                    $_SESSION["message"] = $message;
+
+                    $data = $this->post();
+                    $data["title"] = $page;
+                    $module = $this->admin_model->get_module_data_id($data['data_id']);
+                    $data['module'] = $module;
+                    $data["prix"] = ceil($module->prix / 2);
+
+                    $this->load->view('templates/header', $data);
+                    $this->load->view('templates/menu_principal');
+                    $this->load->view('pages/'.$page);
+                    $this->load->view('templates/app_footer');
+                    $this->load->view('templates/footer');
+                    return;
+                }
+
+            }else
+            {
+                $this->session->set_flashdata('message',t('admin_dont_need_to_buy'));
+                $_SESSION["message"] = t('admin_dont_need_to_buy');
+                redirect("a/adashboard");
+                return;
+            }
+        }
+    }
+
+    public function collect_paiement_get($amount=5, $from='237656193199', $description="Test", $external_reference = "ID_Paiement_ulif", $operation="livre")
+    {
+        $lien = "https://campay.net/api/collect/";
+
+        $parameters_array = array(
+            "amount" => $amount,
+            "from" => $from,
+            "description" => $description,
+            "external_reference" => $external_reference, //AN-18.08.24 - adding a timestampt to make the reference unique. ifit is not, campay may return the same response
+            "currency" => "XAF",
+            "extra_first_name" => $operation
+        );
+
+        $parameters = json_encode($parameters_array);
+
+        $curl = curl_init();
+
+        curl_setopt_array($curl, array(
+            CURLOPT_URL => $lien,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_ENCODING => '',
+            CURLOPT_MAXREDIRS => 10,
+            CURLOPT_TIMEOUT => 0,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+            CURLOPT_CUSTOMREQUEST => 'POST',
+            CURLOPT_POSTFIELDS => $parameters,
+            CURLOPT_HTTPHEADER => array(
+                'Authorization: Token '.$this->token_permanent_api_d,
+                'Content-Type: application/json'
+            ),
+        ));
+
+        $response = curl_exec($curl); 
+        $err = curl_error($curl);
+        curl_close($curl);
+
+        $message = "";
+        if($err)
+        {
+            $message = "Erreur de communication avec le serveur de l'opérateur";
+            $_SESSION["message"] = $message;
+            return false;
+        }else
+        {
+//      "Communication établie";
+//      Il faut récupérer
+            return json_decode($response, true);
+        }
+    }
+    public function collect_paiement($amount=5, $from='237656193199', $description="Test", $external_reference = "ID_Paiement_ulif")
+    {
+        $lien = "https://campay.net/api/collect/";
+
+        $parameters_array = array(
+            "amount" => $amount,
+            "from" => $from,
+            "description" => $description,
+            "external_reference" => $external_reference . "-" . time(), //AN-18.08.24 - adding a timestampt to make the reference unique. ifit is not, campay may return the same response
+            "currency" => "XAF"
+        );
+
+        $parameters = json_encode($parameters_array);
+
+        $curl = curl_init();
+
+        curl_setopt_array($curl, array(
+            CURLOPT_URL => $lien,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_ENCODING => '',
+            CURLOPT_MAXREDIRS => 10,
+            CURLOPT_TIMEOUT => 0,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+            CURLOPT_CUSTOMREQUEST => 'POST',
+            CURLOPT_POSTFIELDS => $parameters,
+            CURLOPT_HTTPHEADER => array(
+                'Authorization: Token '.$this->token_permanent_api_d,
+                'Content-Type: application/json'
+            ),
+        ));
+
+        $response = curl_exec($curl);
+        $err = curl_error($curl);
+        curl_close($curl);
+
+		log_message('all', 'cURL URL: ' . curl_getinfo($curl, CURLINFO_EFFECTIVE_URL));
+		log_message('all', 'cURL POST Fields: ' . $parameters);
+		log_message('all', 'cURL Response: ' . $response);
+		log_message('all', 'cURL HTTP Code: ' . curl_getinfo($curl, CURLINFO_HTTP_CODE));
+		
+        $message = "";
+        if($err)
+        {
+            $message = t('failed_to_join_server');
+            $_SESSION["message"] = $message;
+            return false;
+        }else
+        {
+//      "Communication établie";
+//      Il faut récupérer
+            return json_decode($response, true);
+        }
+    }
+
+    public function pay_notification_get()
+    {
+//        récupération des paramètres du paiement précédement initié!
+
+        $data = $this->get();
+        $web = 1;
+
+        if(!$this->get())
+        {
+            if($web)
+            {
+                $this->session->set_flashdata('message', t('no_data'));
+                $_SESSION["message_prive"] = t("no_data");
+                redirect("u/dashboard");
+                return;
+            }
+
+            $this->reponse->body = t('no_data');
+            $this->reponse->code = "104";
+            $this->reponse->status = "failed";
+            $this->response($this->reponse, REST_Controller::HTTP_OK);
+            return;
+        }
+
+//        $save["lien_download"] = json_encode($data);
+//        $update = $this->admin_model->update_paiement(1, $save);
+
+
+//        use data of API
+        $message ="";
+        $paiement = $this->admin_model->get_paiement($data["reference"]);
+        $user = $this->admin_model->get_user($paiement->id_user);
+
+/*        json_encode(var_dump($data));
+        die();*/
+
+//        check state of paiement
+        if($data["status"] == "SUCCESSFUL")
+        {
+            $message = t('paiement_done');
+//            mise à jour du paiement et envoi du mail
+             $new_data["etat"] = 1;
+             $new_data["campay"] = $data["code"];
+
+            $update = $this->admin_model->update_paiement($paiement->id_paiement, $new_data);
+
+
+//            Vérifier le type de paiement (Livre ou Adhesion)
+            if($paiement->type == "livre")
+            {
+
+                $module = $this->admin_model->get_module($paiement->id_module);
+//                PDF/PPTX/EBOOK
+                $lien = $module->{"t_".strtolower($paiement->version)};
+                $data_livre["lien_download"] = $lien;
+//                Envoi de mail avec le lien du fichier
+                $titre = t('paiement_state');
+                $template = "paiement";
+                $new_data["nom"] = $user->nom." ".$user->prenom;
+                $new_data["message"] = t('paiement_message');
+
+//                Mise à jour du lien de téléchargement
+                $this->admin_model->update_paiement($paiement->id_paiement, $data_livre);
+
+                $mail = $this->mailer->sendMail_paiement($user->email, $titre, $new_data, $template, $lien);
+
+            }else
+            {
+//                Adhesion
+//              Envoi le mail de l'adhesion
+                $titre = t('paiement_state');
+                $template = "paiement";
+                $new_data["message"] = t('paiement_message');
+
+                $data_adhesion["date_abonnement"] = date("Y-m-d H:i:s");
+                $data_adhesion["date_fin_abonnement"] = date("Y-m-d H:i:s");
+                $data_adhesion["niveau_adhesion"] = 2;
+                $data_adhesion["etat"] = 1;
+
+//                Si c'est la première adhésion, inscrire la date d'adhésion. Dans le cas contraire, conserver la date en BD
+                if($user->date_abonnement)
+                    unset($data_adhesion["date_abonnement"]);
+
+//                Mise à jour du plan d'adhésion
+                if($paiement->prix_achat <= 9000)
+                {
+//                    Abonnement Mensuel
+                    $nbre_jours_prolonge = 30+7;
+                    $today = date("Y-m-d");
+                    $td_2 = strtotime($today);
+                    $unJour = 3600 * 24; // nombre de secondes dans une journée
+                    $td_2 += $nbre_jours_prolonge * $unJour; // nbre_jours jours de plus
+                    $data_adhesion["date_fin_abonnement"] = date("Y-m-d H:i:s", $td_2);
+//                    $_SESSION["niveau_adhesion"] = 2;
+
+                }else
+                {
+//                    Abonnement Annuel
+                    $nbre_jours_prolonge = 365+30;
+                    $today = date("Y-m-d");
+                    $td_2 = strtotime($today);
+                    $unJour = 3600 * 24; // nombre de secondes dans une journée
+                    $td_2 += $nbre_jours_prolonge * $unJour; // nbre_jours jours de plus
+                    $data_adhesion["date_fin_abonnement"] = date("Y-m-d H:i:s", $td_2);
+                    $data_adhesion["niveau_adhesion"] = 3;
+//                    $_SESSION["niveau_adhesion"] = 3;
+                }
+
+                $this->admin_model->update_user($data_adhesion, $paiement->id_user);
+
+                $new_data["nom"] = $user->nom." ".$user->prenom;
+                $mail = $this->mailer->sendMail_paiement($user->email, $titre, $new_data, $template);
+
+            }
+
+
+        }else
+        {
+            //                Adhesion
+//                Envoi le mail de l'adhesion
+            $titre = t('paiement_state');
+            $template = "paiement";
+            $new_data["nom"] = $user->nom." ".$user->prenom;
+            $new_data["message"] = t('paiement_message_failed');
+
+            $mail = $this->mailer->sendMail_paiement($user->email, $titre, $new_data, $template);
+
+        }
+
+
+        if($web)
+        {
+            $this->session->set_flashdata('message', t($message));
+            $_SESSION["message_prive"] = t($message);
+            redirect("u/dashboard");
+            return;
+        }
+
+        $this->reponse->body = t($message);
+        $this->reponse->code = "200";
+        $this->reponse->status = "success";
+        $this->response($this->reponse, REST_Controller::HTTP_OK);
+        return;
+
+
+    }
+
+    public function handlePayment($amount = 100, $currency="usd", $token="token", $description="description opération")
+    {
+        require_once('application/libraries/stripe-php/init.php');
+
+        \Stripe\Stripe::setApiKey($this->config->item('stripe_secret'));
+
+        \Stripe\Charge::create ([
+            "amount" => 100 * 120,
+            "currency" => "inr",
+            "source" => $this->input->post('stripeToken'),
+            "description" => "Dummy stripe payment."
+        ]);
+
+        $this->session->set_flashdata('success', t('paiement_successful'));
+
+//        redirect('pay', 'refresh');
+    }
+
+
+    // Lancer le paiement chez un opérateur
+    public function pay_version_post()
+    {
+        $data = $this->post();
+        $page = "payback";
+        $data["title"] = $page;
+
+        if (!isset($_SESSION["id_user"]))
+        {
+            $this->session->set_flashdata('message',t('connect_to_buy'));
+            redirect('connexion');
+
+        }else
+        {
+//            var_dump($data);
+//            débloquer pour les tests (changer == par !=)
+            if($_SESSION["type_compte"] == "user")
+            {
+                $data["lg"] = $this->lg;
+                $data["footer"] = $this->footer;
+                $data["telephone"] = "237".$data["telephone"];
+//                Initier le paiement du produit
+//                $data["prix"] = 5;
+                $paiement = $this->collect_paiement($data["prix"], $data["telephone"], "Achat de ".$data["version"], $data["id_module"]);
+
+                if($paiement)
+                {
+//                    $paiement["reference"] = "d7142d21-a2ec-491c-a343-d0e93ca8c445";
+//                    $paiement["operator"] = "orange";
+//                    $paiement["ussd_code"] = "#150*50#";
+//                    Connexion établie, opération initiée
+//                    Insertion des la commande en BD + UUID retournée
+                    $data_new["etat"] = 0;
+                    $data_new["id_user"] = $_SESSION["id_user"];
+                    $data_new["id_module"] = $data["id_module"];
+                    $data_new["prix_achat"] = $data["prix"];
+                    $data_new["type"] = $data["type"];
+                    $data_new["version"] = $data["version"];
+                    $data_new["code_transaction"] = $paiement["reference"];
+                    $data_new["uuid"] = $paiement["reference"];
+                    //$data_new["operator"] = $paiement["operator"];
+					$data_new["operator"] = $paiement["operator"] ?? "Orange";
+                    $data_new["date_transaction"] = date("Y-m-d H:i:s");
+
+                    $this->admin_model->add_paiement($data_new);
+                    $message = t('please_1').$paiement["ussd_code"].t("please_2");
+
+                    $this->session->set_flashdata('message',$message);
+                    $_SESSION["message"] = $message;
+
+                    $data["title"] = $page;
+                    $data["reference"] = $paiement["reference"];
+                    $data["token"] = $this->token_permanent_api_d;
+
+                    $this->load->view('templates/header', $data);
+                    $this->load->view('templates/menu_principal');
+                    $this->load->view('pages/'.$page);
+                    $this->load->view('templates/app_footer');
+                    $this->load->view('templates/footer');
+                    return;
+                    //ULPHAZ 2-63 HV 23/10/2024
+                    //Add affiliatipn information to database
+                        if($data['affiliated_code'] != null) 
+                        {
+                            $userAffiliation = $this->admin_model->get_affiliate_user($affiliated_code);
+
+                                if($userAffiliation == null || ($userAffiliation->id_user == $_SESSION['id_user']))
+                                {
+                                    $message = t('This affiliation code does not exist');
+                                    echo('This code is wrong');
+                                }
+                                else
+                                {
+                                    $data_code["affiliated_user_id"] = $userAffiliation->id_user;
+                                    $data_code["affiliated_code"] = $data["affiliated_code"];
+                                    $data_code["subscriber_id"] = $_SESSION["id_user"];
+                                    $data_code["is_regularized"] = false;
+                                    $data_code["subscription_date"] = date("Y-m-d H:i:s");
+                                    $data_code["paid_out_amount"] = 0;
+                                    $this->admin_model->add_affiliate($data_code);
+                                }
+
+                        }
+
+                }else
+                {
+                    $page = "pay";
+                    $message = t("error_paiement");
+                    $this->session->set_flashdata('message',$message);
+                    $_SESSION["message"] = $message;
+                    $data["title"] = $page;
+                    $data["lg"] = $this->lg;
+                    $data["footer"] = $this->footer;
+
+
+                    if($data["type"] == "livre")
+                    {
+                        $page = "pay";
+                        $module = $this->admin_model->get_module_data_id($data['data_id']);
+                        $data['module'] = $module;
+                        $data["reduction"] = 50;
+                        $data["prix"] = ceil($module->prix / 2);
+
+                    }else
+                    {
+                        $page = "pay_adhesion";
+                    }
+
+
+                    $this->load->view('templates/header', $data);
+                    $this->load->view('templates/menu_principal');
+                    $this->load->view('pages/'.$page);
+                    $this->load->view('templates/app_footer');
+                    $this->load->view('templates/footer');
+                    return;
+                }
+
+            }else
+            {
+                $this->session->set_flashdata('message',t('admin_dont_need_to_buy'));
+                $_SESSION["message"] = t("admin_dont_need_to_buy");
+                redirect("a/adashboard");
+                return;
+            }
+        }
+    }
+
+    //    Déconnecter un utilisateur
+    public function deconnexion_get($page="connexion")
+    {
+        $data["title"] = $page;
+        unset($_SESSION);
+        session_destroy();
+        $_SESSION["message"] = t("youre_disconnect");
+        redirect('index');
+    }
+
+//    Accéder à l'espace utilisateur en fonction du type de compte
+    public function myspace_get($page="connexion")
+    {
+        $data["title"] = $page;
+        $data["lg"] = $this->lg;
+        $data["footer"] = $this->footer;
+
+        if (!isset($_SESSION["id_user"]))
+        {
+            $this->session->set_flashdata('message',t('connect_yourself'));
+            redirect('connexion');
+
+        }else
+        {
+            if($_SESSION["type_compte"] == "user")
+            {
+                $this->session->set_flashdata('message',t('youre_logged'));
+                $_SESSION["message"] = t("youre_logged");
+                redirect("u/dashboard");
+                return;
+            }else
+            {
+                $this->session->set_flashdata('message', t("youre_logged"));
+                $_SESSION["message"] = t("youre_logged");
+                redirect("a/adashboard");
+                return;
+            }
+        }
+    }
+//    ULPHAZ2-65   - Accountant Page - As accountant I want to have a page where I can see and perform actions related to affliation
+    public function comptable_space($page="comptable")
+    {
+        $data["title"] = $page;
+        $data["lg"] = $this->lg;
+        $data["footer"] = $this->footer;
+        
+        if (!isset($_SESSION["id_user"]))
+        {
+            $this->session->set_flashdata('message',t('connect_yourself'));
+            redirect('connexion');
+
+        }else
+        {
+            if($_SESSION["type_compte"] == "admin")
+            {
+                $this->session->set_flashdata('message',t('youre_logged'));
+                $_SESSION["message"] = t("youre_logged");
+                redirect("a/comptable");
+                return;
+            }else
+            {
+                $this->session->set_flashdata('message', t("youre_logged"));
+                $_SESSION["message"] = t("youre_logged");
+                redirect("a/adashboard");
+                return;
+            }
+        }
+    }
+
+//----------------------------------------------------------------------------
+    public function inscription_get($page="inscription")
+    {
+
+        $data["title"] = $page;
+        $data["lg"] = $this->lg;
+        $data["footer"] = $this->footer;
+
+        $this->load->view('templates/header', $data);
+        $this->load->view('templates/menu_principal');
+        $this->load->view('pages/inscription');
+        $this->load->view('templates/app_footer');
+        $this->load->view('templates/footer');
+        return;
+
+    }
+
+    // Accès à la page A propos
+    public function about_get($page="about")
+    {
+        $data["title"] = $page;
+        $data["lg"] = $this->lg;
+        $data["footer"] = $this->footer;
+
+        $this->load->view('templates/header', $data);
+        $this->load->view('templates/header');
+        $this->load->view('templates/menu_principal');
+        $this->load->view('pages/about');
+        $this->load->view('templates/app_footer');
+        $this->load->view('templates/footer');
+        return;
+
+    }
+
+    // Accès à la page 404
+    public function not_found($page="connexion")
+    {
+        $data["title"] = $page;
+        $data["lg"] = $this->lg;
+        $data["footer"] = $this->footer;
+
+        if(isset($_SESSION["id_user"]))
+        {
+            $_SESSION["message"] = t("not_found_page");
+            if($_SESSION["type_compte"] == "admin")
+            {
+                redirect("a/adashboard");
+            }else
+            {
+                redirect("u/dashboard");
+            }
+        }else
+        {
+            if(isset($_SESSION["user_tmp"]))
+            {
+                $this->resend_link_get(1);
+                $_SESSION["message"] = t("contact_admin_activation");
+
+            }else
+            {
+                $_SESSION["message"] = t('expired_session');
+
+            }
+            redirect('connexion');
+        }
+        return;
+
+    }
+
+    // Stripe Success
+    public function stripe_succcess_get($page="connexion")
+    {
+        $data["title"] = $page;
+        $data["lg"] = $this->lg;
+        $data["footer"] = $this->footer;
+
+        if(isset($_SESSION["id_user"]))
+        {
+            if($_SESSION["type_compte"] == "admin")
+            {
+                redirect("a/adashboard");
+            }else
+            {
+                if(isset($_SESSION["id_paiement"]))
+                {
+                    //            mise à jour du paiement et envoi du mail
+                    //                Adhesion
+//              Envoi le mail de l'adhesion
+                    $titre = t('paiement_state');
+                    $template = "paiement";
+                    $new_data["message"] = t('paiement_message_adh');
+
+                    $data_adhesion["date_abonnement"] = date("Y-m-d H:i:s");
+                    $data_adhesion["date_fin_abonnement"] = date("Y-m-d H:i:s");
+                    $data_adhesion["niveau_adhesion"] = 2;
+                    $data_adhesion["etat"] = 1;
+
+                    $paiement = $this->admin_model->get_paiement_id($_SESSION["id_paiement"]);
+                    $user = $this->admin_model->get_user($_SESSION["id_user"]);
+
+//                Si c'est la première adhésion, inscrire la date d'adhésion. Dans le cas contraire, conserver la date en BD
+                    if($user->date_abonnement)
+                        unset($data_adhesion["date_abonnement"]);
+
+//                Mise à jour du plan d'adhésion
+                    if($paiement->prix_achat == 1000)
+                    {
+//                    Abonnement Mensuel
+                        $nbre_jours_prolonge = 30+7;
+                        $today = date("Y-m-d");
+                        $td_2 = strtotime($today);
+                        $unJour = 3600 * 24; // nombre de secondes dans une journée
+                        $td_2 += $nbre_jours_prolonge * $unJour; // nbre_jours jours de plus
+                        $data_adhesion["date_fin_abonnement"] = date("Y-m-d H:i:s", $td_2);
+                        $_SESSION["niveau_adhesion"] = 2;
+
+                    }else
+                    {
+//                    Abonnement Annuel
+                        $nbre_jours_prolonge = 365+30;
+                        $today = date("Y-m-d");
+                        $td_2 = strtotime($today);
+                        $unJour = 3600 * 24; // nombre de secondes dans une journée
+                        $td_2 += $nbre_jours_prolonge * $unJour; // nbre_jours jours de plus
+                        $data_adhesion["date_fin_abonnement"] = date("Y-m-d H:i:s", $td_2);
+                        $data_adhesion["niveau_adhesion"] = 3;
+                        $_SESSION["niveau_adhesion"] = 3;
+                    }
+
+                    $this->admin_model->update_user($data_adhesion, $paiement->id_user);
+
+                    $new_data["nom"] = $user->nom." ".$user->prenom;
+                    $mail = $this->mailer->sendMail_paiement($user->email, $titre, $new_data, $template);
+
+                    $new_data["etat"] = 1;
+                    $state_paiement["etat"] = 1;
+                    $update = $this->admin_model->update_paiement($_SESSION["id_paiement"], $state_paiement);
+                    $_SESSION["message"] = t('paiement_message_connect');
+
+                }else
+                {
+                    $_SESSION["message"] = t('paiement_failed_or_canceled');
+                }
+
+                redirect("u/dashboard");
+            }
+        }else
+        {
+            $_SESSION["message"] = t('expired_session');
+            redirect('connexion');
+        }
+        return;
+
+    }
+
+    // Stripe Failed
+    public function stripe_cancel_get($page="connexion")
+    {
+        $data["title"] = $page;
+        $data["lg"] = $this->lg;
+        $data["footer"] = $this->footer;
+
+        if(isset($_SESSION["id_user"]))
+        {
+            $_SESSION["message"] = t('paiement_failed_or_canceled');
+            if($_SESSION["type_compte"] == "admin")
+            {
+                redirect("a/adashboard");
+            }else
+            {
+
+                $paiement = $this->admin_model->get_paiement_id($_SESSION["id_paiement"]);
+                $user = $this->admin_model->get_user($_SESSION["id_user"]);
+                //                Adhesion
+//                Envoi le mail de l'adhesion
+                $titre = "Etat de votre paiement sur ULiF.APP";
+                $template = "paiement";
+                $new_data["nom"] = $user->nom." ".$user->prenom;
+                $new_data["message"] = t('paiement_not_validated');
+                $mail = $this->mailer->sendMail_paiement($user->email, $titre, $new_data, $template);
+
+                redirect("u/dashboard");
+            }
+        }else
+        {
+            $_SESSION["message"] = t('expired_session');
+            redirect('connexion');
+        }
+        return;
+
+    }
+
+    // Accès à la page A propos
+    public function faq_get($page="faq")
+    {
+        $data["title"] = $page;
+        $data["lg"] = $this->lg;
+        $data["footer"] = $this->footer;
+        $data["faqs"] = $this->admin_model->get_faqs(0,100);
+
+        $this->load->view('templates/header', $data);
+        $this->load->view('templates/header');
+        $this->load->view('templates/menu_principal');
+        $this->load->view('pages/faq');
+        $this->load->view('templates/app_footer');
+        $this->load->view('templates/footer');
+        return;
+
+    }
+
+    // Accès à la page Termes et conditions
+    public function terms_get($page="terms")
+    {
+        $data["title"] = $page;
+        $data["lg"] = $this->lg;
+        $data["footer"] = $this->footer;
+
+
+        $this->load->view('templates/header', $data);
+        $this->load->view('templates/header');
+        $this->load->view('templates/menu_principal');
+        $this->load->view('pages/terms');
+        $this->load->view('templates/app_footer');
+        $this->load->view('templates/footer');
+        return;
+
+    }
+
+    // Accès à la page Séminaires
+    public function events_get($page="events")
+    {
+        $data["title"] = $page;
+        $data["categories"] = $this->admin_model->get_events(0, 10);
+        $data["lg"] = $this->lg;
+        $data["footer"] = $this->footer;
+
+        $this->load->view('templates/header', $data);
+        $this->load->view('templates/header');
+        $this->load->view('templates/menu_principal');
+        $this->load->view('pages/events');
+        $this->load->view('templates/app_footer');
+        $this->load->view('templates/footer');
+        return;
+
+    }
+
+    // Accès à la page categories
+    public function category_get($page="category")
+    {
+
+        $data["title"] = $page;
+        $data["lg"] = $this->lg;
+        $data["footer"] = $this->footer;
+
+
+        $this->load->view('templates/header', $data);
+        $this->load->view('templates/menu_principal');
+        $this->load->view('pages/categories');
+        $this->load->view('templates/app_footer');
+        $this->load->view('templates/footer');
+        return;
+
+    }
+
+    // Accès à la page temoignanges
+    public function testimony_get($page="testimony")
+    {
+        $data["title"] = $page;
+        $data["testis"] = $this->admin_model->get_testimonies(0, 10);
+        $data["lg"] = $this->lg;
+        $data["footer"] = $this->footer;
+
+        $this->load->view('templates/header', $data);
+        $this->load->view('templates/menu_principal');
+        $this->load->view('pages/testimonies');
+        $this->load->view('templates/app_footer');
+        $this->load->view('templates/footer');
+        return;
+
+    }
+
+    // Accès à la page Boutique
+    public function shop_get($page="shop")
+    {
+        $data["title"] = "La Boutique ULiF";
+        $data["modules"] = $this->admin_model->get_modules(0, 100);
+        $data["gadgets"] = $this->admin_model->get_gadgets(0, 100);
+        $data["lg"] = $this->lg;
+        $data["footer"] = $this->footer;
+
+        $this->load->view('templates/header', $data);
+        $this->load->view('templates/menu_principal');
+        $this->load->view('pages/shop');
+        $this->load->view('templates/app_footer');
+        $this->load->view('templates/footer');
+        return;
+
+    }
+
+    // Accès à la page des modules par catégorie
+    public function r_get($data_id_cat="shop")
+    {
+
+        $data["title"] = "La Boutique ULiF";
+        $data["categorie"] = $this->admin_model->get_categorie_data_id($data_id_cat);
+        $data["modules"] = $this->admin_model->get_modules_by_cat($data_id_cat, 0, 100);
+        $data["gadgets"] = $this->admin_model->get_gadgets(0, 100);
+        $data["lg"] = $this->lg;
+        $data["footer"] = $this->footer;
+
+        $this->load->view('templates/header', $data);
+        $this->load->view('templates/menu_principal');
+        $this->load->view('pages/shop_c');
+        $this->load->view('templates/app_footer');
+        $this->load->view('templates/footer');
+        return;
+
+    }
+
+    // Accès à la page Contact
+    public function contact_get($page="contact")
+    {
+        $data["title"] = $page;
+        $data["lg"] = $this->lg;
+        $data["footer"] = $this->footer;
+
+        $this->load->view('templates/header', $data);
+        $this->load->view('templates/menu_principal');
+        $this->load->view('pages/contact');
+        $this->load->view('templates/app_footer');
+        $this->load->view('templates/footer');
+        return;
+
+    }
+
+    // Accès à la page Product
+    public function product_get($id=0)
+    {
+        $data["title"] = "product";
+        $module = $this->admin_model->get_module_data_id($id);
+        $data['module'] = $module;
+        $data['lessons'] = $this->admin_model->get_module_lessons($module->id_module);
+//        $data["modules"] = $this->admin_model->get_modules(0, 10);
+        $rel_cat = $this->admin_model->get_module_cat($module->id_module);
+        $data["modules"] = $this->admin_model->get_modules_by_cat_id($rel_cat->id_cat, 0, 100);
+        $data["students"] = $this->admin_model->count_users_module($module->id_module);
+
+        $data["lg"] = $this->lg;
+        $data["footer"] = $this->footer;
+
+        $this->load->view('templates/header', $data);
+        $this->load->view('templates/menu_principal');
+        $this->load->view('pages/product');
+        $this->load->view('templates/app_footer');
+        $this->load->view('templates/footer');
+        return;
+
+    }
+
+
+    // Accès à la page User_space (espace utilisateur)
+
+    public function user_space_get()
+    {
+
+        if (!isset($_SESSION["id_user"]))
+        {
+            $this->session->set_flashdata('message', t('connect_to_userspace'));
+            redirect("connexion");
+            return;
+        }
+
+        if($_SESSION["type_compte"] == "user")
+        {
+            $this->session->set_flashdata('message',t('succes'));
+            redirect("u/dashboard");
+            return;
+        }else
+        {
+            $this->session->set_flashdata('message',t('succes'));
+            redirect("a/adashboard");
+            return;
+        }
+    }
+
+    public function user_get()
+    {
+        $data["flash_message"] = (isset($_SESSION['message']))? $_SESSION['message']: "";
+        if(isset($_SESSION["message"]))
+        {
+            unset($_SESSION["message"]);
+        }
+
+        if (!isset($_SESSION["id_user"]))
+        {
+            $this->session->set_flashdata('message',t('connect_to_userspace'));
+            redirect("connexion");
+            return;
+        }
+
+        // récupération des données de l'utilisateur
+        $data["user"] = $this->admin_model->get_user($_SESSION["id_user"]);
+        // récupération des modules de l'utilisateur
+
+//        $data['rubriques_news'] = $this->article_model->get_rubriques();
+        $this->load->view('templates/header', $data);
+//        $this->load->view('templates/menu_user');
+//        $this->load->view('templates/user_menu');
+        $this->load->view('pages/user');
+        $this->load->view('templates/footer');
+    }
+
+    public function a_get($page="adashboard", $id_param=0, $id_param2=0)
+    {
+        $nbre_page = 0;
+        $debut = 0;
+        $limit = 10;
+
+        $data["flash_message"] = (isset($_SESSION['message']))? $_SESSION['message']: "";
+        if(isset($_SESSION["message"]))
+        {
+            unset($_SESSION["message"]);
+        }
+
+        if($data["flash_message"] == "")
+        {
+            $data["flash_message"] = (isset($_SESSION['message_prive']))? $_SESSION['message_prive']: "";
+            if(isset($_SESSION["message_prive"]))
+            {
+                unset($_SESSION["message_prive"]);
+            }
+        }
+
+        if (!isset($_SESSION["id_user"]))
+        {
+            $this->session->set_flashdata('message',t('connect_to_userspace'));
+            redirect("connexion");
+            return;
+        }
+
+        // récupération des données de l'utilisateur
+        $data["user"] = $this->admin_model->get_user($_SESSION["id_user"]);
+        // récupération des modules de l'utilisateur
+
+
+/*        $data["flash_message"] = (isset($_SESSION['message']))? $_SESSION['message']: "";
+        if(isset($_SESSION["message"]))
+        {
+            unset($_SESSION["message"]);
+        }*/
+
+        if (!isset($_SESSION["id_user"]))
+        {
+            $this->session->set_flashdata('message', t('connect_to_userspace'));
+            redirect("connexion");
+            return;
+        }
+//        url pour récupérer un produit préçis en BD à partir de son id
+        if($_SESSION["type_compte"] != "admin")
+        {
+            $data["message"]= t('youre_not_admin');
+            redirect("connexion");
+            return;
+        }
+
+        if($page == "adashboard")
+        {
+            $data["user"] = $this->admin_model->get_user($_SESSION["id_user"]);
+
+            $data["module_follow"] = $this->admin_model->bests_module();
+            $data["nbre_etudiants"] = $this->admin_model->count_user();
+            $data["nbre_modules"] = $this->admin_model->count_modules();
+            $data["nbre_adhesion_m"] = $this->admin_model->adhesion(5000, "<");
+            $data["nbre_adhesion_a"] = $this->admin_model->adhesion(5000, ">");
+            $data["solde"] = $this->admin_model->solde();
+            $nbre_page = 0;
+        }
+
+        if($page == "lesson_update")
+        {
+//            $data["flash_message"] = (isset($_SESSION['message_prive']))? $_SESSION['message_prive']: "";
+            $data['categorie'] = $this->admin_model->get_lesson($id_param);
+        }
+
+        if($page == "product_update")
+        {
+//            $data["flash_message"] = (isset($_SESSION['message_prive']))? $_SESSION['message_prive']: "";
+            $data['categorie'] = $this->admin_model->get_gadget($id_param);
+        }
+
+        if($page == "acourses")
+        {
+//            $data["flash_message"] = (isset($_SESSION['message_prive']))? $_SESSION['message_prive']: "";
+            $data["courses"] = $this->admin_model->get_admin_modules(0, 100);
+            $data["categories"] = $this->admin_model->get_categories(0,100);
+            $nbre_page = 0;
+        }
+
+        if($page == "agadgets")
+        {
+/*            $data["flash_message"] = (isset($_SESSION['message_prive']))? $_SESSION['message_prive']: "";
+            if(isset($_SESSION['message_prive']))
+                unset($_SESSION['message_prive']);*/
+            $data["gadgets"] = $this->admin_model->get_gadgets(0, 100);
+            $nbre_page = 0;
+        }
+
+        if($page == "module_update")
+        {
+//            $data["flash_message"] = (isset($_SESSION['message_prive']))? $_SESSION['message_prive']: "";
+
+            $module = $this->admin_model->get_module_data_id($id_param);
+            $data['module'] = $module;
+            $data['categories'] = $this->admin_model->get_categories(0, 100);
+            $data['lessons'] = $this->admin_model->get_module_lessons($module->id_module);
+        }
+
+        if($page == "acategories")
+        {
+            $data["categories"] = $this->admin_model->get_categories(0, 100);
+/*            $data["flash_message"] = (isset($_SESSION['message_prive']))? $_SESSION['message_prive']: "";
+            if(isset($_SESSION['message_prive']))
+                unset($_SESSION['message_prive']);*/
+
+            $nbre_page = 0;
+        }
+
+        if($page == "cat_update")
+        {
+            $data['categorie'] = $this->admin_model->get_categorie_data_id($id_param);
+        }
+
+        if($page == "ev_update")
+        {
+            $data['categorie'] = $this->admin_model->get_event_data_id($id_param);
+        }
+
+        if($page == "atesti")
+        {
+            $data["testis"] = $this->admin_model->get_testimonies(0, 100);
+/*            $data["flash_message"] = (isset($_SESSION['message_prive']))? $_SESSION['message_prive']: "";
+            if(isset($_SESSION['message_prive']))
+                unset($_SESSION['message_prive']);*/
+
+            $nbre_page = 0;
+        }
+
+        if($page == "testi_update")
+        {
+            $data['testi'] = $this->admin_model->get_testimony($id_param);
+        }
+
+        if($page == "apartner")
+        {
+            $data["partners"] = $this->admin_model->get_partners(0, 100);
+/*            $data["flash_message"] = (isset($_SESSION['message_prive']))? $_SESSION['message_prive']: "";
+            if(isset($_SESSION['message_prive']))
+                unset($_SESSION['message_prive']);*/
+
+            $nbre_page = 0;
+        }
+
+        if($page == "partner_update")
+        {
+            $data['partner'] = $this->admin_model->get_partner($id_param);
+        }
+
+        if($page == "acitation")
+        {
+            $data["partners"] = $this->admin_model->get_citations($id_param, $id_param2);
+            /*            $data["flash_message"] = (isset($_SESSION['message_prive']))? $_SESSION['message_prive']: "";
+                        if(isset($_SESSION['message_prive']))
+                            unset($_SESSION['message_prive']);*/
+
+            $nbre_page = 0;
+        }
+
+        if($page == "citation_update")
+        {
+            $data['partner'] = $this->admin_model->get_citation($id_param);
+        }
+
+        if($page == "mess_update")
+        {
+            $data['categorie'] = $this->admin_model->get_message($id_param);
+        }
+
+        if($page == "ques_update")
+        {
+            $data['question'] = $this->admin_model->get_question($id_param);
+            $data['modules'] = $this->admin_model->get_modules();
+        }
+
+        if($page == "list_update")
+        {
+            $data['user'] = $this->admin_model->get_user($id_param);
+        }
+
+        if($page == "faq_update")
+        {
+            $data['categorie'] = $this->admin_model->get_faq($id_param);
+        }
+
+        if($page == "aeval")
+        {
+            $nb_user = $this->admin_model->count_eval();
+            $nbre_page = ceil($nb_user/$limit);
+            $debut = $id_param * $limit;
+
+            $data["nbre_page"] = $nbre_page;
+            $data["pos"] = $id_param;
+
+            $data['modules'] = $this->admin_model->get_modules();
+            $data['questions'] = $this->admin_model->get_questions_admin($debut, $limit);
+        }
+
+        if($page == "aseminars")
+        {
+            $data["categories"] = $this->admin_model->get_events(0, 100);
+/*            $data["flash_message"] = (isset($_SESSION['message_prive']))? $_SESSION['message_prive']: "";
+            if(isset($_SESSION['message_prive']))
+                unset($_SESSION['message_prive']);*/
+
+            $nbre_page = 0;
+        }
+
+        if($page == "apaiements")
+        {
+            $nb_user = $this->admin_model->count_paiements();
+            $nbre_page = ceil($nb_user/$limit);
+            $debut = $id_param * $limit;
+
+            $data["nbre_page"] = $nbre_page;
+            $data["pos"] = $id_param;
+
+            $data["paiements"] = $this->admin_model->get_paiements_all($debut, $limit);
+            $nbre_page = 0;
+        }
+
+        if($page == "amessages")
+        {
+
+/*            $data["flash_message"] = (isset($_SESSION['message_prive']))? $_SESSION['message_prive']: "";
+            if(isset($_SESSION['message_prive']))
+                unset($_SESSION['message_prive']);*/
+            $data["messages"] = $this->admin_model->get_messages(0, 100);
+            $nbre_page = 0;
+        }
+
+        if($page == "alist")
+        {
+            $nb_user = $this->admin_model->count_user();
+            $nbre_page = ceil($nb_user/$limit);
+            $debut = $id_param * $limit;
+            $limit = 50000;
+
+
+            $data["users"] = $this->admin_model->get_users($debut, $limit);
+            $data["nbre_page"] = $nbre_page;
+            $data["pos"] = $id_param;
+
+        }
+
+        if($page == "afaq")
+        {
+/*            $data["flash_message"] = (isset($_SESSION['message_prive']))? $_SESSION['message_prive']: "";
+            if(isset($_SESSION['message_prive']))
+                unset($_SESSION['message_prive']);*/
+            $data["messages"] = $this->admin_model->get_faqs(0, 100);
+            $nbre_page = 0;
+        }
+
+        if($page == "astats")
+        {
+
+            $data["messages"] = $this->article_model->get_paiements($id_param, $id_param2, 0, 100);
+            $nbre_page = 0;
+        }
+
+        if($page == "asettings")
+        {
+
+            $data["settings"] = $this->admin_model->get_settings();
+            $nbre_page = 0;
+        }
+
+        if($page == "admin")
+        {
+/*            $data["flash_message"] = (isset($_SESSION['message_prive']))? $_SESSION['message_prive']: "";
+            if(isset($_SESSION['message_prive']))
+                unset($_SESSION['message_prive']);*/
+            $data["user"] = $this->admin_model->get_user($_SESSION["id_user"]);
+            $nbre_page = 0;
+        }
+
+        if($page == "ahelp")
+        {
+
+            $data["help"] = $this->article_model->get_paiements($id_param, $id_param2, 0, 100);
+            $nbre_page = 0;
+        }
+
+        $data["lg"] = $this->lg;
+        $data["title"] = $page;
+        $data["page"] = $page;
+        $data["admin_space"] = 0;
+
+        $this->load->view('templates/header', $data);
+        $this->load->view('templates/base_page');
+        $this->load->view('templates/admin_menu');
+        $this->load->view('pages/' . $page);
+        $this->load->view('templates/close_page');
+//        $this->load->view('templates/user_menu');
+        $this->load->view('templates/footer');
+    }
+
+    //Suppression d'un temoignage
+    public function del_t_get($id_t=0)
+    {
+        $this->adresse = base_url();
+        $data = $this->admin_model->get_testimony($id_t);
+
+        if ($data->img_auteur != null) {
+            $data->img_auteur = str_replace($this->adresse, "", $data->img_auteur);
+            if (is_file($data->img_auteur))
+            {
+                unlink($data->img_auteur);
+            }
+
+        }
+
+        $retour = $this->admin_model->del_t($id_t);
+        $data = [];
+//        $this->session->set_flashdata('message','Suppression réussie !');
+        $_SESSION["message_prive"] = t('Suppression réussie !');
+        redirect("a/atesti");
+    }
+
+    //Suppression d'un partenaire
+    public function del_p_get($id_p=0)
+    {
+        $this->adresse = base_url();
+        $data = $this->admin_model->get_partner($id_p);
+
+        if ($data->img_p != null) {
+            $data->img_p = str_replace($this->adresse, "", $data->img_p);
+            if (is_file($data->img_p))
+            {
+                unlink($data->img_p);
+            }
+
+        }
+
+        $retour = $this->admin_model->del_p($id_p);
+        $data = [];
+//        $this->session->set_flashdata('message','Suppression réussie !');
+        $_SESSION["message_prive"] = t('Suppression réussie !');
+        redirect("a/apartner");
+    }
+
+    //Suppression d'une citation
+    public function del_ci_get($id_p=0)
+    {
+        $this->adresse = base_url();
+        $data = $this->admin_model->get_citation($id_p);
+
+        if ($data->img_c != null) {
+            $data->img_c = str_replace($this->adresse, "", $data->img_c);
+            if (is_file($data->img_c))
+            {
+                unlink($data->img_c);
+            }
+
+        }
+
+        $retour = $this->admin_model->del_ci($id_p);
+        $data = [];
+//        $this->session->set_flashdata('message','Suppression réussie !');
+        $_SESSION["message_prive"] = t('Suppression réussie !');
+        redirect("a/acitation");
+    }
+
+    //Suppression d'une leçon
+    public function del_less_get($id_p=0)
+    {
+        $this->adresse = base_url();
+        $data = $this->admin_model->get_lesson($id_p);
+
+        if ($data->t_audio != null) {
+            $data->t_audio = str_replace($this->adresse, "", $data->t_audio);
+            if (is_file($data->t_audio))
+            {
+                unlink($data->t_audio);
+            }
+
+        }
+
+        if ($data->t_video != null) {
+            $data->t_video = str_replace($this->adresse, "", $data->t_video);
+            if (is_file($data->t_video))
+            {
+                unlink($data->t_video);
+            }
+
+        }
+
+        if ($data->t_pdf != null) {
+            $data->t_pdf = str_replace($this->adresse, "", $data->t_pdf);
+            if (is_file($data->t_pdf))
+            {
+                unlink($data->t_pdf);
+            }
+        }
+
+        if ($data->t_pptx != null) {
+            $data->t_pptx = str_replace($this->adresse, "", $data->t_pptx);
+            if (is_file($data->t_pptx))
+            {
+                unlink($data->t_pptx);
+            }
+
+        }
+
+        $retour = $this->admin_model->del_less($id_p);
+        $module = $this->admin_model->get_module($data->id_module);
+//        $this->session->set_flashdata('message','Suppression réussie !');
+        $data = [];
+        $_SESSION["message_prive"] = t('Suppression réussie !');
+        redirect("a/module_update/".$module->data_id);
+    }
+
+    //Suppression d'un séminaire
+    public function del_e_get($id_p=0)
+    {
+        $this->adresse = base_url();
+        $data = $this->admin_model->get_event_data_id($id_p);
+
+        if ($data->img_cat != null) {
+            $data->img_cat = str_replace($this->adresse, "", $data->img_cat);
+            if (is_file($data->img_cat))
+            {
+                unlink($data->img_cat);
+            }
+
+        }
+
+        if ($data->img_cat_min != null) {
+            $data->img_cat_min = str_replace($this->adresse, "", $data->img_cat_min);
+            if (is_file($data->img_cat_min))
+            {
+                unlink($data->img_cat_min);
+            }
+
+        }
+
+        $retour = $this->admin_model->del_e($id_p);
+        $data = [];
+//        $this->session->set_flashdata('message','Suppression réussie !');
+        $_SESSION["message_prive"] = t('Suppression réussie !');
+        redirect("a/aseminars");
+    }
+
+
+    //Suppression d'une question
+    public function del_que_get($id_p=0)
+    {
+        $retour = $this->admin_model->del_que($id_p);
+        $data = [];
+//        $this->session->set_flashdata('message','Suppression réussie !');
+        $_SESSION["message_prive"] = t('Suppression réussie !');
+        redirect("a/aeval");
+    }
+
+
+    //Suppression d'un message
+    public function del_me_get($id_p=0)
+    {
+        $retour = $this->admin_model->del_me($id_p);
+        $data = [];
+//        $this->session->set_flashdata('message','Suppression réussie !');
+        $_SESSION["message_prive"] = t('Suppression réussie !');
+        redirect("a/amessages");
+    }
+
+    //Suppression d'un faq
+    public function del_faq_get($id_p=0)
+    {
+        $retour = $this->admin_model->del_faq($id_p);
+        $data = [];
+//        $this->session->set_flashdata('message','Suppression réussie !');
+        $_SESSION["message_prive"] = t('Suppression réussie !');
+        redirect("a/afaq");
+    }
+
+    //Suppression d'un user
+    public function del_u_get($id_p=0)
+    {
+        if($_SESSION["type_compte"] != "admin")
+        {
+            $data["message"]= "Vous n'avez pas l'autorisation d'effectuer une suppression";
+            redirect("u/dashboard");
+            return;
+        }
+
+        $retour = $this->admin_model->del_user($id_p);
+//        $this->session->set_flashdata('message','Suppression réussie !');
+        $_SESSION["message_prive"] = t('Suppression réussie !');
+        redirect("a/alist");
+    }
+
+    //Suppression d'un produit
+    public function del_pro_get($id_p=0)
+    {
+        if($_SESSION["type_compte"] != "admin")
+        {
+            $data["message"]= "Vous n'avez pas l'autorisation d'effectuer une suppression";
+            redirect("u/dashboard");
+            return;
+        }
+
+        $retour = $this->admin_model->del_pro($id_p);
+//        $this->session->set_flashdata('message','Suppression réussie !');
+        $_SESSION["message_prive"] = t('Suppression réussie !');
+        redirect("a/agadgets");
+    }
+
+    //Suppression d'un module
+    public function del_m_get($id_p=0)
+    {
+        if($_SESSION["type_compte"] != "admin")
+        {
+            $data["message"]= "Vous n'avez pas l'autorisation d'effectuer une suppression";
+            redirect("u/dashboard");
+            return;
+        }
+
+        $retour = $this->admin_model->del_module($id_p);
+//        $this->session->set_flashdata('message','Suppression réussie !');
+        $_SESSION["message_prive"] = t('Suppression réussie !');
+        redirect("a/acourses");
+    }
+
+    //Suppression d'une catégorie
+    public function del_r_get($id_p=0)
+    {
+        if($_SESSION["type_compte"] != "admin")
+        {
+            $data["message"]= "Vous n'avez pas l'autorisation d'effectuer une suppression";
+            redirect("u/dashboard");
+            return;
+        }
+
+        $retour = $this->admin_model->del_cat($id_p);
+        $_SESSION["message_prive"] = t('Suppression réussie !');
+        redirect("a/acategories");
+    }
+
+    //    activation du compte d'un User
+    public function activation_get($token="")
+    {
+
+        $data = [];
+        $user = [];
+        if ($token != "")
+        {
+            $user = $this->admin_model->get_user_by_token($token);
+        }
+
+        if(($token == "") || (!$user))
+        {
+
+            $data["title"] = t("activation_failed");
+            $data["message"] = "not_activated";
+            $this->session->set_flashdata('message', t('compte_active'));
+            $_SESSION["message"] = t('compte_active');
+
+            redirect("connexion");
+            return;
+        }
+
+        $data["etat"] = 1;
+        $data["token"] = md5($this->token_border.$user->email.time());
+        $arts = $this->admin_model->update_user($data, $user->id_user);
+        $data["title"] = t("compte_active");
+        $data["message"] = t("compte_active");
+
+        if(isset($_SESSION["user_tmp"]))
+            unset($_SESSION["user_tmp"]);
+
+        $this->session->set_flashdata('message', t('compte_active'));
+        $_SESSION["message"] = t('compte_active');
+
+        redirect("connexion");
+        return;
+
+    }
+
+
+    //    renvoyer le lien d'activation du compte d'un User
+    public function resend_link_get($web=1)
+    {
+        if(isset($_SESSION["user_tmp"]))
+        {
+            $user = $_SESSION["user_tmp"];
+
+            $data = (array) $user;
+            $data["lien"] = $this->adresse."fr/activation/".$user->token;
+
+            //        envoi du mail d'activation de compte
+            /****** selection de la langue *****/
+            $langue_defaut = 1;
+            $titre = t("created_account");;
+            $template = "account";
+            //        réponse au client
+
+            $mail = false;
+            if (base_url() == "http://localhost/ulif/")
+            {
+                $mail = 1;
+            }else
+            {
+                $mail = $this->mailer->sendMail($data["email"], $titre, $data, $template);
+            }
+
+            if($web)
+            {
+                if(!$mail)
+                {
+                    $this->session->set_flashdata('message',t('sending_mail_failed'));
+                    $_SESSION["message"] = t('sending_mail_failed');
+
+                }else
+                {
+                    $this->session->set_flashdata('message',t('contact_admin_activation'));
+                    $_SESSION["message"] = t('contact_admin_activation');
+
+                }
+                redirect("connexion");
+                return;
+            }
+
+            $this->reponse->body = t("not_activated");
+            $this->reponse->message = t("not_activated");
+            $this->reponse->code = "104";
+            $this->reponse->status = "failed";
+            $this->response($this->reponse, REST_Controller::HTTP_OK);
+            return;
+
+        }else
+        {
+            if($web)
+            {
+                $this->session->set_flashdata('message',t('try_reconnect'));
+                $_SESSION["message"] = t('try_reconnect');
+                redirect("connexion");
+                return;
+            }
+
+            $this->reponse->body = t("try_reconnect");
+            $this->reponse->message = t("try_reconnect");
+            $this->reponse->code = "104";
+            $this->reponse->status = "failed";
+            $this->response($this->reponse, REST_Controller::HTTP_OK);
+            return;
+        }
+
+    }
+
+
+    //    reset password
+    public function reset_pass_post()
+    {
+
+        $data = $this->post();
+        $web = (isset($data['web']))? $data['web']: 0;
+
+        if (isset($data["web"]))
+            unset($data["web"]);
+
+        if (!$data)
+        {
+            if($web)
+            {
+                $this->session->set_flashdata('message',t('no_data'));
+                redirect('index');
+                return;
+            }
+
+            $this->reponse->body = t('no_data');
+            $this->reponse->code = "104";
+            $this->reponse->status = "failed";
+            $this->response($this->reponse, REST_Controller::HTTP_OK);
+            return;
+        }
+
+        $user = $this->admin_model->get_user_by_email($data["email_reset"]);
+
+        if(!$user)
+        {
+
+            if($web)
+            {
+                $this->session->set_flashdata('message',t('no_data'));
+                redirect('index');
+                return;
+            }
+
+            $this->reponse->body = t('no_data');
+            $this->reponse->code = "104";
+            $this->reponse->status = "failed";
+            $this->response($this->reponse, REST_Controller::HTTP_OK);
+            return;
+        }
+
+        $pass = uniqid();
+        $data["password"] = $pass;
+        $data["nom"] = $user->nom;
+        $new_data["pass_tmp"] = md5($this->token_border.$pass);
+
+//        $new_data["pass_tmp"] = "";
+        $arts = $this->admin_model->update_user($new_data, $user->id_user);
+        $data["title"] = t("reset_pass");
+        $data["message"] = "reset_pass";
+        $titre = "Réinitialisation de votre mot de passe";
+        $template = "reset";
+
+        $this->session->set_flashdata('message', t('reset_pass_mail'));
+        $_SESSION["message"] = t('reset_pass');
+
+        $mail = $this->mailer->sendMailMessage($user->email, $titre, $data, $template);
+
+        if(!$mail)
+        {
+            $this->session->set_flashdata('message', t('sending_mail_reset_failed'));
+            $_SESSION["message"] = t('sending_mail_reset_failed');
+        }
+
+        redirect('index');
+        return;
+
+    }
+
+    //    Envoyer un mail de contact
+    public function contact_us_post()
+    {
+        $titre = t("new_message");;
+        $template = "contact";
+
+        $data = $this->post();
+        $web = (isset($data['web']))? $data['web']: 0;
+
+        if (isset($data["web"]))
+            unset($data["web"]);
+
+
+        $receiver = $this->footer->email_pro;
+        $data["prenom"] = "";
+
+        $mail = $this->mailer->sendMailMessage($receiver, $titre, $data, $template);
+//        $mail = $this->mailer->sendMailMessage("nouyepsteve@yahoo.fr", $titre, $data, $template);
+
+        if ($mail)
+        {
+            $this->session->set_flashdata('message', t("message_sent"));
+            redirect("contact");
+
+        }else
+        {
+            if($web)
+            {
+                $this->session->set_flashdata('message', t('sending_mail_failed'));
+                redirect("contact");
+                return;
+            }
+
+            $this->reponse->body = t("sending_mail_failed");
+            $this->reponse->message = t("sending_mail_failed");
+            $this->reponse->code = "104";
+            $this->reponse->status = "failed";
+            $this->response($this->reponse, REST_Controller::HTTP_OK);
+            return;
+        }
+
+    }
+
+    public function u_get($page="dashboard", $id_param=0, $id_param2=0)
+    {
+        $nbre_page = 0;
+        $debut = 0;
+
+        $data["flash_message"] = (isset($_SESSION['message']))? $_SESSION['message']: "";
+
+        if(isset($_SESSION["message"]))
+        {
+            unset($_SESSION["message"]);
+        }
+
+        if (!isset($_SESSION["id_user"]))
+        {
+            $this->session->set_flashdata('message',t('connect_to_userspace'));
+            redirect("connexion");
+            return;
+        }
+
+        // récupération des données de l'utilisateur
+        $data["user"] = $this->admin_model->get_user($_SESSION["id_user"]);
+        // récupération des modules de l'utilisateur
+
+
+        if (!isset($_SESSION["id_user"]))
+        {
+            $this->session->set_flashdata('message',t('connect_to_userspace'));
+            redirect("connexion");
+            return;
+        }
+//        url pour récupérer un produit préçis en BD à partir de son id
+        if($_SESSION["type_compte"] != "user")
+        {
+            $data["message"]= "Vous êtes un administrateur";
+            redirect("a/adashboard");
+            return;
+        }
+
+        if($page == "dashboard")
+        {
+            $data["user"] = $this->admin_model->get_user($_SESSION["id_user"]);
+            $_SESSION["niveau_adhesion"] = $data["user"]->niveau_adhesion;
+            $_SESSION["date_fin_abonnement"] = $data["user"]->date_fin_abonnement;
+
+            if($_SESSION["niveau_adhesion"] > 1)
+            {
+                if(strtotime($_SESSION["date_fin_abonnement"]) > strtotime(date("Y-m-d")))
+                {
+                    $unJour = 3600 * 24; // nombre de secondes dans une journée
+                    $nbre_jours_prolonge = 7;
+                    if($_SESSION["niveau_adhesion"] == 3)
+                        $nbre_jours_prolonge = 30;
+                    $date_fin_abonnement = strtotime($_SESSION["date_fin_abonnement"]) - $nbre_jours_prolonge * $unJour ;
+                    $_SESSION["date_fin_abonnement"] = date("Y-m-d H:i:s", $date_fin_abonnement);
+                }else
+                {
+//                    L'abonnement a expiré, faire rebasculer sur l'abonnement par défaut
+//                    $_SESSION["niveau_adhesion"] = 1;
+                }
+
+            }
+
+            $nbre_page = 0;
+        }
+
+        if($page == "stats")
+        {
+            //            si l'abonnement a expiré
+            if(strtotime($_SESSION["date_fin_abonnement"]) < strtotime(date("Y-m-d")))
+            {
+//                    L'abonnement a expiré, faire rebasculer sur l'abonnement par défaut
+                $_SESSION["niveau_adhesion"] = 1;
+            }
+
+            $data["nbre_cours"] = $this->admin_model->count_modules_user($_SESSION["id_user"]);
+            $data["user_modules"] = $this->admin_model->bests_module_user($_SESSION["id_user"]);
+            $data["solde"] = $this->admin_model->solde_user($_SESSION["id_user"]);
+        }
+
+        if($page == "setting")
+        {
+            $data["user"] = $this->admin_model->get_user($_SESSION["id_user"]);
+            $nbre_page = 0;
+        }
+
+        if($page == "courses")
+        {
+//            si l'abonnement a expiré
+            if(strtotime($_SESSION["date_fin_abonnement"]) < strtotime(date("Y-m-d")))
+            {
+//                    L'abonnement a expiré, faire rebasculer sur l'abonnement par défaut
+                $_SESSION["niveau_adhesion"] = 1;
+            }
+
+            $data["flash_message"] = (isset($_SESSION['message_prive']))? $_SESSION['message_prive']: "";
+            $data["courses"] = $this->admin_model->get_modules(0, 100);
+
+            $nbre_page = 0;
+        }
+
+        if($page == "read")
+        {
+            $data["flash_message"] = (isset($_SESSION['message_prive']))? $_SESSION['message_prive']: "";
+            $data['lessons'] = $this->admin_model->get_lesson_complete($id_param);
+        }
+
+        if($page == "evaluations")
+        {
+            $data['questions'] = $this->admin_model->get_questions_by_id($id_param);
+            $_SESSION["questions"] = $data["questions"];
+//            var_dump($data["questions"]);
+            $nbre_page = 0;
+        }
+
+        if($page == "result")
+        {
+            $data['questions'] = $_SESSION["questions"];
+//            var_dump($data["questions"]);
+            $nbre_page = 0;
+        }
+
+        if($page == "paiements")
+        {
+            $data["paiements"] = $this->admin_model->get_paiements($_SESSION["id_user"], 0, 100);
+            $nbre_page = 0;
+        }
+
+        if($page == "messages")
+        {
+
+            $data["messages"] = $this->admin_model->get_messages(0, 100);
+            $nbre_page = 0;
+        }
+         /**
+         * ------------------------------------------------------------------------------------------------------------------------------
+         * ULPHAZ2-65 Accountant Page - As accountant I want to have a page where I can see and perform actions related to affliation
+         * Wilson Tapamo 
+         * 17/10/2024
+         * */
+        if($page == "comptable")
+        {
+            $affiliations = $this->admin_model->get_affiliations(0, 100);
+            $data["affiliations"] = [];
+
+            foreach($affiliations as $affiliation){
+                $user_aff = $this->admin_model->get_affiliate_user($affiliation->affiliated_code);
+                $user_sub = $this->admin_model->get_user($affiliation->subscriber_id);
+                if($data["affiliations"][$affiliation->affiliated_user_id]){
+                    
+                    $data["affiliations"][$affiliation->affiliated_user_id]["principal"]["n_prospect"] = $data["affiliations"][$affiliation->affiliated_user_id]["principal"]["n_prospect"] + 1;
+                    if($affiliation->is_regularized){
+                        $data["affiliations"][$affiliation->affiliated_user_id]["principal"]["n_reg"] = $data["affiliations"][$affiliation->affiliated_user_id]["principal"]["n_reg"] + 1;
+                    }
+                    $data["affiliations"][$affiliation->affiliated_user_id]["principal"]["montant_total"] = 1000 * ($data["affiliations"][$affiliation->affiliated_user_id]["principal"]["n_prospect"] - $data["affiliations"][$affiliation->affiliated_user_id]["principal"]["n_reg"]);
+                    
+                }else{
+                    if($affiliation->is_regularized){
+                        $data["affiliations"][$affiliation->affiliated_user_id]["principal"] = [
+                            "userid" => $affiliation->affiliated_user_id,
+                            "username" => $user_aff->nom,
+                            "code" => $affiliation->affiliated_code,
+                            "n_prospect" => 1,
+                            "n_reg" => 1,
+                            "montant" => 1000,
+                            "montant_total" => 1000,
+                            "date" => $affiliation->paid_out_date
+        
+        
+                        ];
+                    }else{
+                        $data["affiliations"][$affiliation->affiliated_user_id]["principal"] = [
+                            "userid" => $affiliation->affiliated_user_id,
+                            "username" => $user_aff->nom,
+                            "code" => $affiliation->affiliated_code,
+                            "n_prospect" => 1,
+                            "n_reg" => 0,
+                            "montant" => 1000,
+                            "montant_total" => 1000,
+                            "date" => $affiliation->paid_out_date
+        
+                        ];
+                    }
+                }
+                $temp = [];
+
+                $temp = [
+                    "nom" => $user_sub->nom,
+                    "date" => $affiliation->subscription_date,
+                    "regularized" => $affiliation->is_regularized,
+                ];
+                array_push($data["affiliations"][$affiliation->affiliated_user_id], $temp);
+                
+                
+            }
+            $nbre_page = 0;
+        }
+
+        if($page == "ahelp")
+        {
+
+            $data["help"] = $this->article_model->get_paiements($id_param, $id_param2, 0, 100);
+            $nbre_page = 0;
+        }
+
+        $data["lg"] = $this->lg;
+        $data["title"] = $page;
+        $data["page"] = $page;
+        $data["admin_space"] = 0;
+        $data["lg"] = $this->lg;
+        $data["footer"] = $this->footer;
+
+        $this->load->view('templates/header', $data);
+        $this->load->view('templates/base_page');
+        $this->load->view('templates/user_menu');
+//        $this->load->view('templates/option_menu');
+        $this->load->view('pages/' . $page);
+        $this->load->view('templates/close_page');
+//        $this->load->view('templates/user_menu');
+        $this->load->view('templates/footer');
+    }
+
+//    Afficher un module
+//id_param correspond à l'id du module à charger
+//id_param2 correspond à la leçon à charger
+//id_param3 correspond à l'augmentation du nombre de vue du module
+    public function f_get($id_param=0, $id_param2=0, $id_param3=0)
+    {
+        $page = "follow";
+        $data["flash_message"] = (isset($_SESSION['message_prive']))? $_SESSION['message_prive']: "";
+
+        if(isset($_SESSION["message_prive"]))
+        {
+            unset($_SESSION["message_prive"]);
+        }
+
+        if (!isset($_SESSION["id_user"]))
+        {
+            $this->session->set_flashdata('message',t('connect_to_userspace'));
+            redirect("connexion");
+            return;
+        }
+
+        // récupération des données de l'utilisateur
+        $data["user"] = $this->admin_model->get_user($_SESSION["id_user"]);
+        $module = $this->admin_model->get_module($id_param);
+        $data["module"] = $module;
+        $data["lessons"] = $this->admin_model->get_module_lessons($id_param);
+
+        if(count($data["lessons"]) < 2)
+        {
+            $_SESSION["message_prive"] = t('incomplete_module');
+            redirect("u/courses");
+            return;
+        }
+
+//        Cas abonnement gratuit et modules payants
+
+        if(($_SESSION["niveau_adhesion"] == 1) && ($module->prix > 0))
+        {
+            $_SESSION["message"] = t('subscribe_adh');
+            redirect("u/dashboard");
+            return;
+        }
+
+//      cas abonnement expiré et modules payants
+        if((strtotime($_SESSION["date_fin_abonnement"]) < strtotime(date("Y-m-d"))) && (($module->prix > 0)))
+        {
+//            L'abonnement a expiré
+            $_SESSION["message"] = t('expired_sub');
+            redirect("u/dashboard");
+            return;
+        }
+
+
+        if($id_param2 == 0)
+        {
+//        par défaut, la leçon courante est la première de la liste.
+            $data["lesson"] = $data["lessons"][$id_param2];
+        }else
+        {
+//        Mais si la position est précisée, ça doit être la leçon précisée.
+            $data["lesson"] = $this->admin_model->get_lesson_pos($id_param, $id_param2);
+        }
+
+//        vérification de l'existence d'une dernière position de lecture
+        $pos["id_user"] = $_SESSION["id_user"];
+        $pos["id_module"] = $id_param;
+
+        $last_position = $this->admin_model->check_progression($pos);
+        if(($last_position) && ($id_param3 == 0))
+            $data["lesson"] = $this->admin_model->get_lesson_pos($id_param, $last_position->niveau_progression);
+
+        $data["position"] = $data["lesson"]->position;
+
+//        Mettre à jour le compteur de vues
+        if($id_param3 == 0)
+        {
+//            echo "Mise à jour ok";
+//            die();
+            $this->admin_model->update_views($module->id_module, 'module', 'id_module');
+
+//            Add_progression
+            $new_data["id_user"] = $_SESSION["id_user"];
+            $new_data["id_module"] = $module->id_module;
+            $new_data["niveau_progression"] = 1;
+            $new_data["date_achat"] = date("Y-m-d H:i:s");
+            $new_data["nb_lesson"] = count($data["lessons"]);
+
+            $exist = $this->admin_model->check_progression($new_data);
+            if(!$exist)
+                $retour = $this->admin_model->add_progression($new_data);
+
+        }else
+        {
+//            echo "pas de mise à jour";
+//            die();
+        }
+
+        // récupération des modules de l'utilisateur
+
+
+        $data["flash_message"] = (isset($_SESSION['message']))? $_SESSION['message']: "";
+        if(isset($_SESSION["message"]))
+        {
+            unset($_SESSION["message"]);
+        }
+
+        if (!isset($_SESSION["id_user"]))
+        {
+            $this->session->set_flashdata('message', t('connect_to_userspace'));
+            redirect("connexion");
+            return;
+        }
+//        url pour récupérer un produit préçis en BD à partir de son id
+        if($_SESSION["type_compte"] != "user")
+        {
+            $_SESSION["message"]= t('youre_admin');
+            redirect("a/adashboard");
+            return;
+        }
+
+//        Récupération des paiements possibles effectués par l'utilisateur
+        $data["paiements"] = $this->admin_model->get_achat($_SESSION["id_user"], $id_param);
+
+        $data["lg"] = $this->lg;
+        $data["title"] = $page;
+        $data["page"] = $page;
+        $data["admin_space"] = 0;
+
+        $this->load->view('templates/header', $data);
+        $this->load->view('templates/base_page');
+        $this->load->view('templates/course_menu');
+//        $this->load->view('templates/option_menu');
+        $this->load->view('pages/' . $page);
+        $this->load->view('templates/close_page');
+//        $this->load->view('templates/user_menu');
+        $this->load->view('templates/footer');
+    }
+
+    public function quiz_get($id_param=0)
+    {
+        $page = "quiz";
+        $data["flash_message"] = (isset($_SESSION['message_prive']))? $_SESSION['message_prive']: "";
+
+        if(isset($_SESSION["message_prive"]))
+        {
+            unset($_SESSION["message_prive"]);
+        }
+
+        if (!isset($_SESSION["id_user"]))
+        {
+            $this->session->set_flashdata('message',t('connect_to_userspace'));
+            redirect("connexion");
+            return;
+        }
+
+        // récupération des données de l'utilisateur
+        $data["user"] = $this->admin_model->get_user($_SESSION["id_user"]);
+        $module = $this->admin_model->get_module($id_param);
+        $data["module"] = $module;
+        $data["lessons"] = $this->admin_model->get_module_lessons($id_param);
+
+        $data["flash_message"] = (isset($_SESSION['message']))? $_SESSION['message']: "";
+        if(isset($_SESSION["message"]))
+        {
+            unset($_SESSION["message"]);
+        }
+
+        if (!isset($_SESSION["id_user"]))
+        {
+            $this->session->set_flashdata('message',t('connect_to_userspace'));
+            redirect("connexion");
+            return;
+        }
+//        url pour récupérer un produit préçis en BD à partir de son id
+        if($_SESSION["type_compte"] != "user")
+        {
+            $data["message"]= t('youre_admin');
+            redirect("a/adashboard");
+            return;
+        }
+
+
+        $data["lg"] = $this->lg;
+        $data["title"] = $page;
+        $data["page"] = $page;
+        $data["admin_space"] = 0;
+
+        $this->load->view('templates/header', $data);
+        $this->load->view('templates/base_page');
+        $this->load->view('templates/user_menu');
+//        $this->load->view('templates/option_menu');
+        $this->load->view('pages/' . $page);
+        $this->load->view('templates/close_page');
+//        $this->load->view('templates/user_menu');
+        $this->load->view('templates/footer');
+    }
+
+//    Afficher un module
+//id_param correspond à l'id du module à charger
+//id_param2 correspond à la leçon à charger
+    public function l_get($id_param=0, $id_param2=0, $id_param3=0)
+    {
+        redirect("f/".$id_param.'/'.$id_param2.'/'.$id_param3);
+    }
+
+//    Marquer un module comme terminé
+    public function e_post()
+    {
+        if (!isset($_SESSION["id_user"]))
+        {
+            $this->session->set_flashdata('message', t('connect_to_userspace'));
+            redirect("connexion");
+            return;
+        }
+
+        //        url pour récupérer un produit préçis en BD à partir de son id
+        if($_SESSION["type_compte"] != "user")
+        {
+            $data["message"]= t('youre_admin');
+            redirect("a/adashboard");
+            return;
+        }
+
+
+        $new_data = (array)$this->post();
+        $web = (isset($new_data['web']))? $new_data['web']: 0;
+        $adresse = base_url();
+
+        if (isset($new_data["web"]))
+            unset($new_data["web"]);
+
+        if(!$this->post())
+        {
+            if($web)
+            {
+                $this->session->set_flashdata('message', t('no_data'));
+                $_SESSION["message_prive"] = t("no_data");
+                redirect("u/courses");
+                return;
+            }
+
+            $this->reponse->body = t('no_data');
+            $this->reponse->code = "104";
+            $this->reponse->status = "failed";
+            $this->response($this->reponse, REST_Controller::HTTP_OK);
+            return;
+        }
+
+        if($new_data)
+        {
+            $page = "follow";
+            $message = t('congrats');
+            $this->session->set_flashdata('message', $message);
+            $_SESSION["message_prive"] = t($message);
+
+            // récupération des données de l'utilisateur
+            $data["user"] = $this->admin_model->get_user($_SESSION["id_user"]);
+            $data["module"] = $this->admin_model->get_module($new_data["id_module"]);
+            $data["lessons"] = $this->admin_model->get_module_lessons($new_data["id_module"]);
+            $data["lesson"] = $this->admin_model->get_lesson_pos($new_data["id_module"], $new_data["position_next"]);
+
+
+//            print_r($data["lesson"]);
+            if(!$data["lesson"])
+            {
+                $message = t('congrats_last');
+                $this->session->set_flashdata('message', $message);
+                $_SESSION["message_prive"] = t($message);
+                $data["lesson"] = $this->admin_model->get_lesson_pos($new_data["id_module"], $new_data["position_next"]-1);
+                $new_data["position_next"] = $new_data["position_next"]-1;
+
+//                Envoyer au niveau du QUIZ
+                redirect("u/evaluations/".$new_data["id_module"]);
+            }
+
+//            echo "nous sommes à ".($new_data["position_next"]-1);
+            // récupération des modules de l'utilisateur
+            $new_data["niveau_progression"] = (int) $new_data["position_next"];
+            $new_data["id_lesson"] = $data["lesson"]->id_cours;
+            $new_data["id_user"] = $_SESSION["id_user"];
+            $data["position"] = $new_data["niveau_progression"];
+
+            unset($new_data["position_next"]);
+            unset($new_data["position_current"]);
+
+            //Check progression
+            $exist = $this->admin_model->check_progression($new_data);
+            $retour = false;
+            $new_data["date_achat"] = date("Y-m-d H:i:s");
+
+            if ($exist)
+            {
+                if((int) $exist->niveau_progression < (int) $new_data["niveau_progression"])
+                {
+                    $retour = $this->admin_model->update_progression($new_data);
+                }
+
+//                echo "ici";
+
+            }else
+            {
+                $retour = $this->admin_model->add_progression($new_data);
+
+            }
+
+
+            $_SESSION["message_prive"] = t($message);
+
+            if($web)
+            {
+
+                $data["lg"] = $this->lg;
+                $data["title"] = $page;
+                $data["page"] = $page;
+                $data["admin_space"] = 0;
+
+                redirect("f/".$new_data["id_module"].'/'.$data["position"].'/0');
+                return;
+            }
+
+            $this->reponse->body = $new_data;
+            $this->reponse->code = "100";
+            $this->reponse->status = "succes";
+            $this->reponse->message = t("succes");
+            $this->response($this->reponse, REST_Controller::HTTP_OK);
+            return;
+
+        }else
+        {
+            if($web)
+            {
+                $this->session->set_flashdata('message', t('invalid_data'));
+                $_SESSION["message_prive"] = t("invalid_data");
+                redirect("u/courses");
+                return;
+            }
+
+            $this->reponse->body = t("invalid_data");
+            $this->reponse->message = t("invalid_data");
+            $this->reponse->code = "104";
+            $this->reponse->status = "failed";
+            $this->response($this->reponse, REST_Controller::HTTP_OK);
+            return;
+
+        }
+
+    }
+
+//    Procéder à l'évaluation d'un utilisateur et à l'attribution d'une note
+    public function evaluate_post()
+    {
+        $message = t('discover_answer');
+
+        if (!isset($_SESSION["id_user"]))
+        {
+            $this->session->set_flashdata('message',t('connect_to_userspace'));
+            redirect("connexion");
+            return;
+        }
+
+        //        url pour récupérer un produit préçis en BD à partir de son id
+        if($_SESSION["type_compte"] != "user")
+        {
+            $data["message"]= t("youre_admin");
+            redirect("a/adashboard");
+            return;
+        }
+
+
+        $new_data = $this->post();
+        $web = (isset($new_data['web']))? $new_data['web']: 0;
+        $adresse = base_url();
+
+        if (isset($new_data["web"]))
+            unset($new_data["web"]);
+
+        if(!$this->post())
+        {
+            if($web)
+            {
+                $this->session->set_flashdata('message', t('no_data'));
+                $_SESSION["message_prive"] = t("no_data");
+                redirect("u/stats");
+                return;
+            }
+
+            $this->reponse->body = t('no_data');
+            $this->reponse->code = "104";
+            $this->reponse->status = "failed";
+            $this->response($this->reponse, REST_Controller::HTTP_OK);
+            return;
+        }
+
+        if($new_data)
+        {
+            $note = 0;
+
+            $questions = $this->admin_model->get_questions_by_id($new_data["cours"]);
+            $i = 1;
+            foreach ($questions as $question) {
+                if($question->rep1 == $new_data["opf".$question->id_question])
+                {
+                    $note++;
+                }
+
+            }
+
+            $total = count($questions);
+
+            if(($note / $total) > 0)
+            {
+                $message = t("congrats_note")."$note / $total .";
+            }else
+            {
+                $message = t("unfort_1")."$note / $total ".t("unfort_2");
+
+            }
+
+            $_SESSION["note"] = "$note / $total";
+
+//            print_r($_SESSION["note"]);
+            //            update note of user
+            $pnote["note"] = $_SESSION["note"];
+            $pnote["id_user"] = $_SESSION["id_user"];
+            $pnote["id_module"] = $new_data["cours"];
+            $this->admin_model->update_note($pnote);
+
+            $page = "result";
+            $this->session->set_flashdata('message', $message);
+            $_SESSION["message_prive"] = t($message);
+            $_SESSION["message"] = t($message);
+
+            if($web)
+            {
+
+                $data["lg"] = $this->lg;
+                $data["title"] = $page;
+                $data["page"] = $page;
+                $data["admin_space"] = 0;
+
+                redirect("u/result/".$new_data["cours"]);
+                return;
+            }
+
+            $this->reponse->body = $new_data;
+            $this->reponse->code = "100";
+            $this->reponse->status = "succes";
+            $this->reponse->message = t("succes");
+            $this->response($this->reponse, REST_Controller::HTTP_OK);
+            return;
+
+        }else
+        {
+            if($web)
+            {
+                $this->session->set_flashdata('message', t('invalid_data'));
+                $_SESSION["message_prive"] = t("invalid_data");
+                redirect("u/stats");
+                return;
+            }
+
+            $this->reponse->body = t("invalid_data");
+            $this->reponse->message = t("invalid_data");
+            $this->reponse->code = "104";
+            $this->reponse->status = "failed";
+            $this->response($this->reponse, REST_Controller::HTTP_OK);
+            return;
+
+        }
+
+    }
+
+}

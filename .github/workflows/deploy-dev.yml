@@ -1,0 +1,32 @@
+name: Deploy to Dev (dev.ulif.app)
+
+on:
+  push:
+    branches:
+      - dev
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '7.4'
+
+      - name: Install Dependencies
+        run: composer install --no-dev --optimize-autoloader
+
+      - name: Deploy via SSH
+        uses: easingthemes/ssh-deploy@main
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          ARGS: "-rlgoDzvc -i --delete"
+          SOURCE: "/"
+          REMOTE_HOST: "ftp.sc2lhng6673.universe.wf"
+          REMOTE_USER: ${{ secrets.SSH_USER }}
+          TARGET: "/home/sc2lhng6673/dev.ulif.app"
+          EXCLUDE: "/.git/, /.github/, /application/cache/, /application/logs/"

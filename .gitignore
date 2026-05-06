@@ -1,0 +1,8 @@
+/application/cache/*
+/application/logs/*
+!/application/cache/index.html
+!/application/logs/index.html
+/vendor/
+.ftpquota
+.well-known.zip
+config.zip

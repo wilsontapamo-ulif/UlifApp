@@ -1,0 +1,985 @@
+ [{
+     "name": "Afghanistan",
+     "fullName": "Islamic Republic of Afghanistan",
+     "indicatif": "+93"
+ }, {
+     "name": "Aland Islands",
+     "fullName": "Aland Islands",
+     "indicatif": "+358"
+ }, {
+     "name": "Albania",
+     "fullName": "Republic of Albania",
+     "indicatif": "+355"
+ }, {
+     "name": "Algeria",
+     "fullName": "People's Democratic Republic of Algeria",
+     "indicatif": "+213"
+ }, {
+     "name": "American Samoa",
+     "fullName": "American Samoa",
+     "indicatif": "+1-684"
+ }, {
+     "name": "Andorra",
+     "fullName": "Principality of Andorra",
+     "indicatif": "+376"
+ }, {
+     "name": "Angola",
+     "fullName": "Republic of Angola",
+     "indicatif": "+244"
+ }, {
+     "name": "Anguilla",
+     "fullName": "Anguilla",
+     "indicatif": "+1-264"
+ }, {
+     "name": "Antigua and Barbuda",
+     "fullName": "Antigua and Barbuda",
+     "indicatif": "+1-268"
+ }, {
+     "name": "Argentina",
+     "fullName": "Argentine Republic",
+     "indicatif": "+54"
+ }, {
+     "name": "Armenia",
+     "fullName": "Republic of Armenia",
+     "indicatif": "+374"
+ }, {
+     "name": "Aruba",
+     "fullName": "Aruba",
+     "indicatif": "+297"
+ }, {
+     "name": "Australia",
+     "fullName": "Commonwealth of Australia",
+     "indicatif": "+61"
+ }, {
+     "name": "Austria",
+     "fullName": "Republic of Austria",
+     "indicatif": "+43"
+ }, {
+     "name": "Azerbaijan",
+     "fullName": "Republic of Azerbaijan",
+     "indicatif": "+994"
+ }, {
+     "name": "Bahamas",
+     "fullName": "Commonwealth of the Bahamas",
+     "indicatif": "+1-242"
+ }, {
+     "name": "Bahrain",
+     "fullName": "Kingdom of Bahrain",
+     "indicatif": "+973"
+ }, {
+     "name": "Bangladesh",
+     "fullName": "People's Republic of Bangladesh",
+     "indicatif": "+880"
+ }, {
+     "name": "Barbados",
+     "fullName": "Barbados",
+     "indicatif": "+1"
+ }, {
+     "name": "Belarus",
+     "fullName": "Republic of Belarus",
+     "indicatif": "+375"
+ }, {
+     "name": "Belgium",
+     "fullName": "Kingdom of Belgium",
+     "indicatif": "+32"
+ }, {
+     "name": "Belize",
+     "fullName": "Belize",
+     "indicatif": "+501"
+ }, {
+     "name": "Benin",
+     "fullName": "Republic of Benin",
+     "indicatif": "+229"
+ }, {
+     "name": "Bermuda",
+     "fullName": "Somers Isles",
+     "indicatif": "+1-441"
+ }, {
+     "name": "Bhutan",
+     "fullName": "Kingdom of Bhutan",
+     "indicatif": "+975"
+ }, {
+     "name": "Bolivia",
+     "fullName": "Plurinational State of Bolivia",
+     "indicatif": "+591"
+ }, {
+     "name": "Bonaire",
+     "fullName": "Caribbean Netherlands",
+     "indicatif": "+599"
+ }, {
+     "name": "Bosnia and Herzegovina",
+     "fullName": "Bosnia and Herzegovina",
+     "indicatif": "+387"
+ }, {
+     "name": "Botswana",
+     "fullName": "Republic of Botswana",
+     "indicatif": "+267"
+ }, {
+     "name": "Brazil",
+     "fullName": "Federative Republic of Brazil",
+     "indicatif": "+55"
+ }, {
+     "name": "British Indian Ocean Territory",
+     "fullName": "British Indian Ocean Territory",
+     "indicatif": "+246"
+ }, {
+     "name": "Brunei",
+     "fullName": "State of Brunei, the Abode of Peace",
+     "indicatif": "+673"
+ }, {
+     "name": "Bulgaria",
+     "fullName": "Republic of Bulgaria",
+     "indicatif": "+359"
+ }, {
+     "name": "Burkina Faso",
+     "fullName": "Burkina Faso",
+     "indicatif": "+226"
+ }, {
+     "name": "Burundi",
+     "fullName": "Republic of Burundi",
+     "indicatif": "+257"
+ }, {
+     "name": "Cambodia",
+     "fullName": "Kingdom of Cambodia",
+     "indicatif": "+855"
+ }, {
+     "name": "Cameroon",
+     "fullName": "Republic of Cameroon",
+     "indicatif": "+237"
+ }, {
+     "name": "Canada",
+     "fullName": "Canada",
+     "indicatif": "+1"
+ }, {
+     "name": "Cape Verde",
+     "fullName": "Republic of Cape Verde",
+     "indicatif": "+238"
+ }, {
+     "name": "Cayman Islands",
+     "fullName": "Cayman Islands",
+     "indicatif": "+1-345"
+ }, {
+     "name": "Central African Republic",
+     "fullName": "Central African Republic",
+     "indicatif": "+236"
+ }, {
+     "name": "Chad",
+     "fullName": "Republic of Chad",
+     "indicatif": "+235"
+ }, {
+     "name": "Chile",
+     "fullName": "Republic of Chile",
+     "indicatif": "+56"
+ }, {
+     "name": "China",
+     "fullName": "People's Republic of China",
+     "indicatif": "+86"
+ }, {
+     "name": "Christmas Island",
+     "fullName": "Christmas Island",
+     "indicatif": "+61"
+ }, {
+     "name": "Cocos Islands",
+     "fullName": "Territory of the Cocos (Keeling) Islands",
+     "indicatif": "+61 891"
+ }, {
+     "name": "Colombia",
+     "fullName": "Republic of Colombia",
+     "indicatif": "+57"
+ }, {
+     "name": "Comoros",
+     "fullName": "Union of the Comoros",
+     "indicatif": "+269"
+ }, {
+     "name": "Cook Islands",
+     "fullName": "Cook Islands",
+     "indicatif": "+682"
+ }, {
+     "name": "Costa Rica",
+     "fullName": "Republic of Costa Rica",
+     "indicatif": "+506"
+ }, {
+     "name": "Croatia",
+     "fullName": "Republic of Croatia",
+     "indicatif": "+385"
+ }, {
+     "name": "Cuba",
+     "fullName": "Republic of Cuba",
+     "indicatif": "+53"
+ }, {
+     "name": "Curacao",
+     "fullName": "Country of Curacao",
+     "indicatif": "+599-9"
+ }, {
+     "name": "Cyprus",
+     "fullName": "Republic of Cyprus",
+     "indicatif": "+357"
+ }, {
+     "name": "Czech Republic",
+     "fullName": "Czech Republic",
+     "indicatif": "+420"
+ }, {
+     "name": "Congo",
+     "fullName": "Democratic Republic of the Congo",
+     "indicatif": "+243"
+ }, {
+     "name": "Denmark",
+     "fullName": "Denmark",
+     "indicatif": "+45"
+ }, {
+     "name": "Djibouti",
+     "fullName": "Republic of Djibouti",
+     "indicatif": "+253"
+ }, {
+     "name": "Dominica",
+     "fullName": "Commonwealth of Dominica",
+     "indicatif": "+1-767"
+ }, {
+     "name": "Dominican Republic",
+     "fullName": "Dominican Republic",
+     "indicatif": "+1-809"
+ }, {
+     "name": "East Timor",
+     "fullName": "Democratic Republic of Timor-Leste",
+     "indicatif": "+670"
+ }, {
+     "name": "Ecuador",
+     "fullName": "Republic of Ecuador",
+     "indicatif": "+593"
+ }, {
+     "name": "Egypt",
+     "fullName": "Arab Republic of Egypt",
+     "indicatif": "+20"
+ }, {
+     "name": "El Salvador",
+     "fullName": "Republic of El Salvador",
+     "indicatif": "+503"
+ }, {
+     "name": "England",
+     "fullName": "England",
+     "indicatif": "+44"
+ }, {
+     "name": "Equatorial Guinea",
+     "fullName": "Republic of Equatorial Guinea",
+     "indicatif": "+240"
+ }, {
+     "name": "Eritrea",
+     "fullName": "State of Eritrea",
+     "indicatif": "+291"
+ }, {
+     "name": "Estonia",
+     "fullName": "Republic of Estonia",
+     "indicatif": "+372"
+ }, {
+     "name": "Ethiopia",
+     "fullName": "Federal Democratic Republic of Ethiopia",
+     "indicatif": "+251"
+ }, {
+     "name": "Falkland Islands",
+     "fullName": "Falkland Islands",
+     "indicatif": "+500"
+ }, {
+     "name": "Faroe Islands",
+     "fullName": "Faroe Islands",
+     "indicatif": "+298"
+ }, {
+     "name": "Faroe Islands",
+     "fullName": "Faroe Islands",
+     "indicatif": "+298"
+ }, {
+     "name": "Fiji",
+     "fullName": "Republic of Fiji",
+     "indicatif": "+697"
+ }, {
+     "name": "Finland",
+     "fullName": "Republic of Finland",
+     "indicatif": "+358"
+ }, {
+     "name": "France",
+     "fullName": "French Republic",
+     "indicatif": "+33"
+ }, {
+     "name": "French Guiana",
+     "fullName": "French Guiana",
+     "indicatif": "+594"
+ }, {
+     "name": "French Polynesia",
+     "fullName": "French Polynesia",
+     "indicatif": "+689"
+ }, {
+     "name": "Gabon",
+     "fullName": "Gabonese Republic",
+     "indicatif": "+241"
+ }, {
+     "name": "Gambia",
+     "fullName": "Republic of The Gambia",
+     "indicatif": "+220"
+ }, {
+     "name": "Georgia",
+     "fullName": "Georgia",
+     "indicatif": "+995"
+ }, {
+     "name": "Germany",
+     "fullName": "Federal Republic of Germany",
+     "indicatif": "+49"
+ }, {
+     "name": "Ghana",
+     "fullName": "Republic of Ghana",
+     "indicatif": "+233"
+ }, {
+     "name": "Gibraltar",
+     "fullName": "Gibraltar",
+     "indicatif": "+350"
+ }, {
+     "name": "Greece",
+     "fullName": "Hellenic Republic",
+     "indicatif": "+30"
+ }, {
+     "name": "Greenland",
+     "fullName": "Greenland",
+     "indicatif": "+299"
+ }, {
+     "name": "Grenada",
+     "fullName": "Grenada",
+     "indicatif": "+1-473"
+ }, {
+     "name": "Guadeloupe",
+     "fullName": "Guadeloupe",
+     "indicatif": "+590"
+ }, {
+     "name": "Guam",
+     "fullName": "Guam",
+     "indicatif": "+1-671"
+ }, {
+     "name": "Guatemala",
+     "fullName": "Republic of Guatemala",
+     "indicatif": "+502"
+ }, {
+     "name": "Guernsey",
+     "fullName": "Bailiwick of Guernsey",
+     "indicatif": "+44-1481"
+ }, {
+     "name": "Guinea",
+     "fullName": "Republic of Guinea",
+     "indicatif": "+224"
+ }, {
+     "name": "Guinea-Bissau",
+     "fullName": "Republic of Guinea-Bissau",
+     "indicatif": "+245"
+ }, {
+     "name": "Guyana",
+     "fullName": "Co-operative Republic of Guyana",
+     "indicatif": "+592"
+ }, {
+     "name": "Haiti",
+     "fullName": "Republic of Haiti",
+     "indicatif": "+509"
+ }, {
+     "name": "Honduras",
+     "fullName": "Republic of Honduras",
+     "indicatif": "+504"
+ }, {
+     "name": "Hong Kong",
+     "fullName": "Hong Kong",
+     "indicatif": "+852"
+ }, {
+     "name": "Hungary",
+     "fullName": "Hungary",
+     "indicatif": "+36"
+ }, {
+     "name": "Iceland",
+     "fullName": "Republic of Iceland",
+     "indicatif": "+354"
+ }, {
+     "name": "India",
+     "fullName": "Republic of India",
+     "indicatif": "+91"
+ }, {
+     "name": "Indonesia",
+     "fullName": "Republic of Indonesia",
+     "indicatif": "+62"
+ }, {
+     "name": "Iran",
+     "fullName": "Islamic Republic of Iran",
+     "indicatif": "+98"
+ }, {
+     "name": "Iraq",
+     "fullName": "Republic of Iraq",
+     "indicatif": "+964"
+ }, {
+     "name": "Ireland",
+     "fullName": "Republic of Ireland",
+     "indicatif": "+353"
+ }, {
+     "name": "Isle of Man",
+     "fullName": "Isle of Man",
+     "indicatif": "+44-1624"
+ }, {
+     "name": "Israel",
+     "fullName": "State of Israel",
+     "indicatif": "+972"
+ }, {
+     "name": "Italy",
+     "fullName": "Italian Republic",
+     "indicatif": "+39"
+ }, {
+     "name": "Ivory Coast",
+     "fullName": "Republic of Ivory Coast",
+     "indicatif": "+225"
+ }, {
+     "name": "Jamaica",
+     "fullName": "Jamaica",
+     "indicatif": "+1-876"
+ }, {
+     "name": "Japan",
+     "fullName": "Japan",
+     "indicatif": "+81"
+ }, {
+     "name": "Jersey",
+     "fullName": "Bailiwick of Jersey",
+     "indicatif": "+44"
+ }, {
+     "name": "Jordan",
+     "fullName": "Hashemite Kingdom of Jordan",
+     "indicatif": "+962"
+ }, {
+     "name": "Kazakhstan",
+     "fullName": "Republic of Kazakhstan",
+     "indicatif": "+7"
+ }, {
+     "name": "Kenya",
+     "fullName": "Republic of Kenya",
+     "indicatif": "+254"
+ }, {
+     "name": "Kiribati",
+     "fullName": "Republic of Kiribati",
+     "indicatif": "+686"
+ }, {
+     "name": "Kosovo",
+     "fullName": "Kosovo",
+     "indicatif": "+381"
+ }, {
+     "name": "Kuwait",
+     "fullName": "State of Kuwait",
+     "indicatif": "+965"
+ }, {
+     "name": "Kyrgyzstan",
+     "fullName": "Kyrgyz Republic",
+     "indicatif": "+996"
+ }, {
+     "name": "Laos",
+     "fullName": "Lao People's Democratic Republic",
+     "indicatif": "+856"
+ }, {
+     "name": "Latvia",
+     "fullName": "Republic of Latvia",
+     "indicatif": "+371"
+ }, {
+     "name": "Lebanon",
+     "fullName": "The Republic of Lebanon",
+     "indicatif": "+961"
+ }, {
+     "name": "Lesotho",
+     "fullName": "Kingdom of Lesotho",
+     "indicatif": "+266"
+ }, {
+     "name": "Liberia",
+     "fullName": "Republic of Liberia",
+     "indicatif": "+231"
+ }, {
+     "name": "Libya",
+     "fullName": "Libya",
+     "indicatif": "+218"
+ }, {
+     "name": "Liechtenstein",
+     "fullName": "Principality of Liechtenstein",
+     "indicatif": "+423"
+ }, {
+     "name": "Lithuania",
+     "fullName": "Republic of Lithuania",
+     "indicatif": "+370"
+ }, {
+     "name": "Luxembourg",
+     "fullName": "Grand Duchy of Luxembourg",
+     "indicatif": "+352"
+ }, {
+     "name": "Macao",
+     "fullName": "Macao Special Administrative Region",
+     "indicatif": "+853"
+ }, {
+     "name": "Macedonia",
+     "fullName": "Republic of Macedonia",
+     "indicatif": "+389"
+ }, {
+     "name": "Madagascar",
+     "fullName": "Republic of Madagascar",
+     "indicatif": "+261"
+ }, {
+     "name": "Malawi",
+     "fullName": "Republic of Malawi",
+     "indicatif": "+265"
+ }, {
+     "name": "Malaysia",
+     "fullName": "Malaysia",
+     "indicatif": "+60"
+ }, {
+     "name": "Maldives",
+     "fullName": "Republic of Maldives",
+     "indicatif": "+960"
+ }, {
+     "name": "Mali",
+     "fullName": "Republic of Mali",
+     "indicatif": "+223"
+ }, {
+     "name": "Malta",
+     "fullName": "Republic of Malta",
+     "indicatif": "+356"
+ }, {
+     "name": "Marshall Islands",
+     "fullName": "Republic of the Marshall Islands",
+     "indicatif": "+692"
+ }, {
+     "name": "Martinique",
+     "fullName": "Martinique",
+     "indicatif": "+596"
+ }, {
+     "name": "Mauritania",
+     "fullName": "Islamic Republic of Mauritania",
+     "indicatif": "+222"
+ }, {
+     "name": "Mauritius",
+     "fullName": "Republic of Mauritius",
+     "indicatif": "+230"
+ }, {
+     "name": "Mayotte",
+     "fullName": "Department of Mayotte",
+     "indicatif": "+262"
+ }, {
+     "name": "Mexico",
+     "fullName": "United Mexican States",
+     "indicatif": "+52"
+ }, {
+     "name": "Micronesia",
+     "fullName": "Federated States of Micronesia",
+     "indicatif": "+691"
+ }, {
+     "name": "Moldova",
+     "fullName": "Republic of Moldova",
+     "indicatif": "+373"
+ }, {
+     "name": "Monaco",
+     "fullName": "Principality of Monaco",
+     "indicatif": "+377"
+ }, {
+     "name": "Mongolia",
+     "fullName": "Mongolia",
+     "indicatif": "+976"
+ }, {
+     "name": "Montenegro",
+     "fullName": "Montenegro",
+     "indicatif": "+382"
+ }, {
+     "name": "Montserrat",
+     "fullName": "Montserrat",
+     "indicatif": "+1-664"
+ }, {
+     "name": "Morocco",
+     "fullName": "Kingdom of Morocco",
+     "indicatif": "+212"
+ }, {
+     "name": "Mozambique",
+     "fullName": "Republic of Mozambique",
+     "indicatif": "+258"
+ }, {
+     "name": "Myanmar",
+     "fullName": "Republic of the Union of Myanmar",
+     "indicatif": "+95"
+ }, {
+     "name": "Namibia",
+     "fullName": "Republic of Namibia",
+     "indicatif": "+264"
+ }, {
+     "name": "Nauru",
+     "fullName": "Republic of Nauru",
+     "indicatif": "+674"
+ }, {
+     "name": "Nepal",
+     "fullName": "Federal Democratic Republic of Nepal",
+     "indicatif": "+977"
+ }, {
+     "name": "Netherlands",
+     "fullName": "Netherlands",
+     "indicatif": "+31"
+ }, {
+     "name": "New Caledonia",
+     "fullName": "New Caledonia",
+     "indicatif": "+687"
+ }, {
+     "name": "New Zealand",
+     "fullName": "New Zealand",
+     "indicatif": "+64"
+ }, {
+     "name": "Nicaragua",
+     "fullName": "Republic of Nicaragua",
+     "indicatif": "+505"
+ }, {
+     "name": "Niger",
+     "fullName": "Republic of Niger",
+     "indicatif": "+227"
+ }, {
+     "name": "Nigeria",
+     "fullName": "Federal Republic of Nigeria",
+     "indicatif": "+234"
+ }, {
+     "name": "Niue",
+     "fullName": "Niue",
+     "indicatif": "+683"
+ }, {
+     "name": "Norfolk Island",
+     "fullName": "Territory of Norfolk Island",
+     "indicatif": "+672"
+ }, {
+     "name": "North Korea",
+     "fullName": "Democratic People's Republic of Korea",
+     "indicatif": "+850"
+ }, {
+     "name": "Northern Mariana Islands",
+     "fullName": "Commonwealth of the Northern Mariana Islands",
+     "indicatif": "+1-670"
+ }, {
+     "name": "Norway",
+     "fullName": "Kingdom of Norway",
+     "indicatif": "+47"
+ }, {
+     "name": "Oman",
+     "fullName": "Sultanate of Oman",
+     "indicatif": "+968"
+ }, {
+     "name": "Pakistan",
+     "fullName": "Islamic Republic of Pakistan",
+     "indicatif": "+92"
+ }, {
+     "name": "Palau",
+     "fullName": "Republic of Palau",
+     "indicatif": "+680"
+ }, {
+     "name": "Palestine",
+     "fullName": "Palestinian territories",
+     "indicatif": "+970"
+ }, {
+     "name": "Panama",
+     "fullName": "Republic of Panama",
+     "indicatif": "+507"
+ }, {
+     "name": "Papua New Guinea",
+     "fullName": "Independent State of Papua New Guinea",
+     "indicatif": "+675"
+ }, {
+     "name": "Paraguay",
+     "fullName": "Republic of Paraguay",
+     "indicatif": "+595"
+ }, {
+     "name": "Peru",
+     "fullName": "Republic of Peru",
+     "indicatif": "+51"
+ }, {
+     "name": "Philippines",
+     "fullName": "Republic of the Philippines",
+     "indicatif": "+63"
+ }, {
+     "name": "Pitcairn Islands",
+     "fullName": "Pitcairn, Henderson, Ducie and Oeno Islands",
+     "indicatif": "+64"
+ }, {
+     "name": "Poland",
+     "fullName": "Republic of Poland",
+     "indicatif": "+48"
+ }, {
+     "name": "Portugal",
+     "fullName": "Portuguese Republic",
+     "indicatif": "+351"
+ }, {
+     "name": "Puerto Rico",
+     "fullName": "Commonwealth of Puerto Rico",
+     "indicatif": "+1"
+ }, {
+     "name": "Qatar",
+     "fullName": "State of Qatar",
+     "indicatif": "+974"
+ }, {
+     "name": "Republic of the Congo",
+     "fullName": "Republic of the Congo",
+     "indicatif": "+242"
+ }, {
+     "name": "Romania",
+     "fullName": "Romania",
+     "indicatif": "+40"
+ }, {
+     "name": "Russia",
+     "fullName": "Russian Federation",
+     "indicatif": "+7"
+ }, {
+     "name": "Rwanda",
+     "fullName": "Republic of Rwanda",
+     "indicatif": "+250"
+ }, {
+     "name": "Saint Barthelemy",
+     "fullName": "Collectivity of Saint Barthelemy",
+     "indicatif": "+590"
+ }, {
+     "name": "Saint Helena",
+     "fullName": "Saint Helena, Ascension and Tristan da Cunha",
+     "indicatif": "+290"
+ }, {
+     "name": "Saint Kitts and Nevis",
+     "fullName": "Federation of Saint Kitts and Nevis",
+     "indicatif": "+1-869"
+ }, {
+     "name": "Saint Lucia",
+     "fullName": "Saint Lucia",
+     "indicatif": "+1-758"
+ }, {
+     "name": "Saint Martin",
+     "fullName": "Collectivity of Saint Martin",
+     "indicatif": "+590"
+ }, {
+     "name": "Saint Pierre and Miquelon",
+     "fullName": "Saint Pierre and Miquelon",
+     "indicatif": "+508"
+ }, {
+     "name": "Saint Vincent and the Grenadines",
+     "fullName": "Saint Vincent and the Grenadines",
+     "indicatif": "+1-784"
+ }, {
+     "name": "Samoa",
+     "fullName": "Independent State of Samoa Republic",
+     "indicatif": "+685"
+ }, {
+     "name": "San Marino",
+     "fullName": "Republic of San Marino",
+     "indicatif": "+378"
+ }, {
+     "name": "Sao Tome and Principe",
+     "fullName": "Democratic Republic of Sao Tome and Principe",
+     "indicatif": "+239"
+ }, {
+     "name": "Saudi Arabia",
+     "fullName": "Kingdom of Saudi Arabia",
+     "indicatif": "+966"
+ }, {
+     "name": "Scotland",
+     "fullName": "Scotland",
+     "indicatif": "+44"
+ }, {
+     "name": "Senegal",
+     "fullName": "Republic of Senegal",
+     "indicatif": "+221"
+ }, {
+     "name": "Serbia",
+     "fullName": "Republic of Serbia",
+     "indicatif": "+381"
+ }, {
+     "name": "Seychelles",
+     "fullName": "Republic of Seychelles",
+     "indicatif": "+248"
+ }, {
+     "name": "Sierra Leone",
+     "fullName": "Republic of Sierra Leone",
+     "indicatif": "+232"
+ }, {
+     "name": "Singapore",
+     "fullName": "Republic of Singapore",
+     "indicatif": "+65"
+ }, {
+     "name": "Sint Maarten",
+     "fullName": "Sint Maarten",
+     "indicatif": "+1-721"
+ }, {
+     "name": "Slovakia",
+     "fullName": "Slovak Republic",
+     "indicatif": "+421"
+ }, {
+     "name": "Slovenia",
+     "fullName": "Republic of Slovenia",
+     "indicatif": "+386"
+ }, {
+     "name": "Solomon Islands",
+     "fullName": "Solomon Islands",
+     "indicatif": "+677"
+ }, {
+     "name": "Somalia",
+     "fullName": "Somali Republic",
+     "indicatif": "+252"
+ }, {
+     "name": "South Africa",
+     "fullName": "Republic of South Africa",
+     "indicatif": "+27"
+ }, {
+     "name": "South Korea",
+     "fullName": "Republic of Korea",
+     "indicatif": "+82"
+ }, {
+     "name": "South Sudan",
+     "fullName": "Republic of South Sudan",
+     "indicatif": "+211"
+ }, {
+     "name": "Spain",
+     "fullName": "Kingdom of Spain",
+     "indicatif": "+34"
+ }, {
+     "name": "Sri Lanka",
+     "fullName": "Democratic Socialist Republic of Sri Lanka",
+     "indicatif": "+94"
+ }, {
+     "name": "Sudan",
+     "fullName": "Republic of the Sudan",
+     "indicatif": "+249"
+ }, {
+     "name": "Suriname",
+     "fullName": "Republic of Suriname",
+     "indicatif": "+597"
+ }, {
+     "name": "Swaziland",
+     "fullName": "Kingdom of Swaziland",
+     "indicatif": "+268"
+ }, {
+     "name": "Sweden",
+     "fullName": "Kingdom of Sweden",
+     "indicatif": "+46"
+ }, {
+     "name": "Switzerland",
+     "fullName": "Swiss Confederation",
+     "indicatif": "+41"
+ }, {
+     "name": "Syria",
+     "fullName": "Syrian Arab Republic",
+     "indicatif": "+963"
+ }, {
+     "name": "Taiwan",
+     "fullName": "Republic of China",
+     "indicatif": "+886"
+ }, {
+     "name": "Tajikistan",
+     "fullName": "Republic of Tajikistan",
+     "indicatif": "+992"
+ }, {
+     "name": "Tanzania",
+     "fullName": "United Republic of Tanzania",
+     "indicatif": "+255"
+ }, {
+     "name": "Thailand",
+     "fullName": "Kingdom of Thailand",
+     "indicatif": "+66"
+ }, {
+     "name": "Togo",
+     "fullName": "Togolese Republic",
+     "indicatif": "+228"
+ }, {
+     "name": "Tokelau",
+     "fullName": "Tokelau",
+     "indicatif": "+960"
+ }, {
+     "name": "Tonga",
+     "fullName": "Kingdom of Tonga",
+     "indicatif": "+676"
+ }, {
+     "name": "Trinidad and Tobago",
+     "fullName": "Republic of Trinidad and Tobago",
+     "indicatif": "+1-868"
+ }, {
+     "name": "Tunisia",
+     "fullName": "Tunisian Republic",
+     "indicatif": "+216"
+ }, {
+     "name": "Turkey",
+     "fullName": "Republic of Turkey",
+     "indicatif": "+90"
+ }, {
+     "name": "Turkmenistan",
+     "fullName": "Turkmenistan",
+     "indicatif": "+993"
+ }, {
+     "name": "Turks and Caicos Islands",
+     "fullName": "Turks and Caicos Islands",
+     "indicatif": "+1-649"
+ }, {
+     "name": "Tuvalu",
+     "fullName": "Tuvalu",
+     "indicatif": "+688"
+ }, {
+     "name": "Uganda",
+     "fullName": "Republic of Uganda",
+     "indicatif": "+256"
+ }, {
+     "name": "Ukraine",
+     "fullName": "Ukraine",
+     "indicatif": "+380"
+ }, {
+     "name": "United Arab Emirates",
+     "fullName": "United Arab Emirates",
+     "indicatif": "+971"
+ }, {
+     "name": "United Kingdom",
+     "fullName": "United Kingdom of Great Britain and Northern Ireland",
+     "indicatif": "+44"
+ }, {
+     "name": "United States of America",
+     "fullName": "United States of America",
+     "indicatif": "+1"
+ }, {
+     "name": "Uruguay",
+     "fullName": "Oriental Republic of Uruguay",
+     "indicatif": "+598"
+ }, {
+     "name": "Uzbekistan",
+     "fullName": "Republic of Uzbekistan",
+     "indicatif": "+998"
+ }, {
+     "name": "Vanuatu",
+     "fullName": "Republic of Vanuatu",
+     "indicatif": "+678"
+ }, {
+     "name": "Vatican City",
+     "fullName": "Vatican City",
+     "indicatif": "+379"
+ }, {
+     "name": "Venezuela",
+     "fullName": "Bolivarian Republic of Venezuela",
+     "indicatif": "+58"
+ }, {
+     "name": "Vietnam",
+     "fullName": "Socialist Republic of Vietnam",
+     "indicatif": "+84"
+ }, {
+     "name": "Virgin Islands",
+     "fullName": "British Virgin Islands",
+     "indicatif": "+1-284"
+ }, {
+     "name": "Virgin Islands of the United States",
+     "fullName": "Virgin Islands of the United States",
+     "indicatif": "+1"
+ }, {
+     "name": "Wales",
+     "fullName": "Wales",
+     "indicatif": "+44"
+ }, {
+     "name": "Wallis and Futuna",
+     "fullName": "Territory of the Wallis and Futuna Islands",
+     "indicatif": "+681"
+ }, {
+     "name": "Western Sahara",
+     "fullName": "Western Sahara",
+     "indicatif": "+212"
+ }, {
+     "name": "Yemen",
+     "fullName": "Republic of Yemen",
+     "indicatif": "+967"
+ }, {
+     "name": "Zambia",
+     "fullName": "Republic of Zambia",
+     "indicatif": "+260"
+ }, {
+     "name": "Zimbabwe",
+     "fullName": "Republic of Zimbabwe",
+     "indicatif": "+263"
+ }]

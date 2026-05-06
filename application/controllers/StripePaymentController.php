@@ -1,0 +1,169 @@
+<?php
+defined('BASEPATH') OR exit('No direct script access allowed');
+
+class StripePaymentController extends CI_Controller {
+
+    public $footer;
+    public $price_id_mensuel = "price_1N6eOqBWqXCqQdZ2sEMBYhuc";
+    public $price_id_annuel = "price_1N6gf6BWqXCqQdZ27hqrg62z";
+
+    public function __construct() {
+        parent::__construct();
+        //        $data["user_art"] = $art;
+        $lg = $this->config->item("language");
+        $lga = $this->config->item("language_abbr");
+
+        $this->lg = $lga;
+        $this->adresse = base_url();
+        $this->footer = $this->admin_model->get_settings();
+
+
+        $this->lang->load('vc', $lg);
+        $this->load->library('pagination');
+        $this->load->library("session");
+        $this->load->helper('url');
+    }
+
+    public function index()
+    {
+        $data["lg"] = $this->lg;
+        $data["title"] = "home";
+        $data["message"] = (isset($_SESSION['message']))? $_SESSION['message']: "";
+        $data["footer"] = $this->footer;
+        $page = "checkout";
+
+        $this->load->view('templates/header', $data);
+        $this->load->view('templates/menu_principal');
+        $this->load->view('pages/'.$page);
+        $this->load->view('templates/app_footer');
+        $this->load->view('templates/footer');
+    }
+
+
+
+
+
+//    Procédure de paiement avec Stripe !
+    public function collect_paiement($price_id="price_1N6KCqBWqXCqQdZ254CVuinh", $success="stripe_succcess", $cancel="cancel")
+    {
+        require_once('application/libraries/stripe-php/init.php');
+        \Stripe\Stripe::setApiKey($this->config->item('stripe_secret'));
+        header('Content-Type: application/json');
+
+        $YOUR_DOMAIN = base_url();
+
+        $checkout_session = \Stripe\Checkout\Session::create([
+            'line_items' => [[
+                # Provide the exact Price ID (e.g. pr_1234) of the product you want to sell
+                'price' => $price_id,
+                'quantity' => 1,
+            ]],
+            'mode' => 'payment',
+            'success_url' => $YOUR_DOMAIN . '/'.$success,
+            'cancel_url' => $YOUR_DOMAIN . '/'.$cancel,
+            'automatic_tax' => [
+                'enabled' => true,
+            ],
+        ]);
+
+/*        $this->session->set_flashdata('success', 'Payment has been successful.');
+        redirect('/make-stripe-payment', 'refresh');*/
+
+        header("HTTP/1.1 303 See Other");
+        header("Location: " . $checkout_session->url);
+
+    }
+
+//    Récupération du paiement mensuel
+    public function handlePayment()
+    {
+        $data = $_POST;
+//        var_dump($data);
+//        die();
+        $page = "payback_s";
+        $data["title"] = $page;
+
+        if (!isset($_SESSION["id_user"]))
+        {
+            $this->session->set_flashdata('message',"Connectez-vous ou créez votre compte pour procéder à l'achat !");
+            redirect('connexion');
+
+        }else
+        {
+//            var_dump($data);
+//            débloquer pour les tests (changer == par !=)
+            if($_SESSION["type_compte"] == "user")
+            {
+//                Créer le paiement, mais à l'état 0
+                $reference = time().uniqid();
+                $data_new["etat"] = 0;
+                $data_new["id_user"] = $_SESSION["id_user"];
+                $data_new["id_module"] = $data["id_module"];
+                $data_new["prix_achat"] = $data["prix"];
+                $data_new["type"] = $data["type"];
+                $data_new["version"] = $data["version"];
+                $data_new["code_transaction"] = $reference;
+                $data_new["uuid"] = $reference;
+                $data_new["operator"] = "Stripe";
+                $data_new["date_transaction"] = date("Y-m-d H:i:s");
+                $_SESSION["id_paiement"] = $this->admin_model->add_paiement($data_new);
+                $_SESSION["message"] = "Initialisation du paiement...";
+                $data["title"] = $page;
+                $this->collect_paiement($this->price_id_mensuel, "stripe_succcess", "stripe_cancel");
+            }else
+            {
+                $this->session->set_flashdata('message',"Les administrateurs n'ont pas besoin d'effectuer des achats !");
+                $_SESSION["message"] = t("Les administrateurs n'ont pas besoin d'effectuer des achats !");
+                redirect("a/adashboard");
+                return;
+            }
+        }
+    }
+
+//    Récupération du paiement Annuel
+    public function handlePayment2()
+    {
+        $data = $_POST;
+//        var_dump($data);
+//        die();
+        $page = "payback_s";
+        $data["title"] = $page;
+
+        if (!isset($_SESSION["id_user"]))
+        {
+            $this->session->set_flashdata('message',"Connectez-vous ou créez votre compte pour procéder à l'achat !");
+            redirect('connexion');
+
+        }else
+        {
+//            var_dump($data);
+//            débloquer pour les tests (changer == par !=)
+            if($_SESSION["type_compte"] == "user")
+            {
+//                Créer le paiement, mais à l'état 0
+                $reference = time().uniqid();
+                $data_new["etat"] = 0;
+                $data_new["id_user"] = $_SESSION["id_user"];
+                $data_new["id_module"] = $data["id_module"];
+                $data_new["prix_achat"] = $data["prix"];
+                $data_new["type"] = $data["type"];
+                $data_new["version"] = $data["version"];
+                $data_new["code_transaction"] = $reference;
+                $data_new["uuid"] = $reference;
+                $data_new["operator"] = "Stripe";
+                $data_new["date_transaction"] = date("Y-m-d H:i:s");
+                $_SESSION["id_paiement"] = $this->admin_model->add_paiement($data_new);
+                $_SESSION["message"] = "Initialisation du paiement...";
+                $data["title"] = $page;
+                $this->collect_paiement($this->price_id_annuel, "stripe_succcess", "stripe_cancel");
+            }else
+            {
+                $this->session->set_flashdata('message',"Les administrateurs n'ont pas besoin d'effectuer des achats !");
+                $_SESSION["message"] = t("Les administrateurs n'ont pas besoin d'effectuer des achats !");
+                redirect("a/adashboard");
+                return;
+            }
+        }
+    }
+
+}
