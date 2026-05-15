@@ -178,7 +178,7 @@
                                         </button>
                                     </div>
                                     <div class="modal-body">
-										<?php /* anguemnang - 15.05.2026 - revert back the online campay payment method as campay is re-activated.
+										<?php /* anguemnang - 15.05.2026 - reverting back the online campay payment method as campay is re-activated.
 										<h5 class="text-center text-md-left titre_select">MoMo/OrangeMoney
 										  <p class="text-center text-md-left"><?=t("price_20dol")?></p>
 										  <img src="<?php echo base_url('images/mobilePayment.jpg'); ?>" alt="MobilePayment" style="display: block; max-width: 100%; height: auto;">
