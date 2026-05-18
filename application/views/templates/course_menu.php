@@ -80,7 +80,7 @@
 
     <div class="fixed-bottom col-sm-1" style="width: 100px;">
 
-        <a href="<?='https://wa.me/message/VW2KBTIZRXLXH1?text='.urlencode(t('msg'))?>">
+        <a href="<?='https://wa.me/237690462829?text='.urlencode(t('msg'))?>">
 
             <img class="img-fluid img_about mt-0" src="<?=base_url().'importations/assets/img/whatsapp.png'?>"
                 alt="Logo WhatsApp" style="width: 60px; height: 60px; margin-left: -20px;">

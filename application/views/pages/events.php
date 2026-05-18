@@ -38,7 +38,7 @@
                 <p class="text-md-left text-center">
 
                     <a target="_blank"
-                        href="<?='https://wa.me/message/VW2KBTIZRXLXH1?text='.urlencode("Je réserve ma place pour l'évènement : ".$rubrique->libelle_cat."du ".date("d-m-Y", strtotime($rubrique->date)))?>"
+                        href="<?='https://wa.me/237690462829?text='.urlencode("Je réserve ma place pour l'évènement : ".$rubrique->libelle_cat."du ".date("d-m-Y", strtotime($rubrique->date)))?>"
                         class="btn btn-lg btn_join_us"><?=t("je_reserve")?></a>
 
                 </p>

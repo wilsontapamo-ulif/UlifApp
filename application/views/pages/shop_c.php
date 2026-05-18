@@ -224,7 +224,7 @@
 
                         <div class="card-footer">
 
-                            <a href="<?='https://wa.me/message/VW2KBTIZRXLXH1?text='.urlencode("J'aimerais acheter cet article : $module->libelle")?>"
+                            <a href="<?='https://wa.me/237690462829?text='.urlencode("J'aimerais acheter cet article : $module->libelle")?>"
                                 class="text-center btn_cours card-link"><?=t("buy")?></a>
 
                         </div>
@@ -269,7 +269,7 @@
 
                         <div class="card-footer">
 
-                            <a href="<?='https://wa.me/message/VW2KBTIZRXLXH1?text='.urlencode("J'aimerais acheter cet article : $module->libelle")?>"
+                            <a href="<?='https://wa.me/237690462829?text='.urlencode("J'aimerais acheter cet article : $module->libelle")?>"
                                 class="text-center btn_cours card-link"><?=t("buy")?></a>
 
                         </div>
