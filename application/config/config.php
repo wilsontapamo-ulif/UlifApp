@@ -48,7 +48,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 */
 
-$config['base_url'] = 'https://ulif.app/';
+$config['base_url'] = 'https://dev.ulif.app/';
 
 //$config['base_url'] = 'http://localhost/ulif/';
 
