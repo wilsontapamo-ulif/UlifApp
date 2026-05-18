@@ -226,7 +226,7 @@
 
 
 
-                            <span class="description_contact_icone">(+237) 690462829</span> <br>
+                            <span class="description_contact_icone">(+237) 690 462 829</span> <br>
 
 
 
@@ -298,7 +298,7 @@
 
 
 
-                            <span class="description_contact_icone">(+237) 690462829</span>
+                            <span class="description_contact_icone">(+237) 690 462 829</span>
 
 
 
