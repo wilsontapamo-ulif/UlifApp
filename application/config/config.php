@@ -1084,9 +1084,9 @@ $config['charset']='iso-8859-1';*/
 
 #--------------------------------------------------------------------
 
-$config['stripe_key'] = 'YOUR_STRIPE_PUBLIC_KEY';
+$config['stripe_key'] = 'pk_live_51MeYknBWqXCqQdZ2tfp4xMSycdBF4QMEmG0v9DSCkXs1plY7i8dagbGsyReL4Zr5SNOdRWJE4ZY5VinaShAaK9Me00kZGb5qv3';
 
-$config['stripe_secret'] = 'YOUR_STRIPE_SECRET_KEY';
+$config['stripe_secret'] = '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';
 
 /*$config['stripe_key'] = 'pk_test_51H7bbSE2RcKvfXD4D';
 
