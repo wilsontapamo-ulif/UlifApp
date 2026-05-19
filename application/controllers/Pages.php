@@ -1970,6 +1970,18 @@ class Pages extends REST_Controller
 
 
 
+        $num1 = rand(1, 10);
+
+        $num2 = rand(1, 10);
+
+        $_SESSION['captcha_result'] = $num1 + $num2;
+
+        $data['captcha_num1'] = $num1;
+
+        $data['captcha_num2'] = $num2;
+
+
+
         $this->load->view('templates/header', $data);
 
         $this->load->view('templates/menu_principal');
@@ -3289,6 +3301,56 @@ class Pages extends REST_Controller
 
 
 
+        if($page == "affiliation")
+
+        {
+
+            $user_id = $_SESSION["id_user"];
+
+            $affiliations = $this->db->select("*")
+
+                ->where("affiliated_user_id", $user_id)
+
+                ->order_by("subscription_date", "DESC")
+
+                ->get("affiliation")
+
+                ->result();
+
+
+
+            $data["affiliations_list"] = [];
+
+            foreach ($affiliations as $aff) {
+
+                $subscriber = $this->admin_model->get_user($aff->subscriber_id);
+
+                if ($subscriber) {
+
+                    $data["affiliations_list"][] = [
+
+                        "nom" => $subscriber->prenom . " " . $subscriber->nom,
+
+                        "date" => $aff->subscription_date,
+
+                        "is_regularized" => $aff->is_regularized,
+
+                        "paid_out_amount" => $aff->paid_out_amount,
+
+                        "paid_out_date" => $aff->paid_out_date
+
+                    ];
+
+                }
+
+            }
+
+            $nbre_page = 0;
+
+        }
+
+
+
         if($page == "ahelp")
 
         {
@@ -4331,7 +4393,7 @@ class Pages extends REST_Controller
 
 //        url pour récupérer un produit préçis en BD à partir de son id
 
-        if($_SESSION["type_compte"] != "user")
+        if($_SESSION["type_compte"] != "user" && $page != "comptable")
 
         {
 
@@ -4551,6 +4613,18 @@ class Pages extends REST_Controller
 
         {
 
+            if($_SESSION["type_compte"] != "admin")
+
+            {
+
+                $this->session->set_flashdata('message', "Accès restreint. Cette page est réservée aux administrateurs.");
+
+                redirect("fr/u/dashboard");
+
+                return;
+
+            }
+
             $affiliations = $this->admin_model->get_affiliations(0, 100);
 
             $data["affiliations"] = [];
@@ -4654,6 +4728,56 @@ class Pages extends REST_Controller
                 
 
                 
+
+            }
+
+            $nbre_page = 0;
+
+        }
+
+
+
+        if($page == "affiliation")
+
+        {
+
+            $user_id = $_SESSION["id_user"];
+
+            $affiliations = $this->db->select("*")
+
+                ->where("affiliated_user_id", $user_id)
+
+                ->order_by("subscription_date", "DESC")
+
+                ->get("affiliation")
+
+                ->result();
+
+
+
+            $data["affiliations_list"] = [];
+
+            foreach ($affiliations as $aff) {
+
+                $subscriber = $this->admin_model->get_user($aff->subscriber_id);
+
+                if ($subscriber) {
+
+                    $data["affiliations_list"][] = [
+
+                        "nom" => $subscriber->prenom . " " . $subscriber->nom,
+
+                        "date" => $aff->subscription_date,
+
+                        "is_regularized" => $aff->is_regularized,
+
+                        "paid_out_amount" => $aff->paid_out_amount,
+
+                        "paid_out_date" => $aff->paid_out_date
+
+                    ];
+
+                }
 
             }
 
