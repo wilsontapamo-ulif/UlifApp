@@ -14,7 +14,7 @@ $lang["different_pass"] = "Les mots de passe ne sont pas identiques.";
 
 $lang["captha_not_valid"] = "Erreur de validation du captcha.";
 
-$lang["contact_admin_activation"] = "Consultez vos mails pour activer votre compte.";
+$lang["contact_admin_activation"] = "Consultez vos mails pour activer votre compte (pensez également à vérifier vos spams ou courriers indésirables).";
 
 $lang["created_account"] = 'Compte crée avec succès !';
 
@@ -26,7 +26,7 @@ $lang["sending_mail_reset_failed"] = "L'envoi de l'e-mail a échoué.";
 
 $lang["no_data"] = "Aucune donnée trouvée.";
 
-$lang["not_activated"] = "Votre compte n'est pas activé. Un lien d'activation vient de vous être envoyé par mail.";
+$lang["not_activated"] = "Votre compte n'est pas activé. Un lien d'activation vient de vous être envoyé par mail (pensez également à vérifier vos spams ou courriers indésirables).";
 
 $lang["compte_active"] = "Votre compte a été activé. Veuillez vous connecter.";
 
