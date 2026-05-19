@@ -106,7 +106,26 @@ class StripePaymentController extends CI_Controller {
                 $data_new["uuid"] = $reference;
                 $data_new["operator"] = "Stripe";
                 $data_new["date_transaction"] = date("Y-m-d H:i:s");
-                $_SESSION["id_paiement"] = $this->admin_model->add_paiement($data_new);
+                $_SESSION["id_paiement"] = $this->admin_model->add_paiement($data_new);
+
+                // Track InitiateCheckout in Facebook CAPI
+                try {
+                    $this->load->library('facebookcapi');
+                    $capi_user_data = [
+                        'email' => $_SESSION['email'] ?? '',
+                        'phone' => $_SESSION['telephone'] ?? $_SESSION['phone'] ?? '',
+                        'first_name' => $_SESSION['prenom'] ?? '',
+                        'last_name' => $_SESSION['nom'] ?? ''
+                    ];
+                    $capi_custom_data = [
+                        'value' => (float)($data_new['prix_achat'] ?? 0),
+                        'currency' => 'XAF',
+                        'content_name' => $data_new['type'] ?? $data_new['version'] ?? 'Adhesion'
+                    ];
+                    $this->facebookcapi->send_event('InitiateCheckout', $capi_user_data, $capi_custom_data);
+                } catch (Exception $e) {
+                    log_message('error', 'FB CAPI Stripe InitiateCheckout error: ' . $e->getMessage());
+                }
                 $_SESSION["message"] = "Initialisation du paiement...";
                 $data["title"] = $page;
                 $this->collect_paiement($this->price_id_mensuel, "stripe_succcess", "stripe_cancel");
@@ -152,7 +171,26 @@ class StripePaymentController extends CI_Controller {
                 $data_new["uuid"] = $reference;
                 $data_new["operator"] = "Stripe";
                 $data_new["date_transaction"] = date("Y-m-d H:i:s");
-                $_SESSION["id_paiement"] = $this->admin_model->add_paiement($data_new);
+                $_SESSION["id_paiement"] = $this->admin_model->add_paiement($data_new);
+
+                // Track InitiateCheckout in Facebook CAPI
+                try {
+                    $this->load->library('facebookcapi');
+                    $capi_user_data = [
+                        'email' => $_SESSION['email'] ?? '',
+                        'phone' => $_SESSION['telephone'] ?? $_SESSION['phone'] ?? '',
+                        'first_name' => $_SESSION['prenom'] ?? '',
+                        'last_name' => $_SESSION['nom'] ?? ''
+                    ];
+                    $capi_custom_data = [
+                        'value' => (float)($data_new['prix_achat'] ?? 0),
+                        'currency' => 'XAF',
+                        'content_name' => $data_new['type'] ?? $data_new['version'] ?? 'Adhesion'
+                    ];
+                    $this->facebookcapi->send_event('InitiateCheckout', $capi_user_data, $capi_custom_data);
+                } catch (Exception $e) {
+                    log_message('error', 'FB CAPI Stripe InitiateCheckout error: ' . $e->getMessage());
+                }
                 $_SESSION["message"] = "Initialisation du paiement...";
                 $data["title"] = $page;
                 $this->collect_paiement($this->price_id_annuel, "stripe_succcess", "stripe_cancel");
