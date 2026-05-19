@@ -48,7 +48,24 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 */
 
-$config['base_url'] = 'https://ulif.app/';
+// Load .env file if it exists
+if (file_exists(FCPATH . '.env')) {
+    $lines = file(FCPATH . '.env', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    foreach ($lines as $line) {
+        if (strpos(trim($line), '#') === 0) continue;
+        list($name, $value) = explode('=', $line, 2);
+        $name = trim($name);
+        $value = trim(trim($value), '"\'');
+        putenv("$name=$value");
+        $_ENV[$name] = $value;
+        $_SERVER[$name] = $value;
+    }
+}
+
+// Set base URL from .env or fallback
+$config['base_url'] = getenv('BASE_URL') ?: 'https://ulif.app/';
+
+//$config['base_url'] = 'https://dev.ulif.app/';
 
 //$config['base_url'] = 'http://localhost/ulif/';
 
