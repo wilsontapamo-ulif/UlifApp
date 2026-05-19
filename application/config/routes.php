@@ -244,7 +244,9 @@ $route['(\w{2})?/?a/faq_update/update_faq'] = 'Methods/update_faq';
 
 $route['(\w{2})?/?update_user'] = 'Admin/update_user';
 $route['(\w{2})?/?a/update_user'] = 'Admin/update_user';
-$route['(\w{2})?/?u/update_user'] = 'Admin/update_user';
+$route['(\w{2})?/?u/update_user'] = 'Admin/update_user';
+$route['(\w{2})?/?update_affiliation'] = 'Admin/update_affiliation';
+$route['(\w{2})?/?u/update_affiliation'] = 'Admin/update_affiliation';
 $route['(\w{2})?/?a/list_update/update_user'] = 'Admin/update_user2';
 $route['(\w{2})?/?a/update_setting'] = 'Methods/update_setting';
 $route['(\w{2})?/?add_rdv'] = 'Methods/rdv';

@@ -122,6 +122,12 @@
 
                 <?=anchor('u/settings', '<i class="fa fa-cogs"></i> '.t('Paramètres'), ['class'=> "nav-link"]);?></li>
 
+            <?php if(!empty($user->affiliated_code)): ?>
+            <li class="nav-item <?=($page == 'comptable')?'active':''?>">
+                <?=anchor('u/comptable', '<i class="fa fa-university"></i> '.t('comptable_menu_label'), ['class'=> "nav-link"]);?>
+            </li>
+            <?php endif; ?>
+
 
 
 
@@ -281,6 +287,10 @@
 
 
             <?=anchor('u/settings', '<i class="fa fa-cogs"></i> '.t('Paramètres'), ['class'=> "dropdown-item"]);?>
+
+            <?php if(!empty($user->affiliated_code)): ?>
+            <?=anchor('u/comptable', '<i class="fa fa-university"></i> '.t('comptable_menu_label'), ['class'=> "dropdown-item"]);?>
+            <?php endif; ?>
 
 
 

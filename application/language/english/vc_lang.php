@@ -16,7 +16,7 @@ $lang["different_pass"] = "The passwords are not identical.";
 
 $lang["captha_not_valid"] = "Captcha validation error.";
 
-$lang["contact_admin_activation"] = "Check your emails to activate your account.";
+$lang["contact_admin_activation"] = "Check your emails to activate your account (please check your spam or junk folder as well).";
 
 $lang["created_account"] = 'Account created successfully !';
 
@@ -30,7 +30,7 @@ $lang["sending_mail_reset_failed"] = "Failed to send email.";
 
 $lang["no_data"] = "no data found.";
 
-$lang["not_activated"] = "Your account is not activated. An activation link has just been sent to you by email.";
+$lang["not_activated"] = "Your account is not activated. An activation link has just been sent to you by email (please check your spam or junk folder as well).";
 
 $lang["account_not_found"] = "This account does not exist.";
 
@@ -741,7 +741,8 @@ $lang["search"] = "Search";
 
 $lang["look_for_module"] = "Find a module";
 
-$lang["automatic_download"] = "To download";
+$lang["automatic_download"] = "To download";
+$lang["comptable_menu_label"] = "Accounting";
 
 
 
