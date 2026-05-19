@@ -1,4 +1,4 @@
-<div class="offset-md-2 col-sm-12 col-md-9 px-md-4 py-3">
+<div class="offset-md-2 col-sm-12 col-md-10 px-md-4 py-3">
     <?php if($flash_message !=""):?>
     <div class="row">
         <div class="mt-3 text-center bg-success text-white col-sm-12 rounded shadow-sm p-3 col-md-8 offset-md-2"
