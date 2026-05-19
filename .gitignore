@@ -7,3 +7,4 @@
 .well-known.zip
 config.zip
 /uploads/
+/.env
