@@ -48,7 +48,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 */
 
-// 1. Try to read the .env file if it exists
+// Load .env file if it exists
 if (file_exists(FCPATH . '.env')) {
     $lines = file(FCPATH . '.env', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
     foreach ($lines as $line) {
@@ -56,15 +56,14 @@ if (file_exists(FCPATH . '.env')) {
         list($name, $value) = explode('=', $line, 2);
         $name = trim($name);
         $value = trim(trim($value), '"\'');
-        if (!array_key_exists($name, $_SERVER) && !array_key_exists($name, $_ENV)) {
-            putenv(sprintf('%s=%s', $name, $value));
-            $_ENV[$name] = $value;
-            $_SERVER[$name] = $value;
-        }
+        putenv("$name=$value");
+        $_ENV[$name] = $value;
+        $_SERVER[$name] = $value;
     }
-}else
-// 2. Dynamically set the Base URL from the .env file (or fallback if empty)
-$config['base_url'] = getenv('BASE_URL') ? getenv('BASE_URL') : 'https://dev.ulif.app/';
+}
+
+// Set base URL from .env or fallback
+$config['base_url'] = getenv('BASE_URL') ?: 'https://ulif.app/';
 
 //$config['base_url'] = 'https://dev.ulif.app/';
 
