@@ -9,3 +9,4 @@ config.zip
 /uploads/
 /.env
 /application/config/database.php
+application/config/database.php
