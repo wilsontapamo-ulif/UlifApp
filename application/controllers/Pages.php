@@ -1392,6 +1392,25 @@ class Pages extends REST_Controller
 
             $update = $this->admin_model->update_paiement($paiement->id_paiement, $new_data);
 
+            // Track Purchase in Facebook CAPI
+            try {
+                $this->load->library('facebookcapi');
+                $capi_user_data = [
+                    'email' => $user->email ?? '',
+                    'phone' => $user->telephone ?? '',
+                    'first_name' => $user->prenom ?? '',
+                    'last_name' => $user->nom ?? ''
+                ];
+                $capi_custom_data = [
+                    'value' => (float)($paiement->prix_achat ?? 0),
+                    'currency' => 'XAF',
+                    'content_name' => $paiement->type ?? $paiement->version ?? 'Adhesion'
+                ];
+                $this->facebookcapi->send_event('Purchase', $capi_user_data, $capi_custom_data);
+            } catch (Exception $e) {
+                log_message('error', 'FB CAPI Campay Purchase error: ' . $e->getMessage());
+            }
+
 
 
 
@@ -1670,6 +1689,25 @@ class Pages extends REST_Controller
 
 
                     $this->admin_model->add_paiement($data_new);
+
+                    // Track InitiateCheckout in Facebook CAPI
+                    try {
+                        $this->load->library('facebookcapi');
+                        $capi_user_data = [
+                            'email' => $_SESSION['email'] ?? '',
+                            'phone' => $_SESSION['telephone'] ?? $_SESSION['phone'] ?? '',
+                            'first_name' => $_SESSION['prenom'] ?? '',
+                            'last_name' => $_SESSION['nom'] ?? ''
+                        ];
+                        $capi_custom_data = [
+                            'value' => (float)($data_new['prix_achat'] ?? 0),
+                            'currency' => 'XAF',
+                            'content_name' => $data_new['type'] ?? $data_new['version'] ?? 'Adhesion'
+                        ];
+                        $this->facebookcapi->send_event('InitiateCheckout', $capi_user_data, $capi_custom_data);
+                    } catch (Exception $e) {
+                        log_message('error', 'FB CAPI operator InitiateCheckout error: ' . $e->getMessage());
+                    }
 
                     $message = t('please_1').$paiement["ussd_code"].t("please_2");
 
@@ -2184,6 +2222,25 @@ class Pages extends REST_Controller
                     $state_paiement["etat"] = 1;
 
                     $update = $this->admin_model->update_paiement($_SESSION["id_paiement"], $state_paiement);
+
+                    // Track Purchase in Facebook CAPI
+                    try {
+                        $this->load->library('facebookcapi');
+                        $capi_user_data = [
+                            'email' => $user->email ?? '',
+                            'phone' => $user->telephone ?? '',
+                            'first_name' => $user->prenom ?? '',
+                            'last_name' => $user->nom ?? ''
+                        ];
+                        $capi_custom_data = [
+                            'value' => (float)($paiement->prix_achat ?? 0),
+                            'currency' => 'XAF',
+                            'content_name' => $paiement->type ?? $paiement->version ?? 'Adhesion'
+                        ];
+                        $this->facebookcapi->send_event('Purchase', $capi_user_data, $capi_custom_data);
+                    } catch (Exception $e) {
+                        log_message('error', 'FB CAPI Stripe Purchase error: ' . $e->getMessage());
+                    }
 
                     $_SESSION["message"] = t('paiement_message_connect');
 
