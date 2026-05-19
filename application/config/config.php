@@ -65,13 +65,9 @@ if (file_exists(FCPATH . '.env')) {
 // Set base URL from .env or fallback
 $config['base_url'] = getenv('BASE_URL') ?: 'https://ulif.app/';
 
-// Override database config with .env values (if they exist)
-if (getenv('DB_HOSTNAME')) {
-    $db['default']['hostname'] = getenv('DB_HOSTNAME');
-    $db['default']['username'] = getenv('DB_USERNAME');
-    $db['default']['password'] = getenv('DB_PASSWORD');
-    $db['default']['database'] = getenv('DB_DATABASE');
-}
+//$config['base_url'] = 'https://dev.ulif.app/';
+
+//$config['base_url'] = 'http://localhost/ulif/';
 
 
 
