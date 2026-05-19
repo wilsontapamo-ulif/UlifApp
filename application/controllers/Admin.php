@@ -573,95 +573,27 @@ class Admin extends REST_Controller
 
 
         if($web)
-
         {
-
-            $secret = $this->captcha_secret;
-
-            $remoteip = $_SERVER["REMOTE_ADDR"];
-
-            $url = "https://www.google.com/recaptcha/api/siteverify";
-
-            $response="";
-
-            $recaptcha = [];
-
-            if(isset($data["g-recaptcha-response"]))
-
+            // Honeypot check: Si le champ caché est rempli, c'est un robot !
+            if(isset($data["honeypot_email"]) && !empty($data["honeypot_email"]))
             {
-
-                $response = $data["g-recaptcha-response"];
-
-
-
-                // Curl Request
-
-                $curl = curl_init();
-
-                curl_setopt($curl, CURLOPT_URL, $url);
-
-                curl_setopt($curl, CURLOPT_POST, true);
-
-                curl_setopt($curl, CURLOPT_RETURNTRANSFER, 1);
-
-                curl_setopt($curl, CURLOPT_POSTFIELDS, array(
-
-                    'secret' => $secret,
-
-                    'response' => $response,
-
-                    'remoteip' => $remoteip
-
-                ));
-
-                $curlData = curl_exec($curl);
-
-                curl_close($curl);
-
-
-
-                $recaptcha = json_decode($curlData, true);
-
-                //        print_r($data);
-
-                unset($data["g-recaptcha-response"]);
-
-            }else
-
-            {
-
-
-
-//            var_dump($recaptcha);
-
-//            die();
-
-
-
-                $recaptcha["success"] = 1;
-
-            }
-
-
-
-
-
-
-
-            if (!$recaptcha["success"])
-
-            {
-
-                $this->session->set_flashdata('message', t('captha_not_valid'));
-
+                $this->session->set_flashdata('message', 'Inscription refusée (Activité suspecte détectée).');
                 redirect("inscription");
-
                 return;
-
+            }
+            if(isset($data["honeypot_email"])) {
+                unset($data["honeypot_email"]);
             }
 
-
-
+            // Math Captcha check
+            if(!isset($data["captcha_answer"]) || !isset($_SESSION["captcha_result"]) || $data["captcha_answer"] != $_SESSION["captcha_result"])
+            {
+                $this->session->set_flashdata('message', 'Captcha invalide. Veuillez résoudre correctement le calcul.');
+                redirect("inscription");
+                return;
+            }
+            unset($data["captcha_answer"]);
+            unset($_SESSION["captcha_result"]);
         }
 
 
