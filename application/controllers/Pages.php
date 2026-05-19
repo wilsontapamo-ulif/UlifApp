@@ -1697,55 +1697,36 @@ class Pages extends REST_Controller
 
                     $this->load->view('templates/app_footer');
 
+                    //ULPHAZ 2-63 HV 23/10/2024
+                    //Add affiliation information to database
+                    if(isset($data['affiliated_code']) && $data['affiliated_code'] != null && $data['affiliated_code'] != "") 
+                    {
+                        $userAffiliation = $this->admin_model->get_affiliate_user($data['affiliated_code']);
+                        if($userAffiliation != null && ($userAffiliation->id_user != $_SESSION['id_user']))
+                        {
+                            $data_code["affiliated_user_id"] = $userAffiliation->id_user;
+                            $data_code["affiliated_code"] = $data["affiliated_code"];
+                            $data_code["subscriber_id"] = $_SESSION["id_user"];
+                            $data_code["is_regularized"] = false;
+                            $data_code["subscription_date"] = date("Y-m-d H:i:s");
+                            $data_code["paid_out_amount"] = 0;
+                            $this->admin_model->add_affiliate($data_code);
+
+                            // Send email to sponsor/affiliate
+                            $this->load->library("Mailer");
+                            $referred_name = (isset($_SESSION["prenom"]) ? $_SESSION["prenom"] : "") . " " . (isset($_SESSION["nom"]) ? $_SESSION["nom"] : "");
+                            $mail_data = array(
+                                "username" => $userAffiliation->prenom . " " . $userAffiliation->nom,
+                                "referred_name" => $referred_name,
+                                "dashboard_url" => base_url() . "fr/u/dashboard"
+                            );
+                            @$this->mailer->sendMailMessage($userAffiliation->email, "Nouveau Parrainage Réussi - ULiF", $mail_data, "affiliation_used");
+                        }
+                    }
+
                     $this->load->view('templates/footer');
 
                     return;
-
-                    //ULPHAZ 2-63 HV 23/10/2024
-
-                    //Add affiliatipn information to database
-
-                        if($data['affiliated_code'] != null) 
-
-                        {
-
-                            $userAffiliation = $this->admin_model->get_affiliate_user($affiliated_code);
-
-
-
-                                if($userAffiliation == null || ($userAffiliation->id_user == $_SESSION['id_user']))
-
-                                {
-
-                                    $message = t('This affiliation code does not exist');
-
-                                    echo('This code is wrong');
-
-                                }
-
-                                else
-
-                                {
-
-                                    $data_code["affiliated_user_id"] = $userAffiliation->id_user;
-
-                                    $data_code["affiliated_code"] = $data["affiliated_code"];
-
-                                    $data_code["subscriber_id"] = $_SESSION["id_user"];
-
-                                    $data_code["is_regularized"] = false;
-
-                                    $data_code["subscription_date"] = date("Y-m-d H:i:s");
-
-                                    $data_code["paid_out_amount"] = 0;
-
-                                    $this->admin_model->add_affiliate($data_code);
-
-                                }
-
-
-
-                        }
 
 
 

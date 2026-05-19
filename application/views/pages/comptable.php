@@ -10,12 +10,100 @@
 
     <div class="d-flex flex-md-row flex-column justify-content-between align-items-md-center align-items-start mb-4">
         <div>
-            <h4 class="titre_user_space m-0 font-weight-bold text-dark"><i class="fa fa-university text-primary mr-2"></i> <?=t("affiliations_table")?></h4>
+            <h4 class="titre_user_space m-0 font-weight-bold text-dark"><i class="fa fa-university text-gold mr-2"></i> <?=t("affiliations_table")?></h4>
             <p class="text-muted small m-0 mt-1">Gérez et suivez les règlements de vos commissions d'affiliation</p>
         </div>
     </div>
 
-    <div class="card border-0 shadow-sm table-card">
+    <!-- Dynamic Stats Section -->
+    <?php
+        $total_prospects = 0;
+        $total_reg = 0;
+        $total_unpaid = 0;
+        if (!empty($affiliations)) {
+            foreach ($affiliations as $affiliation) {
+                $total_prospects += $affiliation["principal"]["n_prospect"];
+                $total_reg += $affiliation["principal"]["n_reg"];
+                $total_unpaid += $affiliation["principal"]["montant_total"];
+            }
+        }
+        $total_paid = ($total_reg * 1000) - $total_unpaid;
+        if ($total_paid < 0) $total_paid = 0;
+    ?>
+    <div class="row mb-4 w-100 mx-0">
+        <!-- Card 1: Total Prospects -->
+        <div class="col-lg-3 col-md-6 col-sm-12 mb-3 px-1">
+            <div class="card border-0 shadow-sm stat-card w-100">
+                <div class="card-body p-3 d-flex align-items-center">
+                    <div class="stat-icon-box bg-gold-light mr-3">
+                        <i class="fa fa-users text-gold"></i>
+                    </div>
+                    <div>
+                        <h6 class="text-muted small m-0">Total Prospects</h6>
+                        <h4 class="font-weight-bold m-0 text-dark"><?= number_format($total_prospects, 0, ',', ' ') ?></h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Card 2: Total Validated -->
+        <div class="col-lg-3 col-md-6 col-sm-12 mb-3 px-1">
+            <div class="card border-0 shadow-sm stat-card w-100">
+                <div class="card-body p-3 d-flex align-items-center">
+                    <div class="stat-icon-box bg-success-light mr-3">
+                        <i class="fa fa-check-circle text-success"></i>
+                    </div>
+                    <div>
+                        <h6 class="text-muted small m-0">Validés (Payants)</h6>
+                        <h4 class="font-weight-bold m-0 text-dark"><?= number_format($total_reg, 0, ',', ' ') ?></h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 3: Paid Commissions -->
+        <div class="col-lg-3 col-md-6 col-sm-12 mb-3 px-1">
+            <div class="card border-0 shadow-sm stat-card w-100">
+                <div class="card-body p-3 d-flex align-items-center">
+                    <div class="stat-icon-box bg-info-light mr-3">
+                        <i class="fa fa-money text-info"></i>
+                    </div>
+                    <div>
+                        <h6 class="text-muted small m-0">Commissions Versées</h6>
+                        <h4 class="font-weight-bold m-0 text-dark"><?= number_format($total_paid, 0, ',', ' ') ?> <span class="small font-weight-normal text-muted" style="font-size: 10px;">FCFA</span></h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 4: Unpaid Commissions -->
+        <div class="col-lg-3 col-md-6 col-sm-12 mb-3 px-1">
+            <div class="card border-0 shadow-sm stat-card w-100">
+                <div class="card-body p-3 d-flex align-items-center">
+                    <div class="stat-icon-box bg-danger-light mr-3">
+                        <i class="fa fa-hourglass-half text-danger"></i>
+                    </div>
+                    <div>
+                        <h6 class="text-muted small m-0">En attente</h6>
+                        <h4 class="font-weight-bold m-0 text-dark"><?= number_format($total_unpaid, 0, ',', ' ') ?> <span class="small font-weight-normal text-muted" style="font-size: 10px;">FCFA</span></h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <?php if (empty($affiliations)): ?>
+        <div class="card border-0 shadow-sm text-center p-5 table-card">
+            <div class="card-body py-5">
+                <div class="empty-state-icon mb-4">
+                    <i class="fa fa-folder-open-o fa-3x text-gold"></i>
+                </div>
+                <h5 class="font-weight-bold text-dark mb-2">Aucune donnée disponible</h5>
+                <p class="text-muted m-0">Il n'y a actuellement aucune affiliation ou commission de parrainage enregistrée dans le système.</p>
+            </div>
+        </div>
+    <?php else: ?>
+        <div class="card border-0 shadow-sm table-card">
         <div class="card-body p-0">
             <div class="table-responsive">
                 <table class="table table-hover table-align-middle m-0">
@@ -41,13 +129,13 @@
                             <td class="font-weight-bold text-dark"><?= $affiliation["principal"]["username"] ?></td>
                             <td>
                                 <span class="js-more affiliate-code-badge" code="<?= $affiliation["principal"]["code"] ?>" title="Cliquez pour voir les détails">
-                                    <i class="fa fa-folder-open-o mr-1 text-primary"></i> <?= $affiliation["principal"]["code"] ?>
+                                    <i class="fa fa-folder-open-o mr-1 text-gold"></i> <?= $affiliation["principal"]["code"] ?>
                                 </span>
                             </td>
                             <td class="text-center font-weight-bold"><?= $affiliation["principal"]["n_prospect"] ?></td>
                             <td class="text-center font-weight-bold text-success"><?= $affiliation["principal"]["n_reg"] ?></td>
                             <td>1 000 FCFA</td>
-                            <td class="font-weight-bold text-indigo">
+                            <td class="font-weight-bold text-gold">
                                 <?= number_format($affiliation["principal"]["montant_total"], 0, ',', ' ') ?> FCFA
                             </td>
                             <td>
@@ -98,6 +186,8 @@
             </div>
         </div>
     </div>
+
+    <?php endif; ?>
 
     <!-- Modernized Custom Payout Modal -->
     <?php 
@@ -188,7 +278,7 @@
     color: white;
     transform: scale(1.02);
 }
-.text-indigo {
+.text-gold {
     color: #4f46e5 !important;
 }
 .btn-pay {
@@ -311,6 +401,65 @@
     transform: translateY(-1px);
     box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.3) !important;
 }
+    /* Brand Warm Gold adjustments */
+    .text-gold {
+        color: #e09620 !important;
+    }
+    .affiliate-code-badge {
+        background: rgba(224, 150, 32, 0.1) !important;
+        color: #e09620 !important;
+        border: 1px solid rgba(224, 150, 32, 0.15) !important;
+    }
+    .affiliate-code-badge:hover {
+        background: #e09620 !important;
+        color: white !important;
+    }
+
+    /* Stats Cards Styles */
+    .stat-card {
+        border-radius: 16px !important;
+        border: 1px solid rgba(224, 150, 32, 0.1) !important;
+        transition: all 0.25s ease;
+        background: #ffffff;
+    }
+    .stat-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px -6px rgba(224, 150, 32, 0.1) !important;
+    }
+    .stat-icon-box {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .bg-gold-light {
+        background: rgba(224, 150, 32, 0.1);
+    }
+    .text-gold {
+        color: #e09620 !important;
+    }
+    .bg-success-light {
+        background: rgba(16, 185, 129, 0.1);
+    }
+    .bg-info-light {
+        background: rgba(6, 182, 212, 0.1);
+    }
+    .bg-danger-light {
+        background: rgba(239, 68, 68, 0.1);
+    }
+    .empty-state-icon {
+        width: 80px;
+        height: 80px;
+        background: rgba(224, 150, 32, 0.08);
+        color: #e09620;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+    }
 </style>
 
 <script>

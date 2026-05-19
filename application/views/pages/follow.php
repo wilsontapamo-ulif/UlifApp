@@ -505,8 +505,8 @@
         position: absolute;
         top: 0;
         right: 0;
-        width: 180px;
-        height: 54px;
+        width: 80px;
+        height: 80px;
         background-color: #ffffff;
         display: flex;
         align-items: center;
