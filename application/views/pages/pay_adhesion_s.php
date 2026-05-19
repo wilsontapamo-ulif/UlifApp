@@ -40,7 +40,7 @@
 
                     <form id="fsign" action="<?='pay_version'?>" method="post" class="form_connexion col-sm-12">
 
-                        <h5 class="text-center text-secondary">Mise à jour de votre plan d'adhésion  <strong> <?=($prix == "1000")?"Mensuel":"annuel";?></strong></h5>
+                        <h5 class="text-center text-secondary">Mise à jour de votre plan d'adhésion  <strong>annuel</strong></h5>
 
 
 

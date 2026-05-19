@@ -136,7 +136,7 @@
 
                 <p class="box_lien_footer">
 
-                    <a href="<?='https://wa.me/688471636?text='.urlencode(t('msg_partner'))?>" class="lien_footer">
+                    <a href="<?='https://wa.me/237690462829?text='.urlencode(t('msg_partner'))?>" class="lien_footer">
 
                         <?=t("become_partner")?>
 
@@ -146,7 +146,7 @@
 
                 <p class="box_lien_footer">
 
-                    <a href="tel:+237688471636" class="lien_footer">(+237) 688 471 636</a>
+                    <a href="tel:+237690462829" class="lien_footer">(+237) 690 462 829</a>
 
                 </p>
 

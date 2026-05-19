@@ -757,5 +757,6 @@ $lang["search"] = "Rechercher";
 
 $lang["look_for_module"] = "Rechercher un module";
 
-$lang["automatic_download"] = "À télécharger";
+$lang["automatic_download"] = "À télécharger";
+$lang["comptable_menu_label"] = "Comptabilité";
 

@@ -42,7 +42,7 @@
 
                      <!--                        --><?//= 'Le prix est : '.$prix ?>
 
-                        <h5 class="text-center text-secondary">Mise à jour de votre plan d'adhésion  <strong> <?=($prix <= 1000)?"Mensuel":"annuel";?></strong></h5>
+                        <h5 class="text-center text-secondary">Mise à jour de votre plan d'adhésion  <strong>annuel</strong></h5>
 
 
 
