@@ -676,6 +676,20 @@ class Admin extends REST_Controller
 
         $data = $this->admin_model->create_account($data);
 
+        // Track user registration in Facebook CAPI
+        try {
+            $this->load->library('facebookcapi');
+            $capi_user_data = [
+                'email' => $data['email'] ?? '',
+                'phone' => $data['telephone'] ?? '',
+                'first_name' => $data['prenom'] ?? '',
+                'last_name' => $data['nom'] ?? ''
+            ];
+            $this->facebookcapi->send_event('CompleteRegistration', $capi_user_data);
+        } catch (Exception $e) {
+            log_message('error', 'FB CAPI CompleteRegistration error: ' . $e->getMessage());
+        }
+
 //        envoi du mail
 
         $data["lien"] = $this->adresse."fr/activation/".$data["token"];

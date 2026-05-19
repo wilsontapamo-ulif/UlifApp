@@ -1108,3 +1108,10 @@ $config['stripe_secret'] = 'sk_live_51MeYknBWqXCqQdZ2iHZCSHfabBiXMAH5A4mon1OlSUC
 /*$config['stripe_key'] = 'pk_test_51H7bbSE2RcKvfXD4D';
 
 $config['stripe_secret'] = 'sk_test_51H7bbSE2RcKvfX';*/
+
+#--------------------------------------------------------------------
+# Facebook Pixel & Conversions API (CAPI)
+#--------------------------------------------------------------------
+$config['facebook_pixel_id'] = '983881007353925';
+$config['facebook_capi_token'] = 'EAAPciyUJq3IBRWZCFVxhUEfhJB2nZBMSKXfwGl1U4tuiCAdLf2SYfZBDyFWYZBRZCYaPkJ2BoNmWyuqfxKzZBRHdwoEhegi0fBo1eUx8oOgkxownbNgnqSCRgxWngSOX5aYgTeICpD3iAnn4SIFjZCiZBFUxMD6j8CcKoeoXNZCWvGgTi13S6KTGh9ZAYCYnbk9QZDZD';
+$config['facebook_test_event_code'] = 'TEST84929';
