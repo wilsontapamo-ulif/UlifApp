@@ -12,7 +12,7 @@ class Facebookcapi {
         // Load configuration keys, falling back to defaults if not set
         $this->pixel_id = $this->CI->config->item('facebook_pixel_id') ?: '983881007353925';
         $this->access_token = $this->CI->config->item('facebook_capi_token') ?: 'EAAPciyUJq3IBRWZCFVxhUEfhJB2nZBMSKXfwGl1U4tuiCAdLf2SYfZBDyFWYZBRZCYaPkJ2BoNmWyuqfxKzZBRHdwoEhegi0fBo1eUx8oOgkxownbNgnqSCRgxWngSOX5aYgTeICpD3iAnn4SIFjZCiZBFUxMD6j8CcKoeoXNZCWvGgTi13S6KTGh9ZAYCYnbk9QZDZD';
-        $this->test_event_code = $this->CI->config->item('facebook_test_event_code') ?: 'TEST84929';
+        $this->test_event_code = $this->CI->config->item('facebook_test_event_code') ?: '';
     }
 
     /**
@@ -53,27 +53,10 @@ class Facebookcapi {
      */
     public function send_event($event_name, $user_data = [], $custom_data = [], $event_id = null) {
         $event_time = time();
-        
         $hashed_user_data = [];
 
-        // Hashing personal identifiers for privacy
-        if (!empty($user_data['email'])) {
-            $hashed_user_data['em'] = [$this->hash_data($user_data['email'])];
-        }
-        if (!empty($user_data['phone'])) {
-            $cleaned_phone = $this->clean_phone($user_data['phone']);
-            if ($cleaned_phone) {
-                $hashed_user_data['ph'] = [$this->hash_data($cleaned_phone)];
-            }
-        }
-        if (!empty($user_data['first_name'])) {
-            $hashed_user_data['fn'] = [$this->hash_data($user_data['first_name'])];
-        }
-        if (!empty($user_data['last_name'])) {
-            $hashed_user_data['ln'] = [$this->hash_data($user_data['last_name'])];
-        }
-
-        // Automatic server data
+        // ENFORCE PRIVACY: Do NOT send personal identifiers (GDPR compliance)
+        // Send only standard server metadata (client_ip_address and client_user_agent)
         $hashed_user_data['client_ip_address'] = $this->get_client_ip();
         $hashed_user_data['client_user_agent'] = $_SERVER['HTTP_USER_AGENT'] ?? '';
 

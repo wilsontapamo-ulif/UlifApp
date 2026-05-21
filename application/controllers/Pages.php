@@ -3984,6 +3984,14 @@ class Pages extends REST_Controller
 
         $arts = $this->admin_model->update_user($data, $user->id_user);
 
+        // Track registration confirmation in Facebook CAPI
+        try {
+            $this->load->library('facebookcapi');
+            $this->facebookcapi->send_event('CompleteRegistration');
+        } catch (Exception $e) {
+            log_message('error', 'FB CAPI Activation CompleteRegistration error: ' . $e->getMessage());
+        }
+
         $data["title"] = t("compte_active");
 
         $data["message"] = t("compte_active");
