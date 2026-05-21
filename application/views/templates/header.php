@@ -1,63 +1,123 @@
-<!doctype html>
-<?php
-header('Content-type: text/html; charset=UTF-8');
-//header("Content-Security-Policy: script-src 'self' https://apis.google.com");
-?>
-<html lang="fr">
-<head>
-    <!-- Google Analytics -->
-<!--    <script>-->
-<!--        (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){-->
-<!--                (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),-->
-<!--            m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)-->
-<!--        })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');-->
-<!---->
-<!--        ga('create', 'UA-174342925-1', 'auto');-->
-<!--        ga('send', 'pageview');-->
-<!--    </script>-->
-    <!-- End Google Analytics -->
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- <meta charset="UTF-8"> -->
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<!--    <meta http-equiv="Content-Security-Policy" content="script-src 'self' https://apis.google.com">-->
-    <meta name="copyright" content="ULiF" />
-<!--    <meta name="google-signin-client_id" content="414180173875-ng5earr4vtletjdj253flcppgfov0r43.apps.googleusercontent.com">
--->
-    <meta name="google-site-verification" content="gVVVuZJB7f0qqNFhhdFjuH-YLB9Z4oMizlw4WURdCwo" />
-    <META NAME="TITLE" CONTENT="ULiF">
-    <META NAME="AUTHOR" CONTENT="ULiF">
-    <META NAME="DESCRIPTION" CONTENT="Une plateforme d'éducation financière, de croissance personnelle et de développement entrepreneurial">
-    <META NAME="KEYWORDS" CONTENT="ULiF, finances, liberté, formation, épargne, dettes">
-    <META NAME="OWNER" CONTENT="ULiF">
-    <META NAME="ROBOTS" CONTENT="index,all">
-    <META NAME="Reply-to" CONTENT="info@ulif.app">
-    <META NAME="REVISIT-AFTER" CONTENT="15">
-    <meta property="og:image" content="https://ulif.app/importations/assets/img/logo2.png" />
-    <meta property="og:title" content="Une plateforme d'éducation financière, de croissance personnelle et de développement entrepreneurial" />
-    <meta property="og:type" content="article" />
-    <meta property="og:url" content="<?=site_url()?>" />
-
-    <link rel="shortcut icon" type="image/png" href="<?=base_url().'importations/assets/img/logo.png'?>"/>
-    <link rel="icon" type="image/x-icon" href="<?=base_url().'importations/assets/img/logo.ico'?>">
-    <link rel="stylesheet" type="text/css" href="<?=import_url('css/bootstrap.css');?>" >
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link rel="stylesheet" type="text/css" href="<?=import_url('slick/slick.css');?>"/>
-    <link rel="stylesheet" type="text/css" href="<?=import_url('slick/slick-theme.css');?>">
-    <link rel="stylesheet" type="text/css" href="<?=import_url('css/style.css');?>"/>
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-
-
-    <title><?='ULiF';?></title>
-<!--    <meta name="google-site-verification" content="eQA2ecPvDSN--JXmpSdVEFdtqwhTk8IrkxUayIsbTbY" />-->
-
-    <!-- Captcha verification.html -->
-<!--    <script src="https://www.google.com/recaptcha/api.js" async defer></script>-->
-<!--    <script>-->
-<!--        function onSubmit(data) {-->
-<!--            document.getElementById("active_form").submit();-->
-<!--        }-->
-<!--    </script>-->
+<!doctype html>
+
+<?php
+
+header('Content-type: text/html; charset=UTF-8');
+
+//header("Content-Security-Policy: script-src 'self' https://apis.google.com");
+
+?>
+
+<html lang="fr">
+
+<head>
+
+    <!-- Google Analytics -->
+
+<!--    <script>-->
+
+<!--        (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){-->
+
+<!--                (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),-->
+
+<!--            m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)-->
+
+<!--        })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');-->
+
+<!---->
+
+<!--        ga('create', 'UA-174342925-1', 'auto');-->
+
+<!--        ga('send', 'pageview');-->
+
+<!--    </script>-->
+
+    <!-- End Google Analytics -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- <meta charset="UTF-8"> -->
+
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+
+<!--    <meta http-equiv="Content-Security-Policy" content="script-src 'self' https://apis.google.com">-->
+
+    <meta name="copyright" content="ULiF" />
+
+<!--    <meta name="google-signin-client_id" content="414180173875-ng5earr4vtletjdj253flcppgfov0r43.apps.googleusercontent.com">
+
+-->
+
+    <meta name="google-site-verification" content="gVVVuZJB7f0qqNFhhdFjuH-YLB9Z4oMizlw4WURdCwo" />
+
+    <META NAME="TITLE" CONTENT="ULiF">
+
+    <META NAME="AUTHOR" CONTENT="ULiF">
+
+    <META NAME="DESCRIPTION" CONTENT="Une plateforme d'éducation financière, de croissance personnelle et de développement entrepreneurial">
+
+    <META NAME="KEYWORDS" CONTENT="ULiF, finances, liberté, formation, épargne, dettes">
+
+    <META NAME="OWNER" CONTENT="ULiF">
+
+    <META NAME="ROBOTS" CONTENT="index,all">
+
+    <META NAME="Reply-to" CONTENT="info@ulif.app">
+
+    <META NAME="REVISIT-AFTER" CONTENT="15">
+
+    <meta property="og:image" content="https://ulif.app/importations/assets/img/logo2.png" />
+
+    <meta property="og:title" content="Une plateforme d'éducation financière, de croissance personnelle et de développement entrepreneurial" />
+
+    <meta property="og:type" content="article" />
+
+    <meta property="og:url" content="<?=site_url()?>" />
+
+
+
+    <link rel="shortcut icon" type="image/png" href="<?=base_url().'importations/assets/img/logo.png'?>"/>
+
+    <link rel="icon" type="image/x-icon" href="<?=base_url().'importations/assets/img/logo.ico'?>">
+
+    <link rel="stylesheet" type="text/css" href="<?=import_url('css/bootstrap.css');?>" >
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <link rel="stylesheet" type="text/css" href="<?=import_url('slick/slick.css');?>"/>
+
+    <link rel="stylesheet" type="text/css" href="<?=import_url('slick/slick-theme.css');?>">
+
+    <link rel="stylesheet" type="text/css" href="<?=import_url('css/style.css');?>"/>
+
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+
+
+
+
+    <title><?='ULiF';?></title>
+
+<!--    <meta name="google-site-verification" content="eQA2ecPvDSN--JXmpSdVEFdtqwhTk8IrkxUayIsbTbY" />-->
+
+
+
+    <!-- Captcha verification.html -->
+
+<!--    <script src="https://www.google.com/recaptcha/api.js" async defer></script>-->
+
+<!--    <script>-->
+
+<!--        function onSubmit(data) {-->
+
+<!--            document.getElementById("active_form").submit();-->
+
+<!--        }-->
+
+<!--    </script>-->
+
     <!-- Meta Pixel Code -->
     <script>
     !function(f,b,e,v,n,t,s)
@@ -81,6 +141,8 @@ header('Content-type: text/html; charset=UTF-8');
     src="https://www.facebook.com/tr?id=983881007353925&ev=PageView&noscript=1"
     /></noscript>
     <!-- End Meta Pixel Code -->
-</head>
-
+</head>
+
+
+
 <body>
