@@ -70,6 +70,12 @@ class Admin extends REST_Controller
 
         $this->lang->load('vc', $this->config->item('language'));
 
+        $this->load->library("session");
+        $aff_code = $this->input->get('affiliation_code') ?: $this->input->get('codeAffiliation');
+        if ($aff_code) {
+            $_SESSION['affiliation_code'] = $aff_code;
+        }
+
     }
 
     

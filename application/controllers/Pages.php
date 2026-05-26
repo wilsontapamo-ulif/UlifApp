@@ -104,6 +104,12 @@ class Pages extends REST_Controller
 
         $this->load->helper('url');
 
+        // Capturer le code d'affiliation s'il est présent dans l'URL pour la session
+        $aff_code = $this->input->get('affiliation_code') ?: $this->input->get('codeAffiliation');
+        if ($aff_code) {
+            $_SESSION['affiliation_code'] = $aff_code;
+        }
+
     }
 
 
@@ -1737,18 +1743,35 @@ class Pages extends REST_Controller
 
                     //ULPHAZ 2-63 HV 23/10/2024
                     //Add affiliation information to database
+                    $final_aff_code = null;
                     if(isset($data['affiliated_code']) && $data['affiliated_code'] != null && $data['affiliated_code'] != "") 
                     {
-                        $userAffiliation = $this->admin_model->get_affiliate_user($data['affiliated_code']);
+                        $final_aff_code = $data['affiliated_code'];
+                    }
+                    elseif(isset($data['codeAffiliation']) && $data['codeAffiliation'] != null && $data['codeAffiliation'] != "") 
+                    {
+                        $final_aff_code = $data['codeAffiliation'];
+                    }
+                    elseif(isset($_SESSION['affiliation_code']) && $_SESSION['affiliation_code'] != null && $_SESSION['affiliation_code'] != "") 
+                    {
+                        $final_aff_code = $_SESSION['affiliation_code'];
+                    }
+
+                    if($final_aff_code != null)
+                    {
+                        $userAffiliation = $this->admin_model->get_affiliate_user($final_aff_code);
                         if($userAffiliation != null && ($userAffiliation->id_user != $_SESSION['id_user']))
                         {
                             $data_code["affiliated_user_id"] = $userAffiliation->id_user;
-                            $data_code["affiliated_code"] = $data["affiliated_code"];
+                            $data_code["affiliated_code"] = $final_aff_code;
                             $data_code["subscriber_id"] = $_SESSION["id_user"];
                             $data_code["is_regularized"] = false;
                             $data_code["subscription_date"] = date("Y-m-d H:i:s");
                             $data_code["paid_out_amount"] = 0;
                             $this->admin_model->add_affiliate($data_code);
+
+                            // Nettoyer la session après enregistrement réussi
+                            unset($_SESSION['affiliation_code']);
 
                             // Send email to sponsor/affiliate
                             $this->load->library("Mailer");
