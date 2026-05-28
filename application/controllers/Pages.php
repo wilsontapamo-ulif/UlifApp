@@ -104,12 +104,6 @@ class Pages extends REST_Controller
 
         $this->load->helper('url');
 
-        // Capturer le code d'affiliation s'il est présent dans l'URL pour la session
-        $aff_code = $this->input->get('affiliation_code') ?: $this->input->get('codeAffiliation');
-        if ($aff_code) {
-            $_SESSION['affiliation_code'] = $aff_code;
-        }
-
     }
 
 
@@ -1741,48 +1735,10 @@ class Pages extends REST_Controller
 
                     $this->load->view('templates/app_footer');
 
-                    //ULPHAZ 2-63 HV 23/10/2024
-                    //Add affiliation information to database
-                    $final_aff_code = null;
+                    // BUGFIX: Stocker le code d'affiliation en session pour le récupérer après confirmation du paiement
                     if(isset($data['affiliated_code']) && $data['affiliated_code'] != null && $data['affiliated_code'] != "") 
                     {
-                        $final_aff_code = $data['affiliated_code'];
-                    }
-                    elseif(isset($data['codeAffiliation']) && $data['codeAffiliation'] != null && $data['codeAffiliation'] != "") 
-                    {
-                        $final_aff_code = $data['codeAffiliation'];
-                    }
-                    elseif(isset($_SESSION['affiliation_code']) && $_SESSION['affiliation_code'] != null && $_SESSION['affiliation_code'] != "") 
-                    {
-                        $final_aff_code = $_SESSION['affiliation_code'];
-                    }
-
-                    if($final_aff_code != null)
-                    {
-                        $userAffiliation = $this->admin_model->get_affiliate_user($final_aff_code);
-                        if($userAffiliation != null && ($userAffiliation->id_user != $_SESSION['id_user']))
-                        {
-                            $data_code["affiliated_user_id"] = $userAffiliation->id_user;
-                            $data_code["affiliated_code"] = $final_aff_code;
-                            $data_code["subscriber_id"] = $_SESSION["id_user"];
-                            $data_code["is_regularized"] = false;
-                            $data_code["subscription_date"] = date("Y-m-d H:i:s");
-                            $data_code["paid_out_amount"] = 0;
-                            $this->admin_model->add_affiliate($data_code);
-
-                            // Nettoyer la session après enregistrement réussi
-                            unset($_SESSION['affiliation_code']);
-
-                            // Send email to sponsor/affiliate
-                            $this->load->library("Mailer");
-                            $referred_name = (isset($_SESSION["prenom"]) ? $_SESSION["prenom"] : "") . " " . (isset($_SESSION["nom"]) ? $_SESSION["nom"] : "");
-                            $mail_data = array(
-                                "username" => $userAffiliation->prenom . " " . $userAffiliation->nom,
-                                "referred_name" => $referred_name,
-                                "dashboard_url" => base_url() . "fr/u/dashboard"
-                            );
-                            @$this->mailer->sendMailMessage($userAffiliation->email, "Nouveau Parrainage Réussi - ULiF", $mail_data, "affiliation_used");
-                        }
+                        $_SESSION['affiliated_code'] = $data['affiliated_code'];
                     }
 
                     $this->load->view('templates/footer');
@@ -2265,6 +2221,39 @@ class Pages extends REST_Controller
                         log_message('error', 'FB CAPI Stripe Purchase error: ' . $e->getMessage());
                     }
 
+                    // BUGFIX 2-63: Enregistrer l'affiliation avec commission (20%) APRÈS confirmation du paiement
+                    if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null && $_SESSION['affiliated_code'] != "")
+                    {
+                        $userAffiliation = $this->admin_model->get_affiliate_user($_SESSION['affiliated_code']);
+                        if($userAffiliation != null && ($userAffiliation->id_user != $_SESSION['id_user']))
+                        {
+                            // Calculer la commission: 20% du prix d'achat
+                            $commission = round($paiement->prix_achat * 0.20, 2);
+                            
+                            $data_code["affiliated_user_id"] = $userAffiliation->id_user;
+                            $data_code["affiliated_code"] = $_SESSION['affiliated_code'];
+                            $data_code["subscriber_id"] = $_SESSION["id_user"];
+                            $data_code["is_regularized"] = true;  // Paiement confirmé = régularisé
+                            $data_code["subscription_date"] = date("Y-m-d H:i:s");
+                            $data_code["paid_out_amount"] = $commission;
+                            $data_code["paid_out_date"] = date("Y-m-d H:i:s");
+                            $this->admin_model->add_affiliate($data_code);
+
+                            // Send email to sponsor/affiliate
+                            $this->load->library("Mailer");
+                            $referred_name = (isset($_SESSION["prenom"]) ? $_SESSION["prenom"] : "") . " " . (isset($_SESSION["nom"]) ? $_SESSION["nom"] : "");
+                            $mail_data = array(
+                                "username" => $userAffiliation->prenom . " " . $userAffiliation->nom,
+                                "referred_name" => $referred_name,
+                                "commission_amount" => $commission,
+                                "dashboard_url" => base_url() . "fr/u/dashboard"
+                            );
+                            @$this->mailer->sendMailMessage($userAffiliation->email, "Nouveau Parrainage Réussi - Commission: " . $commission . " XAF - ULiF", $mail_data, "affiliation_used");
+                        }
+                        // Nettoyer la session
+                        unset($_SESSION['affiliated_code']);
+                    }
+
                     $_SESSION["message"] = t('paiement_message_connect');
 
 
@@ -2331,8 +2320,6 @@ class Pages extends REST_Controller
 
             {
 
-
-
                 $paiement = $this->admin_model->get_paiement_id($_SESSION["id_paiement"]);
 
                 $user = $this->admin_model->get_user($_SESSION["id_user"]);
@@ -2351,7 +2338,11 @@ class Pages extends REST_Controller
 
                 $mail = $this->mailer->sendMail_paiement($user->email, $titre, $new_data, $template);
 
-
+                // BUGFIX 2-63: Nettoyer la session du code d'affiliation en cas d'annulation
+                if(isset($_SESSION['affiliated_code']))
+                {
+                    unset($_SESSION['affiliated_code']);
+                }
 
                 redirect("u/dashboard");
 
@@ -4006,14 +3997,6 @@ class Pages extends REST_Controller
         $data["token"] = md5($this->token_border.$user->email.time());
 
         $arts = $this->admin_model->update_user($data, $user->id_user);
-
-        // Track registration confirmation in Facebook CAPI
-        try {
-            $this->load->library('facebookcapi');
-            $this->facebookcapi->send_event('CompleteRegistration');
-        } catch (Exception $e) {
-            log_message('error', 'FB CAPI Activation CompleteRegistration error: ' . $e->getMessage());
-        }
 
         $data["title"] = t("compte_active");
 

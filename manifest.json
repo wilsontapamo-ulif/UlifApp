@@ -1,20 +1,55 @@
 {
-  "name": "ULiF",
+  "name": "ULiF - Éducation Financière & Entrepreneuriat",
   "short_name": "ULiF",
+  "description": "Une plateforme d'éducation financière, de croissance personnelle et de développement entrepreneurial",
   "start_url": "./",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
+  "orientation": "portrait-primary",
   "theme_color": "#E09620",
+  "background_color": "#FFFFFF",
   "icons": [
     {
       "src": "./importations/assets/img/logo.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "./importations/assets/img/logo.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./importations/assets/img/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "./importations/assets/img/logo2.png",
+      "sizes": "540x720",
+      "type": "image/png",
+      "form_factor": "narrow"
+    }
+  ],
+  "categories": ["education", "productivity"],
+  "shortcuts": [
+    {
+      "name": "Mon Espace",
+      "short_name": "Espace",
+      "description": "Accéder à votre tableau de bord ULiF",
+      "url": "./u/dashboard",
+      "icons": [
+        {
+          "src": "./importations/assets/img/logo.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }
