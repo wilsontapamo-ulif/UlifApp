@@ -16,7 +16,7 @@ class Mailer {
         'smtp_host' => 'mail.ulif.app',
         'smtp_port' => 465,
         'smtp_crypto'=> 'ssl', 
-        'smtp_user' => 'info@ulif.app',
+        'smtp_user' => 'no-reply@ulif.app',
         'smtp_pass' => "]^mePa,yOc^",
         'mailtype'  => 'html',
         'charset'   => 'utf-8',

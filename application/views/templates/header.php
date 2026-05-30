@@ -62,8 +62,6 @@ header('Content-type: text/html; charset=UTF-8');
 
     <META NAME="ROBOTS" CONTENT="index,all">
 
-    <META NAME="Reply-to" CONTENT="info@ulif.app">
-
     <META NAME="REVISIT-AFTER" CONTENT="15">
 
     <meta property="og:image" content="https://ulif.app/importations/assets/img/logo2.png" />
