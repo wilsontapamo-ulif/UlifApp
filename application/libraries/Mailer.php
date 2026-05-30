@@ -1,5 +1,3 @@
-
- Mailer.php ( PHP script, UTF-8 Unicode text, with CRLF, CR line terminators )
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
 
 /**
@@ -101,6 +99,22 @@ class Mailer {
      */
 
 
+
+
+
+/*Serveur pop/pop3/Imap: mail44.lwspanel.com
+
+Nom d'utilisateur: no-reply@ulif.app
+
+Adresses email: no-reply@ulif.app
+
+Mot de passe: Votre mot de passe email
+
+Serveur smtp: mail44.lwspanel.com
+
+Quota de la boite: 5000 Mo
+
+*/
 
 
 
