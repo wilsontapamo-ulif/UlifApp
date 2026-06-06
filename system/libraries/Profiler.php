@@ -105,7 +105,7 @@ class CI_Profiler {
 		{
 			if ( ! isset($config[$section]))
 			{
-				$this->_compile_{$section} = TRUE;
+				$this->{"_compile_{$section}"} = TRUE;
 			}
 		}
 
@@ -135,7 +135,7 @@ class CI_Profiler {
 		{
 			if (in_array($method, $this->_available_sections))
 			{
-				$this->_compile_{$method} = ($enable !== FALSE);
+				$this->{"_compile_{$method}"} = ($enable !== FALSE);
 			}
 		}
 	}
@@ -507,7 +507,14 @@ class CI_Profiler {
 	{
 		if ( ! isset($this->CI->session))
 		{
-			return;
+			return "\n\n"
+				.'<fieldset id="ci_profiler_csession" style="border:1px solid #000;padding:6px 10px 10px 10px;margin:20px 0 20px 0;background-color:#eee;">'
+				."\n"
+				.'<legend style="color:#000;">&nbsp;&nbsp;'.$this->CI->lang->line('profiler_session_data').'&nbsp;&nbsp;</legend>'
+				."\n\n\n<table style=\"width:100%;border:none;\">\n"
+				.'<tr><td style="width:100%;color:#000;font-weight:normal;background-color:#eee;padding:5px;">'
+				.$this->CI->lang->line('profiler_no_session')
+				."</td></tr>\n</table>\n</fieldset>";
 		}
 
 		$output = '<fieldset id="ci_profiler_csession" style="border:1px solid #000;padding:6px 10px 10px 10px;margin:20px 0 20px 0;background-color:#eee;">'
@@ -542,7 +549,7 @@ class CI_Profiler {
 
 		foreach ($this->_available_sections as $section)
 		{
-			if ($this->_compile_{$section} !== FALSE)
+			if ($this->{"_compile_{$section}"} !== FALSE)
 			{
 				$func = '_compile_'.$section;
 				$output .= $this->{$func}();
