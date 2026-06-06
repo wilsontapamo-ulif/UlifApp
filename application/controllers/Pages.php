@@ -53,18 +53,18 @@ class Pages extends REST_Controller
 // DEMO
 
 
-
+    /*
     protected $Id_api_d = "L3rPdGyWtKLHAxpiTeZLEIZ6W7PSogQjQIj50Rj1wvlCuChBQA2J0nTCxuTrp8sBVmP1BqEoycqiE5v-E5hQ7g";
-
     protected $user_api_d = "ban6bV-o5Sz-yRsE0EW0JB0JT8TajotpcPqvlFSpl3gnc5vImFMkvEtLnfHLnuccg5KebYRQUjHl3Ns1Q4fCtg";
-
     protected $pass_api_d = "XG8PReIqqN4yAl33Jg3F9dmWCxxCEbtm8G0RwwedVF2-zXGn7r8gTyX2RcmZZPw_NoOH07rgajbJ4tokc6ztA";
-
     protected $token_permanent_api_d = "037db80550c64bed074bc92aafd87004d3ff0c40";
-
     protected $key_hook_d = "6JIM1idBnqSXFL7JELdj_bEGPcZaKYhyyRpVdUsZ0ZUGrBJ0NXb73JXAyjC04zRym5ULeQVrS83p7-6cITaQyQ";
-
-
+    */
+    protected $Id_api_d;
+    protected $user_api_d;
+    protected $pass_api_d;
+    protected $token_permanent_api_d;
+    protected $key_hook_d;
 
 
 
@@ -83,26 +83,29 @@ class Pages extends REST_Controller
         //        $data["user_art"] = $art;
 
         $lg = $this->config->item("language");
-
         $lga = $this->config->item("language_abbr");
 
 
 
         $this->lg = $lga;
-
         $this->adresse = base_url();
-
         $this->footer = $this->admin_model->get_settings();
 
-
-
         $this->lang->load('vc', $lg);
-
         $this->load->library('pagination');
-
         $this->load->library("session");
 
         $this->load->helper('url');
+
+        // Load Campay config
+        $this->config->load('campay');
+        // Load credentials from environment variables
+        $this->Id_api_d = $this->config->item('campay_app_id');
+        $this->user_api_d = $this->config->item('campay_app_username');
+        $this->pass_api_d = $this->config->item('campay_app_password');
+        $this->token_permanent_api_d = $this->config->item('campay_permanent_access_token');
+        $this->key_hook_d = $this->config->item('campay_webhook_key');
+        
 
     }
 
