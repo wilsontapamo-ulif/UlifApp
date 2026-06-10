@@ -206,7 +206,7 @@
             <!-- Right Column: Redesigned Affiliation Block -->
             <?php if($_SESSION['niveau_adhesion'] == 3):?>
             <div class="col-lg-5 col-md-12 mb-4">
-                <h5 class="titre_user_space mt-0 mb-3"><i class="fa fa-users"></i> <?=t("Affliate Space")?></h5>
+                <h5 class="titre_user_space mt-0 mb-3"><i class="fa fa-users"></i> <?=t("espace d'affiliation")?></h5>
                 
                 <div class="card border-0 shadow-sm affiliation-card mt-0">
                     <div class="card-body p-4">
@@ -215,14 +215,14 @@
                                 <i class="fa fa-users"></i>
                             </div>
                             <div>
-                                <h5 class="m-0 font-weight-bold text-dark"><?=t("Affliate Code")?></h5>
+                                <h5 class="m-0 font-weight-bold text-dark"><?=t("code d'affiliation")?></h5>
                                 <small class="text-muted">Partagez et gagnez des commissions</small>
                             </div>
                         </div>
                         
                         <form id="fgenerate_affiliated_code" action="<?='update_user'?>" method="post" class="w-100">
                             <div class="form-group">
-                                <label for="affiliated_code" class="text-secondary small font-weight-bold"><?=t("Affliate Code")?></label>
+                                <label for="affiliated_code" class="text-secondary small font-weight-bold"><?=t("Code D'affiliation")?></label>
                                 <input name="affiliated_code" type="text" class="form-control affiliation-input" id="affiliated_code" 
                                     value="<?= $user->affiliated_code?>" readonly placeholder="Générez votre code ci-dessous">
                             </div>
