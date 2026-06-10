@@ -206,7 +206,7 @@
             <!-- Right Column: Redesigned Affiliation Block -->
             <?php if($_SESSION['niveau_adhesion'] == 3):?>
             <div class="col-lg-5 col-md-12 mb-4">
-                <h5 class="titre_user_space mt-0 mb-3"><i class="fa fa-users"></i> <?=t("espace d'affiliation")?></h5>
+                <h5 class="titre_user_space mt-0 mb-3"><i class="fa fa-users"></i> <?=t("Espace d'affiliation")?></h5>
                 
                 <div class="card border-0 shadow-sm affiliation-card mt-0">
                     <div class="card-body p-4">
@@ -215,7 +215,7 @@
                                 <i class="fa fa-users"></i>
                             </div>
                             <div>
-                                <h5 class="m-0 font-weight-bold text-dark"><?=t("code d'affiliation")?></h5>
+                                <h5 class="m-0 font-weight-bold text-dark"><?=t("Code d'affiliation")?></h5>
                                 <small class="text-muted">Partagez et gagnez des commissions</small>
                             </div>
                         </div>
