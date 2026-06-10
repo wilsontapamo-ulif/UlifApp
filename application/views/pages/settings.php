@@ -222,7 +222,8 @@
                         
                         <form id="fgenerate_affiliated_code" action="<?='update_user'?>" method="post" class="w-100">
                             <div class="form-group">
-                                <label for="affiliated_code" class="text-secondary small font-weight-bold"><?=t("Code D'affiliation")?></label>
+                                <label for="affiliated_code" class="text-secondary small font-weight-bold"><?=t("Code d'affiliation")?></label>
+                                <label for="affiliated_code" class="text-secondary small font-weight-bold"><?=t("Code d'affiliation")?></label>
                                 <input name="affiliated_code" type="text" class="form-control affiliation-input" id="affiliated_code" 
                                     value="<?= $user->affiliated_code?>" readonly placeholder="Générez votre code ci-dessous">
                             </div>

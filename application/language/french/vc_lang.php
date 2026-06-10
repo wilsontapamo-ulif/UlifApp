@@ -1,762 +1,1527 @@
-<?php
-
-
-
-/*
-
- * French language
-
- */
-
-
-
-$lang["different_pass"] = "Les mots de passe ne sont pas identiques.";
-
-$lang["captha_not_valid"] = "Erreur de validation du captcha.";
-
-$lang["contact_admin_activation"] = "Consultez vos mails pour activer votre compte (pensez également à vérifier vos spams ou courriers indésirables).";
-
-$lang["created_account"] = 'Compte crée avec succès !';
-
-$lang["new_message"] = 'Nouveau message !';
-
-$lang["sending_mail_failed"] = "L'envoi de l'e-mail d'activation a échoué.";
-
-$lang["sending_mail_reset_failed"] = "L'envoi de l'e-mail a échoué.";
-
-$lang["no_data"] = "Aucune donnée trouvée.";
-
-$lang["not_activated"] = "Votre compte n'est pas activé. Un lien d'activation vient de vous être envoyé par mail (pensez également à vérifier vos spams ou courriers indésirables).";
-
-$lang["compte_active"] = "Votre compte a été activé. Veuillez vous connecter.";
-
-$lang["invalid_data"] = "Données invalides";
-
-$lang["succes"] = "Succès de l'opération !";
-
-$lang["compte_active"] = "Activation de compte réussie";
-
-$lang["compte_not_active"] = "Echec de l'activation de compte";
-
-$lang["reset_pass"] = "Votre mot de passe a été réinitialisé. Consultez vos mails pour retrouver le mot de passe temporaire.";
-
-$lang["account_not_found"] = "L'identifiant ou le mot de passe que vous avez fourni est erroné. Veuillez réessayer.";
-
-
-
-
-
-//Codes internes
-
-$lang["update_pass"] = "Veuillez mettre à jour votre mot de passe.";
-
-$lang["existing_account"] = "Cette adresse email est déjà utilisée.";
-
-$lang["updated_account"] = "Compte mis à jour avec succès !";
-
-$lang["updated_account_failed"] = "Erreur lors de la mise à jour du compte !";
-
-$lang["register_to_subscribe"] = "Inscrivez-vous pour pouvoir vous abonner !";
-
-$lang["admin_dont_need_plan"] = "Les administrateurs n'ont pas besoin de plan d'abonnement !";
-
-$lang["connect_to_buy"] = "Connectez-vous ou créez votre compte pour procéder à l'achat !";
-
-$lang["check_info_paiement"] = "Veuillez vérifier les informations avant de valider le paiement !";
-
-$lang["info_adhesion"] = "En souscrivant à un abonnement annuel, vous  bénéficiez de 50% de réduction sur vos prochains achats.";
-
-$lang["info_adhesion_m"] = "En souscrivant à un abonnement annuel, vous bénéficiez de 50% de réduction sur cet achat.";
-
-$lang["promo_adhesion"] = "Grâce à votre abonnement, vous bénéficiez de 50% de réduction sur cet achat.";
-
-$lang["admin_dont_need_to_buy"] = "Les administrateurs n'ont pas besoin d'effectuer des achats !";
-
-$lang["failed_to_join_server"] = "Erreur de communication avec le serveur de l'opérateur";
-
-$lang["paiement_done"] = "Le paiement a bien été effectué !";
-
-$lang["paiement_state"] = "Etat de votre paiement sur ULiF.APP";
-
-$lang["paiement_message_connect"] = "Votre paiement a bien été reçu. Veuillez vous reconnecter pour profiter de votre nouveau plan d'abonnement !";
-
-$lang["paiement_message_adh"] = "Votre paiement a bien été reçu. Vérifiez que votre plan d'abonnement a bien été mis à jour en vous connectant à votre espace utilisateur.";
-
-$lang["paiement_message"] = "Votre paiement a bien été reçu. Retrouvez votre article dans votre boîte mail ou dans votre espace utilisateur.";
-
-$lang["paiement_message_failed"] = "Votre paiement n'a pas été validé. Vérifiez votre solde et réessayez. Si vous avez été débité, consultez notre service de réclamations pour vérifications.";
-
-$lang["paiement_successful"] = "Payment has been successful.";
-
-$lang["paiement_failed_or_canceled"] = "Votre paiement a été annulé ou a échoué. Veuillez réessayer !";
-
-$lang["paiement_not_validated"] = "Votre paiement n'a pas été validé. Vérifiez votre solde et réessayez. Si vous avez été débité, consultez notre service de réclamations pour vérifications.";
-
-$lang["please_1"] = "Veuillez composez le ";
-
-$lang["please_2"] = " et suivre la procédure jusqu'au bout pour valider le paiement !";
-
-$lang["error_paiement"] = "Une erreur a eu lieu pendant le paiement ! Veuillez vérifier votre solde et réessayer.";
-
-$lang["youre_disconnect"] = "Vous êtes déconnecté !";
-
-$lang["connect_yourself"] = "Connectez-vous !";
-
-$lang["youre_logged"] = "Vous êtes connecté !";
-
-$lang["not_found_page"] = "Il semblerait que cette page n'existe pas.";
-
-$lang["expired_session"] = "Votre session a expiré. Veuillez vous reconnecter !";
-
-$lang["connect_to_userspace"] = "Veuillez vous connecter pour accéder à votre espace utilisateur !";
-
-$lang["youre_not_admin"] = "Vous n'êtes pas administrateur";
-
-$lang["activation_failed"] = "Echec de l'activation de compte";
-
-$lang["incomplete_module"] = "Ce Module est incomplet pour le moment !";
-
-$lang["subscribe_adh"] = "Souscrivez à un abonnement pour suivre ce module !";
-
-$lang["expired_sub"] = "Votre abonnement a expiré. Veuillez le renouveller";
-
-$lang["youre_admin"] = "Vous êtes un administrateur";
-
-$lang["discover_answer"] = "Découvrez votre note ainsi que la correction !";
-
-$lang["congrats"] = "Félicitations, vous avez terminé la leçon précédente !";
-
-$lang["congrats_last"] = "Félicitations, vous avez terminé la dernière leçon du module !";
-
-$lang["congrats_note"] = "Félicitations, vous avez validé ce module avec une note de : ";
-
-$lang["unfort_1"] = "Malheureusement votre note n'est pas assez bonne. Elle n'est que de : ";
-
-$lang["unfort_2"] = "! Veuillez reprendre la lecture de ce module.";
-
-$lang["publish_on"] = "Publié le ";
-
-$lang["follow"] = "Suivre";
-
-$lang["share"] = "Partager sur les réseaux :";
-
-$lang["resume"] = "La formation en Bref";
-
-$lang["program"] = "Programme de la formation :";
-
-$lang["you_should_connect"] = "Vous devez vous connecter pour lire cette leçon !";
-
-$lang["some_stats"] = "Quelques stats";
-
-$lang["training_in_numbers"] = "La formation en chiffres :";
-
-$lang["students"] = "Etudiant(s)";
-
-$lang["online"] = "En ligne";
-
-$lang["no_prerequiste"] = "Aucun pré-requis ";
-
-$lang["discover_others_formats"] = "Découvrez les autres formats de ce module :";
-
-$lang["pdf_lesson"] = "PDF de la leçon ";
-
-$lang["see"] = "Aperçu";
-
-$lang["ebook_lesson"] = "EPUB de la leçon ";
-
-$lang["pptx_lesson"] = "PPTX de la leçon ";
-
-$lang["video_lesson"] = "VIDEO de la leçon ";
-
-$lang["audio_lesson"] = "AUDIO de la leçon ";
-
-$lang["in_same_cat"] = "Découvrez quelques cours de la même catégorie";
-
-$lang["in_same_cat_details"] = "En plus de ces modules, vous avez la possibilité d'accéder à d'autres articles de la boutique. N'hésitez pas à y jeter un oeil.";
-
-$lang["by"] = "Par ";
-
-$lang["end_lesson1"] = "P.S : À la fin d'une leçon, cliquez toujours sur le bouton ";
-
-$lang["end_lesson2"] = "J'ai terminé !";
-
-$lang["end_lesson3"] = "pour la clôturer. Les autres versions du cours se trouvent en-dessous de ce bouton.";
-
-$lang["i_ended"] = "J'ai terminé !";
-
-$lang["try_other"] = "Essayez les autres formats de ce module :";
-
-$lang["try_other"] = "Essayez les autres formats de ce module :";
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-//Menu principal
-
-$lang["home"] = "Accueil";
-
-$lang["about"] = "À propos";
-
-$lang["categories"] = "catégories";
-
-$lang["testi"] = "témoignages";
-
-$lang["my_space"] = "Mon espace";
-
-$lang["login"] = "Connexion";
-
-$lang["more"] = "Plus";
-
-$lang["seminars"] = "Séminaires";
-
-$lang["contact_us"] = "Nous contacter";
-
-$lang["school_en"] = "<span style='text-transform: uppercase'>é</span>cole des entrepreneurs";
-
-
-
-
-
-//Menu users
-
-$lang["cours"] = "Cours";
-
-$lang["my_space"] = "Mon espace";
-
-$lang["my_stats"] = "Mes stats";
-
-$lang["Messages"] = "Messages";
-
-$lang["Transactions"] = "Transactions";
-
-$lang["Paramètres"] = "Paramètres";
-
-$lang["Déconnexion"] = "Déconnexion";
-
-
-
-//Home page
-
-$lang["text_principal_sm"] = "l'éducation financière <br> qui produit<span class='texte_middle_p2'> la liberté financière</span>";
-
-$lang["text_principal_md"] = "l'éducation financière qui produit <span class='texte_middle_p2'> la liberté financière</span>";
-
-$lang["btn_inscription"] = "S'inscrire sur ul<span class='i_ulif'>i</span>f";
-
-$lang["popular_cats"] = "catégories populaires";
-
-$lang["popular_courses"] = "cours populaires";
-
-$lang["check_courses"] = "Consulter tous les cours";
-
-$lang["titre_testi"] = "témoignages à propos de ul<span class='i_ulif'>i</span>f";
-
-$lang["close"] = "Fermer";
-
-$lang["titre_works"] = "Comment fonctionne UL<span class='i_ulif'>i</span>F ?";
-
-$lang["description_works"] = "Pour tout abonnement à ULiF, bénéficiez de 50% de réduction sur tous nos produits (formations, séminaires, coachings, etc.) Obtenez également la possibilité de télécharger nos supports pour une utilisation personnelle hors ligne.";
-
-$lang["w_1"] = "Créez votre compte, puis connectez-vous.";
-
-$lang["w_2"] = "Selectionnez un plan d'abonnement (Découverte ou Annuel).";
-
-$lang["w_3"] = "Profitez au maximum de toutes nos formations et de nos accompagnements taillés sur mesure.";
-
-$lang["w_4"] = "Devenez financièrement libre.";
-
-$lang["w_notice"] = "Vous n'avez pas encore de compte ?";
-
-$lang["titre_citation"] = "citation quotidienne";
-
-$lang["sub_title_citation"] = "N'arrêtez jamais d'apprendre !";
-
-$lang["description_citation"] = "L’éducation entrepreneuriale est notre passion. Nous apprenons, nous désapprenons et nous réapprenons les secrets de la création des richesses. Car l’indépendance financière totale est le résultat d’une éducation financière radicale.";
-
-$lang["check_citation"] = "Consulter toutes les citations";
-
-$lang["titre_partners"] = "nos partenaires";
-
-
-
-//About
-
-$lang["titre_about"] = "À propos de ULiF";
-
-$lang["sub_titre_about"] = " Université de la Liberté Financière";
-
-$lang["description_about"] = "ULiF (Université de la Liberté Financière) est une plateforme révolutionnaire d'éducation financière qui vous prépare à la création, à la gestion et à la perpétuation des richesses. Elle est née d'un désir ardent de voir le monde devenir un meilleur endroit. La pauvreté, la misère, l'obscurantisme, le manque, ne sauraient régner en maîtres dans un monde bâti sur le principe même de l'abondance. Ainsi, ULiF ce n'est pas seulement une éducation financière, c'est une révolution économique. ULiF a été conçue pour donner le pouvoir aux hommes ; le pouvoir de décider de leur avenir, le pouvoir de choisir leur situation financière et leur statut économique, le pouvoir d'atteindre la lune. Par ailleurs, nous avons pris en compte la rareté de temps qui caractérise cette génération où tout est instantannée. C'est pourquoi tous les cours sont en cinq formats : PDF, audio, vidéo, ePub et PowerPoint. Vous pouvez apprendre à votre convenance. Désormais, votre éducation financière est à portée de main, et presque gratuitement !";
-
-$lang["choose_plan"] = "Choisissez un mode d'abonnement qui vous convient.";
-
-$lang["plan_free"] = " Découverte : 0 FCFA / $0";
-
-$lang["description_free"] = "C'est votre accès par défaut. Cette option vous donne accès à deux modules gratuits (Six choses essentielles qu'un entrepreneur doit absolument maîtriser et Huit raisons pour lesquelles vous devez absolument sortir des dettes). Ceci en toutes les cinq versions (PDF, audio, vidéo, ePub et PowerPoint). Vous aurez accès à quelques cours de ces deux modules, les autres cours seront bloqués.";
-
-$lang["je_mabonne"] = "Je m'abonne";
-
-$lang["plan_2$"] = "Monthly subscription: 1000 FCFA / $2";
-
-$lang["description_2$"] = "Seulement 1 000 FCFA/$2, cet abonnement vous donne accès à tous les modules et tous leurs cours dans toutes les cinq versions pendant un mois. Bénéficiez des avantages suivants :";
-
-$lang["avantage_1"] = "Accès aux citations de motivation quotidienne";
-
-$lang["avantage_2"] = "50% de réduction sur tous les produits numérique d’ULiF";
-
-$lang["avantage_3"] = "Avoir 25% de réduction sur tous les produits physique d’ULiF";
-
-$lang["avantage_4"] = "Notification des séminaires avec ses avantages";
-
-$lang["plan_20$"] = "Abonnement annuel : 10 000 FCFA / $20";
-
-$lang["description_20$"] = "Seulement 10 000 FCFA/$20 par an. Cette option vous donne accès à tous les modules et leurs cours dans les cinq versions (PDF, audio, vidéo, ePub et PowerPoint) pendant un an à compter de la date de votre souscription.";
-
-$lang["abonnement_20$"] = "En fin d'année (un an après votre souscription) votre abonnement se renouvelle automatiquement, mais est suspendu un mois après si vous ne validez pas le réabonnement. Bénéficiez des avantages suivants :";
-
-
-
-//Category
-
-$lang["discover_cats"] = "Découvrez nos différentes formations";
-
-$lang["more_than_8"] = "Plus de 8 types de formations";
-
-$lang["ours_trainings"] = "Nous vous proposons plusieurs types de formations : ";
-
-$lang["t1"] = "Formations en gestion du temps";
-
-$lang["t2"] = "Formations en gestion des équipes";
-
-$lang["t3"] = "Formations en entrepreneuriat";
-
-$lang["t4"] = "Formations en gestion des talents des enfants";
-
-$lang["t5"] = "Formations en gestion du stress";
-
-$lang["t6"] = "Formations en prise de parole en public";
-
-$lang["t7"] = "Formations en leadership";
-
-$lang["t8"] = "Et bien d'autres formations uniques et dynamiques.";
-
-$lang["discover"] = "Découvrir";
-
-$lang["need_a_coach"] = "Avez-vous besoin d'un coaching ?";
-
-$lang["c1"] = "Coaching individuel";
-
-$lang["cd1"] = "Nous vous accompagnons dans la création de vos entreprises ou de vos activités génératrices de revenus (AGR). Toute grandeur est le produit d'un accompagnement de grande échelle. À ULiF, nous vous offrons l'accompagnement qui produit l'accomplissement. Le coaching individuel se fait à la carte et vous pouvez vous faire accompagner où que vous vous trouviez dans le monde et quel que soit votre domaine de prédilection.";
-
-$lang["contact_us_2"] = "Contactez-nous";
-
-$lang["c2"] = "Coaching d'entreprises";
-
-$lang["cd2"] = "Des études statistiques montrent que près de 95% des entreprises meurent pendant leurs 5 premières années d'existence. Parmi les causes de ce phénomène se trouve l'absence de coaching. Créer une entreprise est une aventure qui peut être hilarante, lorsque vous êtes entourés des bonnes personnes, des experts rompus à la tâche qui ont manié l'arme de l'entrepreneuriat suffisamment pour vous aider à naviguer avec succès sur ce terrain parfois rugueux. Nos coachings d'entreprises vous permettront de :";
-
-$lang["cd21"] = "Comprendre les facteurs de croissance d'entreprise";
-
-$lang["cd22"] = "Savoir manipuler les instruments économiques disponibles dans votre écosystème entrepreneurial";
-
-$lang["cd23"] = "Développer les compétences d'évaluation et de gestion des risques";
-
-$lang["cd24"] = "Et bien plus encore";
-
-$lang["cd25"] = "Avec ULiF, vous pourrez hisser vos entreprises aux cimes du succès.";
-
-
-
-$lang["seminars_part"] = "Participer à nos séminaires";
-
-$lang["sp_1"] = "Nous organisons des séminaires pratiquement tous les mois, auxquels vous pouvez assister en présentiel ou en distanciel.";
-
-$lang["sp_2"] = "Pour plus d'informations, écrivez-nous à l'adresse e-mail: ";
-
-$lang["call"] = "Ou appelez :";
-
-$lang["call_2"] = "Nous restons à votre écoute et sommes à votre disposition à tout moment.";
-
-
-
-//testimony
-
-$lang["why_ulif"] = "Pourquoi adhérer à UL<span class='i_ulif'>i</span>F ?";
-
-$lang["d_why1"] = "Pour tout abonnement à ULiF, bénéficiez de 50% de réduction sur tous nos produits (formations, accessoires, gadgets, etc.).";
-
-$lang["d_why2"] = "Obtenez également la possibilité de télécharger nos supports pour une utilisation personnelle hors ligne.";
-
-$lang["more_than_25"] = "Plus de 25 Cours";
-
-$lang["5_versions"] = "5 formats différents";
-
-$lang["special_path"] = "Un suivi personnalisé";
-
-$lang["more_than_100"] = "100K+ étudiants en ligne";
-
-
-
-//Seminaires and contact
-
-$lang["titre_events"] = "Participez à nos évènements et séminaires";
-
-$lang["je_reserve"] = "Je réserve ma place !";
-
-$lang["keep_touch"] = "Restons en contact";
-
-$lang["we_stay"] = "Nous restons à votre écoute et sommes à votre disposition à tout moment.";
-
-$lang["location"] = "Localisation ";
-
-$lang["phone"] = "Téléphone";
-
-$lang["on_line"] = "En ligne ";
-
-$lang["more_informations"] = "Pour plus d'informations, écrivez-nous : ";
-
-$lang["mail_address"] = "Adresse Email ";
-
-$lang["name"] = "Votre nom ";
-
-$lang["type_name"] = "Entrez votre nom ";
-
-$lang["mail_address"] = "Adresse e-mail ";
-
-$lang["type_email"] = "Enter email ";
-
-$lang["phone_number"] = "Numéro de téléphone ";
-
-$lang["your_message"] = "Votre message ";
-
-$lang["contacter"] = "Contacter ";
-
-
-
-//
-
-$lang["faq"] = "FAQs sur ULiF ";
-
-$lang["freqaq"] = "Questions fréquemment posées sur ul<span class='i_ulif'>i</span>f";
-
-$lang["no_messages"] = "Vous n'avez aucun message pour le moment ! ";
-
-
-
-//footer
-
-$lang["msg"] = "J'aimerais discuter avec vous plus rapidement svp. J'étais sur le site ULiF et j'ai des préoccupations.";
-
-$lang["program"] = "programmes";
-
-$lang["nos_programmes"] = "Nos programmes";
-
-$lang["all_programs"] = "Tous les programmes";
-
-$lang["download_app"] = "Télécharger l'application";
-
-$lang["become_member"] = "Devenir membre";
-
-$lang["about"] = "à propos";
-
-$lang["who_we_are"] = "Qui sommes-nous ?";
-
-$lang["ours_trainings"] = "Nos formations";
-
-$lang["events"] = "évènements";
-
-$lang["seminars"] = "Séminaires";
-
-$lang["become_partner"] = "Devenir partenaire";
-
-$lang["follow_us"] = "Suivez-nous";
-
-
-
-
-
-//espace utilisateur
-
-$lang["welcome_back"] = "Bon retour parmi nous Cher utilisateur";
-
-$lang["your_free_plan"] = "Votre plan d'abonnement actuel est : Gratuit";
-
-$lang["your_free_modules"] = "Il vous donne accès à 2 modules gratuits. ";
-
-$lang["expiration_plan"] = "Votre Abonnement a expiré en date du";   
-
-$lang["Please_renew"] = "Veuillez le renouveller en choisissant l' option ci-après :";
-
-$lang["month_renew"] = "Renouvellement mensuel";
-
-$lang["annual_renew"] = "Renouvellement annuel";
-
-$lang["actual_plan"] = "Votre plan d'abonnement actuel est :";
-
-$lang["actual_offers"] = "Il vous donne accès à tous les modules jusqu'au :";
-
-$lang["error_system"] = " Le système n'arrive pas à déterminer votre plan d'abonnement !";
-
-$lang["contact_admin_please"] = " Veuillez contacter un administrateur pour vérifier le problème avant de procéder à un paiement ! ";
-
-$lang["wish_to_change"] = " Souhaitez-vous changer votre plan d'abonnement ?";
-
-$lang["nota_bene"] = " L'inscription donne accès à deux modules uniquement dans les 5 versions. Pour avoir accès aux autres modules, il faut souscrire à un abonnement.";
-
-$lang["free_access"] = " Découverte : 0 FCFA / $0";
-
-$lang["detail_free"] = "C'est votre accès par défaut. Cette option vous donne accès à deux modules gratuits (Six choses essentielles qu'un entrepreneur doit absolument maîtriser et Huit raisons pour lesquelles vous devez absolument sortir des dettes). Ceci en toutes les cinq versions (PDF, audio, vidéo, ePub et PowerPoint). Vous aurez accès à quelques cours de ces deux modules, les autres cours seront bloqués.";
-
-$lang["automatical_renew"] = "Cette option est automatiquement activée à la création de votre compte !";
-
-$lang["month_user_space1"] = "Seulement 1 000 FCFA/$2, il vous donne accès à tous les modules et tous leurs cours dans toutes les cinq versions pendant un mois.";
-
-$lang["month_user_space2"] = "À la fin de votre période d'abonnement, votre abonnement se renouvelle automatiquement, mais est suspendu 7 jours après si vous ne l'avez pas encore renouvelé.";
-
-$lang["you_subscribe"] = " Vous avez souscrit à cette option ! ";
-
-$lang["improve_offer"] = " Mais vous pouvez toujours passer à l'offre annuelle.";
-
-$lang["on_top"] = "Votre offre actuelle est au dessus de celle-ci.";
-
-$lang["what_paiement"] = "Quel mode de paiement souhaitez-vous utiliser ?";
-
-$lang["pay_by"] = " Payer par OM/MOMO";
-
-$lang["price_2dol"] = " Prix : 1000 FCFA";
-
-$lang["local_pay"] = " Paiement Local";
-
-$lang["pay_card"] = " Payer par carte Bancaire";
-
-$lang["price_dol2"] = " Prix : $2";
-
-$lang["card_pay"] = "Paiement par carte ";
-
-$lang["description_20_user1"] = "Seulement 10 000 FCFA/$20 par an. Cette option vous donne accès à tous les modules et leurs cours dans les cinq versions (PDF, audio, vidéo, ePub et PowerPoint) pendant un an à compter de la date de votre souscription.";
-
-$lang["description_20_user2"] = "En fin d'année (un an après votre souscription) votre abonnement se renouvelle automatiquement, mais est suspendu un mois après si vous ne validez pas le réabonnement.";
-
-$lang["price_20dol"] = " Prix : 10 000 FCFA";
-
-$lang["price_dol20"] = "Prix : $20";
-
-
-
-//page shop
-
-$lang["discover_all_modules"] = "Découvrez tous les modules disponibles.";
-
-$lang["choose_module_fit"] = "Choisissez le module qui vous convient, puis consultez les informations y relatives et passez au prochain palier.";
-
-$lang["access_free"] = "Accessible gratuitement";
-
-$lang["access_pay"] = "Accessible par abonnement";
-
-$lang["know_more"] = "En savoir plus";
-
-$lang["follow_direct"] = "Suivre directement";
-
-$lang["discover_gadgets"] = "Découvrez nos surprises : vêtements et gadgets.";
-
-$lang["click_buy"] = "Cliquez sur acheter pour passer la commande de votre choix !";
-
-$lang["buy"] = "Acheter";
-
-$lang["no_gadget"] = "Aucun gadget existant sur ULiF !";
-
-$lang["free"] = "Gratuit !";
-
-$lang["discover_all_modules_cat"] = "Découvrez tous les modules de la catégorie";
-
-
-
-// connexion
-
-$lang["resend_link"] = "Renvoyer le lien d'activation";
-
-$lang["login"] = "Se connecter";
-
-$lang["email"] = "Adresse e-mail";
-
-$lang["email_enter"] = "Entrez votre e-mail";
-
-$lang["password"] = "Mot de passe";
-
-$lang["password_enter"] = "Entrez votre mot de passe";
-
-$lang["detail_pass"] = "Veuillez utiliser au moins 8 caractères.";
-
-$lang["save_session"] = "Sauvegarder ma session";
-
-$lang["connexion"] = "Connexion";
-
-$lang["no_account"] = "Vous n'avez pas encore de compte ?";
-
-$lang["subscribe"] = "S'inscrire";
-
-$lang["forget_pass"] = "Mot de passe oublié ?";
-
-$lang["reset_pass"] = "Réinitialiser mon mot de passe";
-
-$lang["reset_pass_mail"] = "Un mot de passe temporaire vous a été envoyé. Consultez vos mails. Après votre connexion, n'oubliez pas de le changer";
-
-$lang["text_pass"] = "Si vous avez oublié votre mot de passe, veuillez saisir votre adresse mail et cliquer sur Réinitialiser. Un mot de passe temporaire vous sera envoyé. Après votre connexion, n'oubliez pas de le changer.";
-
-$lang["cancel"] = "Annuler";
-
-$lang["reset"] = "Réinitialiser";
-
-
-
-//Page inscription
-
-$lang["your_name"] = "Votre nom";
-
-$lang["sign_up"] = "Créer un compte";
-
-$lang["your_name_enter"] = "Entrez votre nom";
-
-$lang["your_surname"] = "Votre prénom";
-
-$lang["your_surname_enter"] = "Entrez votre prénom";
-
-$lang["pass_confirm"] = "Confirmation";
-
-$lang["pass_confirm_enter"] = "Répétez le mot de passe";
-
-$lang["pass_detail_confirm"] = "Veuillez reprendre votre mot de passe.";
-
-$lang["birth_date"] = "Date de naissance";
-
-$lang["country"] = "Pays";
-
-$lang["sex"] = "Sexe";
-
-$lang["female"] = "Féminin";
-
-$lang["male"] = "Masculin";
-
-$lang["profession"] = "Profession";
-
-$lang["profession_enter"] = "Entrez votre profession";
-
-$lang["i_agree"] = "J'accepte les conditions de ULiF";
-
-$lang["register"] = "Je m'inscris";
-
-$lang["january"] = "Janvier";
-$lang["february"] = "Février";
-$lang["march"] = "Mars";
-$lang["april"] = "Avril";
-$lang["may"] = "Mai";
-$lang["june"] = "Juin";
-$lang["july"] = "Juillet";
-$lang["august"] = "Août";
-$lang["september"] = "Septembre";
-$lang["october"] = "Octobre";
-$lang["november"] = "Novembre";
-$lang["december"] = "Décembre";
-
-
-
-//User space
-
-$lang["all_courses"] = "Tous les modules de ULiF";
-
-$lang["consult_all_courses"] = "Consultez tous les modules disponibles sur ULiF !";
-
-$lang["title"] = "Titre";
-
-$lang["access"] = "Accès";
-
-$lang["options"] = "Actions";
-
-$lang["category"] = "Catégorie";
-
-$lang["some_numbers"] = "Quelques chiffres sur votre activité sur ULiF !";
-
-$lang["cash_out"] = "Montant dépensé :";
-
-$lang["followed_courses"] = "Nombre de cours suivis : ";
-
-$lang["order_progress"] = "Classement de votre progression";
-
-$lang["start_date"] = "Date de début";
-
-$lang["progression"] = "Progression";
-
-$lang["score"] = "Note obtenue";
-
-$lang["all_transactions"] = "Toutes vos transactions";
-
-$lang["type_operation"] = "Type opération";
-
-$lang["Date"] = "Date";
-
-$lang["state"] = "État";
-
-$lang["paiement_adh"] = "Paiement abonnement";
-
-$lang["code_op"] = "Code opération";
-
-$lang["update_account"] = "Mettre à jour votre compte";
-
-$lang["update"] = "Mettre à jour";
-
-$lang["all_messages"] = "Tous vos messages";
-
-$lang["consult_messages"] = "Consultez tous les messages envoyés";
-
-$lang["no_messages"] = "Vous n'avez aucun message pour le moment !";
-
-$lang["already_account"] = "Vous avez déjà un compte ?";
-
-
-
-//User_course_follow
-
-$lang["no_lesson"] = "Aucune leçon disponible";
-
-$lang["message_sent"] = "Votre message a bien été envoyé à l'équipe ULiF !";
-
-$lang["course_content"] = "Contenu du Module";
-
-$lang["return_to_userspace"] = "Retourner ";
-
-$lang["try_reconnect"] = "Un problème est survenu lors de l'activation de votre compte. Veuillez essayer de vous connecter avec vos identifiants pour avoir un nouveau lien d'activation.";
-
-$lang["if_not_load"] = "Si le média ne se lit pas, veuillez actualiser la page et réessayer.";
-
-
-
-//search
-
-$lang["result_search"] = "Aucun résultat trouvé en Base de données !";
-
-$lang["result_get"] = "Résultat(s) obtenu(s)";
-
-$lang["search_module"] = "Rechercher un module";
-
-$lang["key_module"] = "Mot clé du module";
-
-$lang["keys_module"] = "Mots clés du module";
-
-$lang["search"] = "Rechercher";
-
-$lang["look_for_module"] = "Rechercher un module";
-
+<?php
+
+
+
+
+
+
+
+/*
+
+
+
+ * French language
+
+
+
+ */
+
+
+
+
+
+
+
+$lang["different_pass"] = "Les mots de passe ne sont pas identiques.";
+
+
+
+$lang["captha_not_valid"] = "Erreur de validation du captcha.";
+
+
+
+$lang["contact_admin_activation"] = "Consultez vos mails pour activer votre compte (pensez également à vérifier vos spams ou courriers indésirables).";
+
+
+
+$lang["created_account"] = 'Compte crée avec succès !';
+
+
+
+$lang["new_message"] = 'Nouveau message !';
+
+
+
+$lang["sending_mail_failed"] = "L'envoi de l'e-mail d'activation a échoué.";
+
+
+
+$lang["sending_mail_reset_failed"] = "L'envoi de l'e-mail a échoué.";
+
+
+
+$lang["no_data"] = "Aucune donnée trouvée.";
+
+
+
+$lang["not_activated"] = "Votre compte n'est pas activé. Un lien d'activation vient de vous être envoyé par mail (pensez également à vérifier vos spams ou courriers indésirables).";
+
+
+
+$lang["compte_active"] = "Votre compte a été activé. Veuillez vous connecter.";
+
+
+
+$lang["invalid_data"] = "Données invalides";
+
+
+
+$lang["succes"] = "Succès de l'opération !";
+
+
+
+$lang["compte_active"] = "Activation de compte réussie";
+
+
+
+$lang["compte_not_active"] = "Echec de l'activation de compte";
+
+
+
+$lang["reset_pass"] = "Votre mot de passe a été réinitialisé. Consultez vos mails pour retrouver le mot de passe temporaire.";
+
+
+
+$lang["account_not_found"] = "L'identifiant ou le mot de passe que vous avez fourni est erroné. Veuillez réessayer.";
+
+
+
+
+
+
+
+
+
+
+
+//Codes internes
+
+
+
+$lang["update_pass"] = "Veuillez mettre à jour votre mot de passe.";
+
+
+
+$lang["existing_account"] = "Cette adresse email est déjà utilisée.";
+
+
+
+$lang["updated_account"] = "Compte mis à jour avec succès !";
+
+
+
+$lang["updated_account_failed"] = "Erreur lors de la mise à jour du compte !";
+
+
+
+$lang["register_to_subscribe"] = "Inscrivez-vous pour pouvoir vous abonner !";
+
+$lang["Espace d'affiliation"] = "Espace d'affiliation";
+
+$lang["Code d'affiliation"] = "Code d'affiliation";
+
+
+
+$lang["admin_dont_need_plan"] = "Les administrateurs n'ont pas besoin de plan d'abonnement !";
+
+
+
+$lang["connect_to_buy"] = "Connectez-vous ou créez votre compte pour procéder à l'achat !";
+
+
+
+$lang["check_info_paiement"] = "Veuillez vérifier les informations avant de valider le paiement !";
+
+
+
+$lang["info_adhesion"] = "En souscrivant à un abonnement annuel, vous  bénéficiez de 50% de réduction sur vos prochains achats.";
+
+
+
+$lang["info_adhesion_m"] = "En souscrivant à un abonnement annuel, vous bénéficiez de 50% de réduction sur cet achat.";
+
+
+
+$lang["promo_adhesion"] = "Grâce à votre abonnement, vous bénéficiez de 50% de réduction sur cet achat.";
+
+
+
+$lang["admin_dont_need_to_buy"] = "Les administrateurs n'ont pas besoin d'effectuer des achats !";
+
+
+
+$lang["failed_to_join_server"] = "Erreur de communication avec le serveur de l'opérateur";
+
+
+
+$lang["paiement_done"] = "Le paiement a bien été effectué !";
+
+
+
+$lang["paiement_state"] = "Etat de votre paiement sur ULiF.APP";
+
+
+
+$lang["paiement_message_connect"] = "Votre paiement a bien été reçu. Veuillez vous reconnecter pour profiter de votre nouveau plan d'abonnement !";
+
+
+
+$lang["paiement_message_adh"] = "Votre paiement a bien été reçu. Vérifiez que votre plan d'abonnement a bien été mis à jour en vous connectant à votre espace utilisateur.";
+
+
+
+$lang["paiement_message"] = "Votre paiement a bien été reçu. Retrouvez votre article dans votre boîte mail ou dans votre espace utilisateur.";
+
+
+
+$lang["paiement_message_failed"] = "Votre paiement n'a pas été validé. Vérifiez votre solde et réessayez. Si vous avez été débité, consultez notre service de réclamations pour vérifications.";
+
+
+
+$lang["paiement_successful"] = "Payment has been successful.";
+
+
+
+$lang["paiement_failed_or_canceled"] = "Votre paiement a été annulé ou a échoué. Veuillez réessayer !";
+
+
+
+$lang["paiement_not_validated"] = "Votre paiement n'a pas été validé. Vérifiez votre solde et réessayez. Si vous avez été débité, consultez notre service de réclamations pour vérifications.";
+
+
+
+$lang["please_1"] = "Veuillez composez le ";
+
+
+
+$lang["please_2"] = " et suivre la procédure jusqu'au bout pour valider le paiement !";
+
+
+
+$lang["error_paiement"] = "Une erreur a eu lieu pendant le paiement ! Veuillez vérifier votre solde et réessayer.";
+
+
+
+$lang["youre_disconnect"] = "Vous êtes déconnecté !";
+
+
+
+$lang["connect_yourself"] = "Connectez-vous !";
+
+
+
+$lang["youre_logged"] = "Vous êtes connecté !";
+
+
+
+$lang["not_found_page"] = "Il semblerait que cette page n'existe pas.";
+
+
+
+$lang["expired_session"] = "Votre session a expiré. Veuillez vous reconnecter !";
+
+
+
+$lang["connect_to_userspace"] = "Veuillez vous connecter pour accéder à votre espace utilisateur !";
+
+
+
+$lang["youre_not_admin"] = "Vous n'êtes pas administrateur";
+
+
+
+$lang["activation_failed"] = "Echec de l'activation de compte";
+
+
+
+$lang["incomplete_module"] = "Ce Module est incomplet pour le moment !";
+
+
+
+$lang["subscribe_adh"] = "Souscrivez à un abonnement pour suivre ce module !";
+
+
+
+$lang["expired_sub"] = "Votre abonnement a expiré. Veuillez le renouveller";
+
+
+
+$lang["youre_admin"] = "Vous êtes un administrateur";
+
+
+
+$lang["discover_answer"] = "Découvrez votre note ainsi que la correction !";
+
+
+
+$lang["congrats"] = "Félicitations, vous avez terminé la leçon précédente !";
+
+
+
+$lang["congrats_last"] = "Félicitations, vous avez terminé la dernière leçon du module !";
+
+
+
+$lang["congrats_note"] = "Félicitations, vous avez validé ce module avec une note de : ";
+
+
+
+$lang["unfort_1"] = "Malheureusement votre note n'est pas assez bonne. Elle n'est que de : ";
+
+
+
+$lang["unfort_2"] = "! Veuillez reprendre la lecture de ce module.";
+
+
+
+$lang["publish_on"] = "Publié le ";
+
+
+
+$lang["follow"] = "Suivre";
+
+
+
+$lang["share"] = "Partager sur les réseaux :";
+
+
+
+$lang["resume"] = "La formation en Bref";
+
+
+
+$lang["program"] = "Programme de la formation :";
+
+
+
+$lang["you_should_connect"] = "Vous devez vous connecter pour lire cette leçon !";
+
+
+
+$lang["some_stats"] = "Quelques stats";
+
+
+
+$lang["training_in_numbers"] = "La formation en chiffres :";
+
+
+
+$lang["students"] = "Etudiant(s)";
+
+
+
+$lang["online"] = "En ligne";
+
+
+
+$lang["no_prerequiste"] = "Aucun pré-requis ";
+
+
+
+$lang["discover_others_formats"] = "Découvrez les autres formats de ce module :";
+
+
+
+$lang["pdf_lesson"] = "PDF de la leçon ";
+
+
+
+$lang["see"] = "Aperçu";
+
+
+
+$lang["ebook_lesson"] = "EPUB de la leçon ";
+
+
+
+$lang["pptx_lesson"] = "PPTX de la leçon ";
+
+
+
+$lang["video_lesson"] = "VIDEO de la leçon ";
+
+
+
+$lang["audio_lesson"] = "AUDIO de la leçon ";
+
+
+
+$lang["in_same_cat"] = "Découvrez quelques cours de la même catégorie";
+
+
+
+$lang["in_same_cat_details"] = "En plus de ces modules, vous avez la possibilité d'accéder à d'autres articles de la boutique. N'hésitez pas à y jeter un oeil.";
+
+
+
+$lang["by"] = "Par ";
+
+
+
+$lang["end_lesson1"] = "P.S : À la fin d'une leçon, cliquez toujours sur le bouton ";
+
+
+
+$lang["end_lesson2"] = "J'ai terminé !";
+
+
+
+$lang["end_lesson3"] = "pour la clôturer. Les autres versions du cours se trouvent en-dessous de ce bouton.";
+
+
+
+$lang["i_ended"] = "J'ai terminé !";
+
+
+
+$lang["try_other"] = "Essayez les autres formats de ce module :";
+
+
+
+$lang["try_other"] = "Essayez les autres formats de ce module :";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Menu principal
+
+
+
+$lang["home"] = "Accueil";
+
+
+
+$lang["about"] = "À propos";
+
+
+
+$lang["categories"] = "catégories";
+
+
+
+$lang["testi"] = "témoignages";
+
+
+
+$lang["my_space"] = "Mon espace";
+
+
+
+$lang["login"] = "Connexion";
+
+
+
+$lang["more"] = "Plus";
+
+
+
+$lang["seminars"] = "Séminaires";
+
+
+
+$lang["contact_us"] = "Nous contacter";
+
+
+
+$lang["school_en"] = "<span style='text-transform: uppercase'>é</span>cole des entrepreneurs";
+
+
+
+
+
+
+
+
+
+
+
+//Menu users
+
+
+
+$lang["cours"] = "Cours";
+
+
+
+$lang["my_space"] = "Mon espace";
+
+
+
+$lang["my_stats"] = "Mes stats";
+
+
+
+$lang["Messages"] = "Messages";
+
+
+
+$lang["Transactions"] = "Transactions";
+
+
+
+$lang["Paramètres"] = "Paramètres";
+
+
+
+$lang["Déconnexion"] = "Déconnexion";
+
+
+
+
+
+
+
+//Home page
+
+
+
+$lang["text_principal_sm"] = "l'éducation financière <br> qui produit<span class='texte_middle_p2'> la liberté financière</span>";
+
+
+
+$lang["text_principal_md"] = "l'éducation financière qui produit <span class='texte_middle_p2'> la liberté financière</span>";
+
+
+
+$lang["btn_inscription"] = "S'inscrire sur ul<span class='i_ulif'>i</span>f";
+
+
+
+$lang["popular_cats"] = "catégories populaires";
+
+
+
+$lang["popular_courses"] = "cours populaires";
+
+
+
+$lang["check_courses"] = "Consulter tous les cours";
+
+
+
+$lang["titre_testi"] = "témoignages à propos de ul<span class='i_ulif'>i</span>f";
+
+
+
+$lang["close"] = "Fermer";
+
+
+
+$lang["titre_works"] = "Comment fonctionne UL<span class='i_ulif'>i</span>F ?";
+
+
+
+$lang["description_works"] = "Pour tout abonnement à ULiF, bénéficiez de 50% de réduction sur tous nos produits (formations, séminaires, coachings, etc.) Obtenez également la possibilité de télécharger nos supports pour une utilisation personnelle hors ligne.";
+
+
+
+$lang["w_1"] = "Créez votre compte, puis connectez-vous.";
+
+
+
+$lang["w_2"] = "Selectionnez un plan d'abonnement (Découverte ou Annuel).";
+
+
+
+$lang["w_3"] = "Profitez au maximum de toutes nos formations et de nos accompagnements taillés sur mesure.";
+
+
+
+$lang["w_4"] = "Devenez financièrement libre.";
+
+
+
+$lang["w_notice"] = "Vous n'avez pas encore de compte ?";
+
+
+
+$lang["titre_citation"] = "citation quotidienne";
+
+
+
+$lang["sub_title_citation"] = "N'arrêtez jamais d'apprendre !";
+
+
+
+$lang["description_citation"] = "L’éducation entrepreneuriale est notre passion. Nous apprenons, nous désapprenons et nous réapprenons les secrets de la création des richesses. Car l’indépendance financière totale est le résultat d’une éducation financière radicale.";
+
+
+
+$lang["check_citation"] = "Consulter toutes les citations";
+
+
+
+$lang["titre_partners"] = "nos partenaires";
+
+
+
+
+
+
+
+//About
+
+
+
+$lang["titre_about"] = "À propos de ULiF";
+
+
+
+$lang["sub_titre_about"] = " Université de la Liberté Financière";
+
+
+
+$lang["description_about"] = "ULiF (Université de la Liberté Financière) est une plateforme révolutionnaire d'éducation financière qui vous prépare à la création, à la gestion et à la perpétuation des richesses. Elle est née d'un désir ardent de voir le monde devenir un meilleur endroit. La pauvreté, la misère, l'obscurantisme, le manque, ne sauraient régner en maîtres dans un monde bâti sur le principe même de l'abondance. Ainsi, ULiF ce n'est pas seulement une éducation financière, c'est une révolution économique. ULiF a été conçue pour donner le pouvoir aux hommes ; le pouvoir de décider de leur avenir, le pouvoir de choisir leur situation financière et leur statut économique, le pouvoir d'atteindre la lune. Par ailleurs, nous avons pris en compte la rareté de temps qui caractérise cette génération où tout est instantannée. C'est pourquoi tous les cours sont en cinq formats : PDF, audio, vidéo, ePub et PowerPoint. Vous pouvez apprendre à votre convenance. Désormais, votre éducation financière est à portée de main, et presque gratuitement !";
+
+
+
+$lang["choose_plan"] = "Choisissez un mode d'abonnement qui vous convient.";
+
+
+
+$lang["plan_free"] = " Découverte : 0 FCFA / $0";
+
+
+
+$lang["description_free"] = "C'est votre accès par défaut. Cette option vous donne accès à deux modules gratuits (Six choses essentielles qu'un entrepreneur doit absolument maîtriser et Huit raisons pour lesquelles vous devez absolument sortir des dettes). Ceci en toutes les cinq versions (PDF, audio, vidéo, ePub et PowerPoint). Vous aurez accès à quelques cours de ces deux modules, les autres cours seront bloqués.";
+
+
+
+$lang["je_mabonne"] = "Je m'abonne";
+
+
+
+$lang["plan_2$"] = "Monthly subscription: 1000 FCFA / $2";
+
+
+
+$lang["description_2$"] = "Seulement 1 000 FCFA/$2, cet abonnement vous donne accès à tous les modules et tous leurs cours dans toutes les cinq versions pendant un mois. Bénéficiez des avantages suivants :";
+
+
+
+$lang["avantage_1"] = "Accès aux citations de motivation quotidienne";
+
+
+
+$lang["avantage_2"] = "50% de réduction sur tous les produits numérique d’ULiF";
+
+
+
+$lang["avantage_3"] = "Avoir 25% de réduction sur tous les produits physique d’ULiF";
+
+
+
+$lang["avantage_4"] = "Notification des séminaires avec ses avantages";
+
+
+
+$lang["plan_20$"] = "Abonnement annuel : 10 000 FCFA / $20";
+
+
+
+$lang["description_20$"] = "Seulement 10 000 FCFA/$20 par an. Cette option vous donne accès à tous les modules et leurs cours dans les cinq versions (PDF, audio, vidéo, ePub et PowerPoint) pendant un an à compter de la date de votre souscription.";
+
+
+
+$lang["abonnement_20$"] = "En fin d'année (un an après votre souscription) votre abonnement se renouvelle automatiquement, mais est suspendu un mois après si vous ne validez pas le réabonnement. Bénéficiez des avantages suivants :";
+
+
+
+
+
+
+
+//Category
+
+
+
+$lang["discover_cats"] = "Découvrez nos différentes formations";
+
+
+
+$lang["more_than_8"] = "Plus de 8 types de formations";
+
+
+
+$lang["ours_trainings"] = "Nous vous proposons plusieurs types de formations : ";
+
+
+
+$lang["t1"] = "Formations en gestion du temps";
+
+
+
+$lang["t2"] = "Formations en gestion des équipes";
+
+
+
+$lang["t3"] = "Formations en entrepreneuriat";
+
+
+
+$lang["t4"] = "Formations en gestion des talents des enfants";
+
+
+
+$lang["t5"] = "Formations en gestion du stress";
+
+
+
+$lang["t6"] = "Formations en prise de parole en public";
+
+
+
+$lang["t7"] = "Formations en leadership";
+
+
+
+$lang["t8"] = "Et bien d'autres formations uniques et dynamiques.";
+
+
+
+$lang["discover"] = "Découvrir";
+
+
+
+$lang["need_a_coach"] = "Avez-vous besoin d'un coaching ?";
+
+
+
+$lang["c1"] = "Coaching individuel";
+
+
+
+$lang["cd1"] = "Nous vous accompagnons dans la création de vos entreprises ou de vos activités génératrices de revenus (AGR). Toute grandeur est le produit d'un accompagnement de grande échelle. À ULiF, nous vous offrons l'accompagnement qui produit l'accomplissement. Le coaching individuel se fait à la carte et vous pouvez vous faire accompagner où que vous vous trouviez dans le monde et quel que soit votre domaine de prédilection.";
+
+
+
+$lang["contact_us_2"] = "Contactez-nous";
+
+
+
+$lang["c2"] = "Coaching d'entreprises";
+
+
+
+$lang["cd2"] = "Des études statistiques montrent que près de 95% des entreprises meurent pendant leurs 5 premières années d'existence. Parmi les causes de ce phénomène se trouve l'absence de coaching. Créer une entreprise est une aventure qui peut être hilarante, lorsque vous êtes entourés des bonnes personnes, des experts rompus à la tâche qui ont manié l'arme de l'entrepreneuriat suffisamment pour vous aider à naviguer avec succès sur ce terrain parfois rugueux. Nos coachings d'entreprises vous permettront de :";
+
+
+
+$lang["cd21"] = "Comprendre les facteurs de croissance d'entreprise";
+
+
+
+$lang["cd22"] = "Savoir manipuler les instruments économiques disponibles dans votre écosystème entrepreneurial";
+
+
+
+$lang["cd23"] = "Développer les compétences d'évaluation et de gestion des risques";
+
+
+
+$lang["cd24"] = "Et bien plus encore";
+
+
+
+$lang["cd25"] = "Avec ULiF, vous pourrez hisser vos entreprises aux cimes du succès.";
+
+
+
+
+
+
+
+$lang["seminars_part"] = "Participer à nos séminaires";
+
+
+
+$lang["sp_1"] = "Nous organisons des séminaires pratiquement tous les mois, auxquels vous pouvez assister en présentiel ou en distanciel.";
+
+
+
+$lang["sp_2"] = "Pour plus d'informations, écrivez-nous à l'adresse e-mail: ";
+
+
+
+$lang["call"] = "Ou appelez :";
+
+
+
+$lang["call_2"] = "Nous restons à votre écoute et sommes à votre disposition à tout moment.";
+
+
+
+
+
+
+
+//testimony
+
+
+
+$lang["why_ulif"] = "Pourquoi adhérer à UL<span class='i_ulif'>i</span>F ?";
+
+
+
+$lang["d_why1"] = "Pour tout abonnement à ULiF, bénéficiez de 50% de réduction sur tous nos produits (formations, accessoires, gadgets, etc.).";
+
+
+
+$lang["d_why2"] = "Obtenez également la possibilité de télécharger nos supports pour une utilisation personnelle hors ligne.";
+
+
+
+$lang["more_than_25"] = "Plus de 25 Cours";
+
+
+
+$lang["5_versions"] = "5 formats différents";
+
+
+
+$lang["special_path"] = "Un suivi personnalisé";
+
+
+
+$lang["more_than_100"] = "100K+ étudiants en ligne";
+
+
+
+
+
+
+
+//Seminaires and contact
+
+
+
+$lang["titre_events"] = "Participez à nos évènements et séminaires";
+
+
+
+$lang["je_reserve"] = "Je réserve ma place !";
+
+
+
+$lang["keep_touch"] = "Restons en contact";
+
+
+
+$lang["we_stay"] = "Nous restons à votre écoute et sommes à votre disposition à tout moment.";
+
+
+
+$lang["location"] = "Localisation ";
+
+
+
+$lang["phone"] = "Téléphone";
+
+
+
+$lang["on_line"] = "En ligne ";
+
+
+
+$lang["more_informations"] = "Pour plus d'informations, écrivez-nous : ";
+
+
+
+$lang["mail_address"] = "Adresse Email ";
+
+
+
+$lang["name"] = "Votre nom ";
+
+
+
+$lang["type_name"] = "Entrez votre nom ";
+
+
+
+$lang["mail_address"] = "Adresse e-mail ";
+
+
+
+$lang["type_email"] = "Enter email ";
+
+
+
+$lang["phone_number"] = "Numéro de téléphone ";
+
+
+
+$lang["your_message"] = "Votre message ";
+
+
+
+$lang["contacter"] = "Contacter ";
+
+
+
+
+
+
+
+//
+
+
+
+$lang["faq"] = "FAQs sur ULiF ";
+
+
+
+$lang["freqaq"] = "Questions fréquemment posées sur ul<span class='i_ulif'>i</span>f";
+
+
+
+$lang["no_messages"] = "Vous n'avez aucun message pour le moment ! ";
+
+
+
+
+
+
+
+//footer
+
+
+
+$lang["msg"] = "J'aimerais discuter avec vous plus rapidement svp. J'étais sur le site ULiF et j'ai des préoccupations.";
+
+
+
+$lang["program"] = "programmes";
+
+
+
+$lang["nos_programmes"] = "Nos programmes";
+
+
+
+$lang["all_programs"] = "Tous les programmes";
+
+
+
+$lang["download_app"] = "Télécharger l'application";
+
+
+
+$lang["become_member"] = "Devenir membre";
+
+
+
+$lang["about"] = "à propos";
+
+
+
+$lang["who_we_are"] = "Qui sommes-nous ?";
+
+
+
+$lang["ours_trainings"] = "Nos formations";
+
+
+
+$lang["events"] = "évènements";
+
+
+
+$lang["seminars"] = "Séminaires";
+
+
+
+$lang["become_partner"] = "Devenir partenaire";
+
+
+
+$lang["follow_us"] = "Suivez-nous";
+
+
+
+
+
+
+
+
+
+
+
+//espace utilisateur
+
+
+
+$lang["welcome_back"] = "Bon retour parmi nous Cher utilisateur";
+
+
+
+$lang["your_free_plan"] = "Votre plan d'abonnement actuel est : Gratuit";
+
+
+
+$lang["your_free_modules"] = "Il vous donne accès à 2 modules gratuits. ";
+
+
+
+$lang["expiration_plan"] = "Votre Abonnement a expiré en date du";   
+
+
+
+$lang["Please_renew"] = "Veuillez le renouveller en choisissant l' option ci-après :";
+
+
+
+$lang["month_renew"] = "Renouvellement mensuel";
+
+
+
+$lang["annual_renew"] = "Renouvellement annuel";
+
+
+
+$lang["actual_plan"] = "Votre plan d'abonnement actuel est :";
+
+
+
+$lang["actual_offers"] = "Il vous donne accès à tous les modules jusqu'au :";
+
+
+
+$lang["error_system"] = " Le système n'arrive pas à déterminer votre plan d'abonnement !";
+
+
+
+$lang["contact_admin_please"] = " Veuillez contacter un administrateur pour vérifier le problème avant de procéder à un paiement ! ";
+
+
+
+$lang["wish_to_change"] = " Souhaitez-vous changer votre plan d'abonnement ?";
+
+
+
+$lang["nota_bene"] = " L'inscription donne accès à deux modules uniquement dans les 5 versions. Pour avoir accès aux autres modules, il faut souscrire à un abonnement.";
+
+
+
+$lang["free_access"] = " Découverte : 0 FCFA / $0";
+
+
+
+$lang["detail_free"] = "C'est votre accès par défaut. Cette option vous donne accès à deux modules gratuits (Six choses essentielles qu'un entrepreneur doit absolument maîtriser et Huit raisons pour lesquelles vous devez absolument sortir des dettes). Ceci en toutes les cinq versions (PDF, audio, vidéo, ePub et PowerPoint). Vous aurez accès à quelques cours de ces deux modules, les autres cours seront bloqués.";
+
+
+
+$lang["automatical_renew"] = "Cette option est automatiquement activée à la création de votre compte !";
+
+
+
+$lang["month_user_space1"] = "Seulement 1 000 FCFA/$2, il vous donne accès à tous les modules et tous leurs cours dans toutes les cinq versions pendant un mois.";
+
+
+
+$lang["month_user_space2"] = "À la fin de votre période d'abonnement, votre abonnement se renouvelle automatiquement, mais est suspendu 7 jours après si vous ne l'avez pas encore renouvelé.";
+
+
+
+$lang["you_subscribe"] = " Vous avez souscrit à cette option ! ";
+
+
+
+$lang["improve_offer"] = " Mais vous pouvez toujours passer à l'offre annuelle.";
+
+
+
+$lang["on_top"] = "Votre offre actuelle est au dessus de celle-ci.";
+
+
+
+$lang["what_paiement"] = "Quel mode de paiement souhaitez-vous utiliser ?";
+
+
+
+$lang["pay_by"] = " Payer par OM/MOMO";
+
+
+
+$lang["price_2dol"] = " Prix : 1000 FCFA";
+
+
+
+$lang["local_pay"] = " Paiement Local";
+
+
+
+$lang["pay_card"] = " Payer par carte Bancaire";
+
+
+
+$lang["price_dol2"] = " Prix : $2";
+
+
+
+$lang["card_pay"] = "Paiement par carte ";
+
+
+
+$lang["description_20_user1"] = "Seulement 10 000 FCFA/$20 par an. Cette option vous donne accès à tous les modules et leurs cours dans les cinq versions (PDF, audio, vidéo, ePub et PowerPoint) pendant un an à compter de la date de votre souscription.";
+
+
+
+$lang["description_20_user2"] = "En fin d'année (un an après votre souscription) votre abonnement se renouvelle automatiquement, mais est suspendu un mois après si vous ne validez pas le réabonnement.";
+
+
+
+$lang["price_20dol"] = " Prix : 10 000 FCFA";
+
+
+
+$lang["price_dol20"] = "Prix : $20";
+
+
+
+
+
+
+
+//page shop
+
+
+
+$lang["discover_all_modules"] = "Découvrez tous les modules disponibles.";
+
+
+
+$lang["choose_module_fit"] = "Choisissez le module qui vous convient, puis consultez les informations y relatives et passez au prochain palier.";
+
+
+
+$lang["access_free"] = "Accessible gratuitement";
+
+
+
+$lang["access_pay"] = "Accessible par abonnement";
+
+
+
+$lang["know_more"] = "En savoir plus";
+
+
+
+$lang["follow_direct"] = "Suivre directement";
+
+
+
+$lang["discover_gadgets"] = "Découvrez nos surprises : vêtements et gadgets.";
+
+
+
+$lang["click_buy"] = "Cliquez sur acheter pour passer la commande de votre choix !";
+
+
+
+$lang["buy"] = "Acheter";
+
+
+
+$lang["no_gadget"] = "Aucun gadget existant sur ULiF !";
+
+
+
+$lang["free"] = "Gratuit !";
+
+
+
+$lang["discover_all_modules_cat"] = "Découvrez tous les modules de la catégorie";
+
+
+
+
+
+
+
+// connexion
+
+
+
+$lang["resend_link"] = "Renvoyer le lien d'activation";
+
+
+
+$lang["login"] = "Se connecter";
+
+
+
+$lang["email"] = "Adresse e-mail";
+
+
+
+$lang["email_enter"] = "Entrez votre e-mail";
+
+
+
+$lang["password"] = "Mot de passe";
+
+
+
+$lang["password_enter"] = "Entrez votre mot de passe";
+
+
+
+$lang["detail_pass"] = "Veuillez utiliser au moins 8 caractères.";
+
+
+
+$lang["save_session"] = "Sauvegarder ma session";
+
+
+
+$lang["connexion"] = "Connexion";
+
+
+
+$lang["no_account"] = "Vous n'avez pas encore de compte ?";
+
+
+
+$lang["subscribe"] = "S'inscrire";
+
+
+
+$lang["forget_pass"] = "Mot de passe oublié ?";
+
+
+
+$lang["reset_pass"] = "Réinitialiser mon mot de passe";
+
+
+
+$lang["reset_pass_mail"] = "Un mot de passe temporaire vous a été envoyé. Consultez vos mails. Après votre connexion, n'oubliez pas de le changer";
+
+
+
+$lang["text_pass"] = "Si vous avez oublié votre mot de passe, veuillez saisir votre adresse mail et cliquer sur Réinitialiser. Un mot de passe temporaire vous sera envoyé. Après votre connexion, n'oubliez pas de le changer.";
+
+
+
+$lang["cancel"] = "Annuler";
+
+
+
+$lang["reset"] = "Réinitialiser";
+
+
+
+
+
+
+
+//Page inscription
+
+
+
+$lang["your_name"] = "Votre nom";
+
+
+
+$lang["sign_up"] = "Créer un compte";
+
+
+
+$lang["your_name_enter"] = "Entrez votre nom";
+
+
+
+$lang["your_surname"] = "Votre prénom";
+
+
+
+$lang["your_surname_enter"] = "Entrez votre prénom";
+
+
+
+$lang["pass_confirm"] = "Confirmation";
+
+
+
+$lang["pass_confirm_enter"] = "Répétez le mot de passe";
+
+
+
+$lang["pass_detail_confirm"] = "Veuillez reprendre votre mot de passe.";
+
+
+
+$lang["birth_date"] = "Date de naissance";
+
+
+
+$lang["country"] = "Pays";
+
+
+
+$lang["sex"] = "Sexe";
+
+
+
+$lang["female"] = "Féminin";
+
+
+
+$lang["male"] = "Masculin";
+
+
+
+$lang["profession"] = "Profession";
+
+
+
+$lang["profession_enter"] = "Entrez votre profession";
+
+
+
+$lang["i_agree"] = "J'accepte les conditions de ULiF";
+
+
+
+$lang["register"] = "Je m'inscris";
+
+
+
+$lang["january"] = "Janvier";
+
+$lang["february"] = "Février";
+
+$lang["march"] = "Mars";
+
+$lang["april"] = "Avril";
+
+$lang["may"] = "Mai";
+
+$lang["june"] = "Juin";
+
+$lang["july"] = "Juillet";
+
+$lang["august"] = "Août";
+
+$lang["september"] = "Septembre";
+
+$lang["october"] = "Octobre";
+
+$lang["november"] = "Novembre";
+
+$lang["december"] = "Décembre";
+
+
+
+
+
+
+
+//User space
+
+
+
+$lang["all_courses"] = "Tous les modules de ULiF";
+
+
+
+$lang["consult_all_courses"] = "Consultez tous les modules disponibles sur ULiF !";
+
+
+
+$lang["title"] = "Titre";
+
+
+
+$lang["access"] = "Accès";
+
+
+
+$lang["options"] = "Actions";
+
+
+
+$lang["category"] = "Catégorie";
+
+
+
+$lang["some_numbers"] = "Quelques chiffres sur votre activité sur ULiF !";
+
+
+
+$lang["cash_out"] = "Montant dépensé :";
+
+
+
+$lang["followed_courses"] = "Nombre de cours suivis : ";
+
+
+
+$lang["order_progress"] = "Classement de votre progression";
+
+
+
+$lang["start_date"] = "Date de début";
+
+
+
+$lang["progression"] = "Progression";
+
+
+
+$lang["score"] = "Note obtenue";
+
+
+
+$lang["all_transactions"] = "Toutes vos transactions";
+
+
+
+$lang["type_operation"] = "Type opération";
+
+
+
+$lang["Date"] = "Date";
+
+
+
+$lang["state"] = "État";
+
+
+
+$lang["paiement_adh"] = "Paiement abonnement";
+
+
+
+$lang["code_op"] = "Code opération";
+
+
+
+$lang["update_account"] = "Mettre à jour votre compte";
+
+
+
+$lang["update"] = "Mettre à jour";
+
+
+
+$lang["all_messages"] = "Tous vos messages";
+
+
+
+$lang["consult_messages"] = "Consultez tous les messages envoyés";
+
+
+
+$lang["no_messages"] = "Vous n'avez aucun message pour le moment !";
+
+
+
+$lang["already_account"] = "Vous avez déjà un compte ?";
+
+
+
+
+
+
+
+//User_course_follow
+
+
+
+$lang["no_lesson"] = "Aucune leçon disponible";
+
+
+
+$lang["message_sent"] = "Votre message a bien été envoyé à l'équipe ULiF !";
+
+
+
+$lang["course_content"] = "Contenu du Module";
+
+
+
+$lang["return_to_userspace"] = "Retourner ";
+
+
+
+$lang["try_reconnect"] = "Un problème est survenu lors de l'activation de votre compte. Veuillez essayer de vous connecter avec vos identifiants pour avoir un nouveau lien d'activation.";
+
+
+
+$lang["if_not_load"] = "Si le média ne se lit pas, veuillez actualiser la page et réessayer.";
+
+
+
+
+
+
+
+//search
+
+
+
+$lang["result_search"] = "Aucun résultat trouvé en Base de données !";
+
+
+
+$lang["result_get"] = "Résultat(s) obtenu(s)";
+
+
+
+$lang["search_module"] = "Rechercher un module";
+
+
+
+$lang["key_module"] = "Mot clé du module";
+
+
+
+$lang["keys_module"] = "Mots clés du module";
+
+
+
+$lang["search"] = "Rechercher";
+
+
+
+$lang["look_for_module"] = "Rechercher un module";
+
+
+
 $lang["automatic_download"] = "À télécharger";
-$lang["comptable_menu_label"] = "Comptabilité";
-
+$lang["comptable_menu_label"] = "Comptabilité";
+
+
+
