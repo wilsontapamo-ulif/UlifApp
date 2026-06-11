@@ -202,7 +202,7 @@ $lang["text_principal_md"] = "financial education that produces <span class='tex
 
 
 
-$lang["btn_inscription"] = "Register on ul<span class='i_ulif'>i</span>f";
+$lang["btn_inscription"] = "Register on ul<span class='i_ulif'>i</span>f.app";
 
 
 
@@ -218,7 +218,7 @@ $lang["check_courses"] = "View all courses";
 
 
 
-$lang["titre_testi"] = "testimonials about ul<span class='i_ulif'>i</span>f";
+$lang["titre_testi"] = "testimonials about ul<span class='i_ulif'>i</span>f.app";
 
 
 
@@ -230,7 +230,7 @@ $lang["titre_works"] = "How does UL<span class='i_ulif'>i</span>F work ?";
 
 
 
-$lang["description_works"] = "For any ULiF subscription, get 50% off all our products (training, seminars, coaching, etc.) Also get the ability to download our materials for personal offline use.";
+$lang["description_works"] = "For any ULiF.app subscription, get 50% off all our products (training, seminars, coaching, etc.) Also get the ability to download our materials for personal offline use.";
 
 
 
@@ -294,7 +294,7 @@ $lang["sub_titre_about"] = " University of Financial Freedom";
 
 
 
-$lang["description_about"] = "ULiF (University of Financial Freedom) is a revolutionary financial education platform that prepares you to create, manage and perpetuate wealth. She was born out of a burning desire to see the world become a better place. Poverty, misery, obscurantism, lack, cannot reign supreme in a world built on the very principle of abundance. Thus, ULiF is not only a financial education, it is an economic revolution. ULiF was designed to empower men; the power to decide their future, the power to choose their financial situation and economic status, the power to reach the moon. In addition, we have taken into account the scarcity of time that characterizes this generation where everything is instantaneous. That's why all courses are in five formats: PDF, audio, video, ePub and PowerPoint. You can learn at your convenience. Now your financial education is at your fingertips, and almost free !";
+$lang["description_about"] = "ULiF.app (University of Financial Freedom) is a revolutionary financial education platform that prepares you to create, manage and perpetuate wealth. She was born out of a burning desire to see the world become a better place. Poverty, misery, obscurantism, lack, cannot reign supreme in a world built on the very principle of abundance. Thus, ULiF is not only a financial education, it is an economic revolution. ULiF was designed to empower men; the power to decide their future, the power to choose their financial situation and economic status, the power to reach the moon. In addition, we have taken into account the scarcity of time that characterizes this generation where everything is instantaneous. That's why all courses are in five formats: PDF, audio, video, ePub and PowerPoint. You can learn at your convenience. Now your financial education is at your fingertips, and almost free !";
 
 
 
@@ -446,7 +446,7 @@ $lang["cd24"] = "And much more";
 
 
 
-$lang["cd25"] = "With ULiF, you will be able to raise your businesses to the heights of success.";
+$lang["cd25"] = "With ULiF.app, you will be able to raise your businesses to the heights of success.";
 
 
 
@@ -482,11 +482,11 @@ $lang["call_2"] = "We remain at your disposal and are at your disposal at any ti
 
 
 
-$lang["why_ulif"] = "Why join UL<span class='i_ulif'>i</span>F?";
+$lang["why_ulif"] = "Why join UL<span class='i_ulif'>i</span>F.app?";
 
 
 
-$lang["d_why1"] = "For any subscription to ULiF, benefit from a 50% reduction on all our products (training, accessories, gadgets, etc.).";
+$lang["d_why1"] = "For any subscription to ULiF.app, benefit from a 50% reduction on all our products (training, accessories, gadgets, etc.).";
 
 
 
@@ -586,11 +586,11 @@ $lang["contacter"] = "Contact ";
 
 
 
-$lang["faq"] = "ULiF FAQs";
+$lang["faq"] = "ULiF.app FAQs";
 
 
 
-$lang["freqaq"] = "Frequently asked questions about ul<span class='i_ulif'>i</span>f";
+$lang["freqaq"] = "Frequently asked questions about ul<span class='i_ulif'>i</span>f.app";
 
 
 
@@ -606,7 +606,7 @@ $lang["no_messages"] = "You have no message for the moment !";
 
 
 
-$lang["msg"] = "I would like to discuss with you more quickly please. I was on the ULiF site and have some concerns.";
+$lang["msg"] = "I would like to discuss with you more quickly please. I was on the ULiF.app site and have some concerns.";
 
 
 
@@ -842,7 +842,7 @@ $lang["buy"] = "Buy";
 
 
 
-$lang["no_gadget"] = "No existing gadget on ULiF !";
+$lang["no_gadget"] = "No existing gadget on ULiF.app !";
 
 
 
@@ -998,7 +998,7 @@ $lang["profession_enter"] = "Enter your profession";
 
 
 
-$lang["i_agree"] = "I accept the ULiF terms";
+$lang["i_agree"] = "I accept the ULiF.app terms";
 
 
 
@@ -1048,7 +1048,7 @@ $lang["all_courses"] = "All ULiF modules";
 
 
 
-$lang["consult_all_courses"] = "Check out all the modules available on ULiF!";
+$lang["consult_all_courses"] = "Check out all the modules available on ULiF.app!";
 
 
 
@@ -1068,7 +1068,7 @@ $lang["category"] = "Category";
 
 
 
-$lang["some_numbers"] = "Some figures on your activity on ULiF!";
+$lang["some_numbers"] = "Some figures on your activity on ULiF.app!";
 
 
 
