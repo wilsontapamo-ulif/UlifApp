@@ -52,14 +52,6 @@ class Pages extends REST_Controller
 
 // DEMO
 
-
-    /*
-    protected $Id_api_d = "L3rPdGyWtKLHAxpiTeZLEIZ6W7PSogQjQIj50Rj1wvlCuChBQA2J0nTCxuTrp8sBVmP1BqEoycqiE5v-E5hQ7g";
-    protected $user_api_d = "ban6bV-o5Sz-yRsE0EW0JB0JT8TajotpcPqvlFSpl3gnc5vImFMkvEtLnfHLnuccg5KebYRQUjHl3Ns1Q4fCtg";
-    protected $pass_api_d = "XG8PReIqqN4yAl33Jg3F9dmWCxxCEbtm8G0RwwedVF2-zXGn7r8gTyX2RcmZZPw_NoOH07rgajbJ4tokc6ztA";
-    protected $token_permanent_api_d = "037db80550c64bed074bc92aafd87004d3ff0c40";
-    protected $key_hook_d = "6JIM1idBnqSXFL7JELdj_bEGPcZaKYhyyRpVdUsZ0ZUGrBJ0NXb73JXAyjC04zRym5ULeQVrS83p7-6cITaQyQ";
-    */
     protected $Id_api_d;
     protected $user_api_d;
     protected $pass_api_d;
@@ -1606,95 +1598,55 @@ class Pages extends REST_Controller
     // Lancer le paiement chez un opérateur
 
     public function pay_version_post()
-
     {
-
+        // LOG: Start of method and incoming POST data
+        log_message('debug', '--- START pay_version_post ---');
         $data = $this->post();
+        log_message('debug', 'POST Data received: ' . json_encode($data));
 
         $page = "payback";
-
         $data["title"] = $page;
 
-
-
         if (!isset($_SESSION["id_user"]))
-
         {
-
+            log_message('debug', 'User not logged in, redirecting to connexion.');
             $this->session->set_flashdata('message',t('connect_to_buy'));
-
             redirect('connexion');
 
-
-
         }else
-
         {
-
-//            var_dump($data);
-
-//            débloquer pour les tests (changer == par !=)
+            log_message('debug', 'User logged in. ID: ' . $_SESSION["id_user"] . ', Type: ' . $_SESSION["type_compte"]);
 
             if($_SESSION["type_compte"] == "user")
-
             {
-
                 $data["lg"] = $this->lg;
-
                 $data["footer"] = $this->footer;
-
                 $data["telephone"] = "237".$data["telephone"];
 
-//                Initier le paiement du produit
-
-//                $data["prix"] = 5;
-
+                log_message('debug', 'Initiating collect_paiement for amount: ' . $data["prix"] . ' and phone: ' . $data["telephone"]);
                 $paiement = $this->collect_paiement($data["prix"], $data["telephone"], "Achat de ".$data["version"], $data["id_module"]);
 
-
-
                 if($paiement)
-
                 {
-
-//                    $paiement["reference"] = "d7142d21-a2ec-491c-a343-d0e93ca8c445";
-
-//                    $paiement["operator"] = "orange";
-
-//                    $paiement["ussd_code"] = "#150*50#";
-
-//                    Connexion établie, opération initiée
-
-//                    Insertion des la commande en BD + UUID retournée
+                    log_message('debug', 'Payment initiated successfully. Reference: ' . $paiement["reference"]);
 
                     $data_new["etat"] = 0;
-
                     $data_new["id_user"] = $_SESSION["id_user"];
-
                     $data_new["id_module"] = $data["id_module"];
-
                     $data_new["prix_achat"] = $data["prix"];
-
                     $data_new["type"] = $data["type"];
-
                     $data_new["version"] = $data["version"];
-
                     $data_new["code_transaction"] = $paiement["reference"];
-
                     $data_new["uuid"] = $paiement["reference"];
-
-                    //$data_new["operator"] = $paiement["operator"];
-
-					$data_new["operator"] = $paiement["operator"] ?? "Orange";
-
+                    $data_new["operator"] = $paiement["operator"] ?? "Orange";
                     $data_new["date_transaction"] = date("Y-m-d H:i:s");
 
-
-
                     $this->admin_model->add_paiement($data_new);
+                    log_message('debug', 'Payment record added to DB: ' . json_encode($data_new));
 
                     // Track InitiateCheckout in Facebook CAPI
                     try {
+                        log_message('debug', 'Sending Facebook CAPI Event [InitiateCheckout]...');
                         $this->load->library('facebookcapi');
                         $capi_user_data = [
                             'email' => $_SESSION['email'] ?? '',
@@ -1714,124 +1666,77 @@ class Pages extends REST_Controller
 
                     $message = t('please_1').$paiement["ussd_code"].t("please_2");
 
-
-
                     $this->session->set_flashdata('message',$message);
-
                     $_SESSION["message"] = $message;
 
-
-
                     $data["title"] = $page;
-
                     $data["reference"] = $paiement["reference"];
-
                     $data["token"] = $this->token_permanent_api_d;
 
-
-
                     $this->load->view('templates/header', $data);
-
                     $this->load->view('templates/menu_principal');
-
                     $this->load->view('pages/'.$page);
-
                     $this->load->view('templates/app_footer');
 
                     // BUGFIX: Stocker le code d'affiliation en session pour le récupérer après confirmation du paiement
+                    log_message('debug', 'Checking for affiliated_code in POST data...');
                     if(isset($data['affiliated_code']) && $data['affiliated_code'] != null && $data['affiliated_code'] != "") 
                     {
                         $_SESSION['affiliated_code'] = $data['affiliated_code'];
+                        log_message('debug', 'Affiliate code SET in session: ' . $_SESSION['affiliated_code']);
+                    } else {
+                        // LOG: If it hits this block, the frontend form is NOT sending the code.
+                        log_message('debug', 'No valid affiliated_code found in POST data. Value is: ' . (isset($data['affiliated_code']) ? $data['affiliated_code'] : 'NOT SET'));
                     }
 
                     $this->load->view('templates/footer');
-
+                    log_message('debug', '--- END pay_version_post (Success Branch) ---');
                     return;
 
-
-
                 }else
-
                 {
-
+                    log_message('error', 'Payment initiation failed.');
                     $page = "pay";
-
                     $message = t("error_paiement");
-
                     $this->session->set_flashdata('message',$message);
-
                     $_SESSION["message"] = $message;
-
                     $data["title"] = $page;
-
                     $data["lg"] = $this->lg;
-
                     $data["footer"] = $this->footer;
 
 
-
-
-
                     if($data["type"] == "livre")
-
                     {
-
                         $page = "pay";
-
                         $module = $this->admin_model->get_module_data_id($data['data_id']);
-
                         $data['module'] = $module;
-
                         $data["reduction"] = 50;
-
                         $data["prix"] = ceil($module->prix / 2);
 
-
-
                     }else
-
                     {
-
                         $page = "pay_adhesion";
-
                     }
 
 
-
-
-
                     $this->load->view('templates/header', $data);
-
                     $this->load->view('templates/menu_principal');
-
                     $this->load->view('pages/'.$page);
-
                     $this->load->view('templates/app_footer');
-
                     $this->load->view('templates/footer');
-
+                    log_message('debug', '--- END pay_version_post (Payment Failed Branch) ---');
                     return;
-
                 }
 
-
-
             }else
-
             {
-
+                log_message('debug', 'Admin tried to buy. Redirecting.');
                 $this->session->set_flashdata('message',t('admin_dont_need_to_buy'));
-
                 $_SESSION["message"] = t("admin_dont_need_to_buy");
-
                 redirect("a/adashboard");
-
                 return;
-
             }
-
         }
-
     }
 
 
