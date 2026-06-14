@@ -1492,18 +1492,18 @@ class Pages extends REST_Controller
 
             }
 
-
+            /*anguemnang - 14.04.2026 - the session is not reliable. use the db instead*/
             if($affiliated_code != "" && $affiliated_code != null)
                 {
                     $userAffiliation = $this->admin_model->get_affiliate_user($affiliated_code);
-                    if($userAffiliation != null && ($userAffiliation->id_user != $_SESSION['id_user']))
+                    if($userAffiliation != null)
                     {
                         // Calculer la commission: 20% du prix d'achat
                         $commission = round($paiement->prix_achat * 0.20, 2);
                         
                         $data_code["affiliated_user_id"] = $userAffiliation->id_user;
-                        $data_code["affiliated_code"] = $_SESSION['affiliated_code'];
-                        $data_code["subscriber_id"] = $_SESSION["id_user"];
+                        $data_code["affiliated_code"] = $affiliated_code;
+                        $data_code["subscriber_id"] = $paiement->id_user;
                         $data_code["is_regularized"] = true;  // Paiement confirmé = régularisé
                         $data_code["subscription_date"] = date("Y-m-d H:i:s");
                         $data_code["paid_out_amount"] = $commission;
@@ -1512,7 +1512,7 @@ class Pages extends REST_Controller
 
                         // Send email to sponsor/affiliate
                         $this->load->library("Mailer");
-                        $referred_name = (isset($_SESSION["prenom"]) ? $_SESSION["prenom"] : "") . " " . (isset($_SESSION["nom"]) ? $_SESSION["nom"] : "");
+                        $referred_name = ($user->prenom ?? '') . " " . ($user->nom ?? '');
                         $mail_data = array(
                             "username" => $userAffiliation->prenom . " " . $userAffiliation->nom,
                             "referred_name" => $referred_name,
