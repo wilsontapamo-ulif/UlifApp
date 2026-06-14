@@ -1360,6 +1360,7 @@ class Pages extends REST_Controller
         $paiement = $this->admin_model->get_paiement($data["reference"]);
 
         $user = $this->admin_model->get_user($paiement->id_user);
+        $affiliated_code = $paiement->affiliated_code;
 
 
 
@@ -1492,9 +1493,35 @@ class Pages extends REST_Controller
             }
 
 
+            if($affiliated_code != "" && $affiliated_code != null)
+                {
+                    $userAffiliation = $this->admin_model->get_affiliate_user($affiliated_code);
+                    if($userAffiliation != null && ($userAffiliation->id_user != $_SESSION['id_user']))
+                    {
+                        // Calculer la commission: 20% du prix d'achat
+                        $commission = round($paiement->prix_achat * 0.20, 2);
+                        
+                        $data_code["affiliated_user_id"] = $userAffiliation->id_user;
+                        $data_code["affiliated_code"] = $_SESSION['affiliated_code'];
+                        $data_code["subscriber_id"] = $_SESSION["id_user"];
+                        $data_code["is_regularized"] = true;  // Paiement confirmé = régularisé
+                        $data_code["subscription_date"] = date("Y-m-d H:i:s");
+                        $data_code["paid_out_amount"] = $commission;
+                        $data_code["paid_out_date"] = date("Y-m-d H:i:s");
+                        $this->admin_model->add_affiliate($data_code);
 
-
-
+                        // Send email to sponsor/affiliate
+                        $this->load->library("Mailer");
+                        $referred_name = (isset($_SESSION["prenom"]) ? $_SESSION["prenom"] : "") . " " . (isset($_SESSION["nom"]) ? $_SESSION["nom"] : "");
+                        $mail_data = array(
+                            "username" => $userAffiliation->prenom . " " . $userAffiliation->nom,
+                            "referred_name" => $referred_name,
+                            "commission_amount" => $commission,
+                            "dashboard_url" => base_url() . "fr/u/dashboard"
+                        );
+                        @$this->mailer->sendMailMessage($userAffiliation->email, "Nouveau Parrainage Réussi - Commission: " . $commission . " XAF - ULiF", $mail_data, "affiliation_used");
+                    }
+                }
         }else
 
         {
@@ -1640,6 +1667,7 @@ class Pages extends REST_Controller
                     $data_new["uuid"] = $paiement["reference"];
                     $data_new["operator"] = $paiement["operator"] ?? "Orange";
                     $data_new["date_transaction"] = date("Y-m-d H:i:s");
+                    $data_new["affiliated_code"] = $data["affiliated_code"];
 
                     $this->admin_model->add_paiement($data_new);
                     log_message('debug', 'Payment record added to DB: ' . json_encode($data_new));
@@ -1680,6 +1708,7 @@ class Pages extends REST_Controller
 
                     // BUGFIX: Stocker le code d'affiliation en session pour le récupérer après confirmation du paiement
                     log_message('debug', 'Checking for affiliated_code in POST data...');
+                   /*anguemnang - 14.04.2026 - the session is not reliable. use the db instead
                     if(isset($data['affiliated_code']) && $data['affiliated_code'] != null && $data['affiliated_code'] != "") 
                     {
                         $_SESSION['affiliated_code'] = $data['affiliated_code'];
@@ -1687,7 +1716,7 @@ class Pages extends REST_Controller
                     } else {
                         // LOG: If it hits this block, the frontend form is NOT sending the code.
                         log_message('debug', 'No valid affiliated_code found in POST data. Value is: ' . (isset($data['affiliated_code']) ? $data['affiliated_code'] : 'NOT SET'));
-                    }
+                    }*/
 
                     $this->load->view('templates/footer');
                     log_message('debug', '--- END pay_version_post (Success Branch) ---');
