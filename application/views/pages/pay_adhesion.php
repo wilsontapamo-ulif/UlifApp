@@ -95,7 +95,7 @@
 
                         <div class="form-group" id="affiliation-code-group" style="display: <?= $has_aff ? 'block' : 'none' ?>;">
                                <label for="code"> Code d'affiliation </label>
-                               <input name="codeAffiliation" type="text" class="form-control" id="codeAffiliation" aria-describedby="codeAffiliation" placeholder="Entrez votre code d'affiliation" value="<?= htmlspecialchars($session_aff_code) ?>" <?= $has_aff ? 'required' : 'disabled' ?>>
+                               <input name="affiliated_code" type="text" class="form-control" id="codeAffiliation" aria-describedby="codeAffiliation" placeholder="Entrez votre code d'affiliation" value="<?= htmlspecialchars($session_aff_code) ?>" <?= $has_aff ? 'required' : 'disabled' ?>>
                         </div>
 
                                 <script>
