@@ -106,7 +106,7 @@
                             <i class="fa fa-clock-o text-warning"></i>
                         </div>
                         <div>
-                            <!--anguemnang commented. correct before uncommenting - 14.06.2026<h6 class="text-muted small m-0">Sommes Attendues</h6>
+                            <!--ULPHAZ2-153 anguemnang commented. correct before uncommenting - 14.06.2026<h6 class="text-muted small m-0">Sommes Attendues</h6>
                             <h4 class="font-weight-bold m-0 text-dark">< ?= number_format($sommes_attendues, 0, ',', ' ') ?> <span class="small font-weight-normal text-muted" style="font-size: 11px;">F CFA</span></h4>-->
                         </div>
                     </div>
@@ -205,7 +205,7 @@
                                                         <span class="badge badge-pill badge-warning text-white px-2.5 py-1 font-weight-bold shadow-sm" style="font-size: 11px; border-radius: 20px; background-color: #ff9e04;">Prospect</span>
                                                     <?php endif; ?>
                                                 </td>
-                                                <!--anguemnang commented - correct before uncommenting - 14.06.2026 <td class="py-3 px-2 text-right font-weight-bold <?= $aff["is_regularized"] == 1 ? 'text-success' : 'text-muted' ?>">
+                                                <!-- ULPHAZ2-153 anguemnang commented - correct before uncommenting - 14.06.2026 <td class="py-3 px-2 text-right font-weight-bold <?= $aff["is_regularized"] == 1 ? 'text-success' : 'text-muted' ?>">
                                                     < ?= $aff["is_regularized"] == 1 ? '+ 1 000' : '0' ?> F CFA
                                                     < ?php if ($aff["paid_out_amount"] > 0): ?>
                                                         <div class="small font-weight-normal text-muted" style="font-size: 10px;">

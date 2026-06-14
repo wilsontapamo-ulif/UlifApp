@@ -1492,7 +1492,7 @@ class Pages extends REST_Controller
 
             }
 
-            /*anguemnang - 14.04.2026 - the session is not reliable. use the db instead*/
+            /*ULPHAZ2-153 anguemnang - 14.04.2026 - the session is not reliable. use the db instead*/
             if($affiliated_code != "" && $affiliated_code != null)
                 {
                     $userAffiliation = $this->admin_model->get_affiliate_user($affiliated_code);
@@ -1708,7 +1708,7 @@ class Pages extends REST_Controller
 
                     // BUGFIX: Stocker le code d'affiliation en session pour le récupérer après confirmation du paiement
                     log_message('debug', 'Checking for affiliated_code in POST data...');
-                   /*anguemnang - 14.04.2026 - the session is not reliable. use the db instead
+                   /*ULPHAZ2-153 anguemnang - 14.04.2026 - the session is not reliable. use the db instead
                     if(isset($data['affiliated_code']) && $data['affiliated_code'] != null && $data['affiliated_code'] != "") 
                     {
                         $_SESSION['affiliated_code'] = $data['affiliated_code'];
