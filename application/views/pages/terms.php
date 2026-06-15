@@ -6,7 +6,7 @@
 
             <div class="col-sm-12 col-md-7">
 
-                <h3 class="sous_titre_about">à propos de ULiF</h3>
+                <h3 class="sous_titre_about">à propos de ULiF.app</h3>
 
                 <h2 class="titre_section">Termes et conditions de UL<span class="i_ulif">i</span>F.app</h2>
 

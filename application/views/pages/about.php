@@ -8,7 +8,7 @@
 
                 <h3 class="text-center text-md-left sous_titre_about" style="text-transform: none"><?=t("titre_about")?></h3>
 
-                <h2 class="titre_section"><span style="text-transform: none">ULiF,</span> <?=t("sub_titre_about")?></h2>
+                <h2 class="titre_section"><span style="text-transform: none">ULiF.app,</span> <?=t("sub_titre_about")?></h2>
 
                 <p class="text-justify">
 

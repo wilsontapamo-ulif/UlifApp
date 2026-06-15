@@ -595,7 +595,7 @@ $lang["titre_partners"] = "nos partenaires";
 
 
 
-$lang["titre_about"] = "À propos de ULiF";
+$lang["titre_about"] = "À propos de ULiF.app";
 
 
 
@@ -603,7 +603,7 @@ $lang["sub_titre_about"] = " Université de la Liberté Financière";
 
 
 
-$lang["description_about"] = "ULiF.app (Université de la Liberté Financière) est une plateforme révolutionnaire d'éducation financière qui vous prépare à la création, à la gestion et à la perpétuation des richesses. Elle est née d'un désir ardent de voir le monde devenir un meilleur endroit. La pauvreté, la misère, l'obscurantisme, le manque, ne sauraient régner en maîtres dans un monde bâti sur le principe même de l'abondance. Ainsi, ULiF ce n'est pas seulement une éducation financière, c'est une révolution économique. ULiF a été conçue pour donner le pouvoir aux hommes ; le pouvoir de décider de leur avenir, le pouvoir de choisir leur situation financière et leur statut économique, le pouvoir d'atteindre la lune. Par ailleurs, nous avons pris en compte la rareté de temps qui caractérise cette génération où tout est instantannée. C'est pourquoi tous les cours sont en cinq formats : PDF, audio, vidéo, ePub et PowerPoint. Vous pouvez apprendre à votre convenance. Désormais, votre éducation financière est à portée de main, et presque gratuitement !";
+$lang["description_about"] = "ULiF.app (Université de la Liberté Financière) est une plateforme révolutionnaire d'éducation financière qui vous prépare à la création, à la gestion et à la perpétuation des richesses. Elle est née d'un désir ardent de voir le monde devenir un meilleur endroit. La pauvreté, la misère, l'obscurantisme, le manque, ne sauraient régner en maîtres dans un monde bâti sur le principe même de l'abondance. Ainsi, ULiF.app ce n'est pas seulement une éducation financière, c'est une révolution économique. ULiF.app a été conçue pour donner le pouvoir aux hommes ; le pouvoir de décider de leur avenir, le pouvoir de choisir leur situation financière et leur statut économique, le pouvoir d'atteindre la lune. Par ailleurs, nous avons pris en compte la rareté de temps qui caractérise cette génération où tout est instantannée. C'est pourquoi tous les cours sont en cinq formats : PDF, audio, vidéo, ePub et PowerPoint. Vous pouvez apprendre à votre convenance. Désormais, votre éducation financière est à portée de main, et presque gratuitement !";
 
 
 
@@ -621,6 +621,8 @@ $lang["description_free"] = "C'est votre accès par défaut. Cette option vous d
 
 $lang["je_mabonne"] = "Je m'abonne";
 
+$lang["je_mabonne_annuel"] = "Je m’abonne pour accéder à tous les modules pendant un an";
+
 
 
 $lang["plan_2$"] = "Monthly subscription: 1000 FCFA / $2";
@@ -635,11 +637,11 @@ $lang["avantage_1"] = "Accès aux citations de motivation quotidienne";
 
 
 
-$lang["avantage_2"] = "50% de réduction sur tous les produits numérique d’ULiF";
+$lang["avantage_2"] = "50% de réduction sur tous les produits numérique d’ULiF.app";
 
 
 
-$lang["avantage_3"] = "Avoir 25% de réduction sur tous les produits physique d’ULiF";
+$lang["avantage_3"] = "Avoir 25% de réduction sur tous les produits physique d’ULiF.app";
 
 
 
@@ -723,7 +725,7 @@ $lang["c1"] = "Coaching individuel";
 
 
 
-$lang["cd1"] = "Nous vous accompagnons dans la création de vos entreprises ou de vos activités génératrices de revenus (AGR). Toute grandeur est le produit d'un accompagnement de grande échelle. À ULiF, nous vous offrons l'accompagnement qui produit l'accomplissement. Le coaching individuel se fait à la carte et vous pouvez vous faire accompagner où que vous vous trouviez dans le monde et quel que soit votre domaine de prédilection.";
+$lang["cd1"] = "Nous vous accompagnons dans la création de vos entreprises ou de vos activités génératrices de revenus (AGR). Toute grandeur est le produit d'un accompagnement de grande échelle. À ULiF.app, nous vous offrons l'accompagnement qui produit l'accomplissement. Le coaching individuel se fait à la carte et vous pouvez vous faire accompagner où que vous vous trouviez dans le monde et quel que soit votre domaine de prédilection.";
 
 
 
@@ -919,7 +921,7 @@ $lang["no_messages"] = "Vous n'avez aucun message pour le moment ! ";
 
 
 
-$lang["msg"] = "J'aimerais discuter avec vous plus rapidement svp. J'étais sur le site ULiF et j'ai des préoccupations.";
+$lang["msg"] = "J'aimerais discuter avec vous plus rapidement svp. J'étais sur le site ULiF.app et j'ai des préoccupations.";
 
 
 
@@ -1353,7 +1355,7 @@ $lang["december"] = "Décembre";
 
 
 
-$lang["all_courses"] = "Tous les modules de ULiF";
+$lang["all_courses"] = "Tous les modules de ULiF.app";
 
 
 
@@ -1465,7 +1467,7 @@ $lang["no_lesson"] = "Aucune leçon disponible";
 
 
 
-$lang["message_sent"] = "Votre message a bien été envoyé à l'équipe ULiF !";
+$lang["message_sent"] = "Votre message a bien été envoyé à l'équipe ULiF.app !";
 
 
 

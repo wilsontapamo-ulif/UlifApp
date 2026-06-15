@@ -20,7 +20,12 @@
             <div class="col-sm-12 bg-info rounded pl-0">
 <!--                --><?//="Niveau adhesion: ".$_SESSION["niveau_adhesion"]?>
                 <?php if($_SESSION["niveau_adhesion"] == 1):?>
-                    <h5 class="col-sm-12 titre_user"><?=t("your_free_plan")?></h5>
+                    <div class="plan_free_header">
+                        <button type="button" class="btn btn-lg btn_join_us btn_subscribe_year" data-toggle="modal" data-target="#annuel">
+                            <i class="fa fa-check-circle"></i> <?=t("je_mabonne_annuel")?>
+                        </button>
+                        <h5 class="titre_user"><?=t("your_free_plan")?></h5>
+                    </div>
                     <p class="col-sm-12 description_user"><?=t("your_free_modules")?></p>
                 <?php elseif(strtotime($_SESSION["date_fin_abonnement"]) < strtotime(date("Y-m-d"))):?>
                     <h5 class="col-sm-12 ml-0 titre_user text-md-left text-center"><?=t("expiration_plan")?> <?= date("d-m-Y", strtotime($_SESSION["date_fin_abonnement"])) ?> !</h5>
@@ -245,5 +250,41 @@
         text-transform: uppercase;
         font-weight: bold;
         font-size: medium;
+    }
+
+    .plan_free_header
+    {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 20px;
+        padding: 10px 15px 0;
+        width: 100%;
+    }
+
+    .plan_free_header .titre_user
+    {
+        margin-left: 0;
+        margin-bottom: 0;
+    }
+
+    .plan_free_header .btn_subscribe_year
+    {
+        width: auto;
+        max-width: 100%;
+        white-space: normal;
+        margin-top: 0;
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    @media (max-width: 767.98px)
+    {
+        .plan_free_header
+        {
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 10px;
+        }
     }
 </style>

@@ -38,7 +38,7 @@
 
             <div class="col-sm-12 rounded bg-success mb-4">
 
-                <p class="text-center p-2">Solde du compte ULiF: <br>
+                <p class="text-center p-2">Solde du compte ULiF.app: <br>
 
                     <strong><?=$solde->total?> </strong>XAF
 

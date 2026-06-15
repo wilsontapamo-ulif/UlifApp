@@ -21,7 +21,7 @@
             <div class="d-flex justify-content-center align-items-center mb-4 mx-auto rounded-circle bg-gold-light" style="width: 90px; height: 90px;">
                 <i class="fa fa-gift text-gold fa-3x animate-bounce"></i>
             </div>
-            <h4 class="font-weight-bold text-dark mb-2">Rejoignez le programme d'affiliation ULiF</h4>
+            <h4 class="font-weight-bold text-dark mb-2">Rejoignez le programme d'affiliation ULIF.app</h4>
             <p class="text-muted mx-auto mb-4" style="max-width: 550px;">
                 Gagnez des commissions exceptionnelles en recommandant notre plateforme à vos collègues et connaissances. Générez votre code unique dès maintenant et commencez à parrainer !
             </p>

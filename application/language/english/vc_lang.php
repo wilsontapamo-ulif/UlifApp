@@ -226,7 +226,7 @@ $lang["close"] = "Close";
 
 
 
-$lang["titre_works"] = "How does UL<span class='i_ulif'>i</span>F work ?";
+$lang["titre_works"] = "How does UL<span class='i_ulif'>i</span>F.app work ?";
 
 
 
@@ -286,7 +286,7 @@ $lang["titre_partners"] = "our partners";
 
 
 
-$lang["titre_about"] = "about ULiF";
+$lang["titre_about"] = "about ULiF.app";
 
 
 
@@ -294,7 +294,7 @@ $lang["sub_titre_about"] = " University of Financial Freedom";
 
 
 
-$lang["description_about"] = "ULiF.app (University of Financial Freedom) is a revolutionary financial education platform that prepares you to create, manage and perpetuate wealth. She was born out of a burning desire to see the world become a better place. Poverty, misery, obscurantism, lack, cannot reign supreme in a world built on the very principle of abundance. Thus, ULiF is not only a financial education, it is an economic revolution. ULiF was designed to empower men; the power to decide their future, the power to choose their financial situation and economic status, the power to reach the moon. In addition, we have taken into account the scarcity of time that characterizes this generation where everything is instantaneous. That's why all courses are in five formats: PDF, audio, video, ePub and PowerPoint. You can learn at your convenience. Now your financial education is at your fingertips, and almost free !";
+$lang["description_about"] = "ULiF.app (University of Financial Freedom) is a revolutionary financial education platform that prepares you to create, manage and perpetuate wealth. She was born out of a burning desire to see the world become a better place. Poverty, misery, obscurantism, lack, cannot reign supreme in a world built on the very principle of abundance. Thus, ULiF.app is not only a financial education, it is an economic revolution. ULiF.app was designed to empower men; the power to decide their future, the power to choose their financial situation and economic status, the power to reach the moon. In addition, we have taken into account the scarcity of time that characterizes this generation where everything is instantaneous. That's why all courses are in five formats: PDF, audio, video, ePub and PowerPoint. You can learn at your convenience. Now your financial education is at your fingertips, and almost free !";
 
 
 
@@ -312,6 +312,8 @@ $lang["description_free"] = "This is your default access. This option gives you 
 
 $lang["je_mabonne"] = "I subscribe";
 
+$lang["je_mabonne_annuel"] = "I subscribe to access all modules for one year";
+
 
 
 $lang["plan_2$"] = "Monthly subscription: 1000 FCFA / $2";
@@ -326,11 +328,11 @@ $lang["avantage_1"] = "Access to Daily Motivational Quotes";
 
 
 
-$lang["avantage_2"] = "50% discount on all ULiF digital products";
+$lang["avantage_2"] = "50% discount on all ULiF.app digital products";
 
 
 
-$lang["avantage_3"] = "Get 25% discount on all ULiF physical products";
+$lang["avantage_3"] = "Get 25% discount on all ULiF.app physical products";
 
 
 
@@ -414,7 +416,7 @@ $lang["c1"] = "Individual coaching";
 
 
 
-$lang["cd1"] = "We support you in the creation of your businesses or your income-generating activities (IGA). All greatness is the product of large-scale accompaniment. At ULiF, we provide you with the guidance that produces fulfillment. Individual coaching is à la carte and you can be accompanied wherever you are in the world and whatever your chosen field.";
+$lang["cd1"] = "We support you in the creation of your businesses or your income-generating activities (IGA). All greatness is the product of large-scale accompaniment. At ULiF.app, we provide you with the guidance that produces fulfillment. Individual coaching is à la carte and you can be accompanied wherever you are in the world and whatever your chosen field.";
 
 
 
@@ -1044,7 +1046,7 @@ $lang["december"] = "December";
 
 
 
-$lang["all_courses"] = "All ULiF modules";
+$lang["all_courses"] = "All ULiF.app modules";
 
 
 
@@ -1432,7 +1434,7 @@ $lang["no_lesson"] = "No lessons available";
 
 
 
-$lang["message_sent"] = "Your message has been sent to the ULiF team !";
+$lang["message_sent"] = "Your message has been sent to the ULiF.app team !";
 
 
 

@@ -22,7 +22,7 @@
 
         <div class="row">
 
-            <h5 class="col-sm-12 titre_form"><i class="fa fa-calendar"></i> Tous les évènements d'ULiF</h5>
+            <h5 class="col-sm-12 titre_form"><i class="fa fa-calendar"></i> Tous les évènements d'ULiF.app</h5>
 
             <p class="col-sm-12 text-right">
 

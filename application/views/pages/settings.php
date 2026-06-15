@@ -295,7 +295,7 @@
                 <p class="text-muted mb-4">Choisissez un réseau pour partager votre lien d'affiliation :</p>
                 
                 <div class="d-flex justify-content-center flex-wrap share-buttons-container">
-                    <a href="https://api.whatsapp.com/send?text=<?= rawurlencode("Rejoignez ULiF et profitez de services premium ! " . $aff_url) ?>" 
+                    <a href="https://api.whatsapp.com/send?text=<?= rawurlencode("Rejoignez ULiF.app et profitez de services premium ! " . $aff_url) ?>" 
                        target="_blank" class="share-icon-btn whatsapp-btn mx-2 my-2 text-decoration-none">
                         <div class="share-icon-circle bg-whatsapp shadow-sm">
                             <i class="fa fa-whatsapp text-white"></i>
@@ -313,7 +313,7 @@
                     
                     <a href="mailto:?subject=Rejoignez%20ULiF&body=<?= rawurlencode("Bonjour,
 
-Rejoignez ULiF en utilisant mon lien d'affiliation et accédez à nos modules de formation exclusifs :
+Rejoignez ULiF.app en utilisant mon lien d'affiliation et accédez à nos modules de formation exclusifs :
 
 " . $aff_url) ?>" 
                        class="share-icon-btn email-btn mx-2 my-2 text-decoration-none">
