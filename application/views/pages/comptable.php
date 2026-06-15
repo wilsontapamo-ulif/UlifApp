@@ -11,7 +11,7 @@
     <div class="d-flex flex-md-row flex-column justify-content-between align-items-md-center align-items-start mb-4">
         <div>
             <h4 class="titre_user_space m-0 font-weight-bold text-dark"><i class="fa fa-university text-gold mr-2"></i> <?=t("affiliations_table")?></h4>
-            <p class="text-muted small m-0 mt-1">Gérez et suivez les règlements de vos commissions d'affiliation</p>
+            <p class="text-muted small m-0 mt-1"><?=t("accounting_affiliation_subtitle")?></p>
         </div>
     </div>
 
@@ -39,7 +39,7 @@
                         <i class="fa fa-users text-gold"></i>
                     </div>
                     <div>
-                        <h6 class="text-muted small m-0">Total Prospects</h6>
+                        <h6 class="text-muted small m-0"><?=t("accounting_total_prospects")?></h6>
                         <h4 class="font-weight-bold m-0 text-dark"><?= number_format($total_prospects, 0, ',', ' ') ?></h4>
                     </div>
                 </div>
@@ -54,7 +54,7 @@
                         <i class="fa fa-check-circle text-success"></i>
                     </div>
                     <div>
-                        <h6 class="text-muted small m-0">Validés (Payants)</h6>
+                        <h6 class="text-muted small m-0"><?=t("accounting_validated_paid")?></h6>
                         <h4 class="font-weight-bold m-0 text-dark"><?= number_format($total_reg, 0, ',', ' ') ?></h4>
                     </div>
                 </div>
@@ -69,7 +69,7 @@
                         <i class="fa fa-money text-info"></i>
                     </div>
                     <div>
-                        <h6 class="text-muted small m-0">Commissions Versées</h6>
+                        <h6 class="text-muted small m-0"><?=t("accounting_paid_commissions")?></h6>
                         <h4 class="font-weight-bold m-0 text-dark"><?= number_format($total_paid, 0, ',', ' ') ?> <span class="small font-weight-normal text-muted" style="font-size: 10px;">FCFA</span></h4>
                     </div>
                 </div>
@@ -84,7 +84,7 @@
                         <i class="fa fa-hourglass-half text-danger"></i>
                     </div>
                     <div>
-                        <h6 class="text-muted small m-0">En attente</h6>
+                        <h6 class="text-muted small m-0"><?=t("accounting_pending")?></h6>
                         <h4 class="font-weight-bold m-0 text-dark"><?= number_format($total_unpaid, 0, ',', ' ') ?> <span class="small font-weight-normal text-muted" style="font-size: 10px;">FCFA</span></h4>
                     </div>
                 </div>
@@ -98,8 +98,8 @@
                 <div class="empty-state-icon mb-4">
                     <i class="fa fa-folder-open-o fa-3x text-gold"></i>
                 </div>
-                <h5 class="font-weight-bold text-dark mb-2">Aucune donnée disponible</h5>
-                <p class="text-muted m-0">Il n'y a actuellement aucune affiliation ou commission de parrainage enregistrée dans le système.</p>
+                <h5 class="font-weight-bold text-dark mb-2"><?=t("accounting_no_data")?></h5>
+                <p class="text-muted m-0"><?=t("accounting_no_affiliation_message")?></p>
             </div>
         </div>
     <?php else: ?>
@@ -109,16 +109,16 @@
                 <table class="table table-hover table-align-middle m-0">
                     <thead>
                         <tr>
-                            <th>N°</th>
+                            <th><?=t("accounting_number")?></th>
                             <th>ID</th>
-                            <th>Nom</th>
-                            <th>Code d'Affiliation</th>
-                            <th class="text-center">Prospects</th>
-                            <th class="text-center">Régularisés</th>
-                            <th>Commission</th>
-                            <th>Montant Total</th>
-                            <th>Dernier Paiement</th>
-                            <th class="text-center">Action</th>
+                            <th><?=t("accounting_name")?></th>
+                            <th><?=t("accounting_affiliation_code")?></th>
+                            <th class="text-center"><?=t("accounting_prospects")?></th>
+                            <th class="text-center"><?=t("accounting_regularized")?></th>
+                            <th><?=t("accounting_commission")?></th>
+                            <th><?=t("accounting_total_amount")?></th>
+                            <th><?=t("accounting_last_payment")?></th>
+                            <th class="text-center"><?=t("accounting_action")?></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -128,7 +128,7 @@
                             <td><span class="badge badge-light px-2 py-1"><?= $affiliation["principal"]["userid"] ?></span></td>
                             <td class="font-weight-bold text-dark"><?= $affiliation["principal"]["username"] ?></td>
                             <td>
-                                <span class="js-more affiliate-code-badge" code="<?= $affiliation["principal"]["code"] ?>" title="Cliquez pour voir les détails">
+                                <span class="js-more affiliate-code-badge" code="<?= $affiliation["principal"]["code"] ?>" title="<?=t("accounting_view_details")?>">
                                     <i class="fa fa-folder-open-o mr-1 text-gold"></i> <?= $affiliation["principal"]["code"] ?>
                                 </span>
                             </td>
@@ -140,7 +140,7 @@
                             </td>
                             <td>
                                 <span class="text-muted small">
-                                    <?= !empty($affiliation["principal"]["date"]) ? date("d/m/Y", strtotime($affiliation["principal"]["date"])) : 'Aucun' ?>
+                                    <?= !empty($affiliation["principal"]["date"]) ? date("d/m/Y", strtotime($affiliation["principal"]["date"])) : t("accounting_none") ?>
                                 </span>
                             </td>
                             <td class="text-center">
@@ -148,7 +148,7 @@
                                         code="<?= $affiliation["principal"]["code"] ?>" 
                                         montant="<?= $affiliation["principal"]["montant_total"] ?>">
                                     <?php if ($affiliation["principal"]["montant_total"] <= 0): ?>
-                                        <i class="fa fa-check mr-1"></i> Régularisé
+                                        <i class="fa fa-check mr-1"></i> <?=t("accounting_regularized_single")?>
                                     <?php else: ?>
                                         <i class="fa fa-credit-card mr-1"></i> <?= t("pay") ?>
                                     <?php endif; ?>
@@ -159,9 +159,9 @@
                         <!-- Sub details headers -->
                         <tr class="sub hide head <?= $affiliation["principal"]["code"] ?>-sub">
                             <td></td>
-                            <td colspan="2" class="small font-weight-bold text-uppercase tracking-wider">Prospects parrainés</td>
-                            <td colspan="4" class="small font-weight-bold text-uppercase tracking-wider">Date d'inscription</td>
-                            <td colspan="3" class="small font-weight-bold text-uppercase tracking-wider text-center">Statut du parrainage</td>
+                            <td colspan="2" class="small font-weight-bold text-uppercase tracking-wider"><?=t("accounting_referred_prospects")?></td>
+                            <td colspan="4" class="small font-weight-bold text-uppercase tracking-wider"><?=t("accounting_registration_date")?></td>
+                            <td colspan="3" class="small font-weight-bold text-uppercase tracking-wider text-center"><?=t("accounting_referral_status")?></td>
                         </tr>
                         
                         <?php $u = 1; foreach ($affiliation as $aff):?>
@@ -172,7 +172,7 @@
                                     <td colspan="4" class="text-muted small"><?= date("d/m/Y H:i", strtotime($aff["date"])) ?></td>
                                     <td colspan="3" class="text-center">
                                         <span class="badge <?= ($aff["regularized"] == "OUI") ? 'badge-success' : 'badge-warning' ?> px-3 py-1">
-                                            <?= ($aff["regularized"] == "OUI") ? 'Validé' : 'En attente' ?>
+                                            <?= ($aff["regularized"] == "OUI") ? t("accounting_validated") : t("accounting_pending") ?>
                                         </span>
                                     </td>
                                 </tr>
@@ -200,17 +200,17 @@
         <div class="modal-backdrop-blur"></div>
         <div class="custom-modal-content card border-0 shadow-lg">
             <div class="modal-header border-0 pb-0 justify-content-between align-items-center">
-                <h5 class="font-weight-bold text-dark m-0"><i class="fa fa-check-square-o text-success mr-2"></i> <?= t("Valider le paiement")?></h5>
+                <h5 class="font-weight-bold text-dark m-0"><i class="fa fa-check-square-o text-success mr-2"></i> <?= t("accounting_validate_payment")?></h5>
                 <button type="button" class="close-modal-btn" onclick="closeModal()">
                     <i class="fa fa-times"></i>
                 </button>
             </div>
             <div class="modal-body p-4">
-                <p class="text-muted small text-left mb-4"><?= t("Entrez la date de reglement pour valider la régularisation de ce parrainage.")?></p>
+                <p class="text-muted small text-left mb-4"><?= t("accounting_validate_payment_help")?></p>
                 
                 <form id="fsign_in" action="<?='update_affiliation'?>" method="post">
                     <div class="form-group text-left">
-                        <label for="paydate" class="small text-secondary font-weight-bold"><?=t("date de paiement")?></label>
+                        <label for="paydate" class="small text-secondary font-weight-bold"><?=t("accounting_payment_date")?></label>
                         <input name="paid_out_date" type="date" value="<?php echo $today; ?>" class="form-control payout-date-input" id="paydate" required>
                     </div>
                     
@@ -221,7 +221,7 @@
                     
                     <div class="mt-4">
                         <button class="btn btn-block submit-payout-btn" type="submit">
-                            <i class="fa fa-check mr-2"></i> Enregistrer le règlement
+                            <i class="fa fa-check mr-2"></i> <?=t("accounting_save_payment")?>
                         </button>
                     </div>
                 </form>

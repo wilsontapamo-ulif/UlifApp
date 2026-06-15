@@ -42,13 +42,13 @@
 
                      <!--                        --><?//= 'Le prix est : '.$prix ?>
 
-                        <h5 class="text-center text-secondary">Mise à jour de votre plan d'adhésion  <strong>annuel</strong></h5>
+                        <h5 class="text-center text-secondary"><?=t("payment_membership_update_title")?> <strong><?=t("annual")?></strong></h5>
 
 
 
                         <div class="form-group">
 
-                            <label for="prix"> Coût de la migration</label>
+                            <label for="prix"><?=t("payment_migration_cost")?></label>
 
                             <input name="prix_visible" type="number" class="form-control" id="prix" aria-describedby="prixHelp" value="<?=$prix?>" disabled>
 
@@ -58,7 +58,7 @@
 
                         <div class="form-group">
 
-			                <label for="operator"> Operateur </label>
+			                <label for="operator"><?=t("operator")?></label>
 
 			                <div>
                                     <input type="radio" id="orange" name="operator" value="Orange" required>
@@ -71,13 +71,13 @@
                             </div>
 
 
-                            <label for="telephone">Numéro OM/MOMO pour effectuer le paiement</label>
+                            <label for="telephone"><?=t("payment_mobile_number_label")?></label>
 
-                            <input name="telephone" type="tel" class="form-control" id="telephone" aria-describedby="phonelHelp" placeholder="Entrez le numéro mobile du paiement" value="<?=$_SESSION['telephone']?>" required pattern="[0-9]{9}">
+                            <input name="telephone" type="tel" class="form-control" id="telephone" aria-describedby="phonelHelp" placeholder="<?=t("payment_mobile_number_placeholder")?>" value="<?=$_SESSION['telephone']?>" required pattern="[0-9]{9}">
 
                             <small id="phoneHelp" class="form-text text-muted">Ex: 6** *** ***</small>
 
-                            <small id="phoneHelp2" class="form-text text-muted">PS: Vous pouvez changer ce numéro si vous souhaitez payer avec un autre.</small>
+                            <small id="phoneHelp2" class="form-text text-muted"><?=t("payment_mobile_number_note")?></small>
 
                         </div>
 
@@ -90,12 +90,12 @@
 
                         <div class="form-check">
                             <input name="affiliation" type="checkbox" class="form-check-input" id="affiliation" onclick="toggleAffiliationField()" <?= $has_aff ? 'checked' : '' ?>>
-                            <label class="form-check-label" for="affiliation"> J'ai un code d'affiliation </label>
+                            <label class="form-check-label" for="affiliation"><?=t("payment_have_affiliation_code")?></label>
                         </div>
 
                         <div class="form-group" id="affiliation-code-group" style="display: <?= $has_aff ? 'block' : 'none' ?>;">
-                               <label for="code"> Code d'affiliation </label>
-                               <input name="affiliated_code" type="text" class="form-control" id="codeAffiliation" aria-describedby="codeAffiliation" placeholder="Entrez votre code d'affiliation" value="<?= htmlspecialchars($session_aff_code) ?>" <?= $has_aff ? 'required' : 'disabled' ?>>
+                               <label for="code"><?=t("Code d'affiliation")?></label>
+                               <input name="affiliated_code" type="text" class="form-control" id="codeAffiliation" aria-describedby="codeAffiliation" placeholder="<?=t("payment_affiliation_code_placeholder")?>" value="<?= htmlspecialchars($session_aff_code) ?>" <?= $has_aff ? 'required' : 'disabled' ?>>
                         </div>
 
                                 <script>
@@ -143,7 +143,7 @@
 
                         </div>
 
-                        <button type="submit" class="btn btn_form bg-success"><i class="fa fa-check-circle"></i> Payer</button>
+                        <button type="submit" class="btn btn_form bg-success"><i class="fa fa-check-circle"></i> <?=t("pay")?></button>
 
                     </form>
 

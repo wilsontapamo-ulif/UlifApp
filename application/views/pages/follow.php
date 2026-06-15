@@ -76,7 +76,7 @@
 
                     <div class="mm-2">
 
-                        <button title="Retourner en arrière"><?=anchor('u/courses', '<i class="fa fa-arrow-left"></i> '.t(''), ['class'=> "nav-link"])?></button>
+                        <button title="<?=t("back")?>"><?=anchor('u/courses', '<i class="fa fa-arrow-left"></i> '.t('back'), ['class'=> "nav-link"])?></button>
 
                         <button type="button" <?="onclick=load_version('$lesson->t_pdf', 'pdf')"?> data-toggle="modal" data-target="<?= '#preview_version' ?>" href="#"><i class="fa fa-file-pdf-o" aria-hidden="true"></i> PDF</button>
 

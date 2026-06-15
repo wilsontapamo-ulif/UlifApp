@@ -1499,3 +1499,118 @@ $lang["comptable_menu_label"] = "Accounting";
 
 
 
+
+// Affiliation page
+$lang["affiliate_space_title"] = "My affiliation space";
+$lang["affiliate_space_subtitle"] = "Track your referrals, received commissions, and commissions awaiting payment.";
+$lang["affiliate_join_program_title"] = "Join the ULiF.app affiliation program";
+$lang["affiliate_join_program_description"] = "Earn exceptional commissions by recommending our platform to your colleagues and contacts. Generate your unique code now and start referring!";
+$lang["affiliate_generate_my_code"] = "Generate my affiliation code";
+$lang["affiliate_prospect_referrals"] = "Prospect referrals";
+$lang["affiliate_validated_referrals"] = "Validated referrals";
+$lang["affiliate_amounts_received"] = "Amounts received";
+$lang["affiliate_expected_amounts"] = "Expected amounts";
+$lang["affiliate_my_code"] = "My affiliation code";
+$lang["affiliate_share_link_gain"] = "Share your link to earn rewards";
+$lang["affiliate_unique_code"] = "Your unique code";
+$lang["affiliate_personal_link"] = "Your personal affiliation link:";
+$lang["affiliate_whatsapp_message"] = "Join me on ULiF using my affiliation code";
+$lang["affiliate_share_whatsapp"] = "Share on WhatsApp";
+$lang["affiliate_share_facebook"] = "Share on Facebook";
+$lang["affiliate_my_referrals"] = "My referrals";
+$lang["affiliate_referrals_count_label"] = "Referral(s)";
+$lang["affiliate_no_referral_yet"] = "No referral recorded yet";
+$lang["affiliate_share_to_get_first"] = "Share your code or link to attract your first referrals!";
+$lang["affiliate_referral"] = "Referral";
+$lang["affiliate_registration_date"] = "Registration date";
+$lang["affiliate_status"] = "Status";
+$lang["affiliate_commission"] = "Commission";
+$lang["affiliate_status_validated"] = "Validated";
+$lang["affiliate_status_prospect"] = "Prospect";
+$lang["affiliate_paid_on"] = "Paid on";
+$lang["affiliate_pending_payment"] = "Awaiting payment";
+$lang["affiliate_copied"] = "Copied!";
+$lang["affiliate_copy_error"] = "Copy error:";
+
+// Admin menu
+$lang["admin_menu_home"] = "Home";
+$lang["admin_menu_categories"] = "Categories";
+$lang["admin_menu_testimonials"] = "Testimonials";
+$lang["admin_menu_partners"] = "Partners";
+$lang["admin_menu_evaluations"] = "Evaluations";
+$lang["admin_menu_gadgets"] = "Gadgets";
+$lang["admin_menu_seminars"] = "Seminars";
+$lang["admin_menu_admin_info"] = "Admin info";
+$lang["admin_menu_all_users"] = "All users";
+$lang["admin_menu_settings"] = "Settings";
+$lang["admin_menu_logout"] = "Log out";
+
+// Accounting affiliation page
+$lang["affiliations_table"] = "Affiliations table";
+$lang["accounting_affiliation_subtitle"] = "Manage and track payments for your affiliation commissions.";
+$lang["accounting_total_prospects"] = "Total prospects";
+$lang["accounting_validated_paid"] = "Validated (paid)";
+$lang["accounting_paid_commissions"] = "Paid commissions";
+$lang["accounting_pending"] = "Pending";
+$lang["accounting_no_data"] = "No data available";
+$lang["accounting_no_affiliation_message"] = "There is currently no affiliation or referral commission recorded in the system.";
+$lang["accounting_number"] = "No.";
+$lang["accounting_name"] = "Name";
+$lang["accounting_affiliation_code"] = "Affiliation code";
+$lang["accounting_prospects"] = "Prospects";
+$lang["accounting_regularized"] = "Regularized";
+$lang["accounting_commission"] = "Commission";
+$lang["accounting_total_amount"] = "Total amount";
+$lang["accounting_last_payment"] = "Last payment";
+$lang["accounting_action"] = "Action";
+$lang["accounting_view_details"] = "Click to view details";
+$lang["accounting_none"] = "None";
+$lang["accounting_regularized_single"] = "Regularized";
+$lang["accounting_referred_prospects"] = "Referred prospects";
+$lang["accounting_registration_date"] = "Registration date";
+$lang["accounting_referral_status"] = "Referral status";
+$lang["accounting_validated"] = "Validated";
+$lang["accounting_validate_payment"] = "Validate payment";
+$lang["accounting_validate_payment_help"] = "Enter the payment date to validate this referral regularization.";
+$lang["accounting_payment_date"] = "Payment date";
+$lang["accounting_save_payment"] = "Save payment";
+$lang["pay"] = "Pay";
+
+// Settings affiliation block
+$lang["gender"] = "Gender";
+$lang["Partager"] = "Share";
+$lang["Get Code"] = "Get code";
+$lang["settings_affiliate_share_and_earn"] = "Share and earn commissions";
+$lang["settings_affiliate_generate_code_placeholder"] = "Generate your code below";
+$lang["settings_affiliate_url"] = "Affiliation URL";
+$lang["settings_affiliate_copy_link"] = "Copy link";
+$lang["settings_affiliate_share_modal_title"] = "Share my affiliation link";
+$lang["settings_affiliate_choose_network"] = "Choose a network to share your affiliation link:";
+$lang["settings_affiliate_whatsapp_message"] = "Join ULiF.app and enjoy premium services!";
+$lang["settings_affiliate_email_subject"] = "Join ULiF";
+$lang["settings_affiliate_email_body"] = "Hello,\n\nJoin ULiF.app using my affiliation link and access our exclusive training modules:";
+
+// Legacy keys still used in views
+$lang["accueil"] = "Home";
+$lang["Citations"] = "Quotes";
+$lang["Export to Excel"] = "Export to Excel";
+$lang["Gone !"] = "Gone!";
+$lang["Mettre à jour ce message"] = "Update this message";
+$lang["Mettre à jour ce module"] = "Update this module";
+$lang["Mettre à jour ce partenaire"] = "Update this partner";
+$lang["Mettre à jour ce produit"] = "Update this product";
+$lang["Mettre à jour ce témoignage"] = "Update this testimonial";
+$lang["Mettre à jour cet évènement"] = "Update this event";
+$lang["Mettre à jour cette catégorie"] = "Update this category";
+$lang["Mettre à jour cette citation"] = "Update this quote";
+$lang["Mettre à jour cette leçon"] = "Update this lesson";
+$lang["Mettre à jour cette question"] = "Update this question";
+$lang["Mon Affiliation"] = "My affiliation";
+$lang["msg_partner"] = "Hello, I would like to become a ULiF.app partner.";
+$lang["No direct script access allowed"] = "No direct script access allowed";
+$lang["Not validated !"] = "Not validated!";
+$lang["Paiement en cours"] = "Payment in progress";
+$lang["Votre paiement a bien été accepté !"] = "Your payment has been accepted!";
+$lang["Vous avez déjà régularisé cet utilisateur..."] = "You have already regularized this user...";
+$lang["Well arrived !"] = "Well arrived!";
+$lang["back"] = "Back";

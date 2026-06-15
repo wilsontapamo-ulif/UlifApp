@@ -1528,3 +1528,118 @@ $lang["comptable_menu_label"] = "Comptabilité";
 
 
 
+
+// Affiliation page
+$lang["affiliate_space_title"] = "Mon espace affiliation";
+$lang["affiliate_space_subtitle"] = "Suivez vos filleuls, vos commissions reçues et celles en attente de versement.";
+$lang["affiliate_join_program_title"] = "Rejoignez le programme d'affiliation ULiF.app";
+$lang["affiliate_join_program_description"] = "Gagnez des commissions exceptionnelles en recommandant notre plateforme à vos collègues et connaissances. Générez votre code unique dès maintenant et commencez à parrainer !";
+$lang["affiliate_generate_my_code"] = "Générer mon code d'affiliation";
+$lang["affiliate_prospect_referrals"] = "Filleuls prospects";
+$lang["affiliate_validated_referrals"] = "Filleuls validés";
+$lang["affiliate_amounts_received"] = "Sommes reçues";
+$lang["affiliate_expected_amounts"] = "Sommes attendues";
+$lang["affiliate_my_code"] = "Mon code affiliation";
+$lang["affiliate_share_link_gain"] = "Partagez votre lien pour cumuler des gains";
+$lang["affiliate_unique_code"] = "Votre code unique";
+$lang["affiliate_personal_link"] = "Votre lien d'affiliation personnel :";
+$lang["affiliate_whatsapp_message"] = "Rejoignez-moi sur ULiF en utilisant mon code d'affiliation";
+$lang["affiliate_share_whatsapp"] = "Partager sur WhatsApp";
+$lang["affiliate_share_facebook"] = "Partager sur Facebook";
+$lang["affiliate_my_referrals"] = "Mes filleuls";
+$lang["affiliate_referrals_count_label"] = "Filleul(s)";
+$lang["affiliate_no_referral_yet"] = "Aucun parrainage enregistré pour le moment";
+$lang["affiliate_share_to_get_first"] = "Partagez votre code ou votre lien pour attirer vos premiers filleuls !";
+$lang["affiliate_referral"] = "Filleul";
+$lang["affiliate_registration_date"] = "Date d'inscription";
+$lang["affiliate_status"] = "Statut";
+$lang["affiliate_commission"] = "Commission";
+$lang["affiliate_status_validated"] = "Validé";
+$lang["affiliate_status_prospect"] = "Prospect";
+$lang["affiliate_paid_on"] = "Versé le";
+$lang["affiliate_pending_payment"] = "En attente de versement";
+$lang["affiliate_copied"] = "Copié !";
+$lang["affiliate_copy_error"] = "Erreur de copie :";
+
+// Admin menu
+$lang["admin_menu_home"] = "Accueil";
+$lang["admin_menu_categories"] = "Catégories";
+$lang["admin_menu_testimonials"] = "Témoignages";
+$lang["admin_menu_partners"] = "Partenaires";
+$lang["admin_menu_evaluations"] = "Évaluations";
+$lang["admin_menu_gadgets"] = "Gadgets";
+$lang["admin_menu_seminars"] = "Séminaires";
+$lang["admin_menu_admin_info"] = "Infos admin";
+$lang["admin_menu_all_users"] = "Tous les utilisateurs";
+$lang["admin_menu_settings"] = "Paramètres";
+$lang["admin_menu_logout"] = "Déconnexion";
+
+// Accounting affiliation page
+$lang["affiliations_table"] = "Tableau des affiliations";
+$lang["accounting_affiliation_subtitle"] = "Gérez et suivez les règlements de vos commissions d'affiliation.";
+$lang["accounting_total_prospects"] = "Total prospects";
+$lang["accounting_validated_paid"] = "Validés (payants)";
+$lang["accounting_paid_commissions"] = "Commissions versées";
+$lang["accounting_pending"] = "En attente";
+$lang["accounting_no_data"] = "Aucune donnée disponible";
+$lang["accounting_no_affiliation_message"] = "Il n'y a actuellement aucune affiliation ou commission de parrainage enregistrée dans le système.";
+$lang["accounting_number"] = "N°";
+$lang["accounting_name"] = "Nom";
+$lang["accounting_affiliation_code"] = "Code d'affiliation";
+$lang["accounting_prospects"] = "Prospects";
+$lang["accounting_regularized"] = "Régularisés";
+$lang["accounting_commission"] = "Commission";
+$lang["accounting_total_amount"] = "Montant total";
+$lang["accounting_last_payment"] = "Dernier paiement";
+$lang["accounting_action"] = "Action";
+$lang["accounting_view_details"] = "Cliquez pour voir les détails";
+$lang["accounting_none"] = "Aucun";
+$lang["accounting_regularized_single"] = "Régularisé";
+$lang["accounting_referred_prospects"] = "Prospects parrainés";
+$lang["accounting_registration_date"] = "Date d'inscription";
+$lang["accounting_referral_status"] = "Statut du parrainage";
+$lang["accounting_validated"] = "Validé";
+$lang["accounting_validate_payment"] = "Valider le paiement";
+$lang["accounting_validate_payment_help"] = "Entrez la date de règlement pour valider la régularisation de ce parrainage.";
+$lang["accounting_payment_date"] = "Date de paiement";
+$lang["accounting_save_payment"] = "Enregistrer le règlement";
+$lang["pay"] = "Payer";
+
+// Settings affiliation block
+$lang["gender"] = "Sexe";
+$lang["Partager"] = "Partager";
+$lang["Get Code"] = "Obtenir le code";
+$lang["settings_affiliate_share_and_earn"] = "Partagez et gagnez des commissions";
+$lang["settings_affiliate_generate_code_placeholder"] = "Générez votre code ci-dessous";
+$lang["settings_affiliate_url"] = "URL d'affiliation";
+$lang["settings_affiliate_copy_link"] = "Copier le lien";
+$lang["settings_affiliate_share_modal_title"] = "Partager mon lien d'affiliation";
+$lang["settings_affiliate_choose_network"] = "Choisissez un réseau pour partager votre lien d'affiliation :";
+$lang["settings_affiliate_whatsapp_message"] = "Rejoignez ULiF.app et profitez de services premium !";
+$lang["settings_affiliate_email_subject"] = "Rejoignez ULiF";
+$lang["settings_affiliate_email_body"] = "Bonjour,\n\nRejoignez ULiF.app en utilisant mon lien d'affiliation et accédez à nos modules de formation exclusifs :";
+
+// Legacy keys still used in views
+$lang["accueil"] = "Accueil";
+$lang["Citations"] = "Citations";
+$lang["Export to Excel"] = "Exporter vers Excel";
+$lang["Gone !"] = "Parti !";
+$lang["Mettre à jour ce message"] = "Mettre à jour ce message";
+$lang["Mettre à jour ce module"] = "Mettre à jour ce module";
+$lang["Mettre à jour ce partenaire"] = "Mettre à jour ce partenaire";
+$lang["Mettre à jour ce produit"] = "Mettre à jour ce produit";
+$lang["Mettre à jour ce témoignage"] = "Mettre à jour ce témoignage";
+$lang["Mettre à jour cet évènement"] = "Mettre à jour cet évènement";
+$lang["Mettre à jour cette catégorie"] = "Mettre à jour cette catégorie";
+$lang["Mettre à jour cette citation"] = "Mettre à jour cette citation";
+$lang["Mettre à jour cette leçon"] = "Mettre à jour cette leçon";
+$lang["Mettre à jour cette question"] = "Mettre à jour cette question";
+$lang["Mon Affiliation"] = "Mon affiliation";
+$lang["msg_partner"] = "Bonjour, je souhaite devenir partenaire de ULiF.app.";
+$lang["No direct script access allowed"] = "Accès direct au script non autorisé";
+$lang["Not validated !"] = "Non validé !";
+$lang["Paiement en cours"] = "Paiement en cours";
+$lang["Votre paiement a bien été accepté !"] = "Votre paiement a bien été accepté !";
+$lang["Vous avez déjà régularisé cet utilisateur..."] = "Vous avez déjà régularisé cet utilisateur...";
+$lang["Well arrived !"] = "Bien arrivé !";
+$lang["back"] = "Retour";

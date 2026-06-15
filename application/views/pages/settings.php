@@ -157,7 +157,7 @@
 
                             <div class="form-group col-sm-12 col-md-6">
 
-                                <label for="sexeControlSelect1">Sexe</label>
+                                <label for="sexeControlSelect1"><?=t("gender")?></label>
 
                                 <select name="sexe" class="form-control" id="sexeControlSelect1">
 
@@ -216,7 +216,7 @@
                             </div>
                             <div>
                                 <h5 class="m-0 font-weight-bold text-dark"><?=t("Code d'affiliation")?></h5>
-                                <small class="text-muted">Partagez et gagnez des commissions</small>
+                                <small class="text-muted"><?=t("settings_affiliate_share_and_earn")?></small>
                             </div>
                         </div>
                         
@@ -224,23 +224,23 @@
                             <div class="form-group">
                                 <label for="affiliated_code" class="text-secondary small font-weight-bold"><?=t("Code d'affiliation")?></label>
                                 <input name="affiliated_code" type="text" class="form-control affiliation-input" id="affiliated_code" 
-                                    value="<?= $user->affiliated_code?>" readonly placeholder="Générez votre code ci-dessous">
+                                    value="<?= $user->affiliated_code?>" readonly placeholder="<?=t("settings_affiliate_generate_code_placeholder")?>">
                             </div>
 
                             <?php if(!empty($user->affiliated_code)): ?>
                                 <?php $aff_url = base_url() . $lg . '/u/pay?affiliation_code=' . $user->affiliated_code; ?>
                                 <div class="form-group mb-4">
-                                    <label class="text-secondary small font-weight-bold">Affiliation URL</label>
+                                    <label class="text-secondary small font-weight-bold"><?=t("settings_affiliate_url")?></label>
                                     <div class="input-group">
                                         <input type="text" class="form-control affiliation-input-url" id="affiliated_url" 
                                             value="<?= $aff_url ?>" readonly style="border-right: none !important;">
                                         <div class="input-group-append">
-                                            <button class="btn btn-outline-secondary copy-btn" type="button" onclick="copyAffiliationUrl()" title="Copier le lien">
+                                            <button class="btn btn-outline-secondary copy-btn" type="button" onclick="copyAffiliationUrl()" title="<?=t("settings_affiliate_copy_link")?>">
                                                 <i class="fa fa-clone"></i>
                                             </button>
                                         </div>
                                     </div>
-                                    <span id="copy-toast" class="text-success small font-weight-bold mt-1 d-none" style="display:none !important;"><i class="fa fa-check-circle"></i> Copié !</span>
+                                    <span id="copy-toast" class="text-success small font-weight-bold mt-1 d-none" style="display:none !important;"><i class="fa fa-check-circle"></i> <?=t("affiliate_copied")?></span>
                                 </div>
 
                                 <div class="mt-3">
@@ -286,16 +286,16 @@
     <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content border-0 shadow share-modal-content">
             <div class="modal-header border-0 pb-0">
-                <h5 class="modal-title font-weight-bold text-dark" id="shareModalLabel">Partager mon lien d'affiliation</h5>
+                <h5 class="modal-title font-weight-bold text-dark" id="shareModalLabel"><?=t("settings_affiliate_share_modal_title")?></h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
             <div class="modal-body text-center p-4">
-                <p class="text-muted mb-4">Choisissez un réseau pour partager votre lien d'affiliation :</p>
+                <p class="text-muted mb-4"><?=t("settings_affiliate_choose_network")?></p>
                 
                 <div class="d-flex justify-content-center flex-wrap share-buttons-container">
-                    <a href="https://api.whatsapp.com/send?text=<?= rawurlencode("Rejoignez ULiF.app et profitez de services premium ! " . $aff_url) ?>" 
+                    <a href="https://api.whatsapp.com/send?text=<?= rawurlencode(t("settings_affiliate_whatsapp_message") . " " . $aff_url) ?>" 
                        target="_blank" class="share-icon-btn whatsapp-btn mx-2 my-2 text-decoration-none">
                         <div class="share-icon-circle bg-whatsapp shadow-sm">
                             <i class="fa fa-whatsapp text-white"></i>
@@ -311,9 +311,7 @@
                         <span class="share-icon-label d-block mt-2 font-weight-bold">Facebook</span>
                     </a>
                     
-                    <a href="mailto:?subject=Rejoignez%20ULiF&body=<?= rawurlencode("Bonjour,
-
-Rejoignez ULiF.app en utilisant mon lien d'affiliation et accédez à nos modules de formation exclusifs :
+                    <a href="mailto:?subject=<?= rawurlencode(t("settings_affiliate_email_subject")) ?>&body=<?= rawurlencode(t("settings_affiliate_email_body") . "
 
 " . $aff_url) ?>" 
                        class="share-icon-btn email-btn mx-2 my-2 text-decoration-none">
