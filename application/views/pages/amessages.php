@@ -46,7 +46,7 @@
 
 
 
-            <h5 class="col-sm-12 titre_form"><i class="fa fa-envelope-o"></i> Tous les messages de ULiF.app</h5>
+<h5 class="col-sm-12 titre_form"><i class="fa fa-envelope-o"></i> <?=t("all_messages")?></h5>
 
 
 
@@ -54,7 +54,7 @@
 
 
 
-                <button type="button" class="btn_add black btn modal-trigger text-right" data-toggle="modal" data-target="#modal_add_categorie"><i class="fa fa-plus-circle"></i> Envoyer un message</button>
+<button type="button" class="btn_add black btn modal-trigger text-right" data-toggle="modal" data-target="#modal_add_categorie"><i class="fa fa-plus-circle"></i> <?=t("send_message")?></button>
 
 
 
@@ -102,7 +102,7 @@
 
 
 
-                            <h5 class="modal-title" id="exampleModalLongTitle"><i class="fa fa-list"></i> Diffuser un message</h5>
+<h5 class="modal-title" id="exampleModalLongTitle"><i class="fa fa-list"></i> <?=t("broadcast_message")?></h5>
 
 
 
@@ -130,11 +130,11 @@
 
 
 
-                                <label for="libelle">Titre du message :</label>
+<label for="libelle"><?=t("message_title")?></label>
 
 
 
-                                <input name="libelle" type="text" class="form-control" id="libelle" aria-describedby="libelle" placeholder="Entrez le titre du message" required>
+<input name="libelle" type="text" class="form-control" id="libelle" aria-describedby="libelle" placeholder="<?=t("message_title_placeholder")?>" required>
 
 
 
@@ -146,11 +146,11 @@
 
 
 
-                                <label for="description_cat" class="col-form-label">Contenu du message:</label>
+<label for="description_cat" class="col-form-label"><?=t("message_content")?></label>
 
 
 
-                                <textarea rows="5" class="form-control" name="description" id="description_cat" class="w-100" placeholder="Ecrivez le message"></textarea>
+<textarea rows="5" class="form-control" name="description" id="description_cat" class="w-100" placeholder="<?=t("message_content_placeholder")?>"></textarea>
 
 
 
@@ -170,11 +170,11 @@
 
 
 
-                            <button type="button" class="btn btn_add_dark" data-dismiss="modal">Annuler</button>
+<button type="button" class="btn btn_add_dark" data-dismiss="modal"><?=t("cancel")?></button>
 
 
 
-                            <button type="submit" class="btn btn_add"> <i class="fa fa-check-circle"></i> Envoyer</button>
+<button type="submit" class="btn btn_add"> <i class="fa fa-check-circle"></i> <?=t("send")?></button>
 
 
 
@@ -238,19 +238,19 @@
 
 
 
-                        <th>Titre</th>
+<th><?=t("title")?></th>
 
 
 
-                        <th>Description</th>
+<th><?=t("description")?></th>
 
 
 
-                        <th>Date d'envoi</th>
+<th><?=t("send_date")?></th>
 
 
 
-                        <th>Opérations</th>
+<th><?=t("operations")?></th>
 
 
 
@@ -342,7 +342,7 @@
 
 
 
-                                                <h5 class="modal-title" id="exampleModalLabel">Confirmer la suppression</h5>
+<h5 class="modal-title" id="exampleModalLabel"><?=t("confirm_delete")?></h5>
 
 
 
@@ -362,11 +362,8 @@
 
 
 
-                                            <div class="modal-body">
-
-
-
-                                                Êtes-vous certain de vouloir supprimer ce message ?
+<div class="modal-body">
+                                                <?=t("delete_message_confirm")?>
 
 
 
@@ -378,11 +375,11 @@
 
 
 
-                                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Annuler</button>
+<button type="button" class="btn btn-secondary" data-dismiss="modal"><?=t("cancel")?></button>
 
 
 
-                                                <?=anchor('del_me/'.$rubrique->id_message, 'Oui', ['class'=> "btn btn-primary"]);?>
+<?=anchor('del_me/'.$rubrique->id_message, t("yes"), ['class'=> "btn btn-primary"]);?>
 
 
 

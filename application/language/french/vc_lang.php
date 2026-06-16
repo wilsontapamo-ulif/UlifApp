@@ -158,7 +158,7 @@ $lang["paiement_done"] = "Le paiement a bien été effectué !";
 
 
 
-$lang["paiement_state"] = "Etat de votre paiement sur ULiF.APP";
+$lang["paiement_state"] = "Etat de votre paiement sur ULiF.app";
 
 
 
@@ -917,6 +917,9 @@ $lang["no_messages"] = "Vous n'avez aucun message pour le moment ! ";
 
 
 
+
+
+
 //footer
 
 
@@ -1543,7 +1546,7 @@ $lang["affiliate_my_code"] = "Mon code affiliation";
 $lang["affiliate_share_link_gain"] = "Partagez votre lien pour cumuler des gains";
 $lang["affiliate_unique_code"] = "Votre code unique";
 $lang["affiliate_personal_link"] = "Votre lien d'affiliation personnel :";
-$lang["affiliate_whatsapp_message"] = "Rejoignez-moi sur ULiF en utilisant mon code d'affiliation";
+$lang["affiliate_whatsapp_message"] = "Rejoignez-moi sur ULiF.app en utilisant mon code d'affiliation";
 $lang["affiliate_share_whatsapp"] = "Partager sur WhatsApp";
 $lang["affiliate_share_facebook"] = "Partager sur Facebook";
 $lang["affiliate_my_referrals"] = "Mes filleuls";
@@ -1616,7 +1619,7 @@ $lang["settings_affiliate_copy_link"] = "Copier le lien";
 $lang["settings_affiliate_share_modal_title"] = "Partager mon lien d'affiliation";
 $lang["settings_affiliate_choose_network"] = "Choisissez un réseau pour partager votre lien d'affiliation :";
 $lang["settings_affiliate_whatsapp_message"] = "Rejoignez ULiF.app et profitez de services premium !";
-$lang["settings_affiliate_email_subject"] = "Rejoignez ULiF";
+$lang["settings_affiliate_email_subject"] = "Rejoignez ULiF.app";
 $lang["settings_affiliate_email_body"] = "Bonjour,\n\nRejoignez ULiF.app en utilisant mon lien d'affiliation et accédez à nos modules de formation exclusifs :";
 
 // Legacy keys still used in views

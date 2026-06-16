@@ -1514,7 +1514,7 @@ $lang["affiliate_my_code"] = "My affiliation code";
 $lang["affiliate_share_link_gain"] = "Share your link to earn rewards";
 $lang["affiliate_unique_code"] = "Your unique code";
 $lang["affiliate_personal_link"] = "Your personal affiliation link:";
-$lang["affiliate_whatsapp_message"] = "Join me on ULiF using my affiliation code";
+$lang["affiliate_whatsapp_message"] = "Join me on ULiF.app using my affiliation code";
 $lang["affiliate_share_whatsapp"] = "Share on WhatsApp";
 $lang["affiliate_share_facebook"] = "Share on Facebook";
 $lang["affiliate_my_referrals"] = "My referrals";
@@ -1587,7 +1587,7 @@ $lang["settings_affiliate_copy_link"] = "Copy link";
 $lang["settings_affiliate_share_modal_title"] = "Share my affiliation link";
 $lang["settings_affiliate_choose_network"] = "Choose a network to share your affiliation link:";
 $lang["settings_affiliate_whatsapp_message"] = "Join ULiF.app and enjoy premium services!";
-$lang["settings_affiliate_email_subject"] = "Join ULiF";
+$lang["settings_affiliate_email_subject"] = "Join ULiF.app";
 $lang["settings_affiliate_email_body"] = "Hello,\n\nJoin ULiF.app using my affiliation link and access our exclusive training modules:";
 
 // Legacy keys still used in views

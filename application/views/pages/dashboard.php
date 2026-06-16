@@ -18,7 +18,8 @@
         </div>
         <div class="row">
             <div class="col-sm-12 bg-info rounded pl-0">
-<!--                --><?//="Niveau adhesion: ".$_SESSION["niveau_adhesion"]?>
+<!--                -->
+            <?//="Niveau adhesion: ".$_SESSION["niveau_adhesion"]?>
                 <?php if($_SESSION["niveau_adhesion"] == 1):?>
                     <div class="plan_free_header">
                         <button type="button" class="btn btn-lg btn_join_us btn_subscribe_year" data-toggle="modal" data-target="#annuel">
@@ -28,7 +29,12 @@
                     </div>
                     <p class="col-sm-12 description_user"><?=t("your_free_modules")?></p>
                 <?php elseif(strtotime($_SESSION["date_fin_abonnement"]) < strtotime(date("Y-m-d"))):?>
-                    <h5 class="col-sm-12 ml-0 titre_user text-md-left text-center"><?=t("expiration_plan")?> <?= date("d-m-Y", strtotime($_SESSION["date_fin_abonnement"])) ?> !</h5>
+                    <div class="plan_free_header">
+                        <button type="button" class="btn btn-lg btn_join_us btn_subscribe_year" data-toggle="modal" data-target="#annuel">
+                            <i class="fa fa-check-circle"></i> <?=t("je_mabonne_annuel")?>
+                        </button>
+                        <h5 class="titre_user col-sm-12 ml-0"> <?=t("expiration_plan")?> <?= date("d-m-Y", strtotime($_SESSION["date_fin_abonnement"])) ?> !</h5>
+                    </div>
                     <div class="mb-5">
                         <div class="col-sm-12 ml-0 description_user text-md-left text-center">
                             <?=t("Please_renew")?>
@@ -260,6 +266,12 @@
         gap: 20px;
         padding: 10px 15px 0;
         width: 100%;
+    }
+
+    /* Make sure the button looks like the other subscribe buttons */
+    .plan_free_header .btn_join_us
+    {
+        white-space: normal;
     }
 
     .plan_free_header .titre_user
