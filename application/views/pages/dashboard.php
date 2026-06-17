@@ -130,7 +130,7 @@
                                         <p class="text-center text-md-left"><?=t("price_2dol")?></p>
                                         <form method="post" class="mt-3 mx-auto <?=($_SESSION['niveau_adhesion'] == '2')?'d-none':''?>" action="<?='pay'?>">
                                             <input type="hidden" name="data_id" value="<?="0"?>">
-                                            <input type="hidden" name="prix" value="<?="1000"?>">
+                                            <input type="hidden" name="id_plan" value="1">
                                             <input type="hidden" name="version" value="<?="adhesion"?>">
                                             <input type="hidden" name="web" value="1">
                                             <p class="text-center text-md-left">
@@ -144,7 +144,7 @@
                                             <input name="type" id="" type="hidden" value="adhesion">
                                             <input name="id_module" id="" type="hidden" value="<?=$_SESSION['id_user']?>">
                                             <input type="hidden" name="data_id" value="<?="0"?>">
-                                            <input type="hidden" name="prix" value="<?="1000"?>">
+                                            <input type="hidden" name="id_plan" value="1">
                                             <input type="hidden" name="type" value="<?="adhesion"?>">
                                             <input type="hidden" name="version" value="<?="adhesion"?>">
                                             <input type="hidden" name="web" value="1">
@@ -204,7 +204,7 @@
                                         <form method="post" class="mt-3 mx-auto <?=($_SESSION['niveau_adhesion'] == '3')?'d-none':''?>" action="<?='pay'?>">
                                         <?php endif;?>
                                             <input type="hidden" name="data_id" value="<?="0"?>">
-                                            <input type="hidden" name="prix" value="<?="10000"?>">
+                                            <input type="hidden" name="id_plan" value="2">
                                             <input type="hidden" name="version" value="<?="adhesion"?>">
                                             <input type="hidden" name="web" value="1">
                                             <p class="text-center text-md-left">
@@ -218,7 +218,7 @@
                                             <input name="type" id="" type="hidden" value="adhesion">
                                             <input name="id_module" id="" type="hidden" value="<?=$_SESSION['id_user']?>">
                                             <input type="hidden" name="data_id" value="<?="0"?>">
-                                            <input type="hidden" name="prix" value="<?="10000"?>">
+                                            <input type="hidden" name="id_plan" value="2">
                                             <input type="hidden" name="type" value="<?="adhesion"?>">
                                             <input type="hidden" name="version" value="<?="adhesion"?>">
                                             <input type="hidden" name="web" value="1">

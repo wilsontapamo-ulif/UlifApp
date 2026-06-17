@@ -42,15 +42,13 @@
 
                      <!--                        --><?//= 'Le prix est : '.$prix ?>
 
-                        <h5 class="text-center text-secondary"><?=t("payment_membership_update_title")?> <strong><?=t("annual")?></strong></h5>
-
-
+                        <h5 class="text-center text-secondary"><?=t("payment_membership_update_title")?> <strong><?=isset($plan) ? $plan->nom_plan : t("annual")?></strong></h5>
 
                         <div class="form-group">
 
                             <label for="prix"><?=t("payment_migration_cost")?></label>
 
-                            <input name="prix_visible" type="number" class="form-control" id="prix" aria-describedby="prixHelp" value="<?=$prix?>" disabled>
+                            <input name="prix_visible" type="text" class="form-control" id="prix" aria-describedby="prixHelp" value="<?=$prix?> <?=$devise?>" disabled>
 
                         </div>
 
@@ -128,6 +126,8 @@
                         <div class="input-field col s12">
 
                             <input name="web" id="" type="hidden" value="1">
+
+                            <input name="id_plan" id="" type="hidden" value="<?=$id_plan?>">
 
                             <input name="prix" id="" type="hidden" value="<?=$prix?>">
 

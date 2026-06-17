@@ -134,5 +134,4 @@ $autoload['language'] = array();
 |	$autoload['model'] = array('first_model' => 'first');
 */
 
-$autoload['model'] = array("admin_model", "article_model");
-
+$autoload['model'] = array("admin_model", "article_model", "plan_model");

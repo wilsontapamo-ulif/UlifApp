@@ -32,8 +32,6 @@
 
 
 
-
-
 <div class="section_categories shop">
 
     <div class="container">
@@ -78,95 +76,63 @@
 
         </div>
 
+        <?php if(isset($plans) && !empty($plans)): ?>
 
+            <?php foreach($plans as $plan): ?>
 
-<!--        Désactivation plan d'abonnement Mensuel en attendant la validation -->
+            <div class="row">
 
-        <div class="row d-none">
+                <div class="col-sm-12 col-md-4">
 
-            <div class="col-sm-12 col-md-4">
+                    <img class="img-fluid img_about_3" src="<?=base_url().'importations/assets/img/coaching_entreprises.jpg'?>" alt="img_about">
 
-                <img class="img-fluid img_about_3" src="<?=base_url().'importations/assets/img/coaching_personnel.jpg'?>" alt="img_about">
+                </div>
 
-            </div>
+                <div class="col-sm-12 offset-md-1 col-md-7">
 
-            <div class="col-sm-12 offset-md-1 col-md-7">
+                    <h2 class="titre_section"><?=$plan->nom_plan?></h2>
 
-                <h2 class="titre_section"><?=t("plan_2$")?></h2>
+                    <p class="text-justify">
 
-                <p class="text-justify">
+                        <strong><?=$plan->prix?> <?=$plan->devise?></strong> / <?=$plan->duree_mois?> mois
 
-                    <?=t("description_2$")?>
+                    </p>
 
-                <ol>
+                    <p class="text-justify">
 
-                    <li><?=t("avantage_1")?></li>
+                        <?=t("description_20$")?>
 
-                    <li><?=t("avantage_2")?></li>
+                        <br>
 
-                    <li><?=t("avantage_3")?></li>
+                        <?=t("abonnement_20$")?>
 
-                    <li><?=t("avantage_4")?></li>
+                    <ol>
 
-                </ol>
+                        <li><?=t("avantage_1")?></li>
 
-                </p>
+                        <li><?=t("avantage_2")?></li>
 
-                <p class="text-md-left text-center">
+                        <li><?=t("avantage_3")?></li>
 
-                    <a href="<?=base_url().$lg.'/abonnement/'?>" class="btn btn-lg btn_join_us"><?=t("je_mabonne")?></a>
+                        <li><?=t("avantage_4")?></li>
 
-                </p>
+                    </ol>
 
-            </div>
+                    </p>
 
-        </div>
+                    <p class="text-md-left text-center">
 
+                        <a href="<?=base_url().$lg.'/abonnement/'?>" class="btn btn-lg btn_join_us"><?=t("je_mabonne")?></a>
 
+                    </p>
 
-        <div class="row">
-
-            <div class="col-sm-12 col-md-4">
-
-                <img class="img-fluid img_about_3" src="<?=base_url().'importations/assets/img/coaching_entreprises.jpg'?>" alt="img_about">
-
-            </div>
-
-            <div class="col-sm-12 offset-md-1 col-md-7">
-
-                <h2 class="titre_section"><?=t("plan_20$")?></h2>
-
-                <p class="text-justify">
-
-                    <?=t("description_20$")?>
-
-                    <br>
-
-                    <?=t("abonnement_20$")?>
-
-                <ol>
-
-                    <li><?=t("avantage_1")?></li>
-
-                    <li><?=t("avantage_2")?></li>
-
-                    <li><?=t("avantage_3")?></li>
-
-                    <li><?=t("avantage_4")?></li>
-
-                </ol>
-
-                </p>
-
-                <p class="text-md-left text-center">
-
-                    <a href="<?=base_url().$lg.'/abonnement/'?>" class="btn btn-lg btn_join_us"><?=t("je_mabonne")?></a>
-
-                </p>
+                </div>
 
             </div>
 
-        </div>
+            <?php endforeach; ?>
+
+        <?php endif; ?>
 
     </div>
 
@@ -176,15 +142,5 @@
 
     <br>
 
-
-
 </div>
-
-
-
-
-
-
-
-
 

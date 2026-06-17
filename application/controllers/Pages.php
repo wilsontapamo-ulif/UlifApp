@@ -951,19 +951,39 @@ class Pages extends REST_Controller
 
                 {
 
+                    $id_plan = isset($data["id_plan"]) ? intval($data["id_plan"]) : 0;
+
+                    $plan = $this->plan_model->get_plan_by_id($id_plan);
+
+                    if (!$plan)
+
+                    {
+
+                        $this->session->set_flashdata('message', t('choose_plan'));
+
+                        redirect("u/dashboard");
+
+                        return;
+
+                    }
+
                     $page = "pay_adhesion";
 
                     $message = t('info_adhesion');
-
-
 
                     $this->session->set_flashdata('message',$message);
 
                     $_SESSION["message"] = $message;
 
-
-
                     $data["title"] = $page;
+
+                    $data["plan"] = $plan;
+
+                    $data["prix"] = $plan->prix;
+
+                    $data["devise"] = $plan->devise;
+
+                    $data["duree_mois"] = $plan->duree_mois;
 
                     $module = $this->admin_model->get_module_data_id($data['data_id']);
 
@@ -973,9 +993,7 @@ class Pages extends REST_Controller
 
                     $data["version"] = "adhesion";
 
-
-
-
+                    $data["id_plan"] = $plan->id_plan;
 
                     $data["lg"] = $this->lg;
 
@@ -1646,6 +1664,27 @@ class Pages extends REST_Controller
 
             if($_SESSION["type_compte"] == "user")
             {
+
+                $id_plan = isset($data["id_plan"]) ? intval($data["id_plan"]) : 0;
+
+                $plan = $this->plan_model->get_plan_by_id($id_plan);
+
+                if (!$plan)
+
+                {
+
+                    $this->session->set_flashdata('message', t('choose_plan'));
+
+                    redirect("u/dashboard");
+
+                    return;
+
+                }
+
+                $data["prix"] = $plan->prix;
+
+                $data["devise"] = $plan->devise;
+
                 $data["lg"] = $this->lg;
                 $data["footer"] = $this->footer;
                 $data["telephone"] = "237".$data["telephone"];
@@ -1966,7 +2005,7 @@ class Pages extends REST_Controller
 
         $data["footer"] = $this->footer;
 
-
+        $data["plans"] = $this->plan_model->get_active_plans();
 
         $this->load->view('templates/header', $data);
 
@@ -1981,8 +2020,6 @@ class Pages extends REST_Controller
         $this->load->view('templates/footer');
 
         return;
-
-
 
     }
 
@@ -4418,6 +4455,8 @@ class Pages extends REST_Controller
         if($page == "dashboard")
 
         {
+
+            $data["plans"] = $this->plan_model->get_active_plans();
 
             $data["user"] = $this->admin_model->get_user($_SESSION["id_user"]);
 

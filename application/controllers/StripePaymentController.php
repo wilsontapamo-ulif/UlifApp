@@ -20,13 +20,9 @@ class StripePaymentController extends CI_Controller {
 
         parent::__construct();
 
-        //        $data["user_art"] = $art;
-
         $lg = $this->config->item("language");
 
         $lga = $this->config->item("language_abbr");
-
-
 
         $this->lg = $lga;
 
@@ -34,9 +30,7 @@ class StripePaymentController extends CI_Controller {
 
         $this->footer = $this->admin_model->get_settings();
 
-
-
-
+        $this->load->model("plan_model");
 
         $this->lang->load('vc', $lg);
 
@@ -158,15 +152,9 @@ class StripePaymentController extends CI_Controller {
 
         $data = $_POST;
 
-//        var_dump($data);
-
-//        die();
-
         $page = "payback_s";
 
         $data["title"] = $page;
-
-
 
         if (!isset($_SESSION["id_user"]))
 
@@ -176,21 +164,33 @@ class StripePaymentController extends CI_Controller {
 
             redirect('connexion');
 
-
-
         }else
 
         {
-
-//            var_dump($data);
-
-//            débloquer pour les tests (changer == par !=)
 
             if($_SESSION["type_compte"] == "user")
 
             {
 
-//                Créer le paiement, mais à l'état 0
+                $id_plan = isset($data["id_plan"]) ? intval($data["id_plan"]) : 0;
+
+                $plan = $this->plan_model->get_plan_by_id($id_plan);
+
+                if (!$plan)
+
+                {
+
+                    $this->session->set_flashdata('message', "Plan d'abonnement invalide.");
+
+                    redirect("u/dashboard");
+
+                    return;
+
+                }
+
+                $data["prix"] = $plan->prix;
+
+                $data["devise"] = $plan->devise;
 
                 $reference = time().uniqid();
 
@@ -269,15 +269,9 @@ class StripePaymentController extends CI_Controller {
 
         $data = $_POST;
 
-//        var_dump($data);
-
-//        die();
-
         $page = "payback_s";
 
         $data["title"] = $page;
-
-
 
         if (!isset($_SESSION["id_user"]))
 
@@ -287,21 +281,33 @@ class StripePaymentController extends CI_Controller {
 
             redirect('connexion');
 
-
-
         }else
 
         {
-
-//            var_dump($data);
-
-//            débloquer pour les tests (changer == par !=)
 
             if($_SESSION["type_compte"] == "user")
 
             {
 
-//                Créer le paiement, mais à l'état 0
+                $id_plan = isset($data["id_plan"]) ? intval($data["id_plan"]) : 0;
+
+                $plan = $this->plan_model->get_plan_by_id($id_plan);
+
+                if (!$plan)
+
+                {
+
+                    $this->session->set_flashdata('message', "Plan d'abonnement invalide.");
+
+                    redirect("u/dashboard");
+
+                    return;
+
+                }
+
+                $data["prix"] = $plan->prix;
+
+                $data["devise"] = $plan->devise;
 
                 $reference = time().uniqid();
 
