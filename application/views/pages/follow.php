@@ -266,8 +266,6 @@
     <!-- Fullscreen overlay -->
     <div id="lesson_fullscreen_overlay">
         <button class="fs-close-btn" id="lesson_fs_close_btn" onclick="close_lesson_fullscreen()" aria-label="Fermer">&times;</button>
-        <video id="lesson_fs_video" playsinline preload="metadata" controls controlsList="nodownload"></video>
-        <audio id="lesson_fs_audio" preload="metadata" controls controlsList="nodownload"></audio>
     </div>
 
 </div>
@@ -1053,21 +1051,23 @@
         background: #000;
         z-index: 10000;
         display: none;
-        align-items: center;
-        justify-content: center;
     }
     #lesson_fullscreen_overlay.active {
-        display: flex;
+        display: block;
     }
-    #lesson_fullscreen_overlay video {
+    #lesson_fullscreen_overlay video,
+    #lesson_fullscreen_overlay audio {
         width: 100%;
         height: 100%;
         object-fit: contain;
         background: #000;
     }
     #lesson_fullscreen_overlay audio {
+        height: 60px;
+        position: absolute;
+        bottom: 40px;
+        left: 10%;
         width: 80%;
-        max-width: 400px;
     }
     #lesson_fullscreen_overlay .fs-close-btn {
         position: fixed;
@@ -1566,6 +1566,8 @@
 
     var lessonFullscreenActive = false;
     var lessonFsHideTimer = null;
+    var lessonFsOrigParent = null;
+    var lessonFsOrigNext = null;
 
     function toggle_lesson_fullscreen()
     {
@@ -1578,32 +1580,28 @@
     function open_lesson_fullscreen()
     {
         var overlay = document.getElementById('lesson_fullscreen_overlay');
-        var fsVideo = document.getElementById('lesson_fs_video');
-        var fsAudio = document.getElementById('lesson_fs_audio');
         var modalVideo = document.getElementById('lesson_video_player');
         var modalAudio = document.getElementById('lesson_audio_player');
+        var stage = document.querySelector('.lesson-preview-stage');
 
-        if(!overlay) return;
+        if(!overlay || !stage) return;
 
         close_lesson_pip();
 
-        if(modalVideo && modalVideo.src)
-        {
-            fsVideo.src = modalVideo.src;
-            fsVideo.currentTime = modalVideo.currentTime;
-            fsVideo.load();
-            fsVideo.play().catch(function(){});
-            fsVideo.style.display = 'block';
-            fsAudio.style.display = 'none';
-        }else if(modalAudio && modalAudio.src)
-        {
-            fsAudio.src = modalAudio.src;
-            fsAudio.currentTime = modalAudio.currentTime;
-            fsAudio.load();
-            fsAudio.play().catch(function(){});
-            fsAudio.style.display = 'block';
-            fsVideo.style.display = 'none';
-        }
+        var media = null;
+        if(modalVideo && modalVideo.src && modalVideo.style.display !== 'none')
+            media = modalVideo;
+        else if(modalAudio && modalAudio.src && modalAudio.style.display !== 'none')
+            media = modalAudio;
+
+        if(!media) return;
+
+        lessonFsOrigParent = media.parentNode;
+        lessonFsOrigNext = media.nextSibling;
+
+        media.controls = true;
+        media.currentTime = media.currentTime;
+        overlay.appendChild(media);
 
         overlay.classList.add('active');
         lessonFullscreenActive = true;
@@ -1612,6 +1610,11 @@
 
         lessonFsShowCloseBtn();
         lessonFsStartHideTimer();
+
+        if(media.tagName === 'VIDEO')
+        {
+            try { media.play(); } catch(e){}
+        }
 
         try {
             if(screen.orientation && screen.orientation.lock)
@@ -1622,34 +1625,23 @@
     function close_lesson_fullscreen()
     {
         var overlay = document.getElementById('lesson_fullscreen_overlay');
-        var fsVideo = document.getElementById('lesson_fs_video');
-        var fsAudio = document.getElementById('lesson_fs_audio');
-        var modalVideo = document.getElementById('lesson_video_player');
-        var modalAudio = document.getElementById('lesson_audio_player');
 
         if(!overlay) return;
 
         overlay.classList.remove('active');
         lessonFullscreenActive = false;
 
-        if(fsVideo.src)
+        var media = overlay.querySelector('video, audio');
+        if(media && lessonFsOrigParent)
         {
-            modalVideo.src = fsVideo.src;
-            modalVideo.currentTime = fsVideo.currentTime;
-            modalVideo.load();
-            fsVideo.pause();
-            fsVideo.removeAttribute('src');
-            fsVideo.load();
+            if(lessonFsOrigNext && lessonFsOrigNext.parentNode === lessonFsOrigParent)
+                lessonFsOrigParent.insertBefore(media, lessonFsOrigNext);
+            else
+                lessonFsOrigParent.appendChild(media);
         }
-        if(fsAudio.src)
-        {
-            modalAudio.src = fsAudio.src;
-            modalAudio.currentTime = fsAudio.currentTime;
-            modalAudio.load();
-            fsAudio.pause();
-            fsAudio.removeAttribute('src');
-            fsAudio.load();
-        }
+
+        lessonFsOrigParent = null;
+        lessonFsOrigNext = null;
 
         document.getElementById('lesson_fs_btn').innerHTML = '<i class="fa fa-expand" aria-hidden="true"></i>';
 
