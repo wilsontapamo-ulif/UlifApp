@@ -66,7 +66,7 @@
 
         <div class="row">
 
-            <h5 class="col-sm-12 titre_user">Votre plan d'abonnement actuel est : Gratuit</h5>
+            <h5 class="col-sm-12 titre_user"><?=t("your_free_plan")?></h5>
 
             <small class="text-muted description_user">Vous pouvez passer à plan suivant en cliquant sur ce lien : -----------   </small>
 

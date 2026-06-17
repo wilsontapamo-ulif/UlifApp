@@ -50,8 +50,8 @@
                         </div>
                     </div>
                 <?php elseif($_SESSION["niveau_adhesion"] == 2 || $_SESSION["niveau_adhesion"] == 3):?>
-                    <h5 class="titre_user text-md-left text-center"><?=t("actual_plan")?> <?= ($_SESSION["niveau_adhesion"] == 2)? "Mensuel !":"Annuel !" ?></h5>
-                    <p class="description_user text-md-left text-center"><?=t("actual_offers")?>  <?= ($_SESSION["date_fin_abonnement"])? date("d-m-Y", strtotime($_SESSION["date_fin_abonnement"])):"Erreur de date" ?>   </p>
+                    <h5 class="titre_user text-md-left text-center"><?=t("actual_plan")?> <?= ($_SESSION["niveau_adhesion"] == 2)? t("monthly_plan_label"):t("annual_plan_label") ?></h5>
+                    <p class="description_user text-md-left text-center"><?=t("actual_offers")?>  <?= ($_SESSION["date_fin_abonnement"])? date("d-m-Y", strtotime($_SESSION["date_fin_abonnement"])):t("date_error") ?>   </p>
                 <?php else:?>
                     <h5 class="titre_user text-md-left text-center"><?=t("error_system")?></h5>
                     <p class="description_user text-md-left text-center"><?=t("contact_admin_please")?></p>

@@ -62,13 +62,14 @@
 
                                 <button class="d-sm-block d-md-none text-break btn btn-link <?=($i == 1)?'':' collapsed';?>" data-toggle="collapse" data-target="<?='#collapse'.$i;?>" aria-expanded="<?=($i == 1)?'true':'false';?>" aria-controls="<?='#collapse'.$i;?>">
 
-                                    <?= (strlen($message->libelle) <= 30)?$message->libelle:substr($message->libelle, 0, 30).'...' ?>
+                                    <?php $message_libelle = localized_db_field($message, 'libelle'); ?>
+                                    <?= (strlen($message_libelle) <= 30)?$message_libelle:substr($message_libelle, 0, 30).'...' ?>
 
                                 </button>
 
                                 <button class="d-none d-md-block text-break btn btn-link <?=($i == 1)?'':' collapsed';?>" data-toggle="collapse" data-target="<?='#collapse'.$i;?>" aria-expanded="<?=($i == 1)?'true':'false';?>" aria-controls="<?='#collapse'.$i;?>">
 
-                                    <?= (strlen($message->libelle) <= 100)?$message->libelle:substr($message->libelle, 0, 100).'...' ?>
+                                    <?= (strlen($message_libelle) <= 100)?$message_libelle:substr($message_libelle, 0, 100).'...' ?>
 
                                 </button>
 
@@ -84,13 +85,13 @@
 
                                 <strong>
 
-                                    <?= (strlen($message->libelle) <= 30)?"":$message->libelle ?>
+                                    <?= (strlen($message_libelle) <= 30)?"":$message_libelle ?>
 
                                     <br>
 
                                 </strong>
 
-                                <?=$message->description?>
+                                <?=localized_db_field($message, 'description')?>
 
                             </div>
 

@@ -1614,3 +1614,26 @@ $lang["Votre paiement a bien été accepté !"] = "Your payment has been accepte
 $lang["Vous avez déjà régularisé cet utilisateur..."] = "You have already regularized this user...";
 $lang["Well arrived !"] = "Well arrived!";
 $lang["back"] = "Back";
+
+$lang["new_message"] = "New message !";
+
+$lang["send_message"] = "Send a message";
+$lang["broadcast_message"] = "Broadcast a message";
+$lang["message_title"] = "Message title";
+$lang["message_title_placeholder"] = "Enter the message title";
+$lang["message_content"] = "Message content";
+$lang["message_content_placeholder"] = "Write the message content";
+$lang["send_date"] = "Send date";
+$lang["operations"] = "Operations";
+$lang["delete_message_confirm"] = "Are you sure you want to delete this message?";
+$lang["send"] = "Send";
+$lang["yes"] = "Yes";
+
+$lang["msg_update_accounts_title"] = "Hello, please update your accounts on ULiF.app.";
+$lang["msg_update_account_title"] = "Hello, please update your account on ULiF.app.";
+$lang["msg_account_security"] = "For the security of your account, it is important to provide reliable information and use a strong password.";
+$lang["msg_plan_monthly"] = "Your current subscription plan is: Monthly";
+$lang["msg_plan_annual"] = "Your current subscription plan is: Annual";
+$lang["monthly_plan_label"] = "Monthly!";
+$lang["annual_plan_label"] = "Annual!";
+$lang["date_error"] = "Date error";
