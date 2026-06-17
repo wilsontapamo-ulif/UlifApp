@@ -200,8 +200,8 @@
                         </span>
                         <span class="text_contact_icone">PDF <br></span>
                         <span class="description_contact_icone col-sm-8 d-none d-md-block"><?=t("pdf_lesson")?><?= (strlen($lesson->titre) <= 50)?$lesson->titre:substr($lesson->titre, 0, 50).'...' ?></span>
-                        <a <?="onclick=load_version('$lesson->t_pdf')"?> data-toggle="modal" data-target="<?= '#preview_version' ?>" href="#" class="modal-trigger d-none d-md-block float-right btn btn_achat"> <i class="fa fa-eye"></i> <?=t("see")?></a>
-                        <a <?="onclick=load_version('$lesson->t_pdf')"?> data-toggle="modal" data-target="<?= '#preview_version' ?>" href="#" class="modal-trigger d-md-none btn btn-sm btn_follow" style="margin-left: 5px;"> <i class="fa fa-eye"></i> <?=t("see")?></a>
+                        <a onclick='load_version(<?=json_encode((string)$lesson->t_pdf)?>, "pdf")' data-toggle="modal" data-target="<?= '#preview_version' ?>" href="#" class="modal-trigger d-none d-md-block float-right btn btn_achat"> <i class="fa fa-eye"></i> <?=t("see")?></a>
+                        <a onclick='load_version(<?=json_encode((string)$lesson->t_pdf)?>, "pdf")' data-toggle="modal" data-target="<?= '#preview_version' ?>" href="#" class="modal-trigger d-md-none btn btn-sm btn_follow" style="margin-left: 5px;"> <i class="fa fa-eye"></i> <?=t("see")?></a>
                     <hr>
                     </p>
                     <p class="text-left">
@@ -220,7 +220,7 @@
                         </span>
                         <span class="text_contact_icone">PPTX <br></span>
                         <span class="description_contact_icone col-sm-8 d-none d-md-block"><?=t("pptx_lesson")?><?= (strlen($lesson->titre) <= 50)?$lesson->titre:substr($lesson->titre, 0, 50).'...' ?></span>
-                        <a <?="onclick=load_version('$lesson->t_pptx')"?> data-toggle="modal" data-target="<?= '#preview_version' ?>" href="#" class="modal-trigger d-none d-md-block float-right btn btn_achat"> <i class="fa fa-eye"></i> <?=t("see")?></a>
+                        <a onclick='load_version(<?=json_encode((string)$lesson->t_pptx)?>, "pptx")' data-toggle="modal" data-target="<?= '#preview_version' ?>" href="#" class="modal-trigger d-none d-md-block float-right btn btn_achat"> <i class="fa fa-eye"></i> <?=t("see")?></a>
                         <a target="_blank" href="<?=$lesson->t_pptx?>" class="d-md-none btn btn-sm btn_follow" style="margin-left: 5px;"> <i class="fa fa-eye"></i> <?=t("see")?></a>
                     <hr>
                     </p>
@@ -230,8 +230,8 @@
                         </span>
                         <span class="text_contact_icone">VIDEO <br></span>
                         <span class="description_contact_icone col-sm-8 d-none d-md-block"><?=t("video_lesson")?><?= (strlen($lesson->titre) <= 50)?$lesson->titre:substr($lesson->titre, 0, 50).'...' ?></span>
-                        <a <?="onclick=load_version('$lesson->t_video')"?> data-toggle="modal" data-target="<?= '#preview_version' ?>" href="#" class="modal-trigger d-none d-md-block float-right btn btn_achat"> <i class="fa fa-eye"></i> <?=t("see")?></a>
-                        <a <?="onclick=load_version('$lesson->t_video')"?> data-toggle="modal" data-target="<?= '#preview_version' ?>" href="#" class="modal-trigger d-md-none btn btn-sm btn_follow" style="margin-left: 5px;"> <i class="fa fa-eye"></i> <?=t("see")?></a>
+                        <a onclick='load_version(<?=json_encode((string)$lesson->t_video)?>, "video")' data-toggle="modal" data-target="<?= '#preview_version' ?>" href="#" class="modal-trigger d-none d-md-block float-right btn btn_achat"> <i class="fa fa-eye"></i> <?=t("see")?></a>
+                        <a onclick='load_version(<?=json_encode((string)$lesson->t_video)?>, "video")' data-toggle="modal" data-target="<?= '#preview_version' ?>" href="#" class="modal-trigger d-md-none btn btn-sm btn_follow" style="margin-left: 5px;"> <i class="fa fa-eye"></i> <?=t("see")?></a>
                     <hr>
                     </p>
                     <p class="text-left">
@@ -240,8 +240,8 @@
                         </span>
                         <span class="text_contact_icone">AUDIO <br></span>
                         <span class="description_contact_icone col-sm-8 d-none d-md-block"><?=t("audio_lesson")?><?= (strlen($lesson->titre) <= 50)?$lesson->titre:substr($lesson->titre, 0, 50).'...' ?></span>
-                        <a <?="onclick=load_version('$lesson->t_audio')"?> data-toggle="modal" data-target="<?= '#preview_version' ?>" href="#" class="modal-trigger d-none d-md-block float-right btn btn_achat"> <i class="fa fa-eye"></i> <?=t("see")?></a>
-                        <a <?="onclick=load_version('$lesson->t_audio')"?> data-toggle="modal" data-target="<?= '#preview_version' ?>" href="#" class="modal-trigger d-md-none btn btn-sm btn_follow" style="margin-left: 5px;"> <i class="fa fa-eye"></i> <?=t("see")?></a>
+                        <a onclick='load_version(<?=json_encode((string)$lesson->t_audio)?>, "audio")' data-toggle="modal" data-target="<?= '#preview_version' ?>" href="#" class="modal-trigger d-none d-md-block float-right btn btn_achat"> <i class="fa fa-eye"></i> <?=t("see")?></a>
+                        <a onclick='load_version(<?=json_encode((string)$lesson->t_audio)?>, "audio")' data-toggle="modal" data-target="<?= '#preview_version' ?>" href="#" class="modal-trigger d-md-none btn btn-sm btn_follow" style="margin-left: 5px;"> <i class="fa fa-eye"></i> <?=t("see")?></a>
                     <hr>
                     </p>
                     <?php else:?>
@@ -341,7 +341,11 @@
                                 </button>
                             </div>
                             <div class="modal-body">
-                                <iframe id="content_version" src="" class="w-100" height="380" allow="autoplay"></iframe>
+                                <div id="product_preview_body" class="product-preview-body">
+                                    <iframe id="content_version" src="" class="w-100 product-preview-frame" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+                                    <video id="product_video_player" class="product-video-player" controls playsinline preload="metadata" controlsList="nodownload"></video>
+                                    <audio id="product_audio_player" class="product-audio-player" controls preload="metadata" controlsList="nodownload"></audio>
+                                </div>
                                 <p class="text-center">
                                     <?=t("if_not_load")?>
                                 </p>
@@ -359,7 +363,59 @@
 
 </div>
 
-<script>
+<style>
+    .product-preview-body {
+        background: #050505;
+        height: 380px;
+        overflow: hidden;
+        position: relative;
+        width: 100%;
+    }
+
+    .product-preview-frame,
+    .product-video-player,
+    .product-audio-player {
+        border: 0;
+        inset: 0;
+        position: absolute;
+    }
+
+    .product-preview-frame,
+    .product-video-player {
+        height: 100%;
+        width: 100%;
+    }
+
+    .product-video-player {
+        object-fit: contain;
+    }
+
+    .product-audio-player {
+        background: transparent;
+        height: 54px;
+        left: 24px;
+        right: 24px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: calc(100% - 48px);
+    }
+
+    .product-preview-body.is-video .product-preview-frame,
+    .product-preview-body.is-audio .product-preview-frame,
+    .product-preview-body:not(.is-video) .product-video-player,
+    .product-preview-body:not(.is-audio) .product-audio-player,
+    .product-preview-body.is-video.is-video-fallback .product-video-player,
+    .product-preview-body.is-audio.is-audio-fallback .product-audio-player {
+        display: none;
+    }
+
+    .product-preview-body.is-video.is-video-fallback .product-preview-frame,
+    .product-preview-body.is-audio.is-audio-fallback .product-preview-frame {
+        display: block;
+    }
+</style>
+
+<script>
     //    code JS pour initialiser le lien du iframe principal
 
     var pdfPrincipal = document.getElementById('if_principal1');
@@ -432,8 +488,184 @@
         // alert ('ok');
     }
 
-    function load_version(lien)
-    {
+    function clean_lesson_url(lien)
+    {
+        return (lien || '').toString().trim();
+    }
+
+    function is_drive_file(lien)
+    {
+        return clean_lesson_url(lien).indexOf('drive.google.com/file/') >= 0;
+    }
+
+    function normalize_drive_preview_url(lien)
+    {
+        lien = clean_lesson_url(lien);
+
+        if(is_drive_file(lien) && lien.indexOf('/preview') < 0)
+            lien = lien.replace(/\/view(\?.*)?$/, '/preview');
+
+        return lien;
+    }
+
+    function get_lesson_extension(lien)
+    {
+        lien = clean_lesson_url(lien).split('?')[0].split('#')[0];
+        var match = lien.match(/\.([a-z0-9]+)$/i);
+
+        return match && match[1] ? match[1].toLowerCase() : '';
+    }
+
+    function has_extension(lien, extensions)
+    {
+        return extensions.indexOf(get_lesson_extension(lien)) >= 0;
+    }
+
+    function get_youtube_embed_url(lien)
+    {
+        lien = clean_lesson_url(lien);
+        var match = lien.match(/[?&]v=([^&]+)/);
+
+        if(!match)
+            match = lien.match(/youtu\.be\/([^?&]+)/);
+
+        if(!match)
+            match = lien.match(/youtube\.com\/shorts\/([^?&]+)/);
+
+        return match && match[1] ? 'https://www.youtube.com/embed/' + match[1] : '';
+    }
+
+    function get_document_preview_url(lien, type)
+    {
+        lien = normalize_drive_preview_url(lien);
+
+        if(type === 'pptx' && lien.indexOf('docs.google.com/presentation/') < 0 && !is_drive_file(lien))
+            return 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(lien);
+
+        return lien;
+    }
+
+    function reset_product_players()
+    {
+        var versionFrame = document.getElementById('content_version');
+        var videoPlayer = document.getElementById('product_video_player');
+        var audioPlayer = document.getElementById('product_audio_player');
+
+        if(versionFrame)
+            versionFrame.src = '';
+
+        if(videoPlayer)
+        {
+            videoPlayer.pause();
+            videoPlayer.onerror = null;
+            videoPlayer.removeAttribute('src');
+            videoPlayer.load();
+        }
+
+        if(audioPlayer)
+        {
+            audioPlayer.pause();
+            audioPlayer.onerror = null;
+            audioPlayer.removeAttribute('src');
+            audioPlayer.load();
+        }
+    }
+
+    function set_product_preview_mode(type)
+    {
+        var previewBody = document.getElementById('product_preview_body');
+
+        if(!previewBody)
+            return;
+
+        previewBody.classList.remove('is-pdf', 'is-pptx', 'is-video', 'is-audio', 'is-document', 'is-video-fallback', 'is-audio-fallback');
+        previewBody.classList.add('is-' + type);
+    }
+
+    function prepare_product_video(lien)
+    {
+        var previewBody = document.getElementById('product_preview_body');
+        var videoPlayer = document.getElementById('product_video_player');
+        var versionFrame = document.getElementById('content_version');
+        var embedUrl = get_youtube_embed_url(lien);
+        var fallbackLien = embedUrl || normalize_drive_preview_url(lien);
+
+        if(!previewBody || !videoPlayer || !versionFrame)
+            return;
+
+        if(embedUrl || is_drive_file(lien) || !has_extension(lien, ['mp4', 'webm', 'ogg', 'ogv', 'mov', 'm4v']))
+        {
+            previewBody.classList.add('is-video-fallback');
+            versionFrame.src = fallbackLien;
+            return;
+        }
+
+        previewBody.classList.remove('is-video-fallback');
+        videoPlayer.onerror = function() {
+            previewBody.classList.add('is-video-fallback');
+            videoPlayer.onerror = null;
+            videoPlayer.removeAttribute('src');
+            videoPlayer.load();
+            versionFrame.src = fallbackLien;
+        };
+        videoPlayer.src = lien;
+        videoPlayer.load();
+    }
+
+    function prepare_product_audio(lien)
+    {
+        var previewBody = document.getElementById('product_preview_body');
+        var audioPlayer = document.getElementById('product_audio_player');
+        var versionFrame = document.getElementById('content_version');
+        var fallbackLien = normalize_drive_preview_url(lien);
+
+        if(!previewBody || !audioPlayer || !versionFrame)
+            return;
+
+        if(is_drive_file(lien) || !has_extension(lien, ['mp3', 'm4a', 'aac', 'wav', 'ogg', 'oga', 'webm']))
+        {
+            previewBody.classList.add('is-audio-fallback');
+            versionFrame.src = fallbackLien;
+            return;
+        }
+
+        previewBody.classList.remove('is-audio-fallback');
+        audioPlayer.onerror = function() {
+            previewBody.classList.add('is-audio-fallback');
+            audioPlayer.onerror = null;
+            audioPlayer.removeAttribute('src');
+            audioPlayer.load();
+            versionFrame.src = fallbackLien;
+        };
+        audioPlayer.src = lien;
+        audioPlayer.load();
+    }
+
+    function load_version(lien, type)
+    {
+        type = type || 'document';
+        lien = clean_lesson_url(lien);
+
+        set_product_preview_mode(type);
+        reset_product_players();
+
+        if(!lien)
+            return;
+
+        var version_u = document.getElementById('content_version');
+
+        if(type === 'video')
+        {
+            prepare_product_video(lien);
+        }else if(type === 'audio')
+        {
+            prepare_product_audio(lien);
+        }else if(version_u)
+        {
+            version_u.src = get_document_preview_url(lien, type);
+        }
+
+        return;
         console.log(lien);
         // lien = 'https://drive.google.com/file/d/1rAZCLvQvQBIcWNpwyDJxyG3-0dHt4_9J/view?usp=sharing';
 
@@ -462,7 +694,10 @@
         }
 
 
-        version_u = document.getElementById('content_version');
+        reset_product_players();
+        return;
+
+        version_u = document.getElementById('content_version');
         version_u.src=lien;
         // alert ('ok');
     }

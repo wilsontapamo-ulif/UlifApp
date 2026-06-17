@@ -39,6 +39,12 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
 }
 
+.menu_principal {
+
+    min-height: 120px;
+
+}
+
 
 
 
@@ -1305,21 +1311,137 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
 /**************   MEDIAS QUERIES MOBILES    ********************/
 
+@media only screen and (max-width: 1199px) {
+
+    .menu_principal {
+
+        min-height: 0;
+
+    }
+
+    .menu_principal .navbar.fixed-top {
+
+        position: sticky;
+
+        top: 0;
+
+    }
+
+    .navbar-custom {
+
+        padding-bottom: 14px;
+
+        padding-top: 14px;
+
+    }
+
+    .navbar-custom .navbar-brand {
+
+        margin-right: auto;
+
+        width: auto !important;
+
+    }
+
+    .navbar-custom .navbar-collapse {
+
+        margin-top: 10px;
+
+        width: 100% !important;
+
+    }
+
+    .navbar-custom .navbar-nav {
+
+        align-items: flex-start !important;
+
+        width: 100%;
+
+    }
+
+    .logo_menu {
+
+        left: auto;
+
+        position: static;
+
+        top: auto;
+
+        width: 76px;
+
+    }
+
+    .box_btn_menu {
+
+        margin-left: auto;
+
+        position: static;
+
+    }
+
+}
+
 /* Extra small devices (phones, 600px and down) */
 
 @media only screen and (max-width: 600px) {
+
+    .menu_principal {
+
+        min-height: 0;
+
+    }
+
+    .menu_principal .navbar.fixed-top {
+
+        position: sticky;
+
+        top: 0;
+
+    }
+
+    .navbar-custom {
+
+        padding-bottom: 14px;
+
+        padding-top: 14px;
+
+    }
+
+    .navbar-custom .navbar-brand {
+
+        margin-right: auto;
+
+        width: auto !important;
+
+    }
+
+    .navbar-custom .navbar-collapse {
+
+        margin-top: 10px;
+
+        width: 100% !important;
+
+    }
+
+    .navbar-custom .navbar-nav {
+
+        align-items: flex-start !important;
+
+        width: 100%;
+
+    }
 
     .logo_menu
 
     {
 
-        width: 100px;
+        width: 76px;
 
-        position: absolute;
+        position: static;
 
-        top: -45px;
+        top: auto;
 
-        left: 0px;
+        left: auto;
 
     }
 
@@ -1327,9 +1449,9 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
     {
 
-        left: 80%;
+        margin-left: auto;
 
-        position: absolute;
+        position: static;
 
         /*background-color: red;*/
 
