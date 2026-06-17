@@ -263,11 +263,6 @@
 
     </div>
 
-    <!-- Fullscreen overlay -->
-    <div id="lesson_fullscreen_overlay">
-        <button class="fs-close-btn" id="lesson_fs_close_btn" onclick="close_lesson_fullscreen()" aria-label="Fermer">&times;</button>
-    </div>
-
 </div>
 
 <style>
@@ -1041,57 +1036,7 @@
         border-color: #E09620;
     }
 
-    /* Fullscreen overlay */
-    #lesson_fullscreen_overlay {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100vw;
-        height: 100vh;
-        background: #000;
-        z-index: 10000;
-        display: none;
-    }
-    #lesson_fullscreen_overlay.active {
-        display: block;
-    }
-    #lesson_fullscreen_overlay video,
-    #lesson_fullscreen_overlay audio {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        background: #000;
-    }
-    #lesson_fullscreen_overlay audio {
-        height: 60px;
-        position: absolute;
-        bottom: 40px;
-        left: 10%;
-        width: 80%;
-    }
-    #lesson_fullscreen_overlay .fs-close-btn {
-        position: fixed;
-        top: 16px;
-        right: 16px;
-        width: 40px;
-        height: 40px;
-        border-radius: 50%;
-        background: rgba(0,0,0,0.55);
-        border: 1px solid rgba(255,255,255,0.2);
-        color: #fff;
-        font-size: 1.4rem;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        z-index: 10001;
-        opacity: 1;
-        transition: opacity 0.3s ease;
-    }
-    #lesson_fullscreen_overlay .fs-close-btn.hidden {
-        opacity: 0;
-        pointer-events: none;
-    }
+    /* Fullscreen uses native Fullscreen API */
 
     /* Responsive mobile */
     @media only screen and (max-width: 768px) {
@@ -1114,9 +1059,7 @@
         .pdf-secure-overlay {
             pointer-events: none !important;
         }
-        #lesson_fullscreen_overlay video {
-            max-height: 100vh;
-        }
+
     }
 
 </style>
@@ -1566,8 +1509,6 @@
 
     var lessonFullscreenActive = false;
     var lessonFsHideTimer = null;
-    var lessonFsOrigParent = null;
-    var lessonFsOrigNext = null;
 
     function toggle_lesson_fullscreen()
     {
@@ -1579,42 +1520,31 @@
 
     function open_lesson_fullscreen()
     {
-        var overlay = document.getElementById('lesson_fullscreen_overlay');
-        var modalVideo = document.getElementById('lesson_video_player');
-        var modalAudio = document.getElementById('lesson_audio_player');
-        var stage = document.querySelector('.lesson-preview-stage');
-
-        if(!overlay || !stage) return;
+        var video = document.getElementById('lesson_video_player');
+        var audio = document.getElementById('lesson_audio_player');
+        var media = null;
 
         close_lesson_pip();
 
-        var media = null;
-        if(modalVideo && modalVideo.src && modalVideo.style.display !== 'none')
-            media = modalVideo;
-        else if(modalAudio && modalAudio.src && modalAudio.style.display !== 'none')
-            media = modalAudio;
+        if(video && video.src && video.style.display !== 'none')
+            media = video;
+        else if(audio && audio.src && audio.style.display !== 'none')
+            media = audio;
 
         if(!media) return;
 
-        lessonFsOrigParent = media.parentNode;
-        lessonFsOrigNext = media.nextSibling;
-
-        media.controls = true;
-        media.currentTime = media.currentTime;
-        overlay.appendChild(media);
-
-        overlay.classList.add('active');
         lessonFullscreenActive = true;
-
         document.getElementById('lesson_fs_btn').innerHTML = '<i class="fa fa-compress" aria-hidden="true"></i>';
 
-        lessonFsShowCloseBtn();
-        lessonFsStartHideTimer();
-
-        if(media.tagName === 'VIDEO')
-        {
-            try { media.play(); } catch(e){}
-        }
+        var el = media;
+        if(el.requestFullscreen)
+            el.requestFullscreen();
+        else if(el.webkitRequestFullscreen)
+            el.webkitRequestFullscreen();
+        else if(el.mozRequestFullScreen)
+            el.mozRequestFullScreen();
+        else if(el.msRequestFullscreen)
+            el.msRequestFullscreen();
 
         try {
             if(screen.orientation && screen.orientation.lock)
@@ -1624,32 +1554,17 @@
 
     function close_lesson_fullscreen()
     {
-        var overlay = document.getElementById('lesson_fullscreen_overlay');
-
-        if(!overlay) return;
-
-        overlay.classList.remove('active');
         lessonFullscreenActive = false;
-
-        var media = overlay.querySelector('video, audio');
-        if(media && lessonFsOrigParent)
-        {
-            if(lessonFsOrigNext && lessonFsOrigNext.parentNode === lessonFsOrigParent)
-                lessonFsOrigParent.insertBefore(media, lessonFsOrigNext);
-            else
-                lessonFsOrigParent.appendChild(media);
-        }
-
-        lessonFsOrigParent = null;
-        lessonFsOrigNext = null;
-
         document.getElementById('lesson_fs_btn').innerHTML = '<i class="fa fa-expand" aria-hidden="true"></i>';
 
-        if(lessonFsHideTimer)
-        {
-            clearTimeout(lessonFsHideTimer);
-            lessonFsHideTimer = null;
-        }
+        if(document.exitFullscreen)
+            document.exitFullscreen();
+        else if(document.webkitExitFullscreen)
+            document.webkitExitFullscreen();
+        else if(document.mozCancelFullScreen)
+            document.mozCancelFullScreen();
+        else if(document.msExitFullscreen)
+            document.msExitFullscreen();
 
         try {
             if(screen.orientation && screen.orientation.unlock)
@@ -1657,34 +1572,22 @@
         }catch(e){}
     }
 
-    function lessonFsShowCloseBtn()
-    {
-        var btn = document.getElementById('lesson_fs_close_btn');
-        if(btn) btn.classList.remove('hidden');
-    }
-
-    function lessonFsStartHideTimer()
-    {
-        if(lessonFsHideTimer) clearTimeout(lessonFsHideTimer);
-        lessonFsHideTimer = setTimeout(function(){
-            var btn = document.getElementById('lesson_fs_close_btn');
-            if(btn && lessonFullscreenActive) btn.classList.add('hidden');
-        }, 2000);
-    }
-
-    document.addEventListener('click', function(e){
-        if(lessonFullscreenActive && e.target.closest('#lesson_fullscreen_overlay'))
+    document.addEventListener('fullscreenchange', function(){
+        if(!document.fullscreenElement && !document.webkitFullscreenElement && !document.mozFullScreenElement && !document.msFullscreenElement)
         {
-            lessonFsShowCloseBtn();
-            lessonFsStartHideTimer();
+            if(lessonFullscreenActive)
+            {
+                lessonFullscreenActive = false;
+                document.getElementById('lesson_fs_btn').innerHTML = '<i class="fa fa-expand" aria-hidden="true"></i>';
+            }
         }
     });
 
-    document.addEventListener('touchstart', function(e){
-        if(lessonFullscreenActive && e.target.closest('#lesson_fullscreen_overlay'))
+    document.addEventListener('webkitfullscreenchange', function(){
+        if(!document.webkitFullscreenElement && lessonFullscreenActive)
         {
-            lessonFsShowCloseBtn();
-            lessonFsStartHideTimer();
+            lessonFullscreenActive = false;
+            document.getElementById('lesson_fs_btn').innerHTML = '<i class="fa fa-expand" aria-hidden="true"></i>';
         }
     });
 
