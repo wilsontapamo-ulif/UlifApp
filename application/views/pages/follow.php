@@ -176,6 +176,9 @@
                                 <button onclick="toggle_lesson_pip()" type="button" class="lesson-preview-icon-btn" id="lesson_pip_btn" aria-label="Mode picture in picture" title="Mode flottant">
                                     <i class="fa fa-clone" aria-hidden="true"></i>
                                 </button>
+                                <button onclick="toggle_lesson_fullscreen()" type="button" class="lesson-preview-icon-btn" id="lesson_fs_btn" aria-label="Plein ecran" title="Plein ecran">
+                                    <i class="fa fa-expand" aria-hidden="true"></i>
+                                </button>
                                 <button onclick="close_version()" type="button" class="lesson-preview-icon-btn" data-dismiss="modal" aria-label="Close" title="Fermer">
 
 
@@ -1035,6 +1038,30 @@
         border-color: #E09620;
     }
 
+    /* Fullscreen mode */
+    .lesson-preview-body.lesson-fullscreen-mode {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: 9999;
+        background: #000;
+    }
+    .lesson-preview-body.lesson-fullscreen-mode .lesson-preview-stage {
+        max-height: 100vh;
+        min-height: 100vh;
+        aspect-ratio: auto;
+    }
+    .lesson-preview-body.lesson-fullscreen-mode .lesson-preview-header,
+    .lesson-preview-body.lesson-fullscreen-mode .lesson-preview-help,
+    .lesson-preview-body.lesson-fullscreen-mode .lesson-preview-footer {
+        display: none;
+    }
+    .lesson-preview-body.lesson-fullscreen-mode video::-webkit-media-controls {
+        z-index: 2147483647;
+    }
+
     /* Responsive mobile */
     @media only screen and (max-width: 768px) {
         .mm-2 {
@@ -1042,6 +1069,23 @@
             grid-template-columns: 1fr 1fr;
             gap: 4px;
             margin-bottom: 10px;
+        }
+        .buttons-filter button,
+        .buttons-filter .lesson-format-btn {
+            font-size: clamp(0.7rem, 3vw, 0.9rem);
+            padding: 10px 6px;
+        }
+        .ended_button {
+            font-size: clamp(0.7rem, 3vw, 0.9rem);
+            padding: 12px 6px;
+        }
+        /* Suppress overlay clicks on mobile (Drive pop-out too small to matter) */
+        .pdf-secure-overlay {
+            pointer-events: none !important;
+        }
+        .lesson-preview-body.lesson-fullscreen-mode .lesson-preview-stage {
+            max-height: 100vh;
+            min-height: 100vh;
         }
     }
 
@@ -1378,6 +1422,8 @@
         previewModal.setAttribute('data-media-type', type);
     }
 
+    var lessonPipDrag = { active: false, startX: 0, startY: 0, origLeft: 0, origTop: 0 };
+
     function toggle_lesson_pip()
     {
         var previewModal = document.getElementById('preview_version');
@@ -1404,6 +1450,7 @@
 
         previewModal.classList.add('lesson-pip-mode');
         document.body.classList.add('lesson-pip-active');
+        close_lesson_fullscreen();
 
         if(pipButton)
         {
@@ -1429,6 +1476,145 @@
             pipButton.setAttribute('aria-label', 'Mode picture in picture');
             pipButton.innerHTML = '<i class="fa fa-clone" aria-hidden="true"></i>';
         }
+    }
+
+    function initLessonPipDrag()
+    {
+        var header = document.querySelector('#preview_version.lesson-pip-mode .lesson-preview-header');
+        var dialog = document.querySelector('#preview_version.lesson-pip-mode .lesson-preview-dialog');
+        if(!header || !dialog) return;
+
+        header.style.cursor = 'grab';
+
+        var onStart = function(e)
+        {
+            var touch = e.touches ? e.touches[0] : e;
+            lessonPipDrag.active = true;
+            lessonPipDrag.startX = touch.clientX;
+            lessonPipDrag.startY = touch.clientY;
+            lessonPipDrag.origLeft = dialog.offsetLeft;
+            lessonPipDrag.origTop = dialog.offsetTop;
+            header.style.cursor = 'grabbing';
+            if(e.preventDefault) e.preventDefault();
+        };
+
+        var onMove = function(e)
+        {
+            if(!lessonPipDrag.active) return;
+            var touch = e.touches ? e.touches[0] : e;
+            var dx = touch.clientX - lessonPipDrag.startX;
+            var dy = touch.clientY - lessonPipDrag.startY;
+            dialog.style.left = (lessonPipDrag.origLeft + dx) + 'px';
+            dialog.style.top = (lessonPipDrag.origTop + dy) + 'px';
+            dialog.style.right = 'auto';
+            dialog.style.bottom = 'auto';
+            dialog.style.margin = '0';
+            if(e.preventDefault) e.preventDefault();
+        };
+
+        var onEnd = function()
+        {
+            lessonPipDrag.active = false;
+            header.style.cursor = 'grab';
+        };
+
+        header.addEventListener('mousedown', onStart);
+        document.addEventListener('mousemove', onMove);
+        document.addEventListener('mouseup', onEnd);
+        header.addEventListener('touchstart', onStart, { passive: false });
+        document.addEventListener('touchmove', onMove, { passive: false });
+        document.addEventListener('touchend', onEnd);
+    }
+
+    document.addEventListener('click', function(e)
+    {
+        if(e.target.closest('#preview_version.lesson-pip-mode .lesson-preview-header'))
+        {
+            initLessonPipDrag();
+        }
+    });
+
+    var lessonFullscreenActive = false;
+
+    function toggle_lesson_fullscreen()
+    {
+        if(lessonFullscreenActive)
+        {
+            close_lesson_fullscreen();
+        }else
+        {
+            open_lesson_fullscreen();
+        }
+    }
+
+    function open_lesson_fullscreen()
+    {
+        var previewBody = document.querySelector('#preview_version .lesson-preview-body');
+        var fsButton = document.getElementById('lesson_fs_btn');
+        var video = document.getElementById('lesson_video_player');
+
+        if(!previewBody) return;
+
+        close_lesson_pip();
+        previewBody.classList.add('lesson-fullscreen-mode');
+        lessonFullscreenActive = true;
+
+        if(fsButton)
+        {
+            fsButton.innerHTML = '<i class="fa fa-compress" aria-hidden="true"></i>';
+            fsButton.setAttribute('title', 'Quitter le plein ecran');
+        }
+
+        try {
+            if(video && video.requestFullscreen)
+            {
+                video.requestFullscreen();
+            }else if(video && video.webkitRequestFullscreen)
+            {
+                video.webkitRequestFullscreen();
+            }
+        }catch(e){}
+
+        try {
+            if(screen.orientation && screen.orientation.lock)
+            {
+                screen.orientation.lock('landscape').catch(function(){});
+            }
+        }catch(e){}
+    }
+
+    function close_lesson_fullscreen()
+    {
+        var previewBody = document.querySelector('#preview_version .lesson-preview-body');
+        var fsButton = document.getElementById('lesson_fs_btn');
+
+        if(!previewBody) return;
+
+        previewBody.classList.remove('lesson-fullscreen-mode');
+        lessonFullscreenActive = false;
+
+        if(fsButton)
+        {
+            fsButton.innerHTML = '<i class="fa fa-expand" aria-hidden="true"></i>';
+            fsButton.setAttribute('title', 'Plein ecran');
+        }
+
+        try {
+            if(document.exitFullscreen)
+            {
+                document.exitFullscreen();
+            }else if(document.webkitExitFullscreen)
+            {
+                document.webkitExitFullscreen();
+            }
+        }catch(e){}
+
+        try {
+            if(screen.orientation && screen.orientation.unlock)
+            {
+                screen.orientation.unlock();
+            }
+        }catch(e){}
     }
 
     function load_version(lien, type)
