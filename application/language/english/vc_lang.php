@@ -126,7 +126,7 @@ $lang["testi"] = "testimonials";
 
 
 
-$lang["my_space"] = "My Space";
+$lang["my_space"] = "Dashboard";
 
 
 
@@ -166,7 +166,7 @@ $lang["cours"] = "Courses";
 
 
 
-$lang["my_space"] = "My space";
+$lang["my_space"] = "Dashboard";
 
 
 
