@@ -1665,5 +1665,23 @@ $lang["msg_account_security"] = "Il est important pour la sécurité de votre co
 $lang["msg_plan_monthly"] = "Votre plan d'abonnement actuel est : Mensuel";
 $lang["msg_plan_annual"] = "Votre plan d'abonnement actuel est : Annuel";
 $lang["monthly_plan_label"] = "Mensuel !";
+
+
+
 $lang["annual_plan_label"] = "Annuel !";
+
+// Clés utilisées sur la page pay_adhesion.php (paiement abonnement annuel)
+$lang["payment_membership_update_title"] = "Mise à jour de votre abonnement";
+$lang["annual"] = "Annuel";
+$lang["payment_migration_cost"] = "Coût de la mise à niveau";
+
+$lang["payment_mobile_number_label"] = "Numéro OM/MOMO";
+$lang["payment_mobile_number_placeholder"] = "Entrez votre numéro mobile";
+$lang["payment_mobile_number_note"] = "Ex : 6** *** ***";
+
+$lang["payment_have_affiliation_code"] = "J'ai un code d'affiliation";
+$lang["payment_affiliation_code_placeholder"] = "Entrez votre code d'affiliation";
+
+$lang["operator"] = "Opérateur";
+
 $lang["date_error"] = "Erreur de date";

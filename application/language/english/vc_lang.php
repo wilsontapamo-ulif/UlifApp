@@ -1636,4 +1636,19 @@ $lang["msg_plan_monthly"] = "Your current subscription plan is: Monthly";
 $lang["msg_plan_annual"] = "Your current subscription plan is: Annual";
 $lang["monthly_plan_label"] = "Monthly!";
 $lang["annual_plan_label"] = "Annual!";
+
+// Keys used on pay_adhesion.php (annual subscription payment)
+$lang["payment_membership_update_title"] = "Update your subscription";
+$lang["annual"] = "Annual";
+$lang["payment_migration_cost"] = "Upgrade cost";
+
+$lang["payment_mobile_number_label"] = "OM/MOMO number";
+$lang["payment_mobile_number_placeholder"] = "Enter your mobile number";
+$lang["payment_mobile_number_note"] = "Example: 6** *** ***";
+
+$lang["payment_have_affiliation_code"] = "I have an affiliation code";
+$lang["payment_affiliation_code_placeholder"] = "Enter your affiliation code";
+
+$lang["operator"] = "Operator";
+
 $lang["date_error"] = "Date error";

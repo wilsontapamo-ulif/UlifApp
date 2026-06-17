@@ -268,6 +268,12 @@
         width: 100%;
     }
 
+    /* Force le bouton annuel (et les autres si besoin) à rester à droite, tout en gardant le texte à sa place */
+    .plan_free_header .btn_subscribe_year
+    {
+        margin-left: auto;
+    }
+
     /* Make sure the button looks like the other subscribe buttons */
     .plan_free_header .btn_join_us
     {

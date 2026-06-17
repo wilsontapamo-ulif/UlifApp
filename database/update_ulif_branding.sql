@@ -1,3 +1,5 @@
+-- Mise à jour optionnelle du branding ULiF -> ULiF.app en base de données
+-- À exécuter manuellement sur la base de production si nécessaire.
 
 UPDATE message
 SET libelle = REPLACE(REPLACE(libelle, 'ULiF.', 'ULiF.app'), 'ULiF ', 'ULiF.app '),
