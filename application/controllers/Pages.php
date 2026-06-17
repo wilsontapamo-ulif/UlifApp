@@ -979,7 +979,11 @@ class Pages extends REST_Controller
 
                     $data["plan"] = $plan;
 
-                    $data["prix"] = $plan->prix;
+                    // $data["prix"] = $plan->prix;
+                   
+                    $data["prix"] = ($plan->prix ==  10000 );
+
+
 
                     $data["devise"] = $plan->devise;
 

@@ -22,18 +22,18 @@
             <?//="Niveau adhesion: ".$_SESSION["niveau_adhesion"]?>
                 <?php if($_SESSION["niveau_adhesion"] == 1):?>
                     <div class="plan_free_header">
-                        <button type="button" class="btn btn-lg btn_join_us btn_subscribe_year" data-toggle="modal" data-target="#annuel">
+                        <h5 class="titre_user"><?=t("your_free_plan")?></h5>
+                        <button type="button" class="btn btn-sm btn_join_us btn_subscribe_year" data-toggle="modal" data-target="#annuel">
                             <i class="fa fa-check-circle"></i> <?=t("je_mabonne_annuel")?>
                         </button>
-                        <h5 class="titre_user"><?=t("your_free_plan")?></h5>
                     </div>
                     <p class="col-sm-12 description_user"><?=t("your_free_modules")?></p>
                 <?php elseif(strtotime($_SESSION["date_fin_abonnement"]) < strtotime(date("Y-m-d"))):?>
                     <div class="plan_free_header">
-                        <button type="button" class="btn btn-lg btn_join_us btn_subscribe_year" data-toggle="modal" data-target="#annuel">
+                        <h5 class="titre_user col-sm-12 ml-0"> <?=t("expiration_plan")?> <?= date("d-m-Y", strtotime($_SESSION["date_fin_abonnement"])) ?> !</h5>
+                        <button type="button" class="btn btn-sm btn_join_us btn_subscribe_year" data-toggle="modal" data-target="#annuel">
                             <i class="fa fa-check-circle"></i> <?=t("je_mabonne_annuel")?>
                         </button>
-                        <h5 class="titre_user col-sm-12 ml-0"> <?=t("expiration_plan")?> <?= date("d-m-Y", strtotime($_SESSION["date_fin_abonnement"])) ?> !</h5>
                     </div>
                     <div class="mb-5">
                         <div class="col-sm-12 ml-0 description_user text-md-left text-center">
@@ -262,47 +262,49 @@
     {
         display: flex;
         align-items: center;
-        justify-content: flex-start;
-        gap: 20px;
+        justify-content: space-between;
         padding: 10px 15px 0;
         width: 100%;
+        flex-wrap: wrap;
+        gap: 10px;
     }
 
-    /* Force le bouton annuel (et les autres si besoin) à rester à droite, tout en gardant le texte à sa place */
     .plan_free_header .btn_subscribe_year
     {
         margin-left: auto;
-    }
-
-    /* Make sure the button looks like the other subscribe buttons */
-    .plan_free_header .btn_join_us
-    {
         white-space: normal;
+        padding: 6px 16px;
+        font-size: 0.875rem;
+        min-width: auto;
+        max-width: 100%;
+        flex-shrink: 0;
     }
 
     .plan_free_header .titre_user
     {
-        margin-left: 0;
-        margin-bottom: 0;
-    }
-
-    .plan_free_header .btn_subscribe_year
-    {
-        width: auto;
-        max-width: 100%;
-        white-space: normal;
-        margin-top: 0;
-        padding-left: 24px;
-        padding-right: 24px;
+        margin: 0;
+        flex-shrink: 0;
     }
 
     @media (max-width: 767.98px)
     {
         .plan_free_header
         {
-            align-items: flex-start;
             flex-direction: column;
+            align-items: stretch;
             gap: 10px;
+        }
+        
+        .plan_free_header .btn_subscribe_year
+        {
+            margin-left: 0;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .plan_free_header .titre_user
+        {
+            text-align: center;
         }
     }
 </style>

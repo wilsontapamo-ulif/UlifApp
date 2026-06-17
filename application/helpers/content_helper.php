@@ -80,6 +80,9 @@ if (!function_exists('localized_db_text')) {
             return brand_ulif_text($map[$normalized]);
         }
 
+        // Si on a un bloc de HTML (liens/ancres) on doit aussi traduire les textes des ancres.
+        // Hypothèse: les labels des liens dans la réponse FAQ sont stockés en FR.
+        // On traduit le contenu de manière “assez” robuste en remplaçant aussi à l’intérieur de HTML.
         $translated = $text;
         uksort($map, function ($a, $b) {
             return strlen($b) - strlen($a);
@@ -92,6 +95,7 @@ if (!function_exists('localized_db_text')) {
         }
 
         return brand_ulif_text($translated);
+
     }
 }
 
