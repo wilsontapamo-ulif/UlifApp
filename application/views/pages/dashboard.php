@@ -161,7 +161,7 @@
                 <div class="ulif-card d-flex align-items-center justify-content-between h-100" style="padding: 20px; margin-bottom: 0;">
                     <div>
                         <span class="text-uppercase font-weight-bold text-muted" style="font-size: 10px;">Heures d'écoute</span>
-                        <h4 class="font-weight-bold mt-1 mb-0" style="font-size: 22px; color: var(--ulif-text-dark);"><?=round($audio_minutes / 60?></h4>
+                        <h4 class="font-weight-bold mt-1 mb-0" style="font-size: 22px; color: var(--ulif-text-dark);"><?=round($audio_minutes / 60)?></h4>
                         <span class="text-muted" style="font-size: 11px;">audio</span>
                     </div>
                     <div style="font-size: 20px;"><i class="fa fa-headphones" style="color: var(--ulif-primary);"></i></div>
@@ -466,12 +466,12 @@
                             ?>
                             <div class="<?=$col_size?> mb-4 mb-md-0">
                                 <div class="card h-100 p-4" style="border-radius: 20px; border: 1px solid rgba(0,0,0,0.05); box-shadow: 0 4px 15px rgba(0,0,0,0.02); background-color: #FFFFFF;">
-                                    <span class="badge badge-pill mb-2 align-self-start" style="background-color: rgba(224, 150, 32, 0.1); color: var(--ulif-primary); font-weight: 700; padding: 6px 12px;"><?=strtoupper($monthly_plan->nom_plan?></span>
+                                    <span class="badge badge-pill mb-2 align-self-start" style="background-color: rgba(224, 150, 32, 0.1); color: var(--ulif-primary); font-weight: 700; padding: 6px 12px;"><?=strtoupper($monthly_plan->nom_plan)?></span>
                                     <h4 class="font-weight-bold mt-2" style="color: var(--ulif-text-dark);"><?=$monthly_plan->prix?> <?=$monthly_plan->devise?></h4>
                                     <p class="text-muted" style="font-size: 13px; min-height: 50px;">Accès à tous les modules ULiF pendant 1 mois</p>
                                     
                                     <div class="mt-auto pt-3 border-top">
-                                        <form method="post" action="<?=base_url(?>pay" style="display:inline-block; width:100%;">
+                                        <form method="post" action="<?=base_url()?>pay" style="display:inline-block; width:100%;">
                                             <input type="hidden" name="data_id" value="0">
                                             <input type="hidden" name="id_plan" value="<?=$monthly_plan->id_plan?>">
                                             <input type="hidden" name="version" value="adhesion">
@@ -481,7 +481,7 @@
                                             </button>
                                         </form>
                                         
-                                        <form method="post" action="<?=base_url(?>pay" style="display:inline-block; width:100%;">
+                                        <form method="post" action="<?=base_url()?>pay" style="display:inline-block; width:100%;">
                                             <input type="hidden" name="data_id" value="0">
                                             <input type="hidden" name="id_plan" value="<?=$monthly_plan->id_plan?>">
                                             <input type="hidden" name="version" value="adhesion">
@@ -503,7 +503,7 @@
                                     <p class="text-muted" style="font-size: 13px; min-height: 50px;">Accès illimité à tous les modules ULiF pendant 1 an</p>
                                     
                                     <div class="mt-auto pt-3 border-top">
-                                        <form method="post" action="<?=base_url(?>pay" style="display:inline-block; width:100%;">
+                                        <form method="post" action="<?=base_url()?>pay" style="display:inline-block; width:100%;">
                                             <input type="hidden" name="data_id" value="0">
                                             <input type="hidden" name="id_plan" value="<?=$primary_annual->id_plan?>">
                                             <input type="hidden" name="version" value="adhesion">
@@ -513,7 +513,7 @@
                                             </button>
                                         </form>
                                         
-                                        <form method="post" action="<?=base_url(?>pay" style="display:inline-block; width:100%;">
+                                        <form method="post" action="<?=base_url()?>pay" style="display:inline-block; width:100%;">
                                             <input type="hidden" name="data_id" value="0">
                                             <input type="hidden" name="id_plan" value="<?=$primary_annual->id_plan?>">
                                             <input type="hidden" name="version" value="adhesion">
