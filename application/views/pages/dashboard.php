@@ -27,33 +27,6 @@
 
         <!-- 1. Top Header Bar (Desktop & Mobile) -->
         <div class="row">
-<<<<<<< HEAD
-            <h5 class="col-sm-12 text-md-left text-center titre_user_space mt-0"><?=t("welcome_back")?>,  <?=$_SESSION["nom"]." ".$_SESSION["prenom"]?> !</h5>
-        </div>
-        <div class="row">
-            <div class="col-sm-12 bg-info rounded pl-0">
-<!--                -->
-            <?//="Niveau adhesion: ".$_SESSION["niveau_adhesion"]?>
-                <?php if($_SESSION["niveau_adhesion"] == 1):?>
-                    <div class="plan_free_header">
-                        <h5 class="titre_user"><?=t("your_free_plan")?></h5>
-                        <button type="button" class="btn btn-sm btn_join_us btn_subscribe_year" data-toggle="modal" data-target="#annuel">
-                            <i class="fa fa-check-circle"></i> <?=t("je_mabonne_annuel")?>
-                        </button>
-                    </div>
-                    <p class="col-sm-12 description_user"><?=t("your_free_modules")?></p>
-                <?php elseif(strtotime($_SESSION["date_fin_abonnement"]) < strtotime(date("Y-m-d"))):?>
-                    <div class="plan_free_header">
-                        <h5 class="titre_user col-sm-12 ml-0"> <?=t("expiration_plan")?> <?= date("d-m-Y", strtotime($_SESSION["date_fin_abonnement"])) ?> !</h5>
-                        <button type="button" class="btn btn-sm btn_join_us btn_subscribe_year" data-toggle="modal" data-target="#annuel">
-                            <i class="fa fa-check-circle"></i> <?=t("je_mabonne_annuel")?>
-                        </button>
-                    </div>
-                    <div class="mb-5">
-                        <div class="col-sm-12 ml-0 description_user text-md-left text-center">
-                            <?=t("Please_renew")?>
-<!--                            --><?php //$_SESSION["niveau_adhesion"] = 1;?>
-=======
             <div class="ulif-topbar w-100 d-flex justify-content-between align-items-center">
                 <div class="ulif-search-wrapper">
                     <i class="fa fa-search"></i>
@@ -68,7 +41,6 @@
                     <div class="ulif-profile-badge d-flex align-items-center">
                         <div class="ulif-profile-avatar">
                             <?=strtoupper(substr($_SESSION["prenom"], 0, 1))?>
->>>>>>> 3ea66b7 (UI Redesign: Rename Mon espace to Tableau de bord, implement left sidebar (desktop) + bottom glassmorphism nav (mobile), and redesign dashboard view based on visual mockups)
                         </div>
                         <span class="ulif-profile-name ml-2"><?=$_SESSION["prenom"]." ".$_SESSION["nom"]?></span>
                     </div>
