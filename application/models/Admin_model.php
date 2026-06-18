@@ -848,6 +848,9 @@ class Admin_model extends CI_Model
 
     public function get_user_favoris($id_user)
     {
+        if (!$this->db->table_exists("user_favoris")) {
+            return [];
+        }
         $this->db->select("m.*");
         $this->db->from("user_favoris f");
         $this->db->join("module m", "m.id_module=f.id_module");
