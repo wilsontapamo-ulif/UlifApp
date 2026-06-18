@@ -22,13 +22,13 @@
 
                                     <button class="d-sm-block d-md-none text-break btn btn-link <?=($i == 1)?'':' collapsed';?>" data-toggle="collapse" data-target="<?='#collapse'.$i;?>" aria-expanded="<?=($i == 1)?'true':'false';?>" aria-controls="<?='#collapse'.$i;?>">
 
-                                    <?= (strlen(localized_db_text($message->libelle, $lg)) <= 30)?localized_db_text($message->libelle, $lg):substr(localized_db_text($message->libelle, $lg), 0, 30).'...' ?>
+                                    <?= (strlen(localized_db_field($message, 'libelle', $lg)) <= 30)?localized_db_field($message, 'libelle', $lg):substr(localized_db_field($message, 'libelle', $lg), 0, 30).'...' ?>
 
                                     </button>
 
                                     <button class="d-none d-md-block text-break btn btn-link <?=($i == 1)?'':' collapsed';?>" data-toggle="collapse" data-target="<?='#collapse'.$i;?>" aria-expanded="<?=($i == 1)?'true':'false';?>" aria-controls="<?='#collapse'.$i;?>">
 
-                                        <?= (strlen(localized_db_text($message->libelle, $lg)) <= 100)?localized_db_text($message->libelle, $lg):substr(localized_db_text($message->libelle, $lg), 0, 100).'...' ?>
+                                        <?= (strlen(localized_db_field($message, 'libelle', $lg)) <= 100)?localized_db_field($message, 'libelle', $lg):substr(localized_db_field($message, 'libelle', $lg), 0, 100).'...' ?>
 
                                     </button>
 
@@ -44,7 +44,7 @@
 
                                     <strong>
 
-                                        <?= (strlen($message->libelle) <= 30)?"":$message->libelle ?>
+                                        <?= (strlen(localized_db_field($message, 'libelle', $lg)) <= 30)?"":localized_db_field($message, 'libelle', $lg) ?>
 
                                         <br>
 

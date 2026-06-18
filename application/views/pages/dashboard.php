@@ -22,12 +22,12 @@
             <?//="Niveau adhesion: ".$_SESSION["niveau_adhesion"]?>
                 <?php if($_SESSION["niveau_adhesion"] == 1):?>
                     <div class="plan_free_header">
-                        <h5 class="titre_user"><?=t("your_free_plan")?></h5>
+                        <h5 class="titre_user"><?=t("your_free_plan")?></h5></br>
+                         <p class="col-sm-12 description_user"><?=t("your_free_modules")?></p>
                         <button type="button" class="btn btn-sm btn_join_us btn_subscribe_year" data-toggle="modal" data-target="#annuel">
                             <i class="fa fa-check-circle"></i> <?=t("je_mabonne_annuel")?>
                         </button>
                     </div>
-                    <p class="col-sm-12 description_user"><?=t("your_free_modules")?></p>
                 <?php elseif(strtotime($_SESSION["date_fin_abonnement"]) < strtotime(date("Y-m-d"))):?>
                     <div class="plan_free_header">
                         <h5 class="titre_user col-sm-12 ml-0"> <?=t("expiration_plan")?> <?= date("d-m-Y", strtotime($_SESSION["date_fin_abonnement"])) ?> !</h5>
@@ -274,7 +274,7 @@
         margin-left: auto;
         white-space: normal;
         padding: 6px 16px;
-        font-size: 0.875rem;
+        font-size: 0.75rem;
         min-width: auto;
         max-width: 100%;
         flex-shrink: 0;
@@ -286,7 +286,7 @@
         flex-shrink: 0;
     }
 
-    @media (max-width: 767.98px)
+    @media (max-width: 700.98px)
     {
         .plan_free_header
         {
