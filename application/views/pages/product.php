@@ -3,7 +3,7 @@
         <div class="container">
             <div class="row">
                 <div class="col-sm-12 col-md-3">
-                    <img class="img-fluid img_about_3" src="<?=$module->img_module?>" alt="img_about">
+                    <img class="img-fluid img_about_3" src="<?=fix_img_url($module->img_module)?>" alt="img_about">
                 </div>
                 <div class="col-sm-12 col-md-6">
                     <h2 class="text-center text-md-left titre_complete_course text-truncate">
@@ -269,7 +269,7 @@
                         <div class="col pb-3" align="center">
                             <a href="<?=base_url().$lg.'/product/'.$module->data_id?>" class="lien_categorie">
                                 <div class="card ombre carte_cours d-none d-md-block" style="width: 19rem; position: relative">
-                                    <img class="card-img-top img_cours" src="<?=$module->img_module?>" alt="Card image cap">
+                                    <img class="card-img-top img_cours" src="<?=fix_img_url($module->img_module)?>" alt="Card image cap">
                                     <span class="etiquette_cours d-none"><?=$module->libelle_cat?></span>
                                     <div class="card-body">
                                         <h5 class="card-title titre_cours text-truncate">
@@ -295,7 +295,7 @@
                             </a>
                             <a href="<?=base_url().$lg.'/product/'.$module->data_id?>" class="lien_categorie">
                                 <div class="card ombre carte_cours d-sm-block d-md-none" style="width: 14rem; position: relative">
-                                    <img class="card-img-top img_cours" src="<?=$module->img_module?>" alt="Card image cap">
+                                    <img class="card-img-top img_cours" src="<?=fix_img_url($module->img_module)?>" alt="Card image cap">
                                     <span class="etiquette_cours d-none"><?=$module->libelle_cat?></span>
                                     <div class="card-body">
                                         <h5 class="card-title titre_cours text-truncate">

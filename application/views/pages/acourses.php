@@ -208,7 +208,7 @@
 
                             <td><?=$i++?></td>
 
-                            <td><img class="img-thumbnail" src="<?=$rubrique->img_module?>" width="80" height="80" alt="<?=$rubrique->titre_module?>"></td>
+                            <td><img class="img-thumbnail" src="<?=fix_img_url($rubrique->img_module)?>" width="80" height="80" alt="<?=$rubrique->titre_module?>"></td>
 
                             <td><?=$rubrique->titre_module?></td>
 

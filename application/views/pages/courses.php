@@ -105,7 +105,7 @@
 
                             <td><?=$i++?></td>
 
-                            <td><img class="img-thumbnail" src="<?=$module->img_module?>" width="80" height="80"
+                            <td><img class="img-thumbnail" src="<?=fix_img_url($module->img_module)?>" width="80" height="80"
                                     alt="<?=$module->titre_module?>"></td>
 
                             <td style="position: relative">
@@ -318,7 +318,7 @@
 
                             <td><?=$i++?></td>
 
-                            <td><img class="img-thumbnail" src="<?=$module->img_module?>" width="80" height="80"
+                            <td><img class="img-thumbnail" src="<?=fix_img_url($module->img_module)?>" width="80" height="80"
                                     alt="<?=$module->titre_module?>"></td>
 
                             <td style="position: relative">

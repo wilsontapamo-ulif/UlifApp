@@ -10,7 +10,7 @@
                     <div class="col pb-3" align="center">
                         <a href="<?=base_url().$lg.'/product/'.$module->data_id?>" class="lien_categorie">
                             <div class="card ombre carte_cours d-none d-md-block" data-aos="fade-up" data-aos-duration="1000" style="width: 19rem; position: relative">
-                                <img class="card-img-top img_cours" src="<?=$module->img_module?>" alt="Card image cap">
+                                <img class="card-img-top img_cours" src="<?=fix_img_url($module->img_module)?>" alt="Card image cap">
                                 <span class="etiquette_cours d-none"><?=$module->libelle_cat?></span>
                                 <div class="card-body">
                                     <h5 class="card-title titre_cours text-truncate">
@@ -36,7 +36,7 @@
                         </a>
                         <a href="<?=base_url().$lg.'/product/'.$module->data_id?>" class="lien_categorie">
                             <div class="card ombre carte_cours d-sm-block d-md-none" style="width: 14rem; position: relative">
-                                <img class="card-img-top img_cours" src="<?=$module->img_module?>" alt="Card image cap">
+                                <img class="card-img-top img_cours" src="<?=fix_img_url($module->img_module)?>" alt="Card image cap">
                                 <span class="etiquette_cours d-none"><?=$module->libelle_cat?></span>
                                 <div class="card-body">
                                     <h5 class="card-title titre_cours text-truncate">
