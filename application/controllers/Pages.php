@@ -1526,7 +1526,7 @@ class Pages extends REST_Controller
                         $data_code["affiliated_user_id"] = $userAffiliation->id_user;
                         $data_code["affiliated_code"] = $affiliated_code;
                         $data_code["subscriber_id"] = $paiement->id_user;
-                        $data_code["is_regularized"] = true;  // Paiement confirmé = régularisé
+                        $data_code["is_regularized"] = false;  // À régulariser par l'admin
                         $data_code["subscription_date"] = date("Y-m-d H:i:s");
                         $data_code["paid_out_amount"] = $commission;
                         $data_code["paid_out_date"] = date("Y-m-d H:i:s");
@@ -2211,7 +2211,7 @@ class Pages extends REST_Controller
                             $data_code["affiliated_user_id"] = $userAffiliation->id_user;
                             $data_code["affiliated_code"] = $_SESSION['affiliated_code'];
                             $data_code["subscriber_id"] = $_SESSION["id_user"];
-                            $data_code["is_regularized"] = true;  // Paiement confirmé = régularisé
+                            $data_code["is_regularized"] = false;  // À régulariser par l'admin
                             $data_code["subscription_date"] = date("Y-m-d H:i:s");
                             $data_code["paid_out_amount"] = $commission;
                             $data_code["paid_out_date"] = date("Y-m-d H:i:s");

@@ -189,15 +189,17 @@
                                         </button>
                                     </div>
                                     <div class="modal-body">
-										<?php /* anguemnang - 15.05.2026 - reverting back the online campay payment method as campay is re-activated.
-										<h5 class="text-center text-md-left titre_select">MoMo/OrangeMoney
-										  <p class="text-center text-md-left"><?=t("price_20dol")?></p>
-										  <img src="<?php echo base_url('images/mobilePayment.jpg'); ?>" alt="MobilePayment" style="display: block; max-width: 100%; height: auto;">
-										</h5>
-										*/ ?>
-										<hr>
+                                        <hr>
                                         <h5 class="text-center text-md-left titre_select"><?=t("pay_by")?></h5>
-                                        <p class="text-center text-md-left"><?=t("price_20dol")?></p>
+                                        <p class="text-center text-md-left">Prix : <?php
+                                            $plan_annual = null;
+                                            if (!empty($plans)) {
+                                                foreach ($plans as $p) {
+                                                    if ($p->id_plan == 2) { $plan_annual = $p; break; }
+                                                }
+                                            }
+                                            echo $plan_annual ? number_format($plan_annual->prix, 0, ',', ' ') . ' ' . $plan_annual->devise : t("price_20dol");
+                                        ?></p>
                                         <?php if(strtotime($_SESSION["date_fin_abonnement"]) < strtotime(date("Y-m-d"))) :?>
                                         <form method="post" class="mt-3 mx-auto" action="<?='pay'?>">
                                         <?php else :?>
@@ -213,7 +215,15 @@
                                         </form>
                                         <hr>
                                         <h5 class="text-center text-md-left titre_select"><?=t("pay_card")?></h5>
-                                        <p class="text-center text-md-left"><?=t("price_dol20")?></p>
+                                        <p class="text-center text-md-left">Prix : <?php
+                                            $plan_usd = null;
+                                            if (!empty($plans)) {
+                                                foreach ($plans as $p) {
+                                                    if ($p->id_plan == 4) { $plan_usd = $p; break; }
+                                                }
+                                            }
+                                            echo $plan_usd ? number_format($plan_usd->prix, 0, ',', ' ') . ' ' . $plan_usd->devise : t("price_dol20");
+                                        ?></p>
                                         <form action="handleStripePayment2" method="post" class="pb-2">
                                             <input name="type" id="" type="hidden" value="adhesion">
                                             <input name="id_module" id="" type="hidden" value="<?=$_SESSION['id_user']?>">
