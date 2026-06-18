@@ -30,17 +30,17 @@
             <div class="ulif-topbar w-100 d-flex justify-content-between align-items-center">
                 <div class="ulif-search-wrapper">
                     <i class="fa fa-search"></i>
-                    <form action="<?=site_url('u/courses'?>" method="get">
+                    <form action="<?=site_url('u/courses')?>" method="get">
                         <input type="text" name="search_query" class="ulif-search-input" placeholder="Rechercher un livre, un auteur, un module...">
                     </form>
                 </div>
                 <div class="ulif-header-actions d-flex align-items-center">
-                    <a class="ulif-action-btn" href="<?=site_url('u/messages'?>">
+                    <a class="ulif-action-btn" href="<?=site_url('u/messages')?>">
                         <i class="fa fa-bell-o"></i>
                     </a>
                     <div class="ulif-profile-badge d-flex align-items-center">
                         <div class="ulif-profile-avatar">
-                            <?=strtoupper(substr($_SESSION["prenom"], 0, 1)?>
+                            <?=strtoupper(substr($_SESSION["prenom"], 0, 1))?>
                         </div>
                         <span class="ulif-profile-name ml-2"><?=$_SESSION["prenom"]." ".$_SESSION["nom"]?></span>
                     </div>
@@ -99,9 +99,9 @@
                             <div class="col-sm-5 text-md-right mt-2 mt-sm-0">
                                 <?php if ($_SESSION["niveau_adhesion"] > 1 && strtotime($_SESSION["date_fin_abonnement"]) >= strtotime(date("Y-m-d"))): ?>
                                     <?php if (!empty($user->affiliated_code)): ?>
-                                        <a href="<?=site_url('u/affiliation'?>" class="btn btn-gold-action btn-sm">Mon affiliation</a>
+                                        <a href="<?=site_url('u/affiliation')?>" class="btn btn-gold-action btn-sm">Mon affiliation</a>
                                     <?php else: ?>
-                                        <a href="<?=site_url('u/settings'?>" class="btn btn-gold-action btn-sm">Rejoindre l'affiliation</a>
+                                        <a href="<?=site_url('u/settings')?>" class="btn btn-gold-action btn-sm">Rejoindre l'affiliation</a>
                                     <?php endif; ?>
                                 <?php else: ?>
                                     <button class="btn btn-gold-action btn-sm" data-toggle="modal" data-target="#managePlanModal">S'abonner</button>
@@ -193,7 +193,7 @@
         <div class="row mt-4">
             <div class="col-sm-12 d-flex justify-content-between align-items-center">
                 <h3 class="ulif-card-title mb-3">Lectures en cours</h3>
-                <a href="<?=site_url('u/courses'?>" class="text-muted font-weight-bold" style="font-size: 12px; text-decoration: none;">Voir tout <i class="fa fa-chevron-right ml-1" style="font-size: 10px;"></i></a>
+                <a href="<?=site_url('u/courses')?>" class="text-muted font-weight-bold" style="font-size: 12px; text-decoration: none;">Voir tout <i class="fa fa-chevron-right ml-1" style="font-size: 10px;"></i></a>
             </div>
             
             <?php
@@ -266,7 +266,7 @@
         <div class="row mt-4">
             <div class="col-sm-12 d-flex justify-content-between align-items-center">
                 <h3 class="ulif-card-title mb-3">Catégories populaires</h3>
-                <a href="<?=site_url('category'?>" class="text-muted font-weight-bold" style="font-size: 12px; text-decoration: none;">Toutes les catégories <i class="fa fa-chevron-right ml-1" style="font-size: 10px;"></i></a>
+                <a href="<?=site_url('category')?>" class="text-muted font-weight-bold" style="font-size: 12px; text-decoration: none;">Toutes les catégories <i class="fa fa-chevron-right ml-1" style="font-size: 10px;"></i></a>
             </div>
             
             <div class="col-sm-12">
@@ -324,7 +324,7 @@
         <div class="row mt-4">
             <div class="col-sm-12 d-flex justify-content-between align-items-center">
                 <h3 class="ulif-card-title mb-3">Livres favoris</h3>
-                <a href="<?=site_url('u/courses'?>" class="text-muted font-weight-bold" style="font-size: 12px; text-decoration: none;">Gérer <i class="fa fa-chevron-right ml-1" style="font-size: 10px;"></i></a>
+                <a href="<?=site_url('u/courses')?>" class="text-muted font-weight-bold" style="font-size: 12px; text-decoration: none;">Gérer <i class="fa fa-chevron-right ml-1" style="font-size: 10px;"></i></a>
             </div>
             
             <?php if (!empty($user_favoris)): ?>
@@ -373,7 +373,7 @@
         <div class="row mt-4">
             <div class="col-sm-12 d-flex justify-content-between align-items-center">
                 <h3 class="ulif-card-title mb-3">Recommandé selon vos lectures</h3>
-                <a href="<?=site_url('u/courses'?>" class="text-muted font-weight-bold" style="font-size: 12px; text-decoration: none;">Actualiser <i class="fa fa-chevron-right ml-1" style="font-size: 10px;"></i></a>
+                <a href="<?=site_url('u/courses')?>" class="text-muted font-weight-bold" style="font-size: 12px; text-decoration: none;">Actualiser <i class="fa fa-chevron-right ml-1" style="font-size: 10px;"></i></a>
             </div>
             
             <?php
@@ -424,14 +424,14 @@
                     <div class="row align-items-center">
                         <div class="col-sm-8">
                             <span class="text-uppercase font-weight-bold text-muted" style="font-size: 11px; letter-spacing: 0.5px;">Objectif Annuel</span>
-                            <h4 class="font-weight-black mt-1" style="font-size: 26px; font-weight: 800; color: var(--ulif-text-dark);"><?=$year_done?> / <?=$year_goal?> <span style="font-size: 16px; font-weight: 700; color: var(--ulif-text-muted);">livres lus en <?=date('Y'?></span></h4>
+                            <h4 class="font-weight-black mt-1" style="font-size: 26px; font-weight: 800; color: var(--ulif-text-dark);"><?=$year_done?> / <?=$year_goal?> <span style="font-size: 16px; font-weight: 700; color: var(--ulif-text-muted);">livres lus en <?=date('Y')?></span></h4>
                             <p class="text-muted mb-0" style="font-size: 13px;">Vous êtes à <?=$annual_progress?>% de votre objectif. Continuez sur cette lancée !</p>
                             <div class="progress mt-3" style="height: 10px; border-radius: 5px; background-color: rgba(224, 150, 32, 0.08);">
                                 <div class="progress-bar" role="progressbar" style="width: <?=$annual_progress?>%; background-color: var(--ulif-primary); border-radius: 5px;" aria-valuenow="<?=$annual_progress?>" aria-valuemin="0" aria-valuemax="100"></div>
                             </div>
                         </div>
                         <div class="col-sm-4 text-md-right mt-3 mt-md-0">
-                            <a href="<?=site_url('u/courses'?>" class="btn btn-primary" style="background-color: var(--ulif-primary); border-color: var(--ulif-primary); border-radius: 30px; font-weight: 700; padding: 12px 28px; box-shadow: 0 4px 15px rgba(224, 150, 32, 0.25);">Choisir un nouveau livre</a>
+                            <a href="<?=site_url('u/courses')?>" class="btn btn-primary" style="background-color: var(--ulif-primary); border-color: var(--ulif-primary); border-radius: 30px; font-weight: 700; padding: 12px 28px; box-shadow: 0 4px 15px rgba(224, 150, 32, 0.25);">Choisir un nouveau livre</a>
                         </div>
                     </div>
                 </div>
