@@ -823,7 +823,6 @@ class Admin_model extends CI_Model
 
 
     public function count_modules()
-
     {
 
         $this->db->select("id_module");
@@ -832,6 +831,40 @@ class Admin_model extends CI_Model
 
         return count($user->result());
 
+    }
+
+    public function get_categories_with_count()
+    {
+        $this->db->select("c.*, COUNT(r.id_module) as nb_modules");
+        $this->db->from("categorie c");
+        $this->db->where("c.deleted", 0);
+        $this->db->join("rel_cat_module r", "r.id_cat=c.id_cat", "left");
+        $this->db->join("module m", "m.id_module=r.id_module AND m.is_deleted=0", "left");
+        $this->db->group_by("c.id_cat");
+        $this->db->order_by("nb_modules", "DESC");
+        $result = $this->db->get();
+        return $result->result();
+    }
+
+    public function get_user_favoris($id_user)
+    {
+        $this->db->select("m.*");
+        $this->db->from("user_favoris f");
+        $this->db->join("module m", "m.id_module=f.id_module");
+        $this->db->where("f.id_user", $id_user);
+        $this->db->where("m.is_deleted", 0);
+        $this->db->order_by("f.date_ajout", "DESC");
+        $this->db->limit(3);
+        $result = $this->db->get();
+        return $result->result();
+    }
+
+    public function count_all_active_modules()
+    {
+        $this->db->select("id_module");
+        $this->db->where("is_deleted", 0);
+        $result = $this->db->get("module");
+        return count($result->result());
     }
 
 

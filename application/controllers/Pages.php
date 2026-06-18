@@ -4460,7 +4460,7 @@ class Pages extends REST_Controller
 
         {
 
-            $data["plans"] = $this->plan_model->get_active_plans();
+            $data["plans"] = $this->plan_model->get_all_plans();
 
             $data["user"] = $this->admin_model->get_user($_SESSION["id_user"]);
 
@@ -4543,12 +4543,11 @@ class Pages extends REST_Controller
                 }
             }
             $data["reading_streak"] = $streak;
-            // Statistiques annuelles
-            $data["annual_goal"] = 40;
-            $data["annual_progress"] = min(100, round(($data["total_modules"] / 40) * 100));
             // Objectif annuel
-            $data["year_goal"] = 40;
+            $total_app = $this->admin_model->count_all_active_modules();
+            $data["year_goal"] = max($total_app, 1);
             $data["year_done"] = $data["total_modules"];
+            $data["annual_progress"] = min(100, round(($data["total_modules"] / $data["year_goal"]) * 100));
             // Données du graphique hebdomadaire
             $weekly_data = [];
             for ($i = 6; $i >= 0; $i--) {
@@ -4556,6 +4555,12 @@ class Pages extends REST_Controller
                 $weekly_data[] = isset($progression_dates[$d]) ? 1 : 0;
             }
             $data["weekly_chart"] = $weekly_data;
+            // Catégories avec nombre de modules
+            $data["categories_with_count"] = $this->admin_model->get_categories_with_count();
+            // Total des modules dans l'app
+            $data["total_app_modules"] = $this->admin_model->count_all_active_modules();
+            // Favoris de l'utilisateur
+            $data["user_favoris"] = $this->admin_model->get_user_favoris($uid);
             $data["lg"] = $this->lg;
 
             $nbre_page = 0;

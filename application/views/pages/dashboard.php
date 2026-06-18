@@ -272,10 +272,9 @@
             <div class="col-sm-12">
                 <div class="ulif-horizontal-scroller">
                     <?php
-                        $categories = $CI->admin_model->get_categories(0, 10);
-                        if (!empty($categories)):
+                        if (!empty($categories_with_count)):
                             $icons = ['fa-line-chart', 'fa-briefcase', 'fa-piggy-bank', 'fa-comments-o', 'fa-university', 'fa-percent'];
-                            foreach ($categories as $idx => $cat):
+                            foreach ($categories_with_count as $idx => $cat):
                                 $icon = isset($icons[$idx % count($icons)]) ? $icons[$idx % count($icons)] : 'fa-tag';
                     ?>
                                 <a href="<?=base_url().$lg.'/courses/'?>" class="ulif-category-chip flex-shrink-0" style="min-width: 240px;">
@@ -285,7 +284,7 @@
                                         </div>
                                         <div class="ulif-category-info">
                                             <h6><?=$cat->libelle?></h6>
-                                            <span>24 modules</span>
+                                            <span><?=$cat->nb_modules?> module<?=$cat->nb_modules > 1 ? 's' : ''?></span>
                                         </div>
                                     </div>
                                     <i class="fa fa-chevron-right text-muted" style="font-size: 10px;"></i>
@@ -293,7 +292,6 @@
                     <?php 
                             endforeach;
                         else:
-                            // Mockup categories fallback
                             $mock_cats = [
                                 ['title' => 'Investissement', 'icon' => 'fa-line-chart'],
                                 ['title' => 'Entrepreneuriat', 'icon' => 'fa-briefcase'],
@@ -309,7 +307,7 @@
                                         </div>
                                         <div class="ulif-category-info">
                                             <h6><?=$cat['title']?></h6>
-                                            <span>24 modules</span>
+                                            <span>0 module</span>
                                         </div>
                                     </div>
                                     <i class="fa fa-chevron-right text-muted" style="font-size: 10px;"></i>
@@ -330,9 +328,8 @@
             </div>
             
             <?php
-                $fav_modules = $CI->admin_model->get_modules(0, 3);
-                if (!empty($fav_modules)):
-                    foreach ($fav_modules as $fav):
+                if (!empty($user_favoris)):
+                    foreach ($user_favoris as $fav):
             ?>
                         <div class="col-sm-12 col-md-4 mb-3">
                             <div class="ulif-book-card d-flex flex-column justify-content-between" style="position: relative;">
@@ -349,7 +346,6 @@
             <?php 
                     endforeach;
                 else:
-                    // Mockup favorites fallback
                     $mock_favs = [
                         ['title' => 'Les secrets d\'un esprit millionnaire', 'author' => 'T. Harv Eker', 'img' => 'importations/assets/img/formations.jpg'],
                         ['title' => 'L\'art de la frugalité', 'author' => 'Émilie Mottais', 'img' => 'importations/assets/img/coaching_personnel.jpg'],
@@ -458,77 +454,111 @@
                     </div>
                     <div class="modal-body" style="padding: 24px; background-color: #FAF8F5;">
                         <div class="row">
-                            
+                            <?php
+                                $monthly_plan = null;
+                                $annual_plans = [];
+                                foreach ($plans as $p):
+                                    if ($p->id_plan == 1) $monthly_plan = $p;
+                                    if (in_array($p->id_plan, [2,3,4])) $annual_plans[] = $p;
+                                endforeach;
+                                if (!$monthly_plan):
+                            ?>
+                            <div class="col-12 text-center py-4 text-muted">Aucun plan disponible.</div>
+                            <?php else: ?>
                             <!-- Monthly Subscription Column -->
                             <div class="col-md-6 mb-4 mb-md-0">
                                 <div class="card h-100 p-4" style="border-radius: 20px; border: 1px solid rgba(0,0,0,0.05); box-shadow: 0 4px 15px rgba(0,0,0,0.02); background-color: #FFFFFF;">
-                                    <span class="badge badge-pill mb-2 align-self-start" style="background-color: rgba(224, 150, 32, 0.1); color: var(--ulif-primary); font-weight: 700; padding: 6px 12px;">MENSUEL</span>
-                                    <h4 class="font-weight-bold mt-2" style="color: var(--ulif-text-dark);"><?=t("plan_2$")?></h4>
-                                    <p class="text-muted" style="font-size: 13px; min-height: 50px;"><?=t("month_user_space1")?></p>
+                                    <span class="badge badge-pill mb-2 align-self-start" style="background-color: rgba(224, 150, 32, 0.1); color: var(--ulif-primary); font-weight: 700; padding: 6px 12px;"><?=strtoupper($monthly_plan->nom_plan)?></span>
+                                    <h4 class="font-weight-bold mt-2" style="color: var(--ulif-text-dark);"><?=$monthly_plan->prix?> <?=$monthly_plan->devise?></h4>
+                                    <p class="text-muted" style="font-size: 13px; min-height: 50px;">Accès à tous les modules ULiF pendant 1 mois</p>
                                     
                                     <div class="mt-auto pt-3 border-top">
                                         <!-- MoMo/OrangeMoney local pay -->
-                                        <form method="post" action="<?=base_url()?>pay">
+                                        <form method="post" action="<?=base_url()?>pay" style="display:inline-block; width:100%;">
                                             <input type="hidden" name="data_id" value="0">
-                                            <input type="hidden" name="id_plan" value="1">
+                                            <input type="hidden" name="id_plan" value="<?=$monthly_plan->id_plan?>">
                                             <input type="hidden" name="version" value="adhesion">
                                             <input type="hidden" name="web" value="1">
                                             <button type="submit" class="btn btn-block mb-2 font-weight-bold" style="background-color: var(--ulif-primary); color: #FFFFFF; border-radius: 12px; padding: 10px;">
-                                                <i class="fa fa-mobile mr-2" style="font-size: 16px;"></i> <?=t("local_pay")?> (<?=t("price_2dol")?>)
+                                                <i class="fa fa-mobile mr-2" style="font-size: 16px;"></i> <?=t("local_pay")?> (<?=$monthly_plan->prix?> <?=$monthly_plan->devise?>)
                                             </button>
                                         </form>
                                         
                                         <!-- Card Stripe pay -->
-                                        <form action="<?=base_url()?>handleStripePayment" method="post">
+                                        <form action="<?=base_url()?>handleStripePayment" method="post" style="display:inline-block; width:100%;">
                                             <input name="type" type="hidden" value="adhesion">
                                             <input name="id_module" type="hidden" value="<?=$_SESSION['id_user']?>">
                                             <input type="hidden" name="data_id" value="0">
-                                            <input type="hidden" name="id_plan" value="1">
+                                            <input type="hidden" name="id_plan" value="<?=$monthly_plan->id_plan?>">
                                             <input type="hidden" name="version" value="adhesion">
                                             <input type="hidden" name="web" value="1">
                                             <button type="submit" class="btn btn-outline-secondary btn-block font-weight-bold" style="border-radius: 12px; padding: 10px;">
-                                                <i class="fa fa-credit-card mr-2"></i> <?=t("card_pay")?> (<?=t("price_dol2")?>)
+                                                <i class="fa fa-credit-card mr-2"></i> <?=t("card_pay")?> (<?=$monthly_plan->prix?> <?=$monthly_plan->devise?>)
                                             </button>
                                         </form>
                                     </div>
                                 </div>
                             </div>
+                            <?php endif; ?>
                             
                             <!-- Annual Subscription Column -->
                             <div class="col-md-6">
                                 <div class="card h-100 p-4" style="border-radius: 20px; border: 2px solid var(--ulif-primary); box-shadow: 0 8px 25px rgba(224, 150, 32, 0.08); background-color: #FFFFFF;">
+                                    <?php $primary_annual = !empty($annual_plans) ? $annual_plans[0] : null; ?>
                                     <div class="d-flex justify-content-between align-items-center">
                                         <span class="badge badge-pill" style="background-color: var(--ulif-primary); color: #FFFFFF; font-weight: 700; padding: 6px 12px;">ANNUEL</span>
                                         <span class="font-weight-bold text-success" style="font-size: 11px; text-transform: uppercase;">Économisez 20%</span>
                                     </div>
-                                    <h4 class="font-weight-bold mt-2" style="color: var(--ulif-text-dark);"><?=t("plan_20$")?></h4>
-                                    <p class="text-muted" style="font-size: 13px; min-height: 50px;"><?=t("description_20_user1")?></p>
+                                    <?php if ($primary_annual): ?>
+                                    <h4 class="font-weight-bold mt-2" style="color: var(--ulif-text-dark);"><?=$primary_annual->prix?> <?=$primary_annual->devise?></h4>
+                                    <p class="text-muted" style="font-size: 13px; min-height: 50px;">Accès illimité à tous les modules ULiF pendant 1 an</p>
                                     
                                     <div class="mt-auto pt-3 border-top">
                                         <!-- MoMo/OrangeMoney local pay -->
-                                        <form method="post" action="<?=base_url()?>pay">
+                                        <form method="post" action="<?=base_url()?>pay" style="display:inline-block; width:100%;">
                                             <input type="hidden" name="data_id" value="0">
-                                            <input type="hidden" name="id_plan" value="2">
+                                            <input type="hidden" name="id_plan" value="<?=$primary_annual->id_plan?>">
                                             <input type="hidden" name="version" value="adhesion">
                                             <input type="hidden" name="web" value="1">
                                             <button type="submit" class="btn btn-block mb-2 font-weight-bold" style="background-color: var(--ulif-primary); color: #FFFFFF; border-radius: 12px; padding: 10px;">
-                                                <i class="fa fa-mobile mr-2" style="font-size: 16px;"></i> <?=t("local_pay")?> (<?=t("price_20dol")?>)
+                                                <i class="fa fa-mobile mr-2" style="font-size: 16px;"></i> <?=t("local_pay")?> (<?=$primary_annual->prix?> <?=$primary_annual->devise?>)
                                             </button>
                                         </form>
                                         
                                         <!-- Card Stripe pay -->
-                                        <form action="<?=base_url()?>handleStripePayment2" method="post">
+                                        <form action="<?=base_url()?>handleStripePayment2" method="post" style="display:inline-block; width:100%;">
                                             <input name="type" type="hidden" value="adhesion">
                                             <input name="id_module" type="hidden" value="<?=$_SESSION['id_user']?>">
                                             <input type="hidden" name="data_id" value="0">
-                                            <input type="hidden" name="id_plan" value="2">
+                                            <input type="hidden" name="id_plan" value="<?=$primary_annual->id_plan?>">
                                             <input type="hidden" name="version" value="adhesion">
                                             <input type="hidden" name="web" value="1">
                                             <button type="submit" class="btn btn-outline-secondary btn-block font-weight-bold" style="border-radius: 12px; padding: 10px;">
-                                                <i class="fa fa-credit-card mr-2"></i> <?=t("card_pay")?> (<?=t("price_dol20")?>)
+                                                <i class="fa fa-credit-card mr-2"></i> <?=t("card_pay")?> (<?=$primary_annual->prix?> <?=$primary_annual->devise?>)
                                             </button>
                                         </form>
                                     </div>
+                                    
+                                    <?php if (count($annual_plans) > 1): ?>
+                                    <div class="mt-3 pt-2 border-top">
+                                        <small class="text-muted">Également disponible :</small>
+                                        <?php for ($i = 1; $i < count($annual_plans); $i++): $ap = $annual_plans[$i]; ?>
+                                            <form method="post" action="<?=base_url()?>pay" style="display:inline-block; width:100%;" class="mt-1">
+                                                <input type="hidden" name="data_id" value="0">
+                                                <input type="hidden" name="id_plan" value="<?=$ap->id_plan?>">
+                                                <input type="hidden" name="version" value="adhesion">
+                                                <input type="hidden" name="web" value="1">
+                                                <button type="submit" class="btn btn-sm btn-block font-weight-bold" style="background-color: #F0EDE8; color: var(--ulif-text-dark); border-radius: 10px; padding: 8px;">
+                                                    <?=$ap->nom_plan?> - <span class="font-weight-bold"><?=$ap->prix?> <?=$ap->devise?></span>
+                                                </button>
+                                            </form>
+                                        <?php endfor; ?>
+                                        <p class="mt-2 mb-0"><small class="text-muted">Pour les paiements par carte Stripe, sélectionnez l'abonnement annuel ci-dessus.</small></p>
+                                    </div>
+                                    <?php endif; ?>
+                                    <?php else: ?>
+                                    <p class="text-muted">Aucun plan annuel disponible.</p>
+                                    <?php endif; ?>
                                 </div>
                             </div>
                             
