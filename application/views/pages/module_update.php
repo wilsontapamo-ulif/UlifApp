@@ -55,7 +55,7 @@
 
                     <div class="input-group">
                         <div class="col-sm-12 col-md-6">
-                            <img src="<?= fix_img_url($module->img_module)?>" alt="<?= $module->titre_module?>" style="width: 70%; height: 200px;">
+                            <img src="<?= $module->img_module?>" alt="<?= $module->titre_module?>" style="width: 70%; height: 200px;">
                         </div>
                         <div class="form-group col-sm-12 col-md-6 custom-file">
                             <label class="custom-file-label" for="img_cat">Remplacer l'image</label>

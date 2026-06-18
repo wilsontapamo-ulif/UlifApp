@@ -206,7 +206,7 @@
                         <div class="col-sm-12 col-md-4 mb-3">
                             <div class="ulif-book-card d-flex flex-column justify-content-between" onclick="window.location='<?=base_url().$lg.'/f/'.$mod->id_module?>';" style="cursor: pointer;">
                                 <div class="d-flex align-items-center" style="gap: 16px;">
-                                    <img src="<?=fix_img_url($mod->img_module)?>" class="img-fluid rounded" style="width: 70px; height: 90px; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
+                                    <img src="<?=$mod->img_module?>" class="img-fluid rounded" style="width: 70px; height: 90px; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
                                     <div>
                                         <span class="text-uppercase font-weight-bold text-muted" style="font-size: 10px;">MODULE EN COURS</span>
                                         <h5 class="ulif-book-title mt-1 mb-1"><?=$mod->titre_module?></h5>
@@ -277,7 +277,7 @@
                             foreach ($categories_with_count as $idx => $cat):
                                 $icon = isset($icons[$idx % count($icons)]) ? $icons[$idx % count($icons)] : 'fa-tag';
                     ?>
-                                <a href="<?=base_url().$lg.'/courses/'?>" class="ulif-category-chip flex-shrink-0" style="min-width: 240px;">
+                                <a href="<?=base_url().$lg.'/courses/'?>" class="ulif-category-chip flex-shrink-0" style="min-width: 240px;" title="<?=$cat->libelle?>">
                                     <div class="d-flex align-items-center" style="gap: 12px;">
                                         <div class="ulif-category-icon">
                                             <i class="fa <?=$icon?>"></i>
@@ -300,7 +300,7 @@
                             ];
                             foreach ($mock_cats as $cat):
                     ?>
-                                <a href="<?=base_url().$lg.'/courses/'?>" class="ulif-category-chip flex-shrink-0" style="min-width: 240px;">
+                                <a href="<?=base_url().$lg.'/courses/'?>" class="ulif-category-chip flex-shrink-0" style="min-width: 240px;" title="<?=$cat['title']?>">
                                     <div class="d-flex align-items-center" style="gap: 12px;">
                                         <div class="ulif-category-icon">
                                             <i class="fa <?=$cat['icon']?>"></i>
@@ -337,7 +337,7 @@
                                 <button style="position: absolute; top: 24px; right: 24px; border: none; background: #FFFFFF; width: 32px; height: 32px; border-radius: 50%; box-shadow: 0 4px 10px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: center; color: #DC3545; outline: none; cursor: pointer;">
                                     <i class="fa fa-heart"></i>
                                 </button>
-                                <img src="<?=fix_img_url($fav->img_module)?>" class="ulif-book-cover" onclick="window.location='<?=base_url().$lg.'/f/'.$fav->id_module?>';" style="cursor: pointer;">
+                                <img src="<?=$fav->img_module?>" class="ulif-book-cover" onclick="window.location='<?=base_url().$lg.'/f/'.$fav->id_module?>';" style="cursor: pointer;">
                                 <div>
                                     <h5 class="ulif-book-title"><?=$fav->titre_module?></h5>
                                     <span class="ulif-book-author">T. G. SONFFO</span>
@@ -357,7 +357,7 @@
                     <?php foreach ($all_modules as $mod): ?>
                         <div class="col-sm-6 col-md-4 mb-3">
                             <div class="ulif-book-card d-flex flex-column justify-content-between" onclick="window.location='<?=base_url().$lg.'/f/'.$mod->id_module?>';" style="cursor: pointer; min-height: 250px;">
-                                <img src="<?=fix_img_url($mod->img_module)?>" class="ulif-book-cover">
+                                <img src="<?=$mod->img_module?>" class="ulif-book-cover">
                                 <div>
                                     <h5 class="ulif-book-title"><?=$mod->titre_module?></h5>
                                     <span class="ulif-book-author">T. G. SONFFO</span>
@@ -383,7 +383,7 @@
             ?>
                         <div class="col-sm-6 col-md-3 mb-3">
                             <div class="ulif-book-card d-flex flex-column justify-content-between">
-                                <img src="<?=fix_img_url($rec->img_module)?>" class="ulif-book-cover" onclick="window.location='<?=base_url().$lg.'/f/'.$rec->id_module?>';" style="cursor: pointer;">
+                                <img src="<?=$rec->img_module?>" class="ulif-book-cover" onclick="window.location='<?=base_url().$lg.'/f/'.$rec->id_module?>';" style="cursor: pointer;">
                                 <div>
                                     <h5 class="ulif-book-title"><?=$rec->titre_module?></h5>
                                     <span class="ulif-book-author">T. G. SONFFO</span>

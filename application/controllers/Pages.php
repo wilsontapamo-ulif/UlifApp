@@ -4562,7 +4562,15 @@ class Pages extends REST_Controller
             // Favoris de l'utilisateur
             $data["user_favoris"] = $this->admin_model->get_user_favoris($uid);
             // Tous les modules pour fallback si pas de favoris
-            $data["all_modules"] = $this->admin_model->get_modules(0, 6);
+            $all_mods = $this->admin_model->get_modules(0, 6);
+            usort($all_mods, function($a, $b) {
+                $a_valid = strpos($a->img_module, 'http://ulif.sc2lhng6673.universe.wf/') === 0;
+                $b_valid = strpos($b->img_module, 'http://ulif.sc2lhng6673.universe.wf/') === 0;
+                if ($a_valid && !$b_valid) return -1;
+                if (!$a_valid && $b_valid) return 1;
+                return 0;
+            });
+            $data["all_modules"] = $all_mods;
             $data["lg"] = $this->lg;
 
             $nbre_page = 0;

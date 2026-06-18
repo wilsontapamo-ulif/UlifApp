@@ -32,7 +32,7 @@
 
                         <div class="card ombre carte_cours d-none d-md-block" style="width: 19rem; position: relative">
 
-                            <img class="card-img-top img_cours" src="<?=fix_img_url($module->img_module)?>" alt="Card image cap">
+                            <img class="card-img-top img_cours" src="<?=$module->img_module?>" alt="Card image cap">
 
                             <span class="etiquette_cours d-none"><?=$module->libelle_cat?></span>
 
@@ -87,7 +87,7 @@
                         <div class="card ombre carte_cours d-sm-block d-md-none"
                             style="width: 17rem; position: relative">
 
-                            <img class="card-img-top img_cours" src="<?=fix_img_url($module->img_module)?>" alt="Card image cap">
+                            <img class="card-img-top img_cours" src="<?=$module->img_module?>" alt="Card image cap">
 
                             <span class="etiquette_cours d-none"><?=$module->libelle_cat?></span>
 
