@@ -15,10 +15,6 @@
                 
             $CI =& get_instance();
 
-            function fix_img_path($path) {
-                return str_replace('importations/', 'importation/', $path);
-            }
-
             // French Date Helper
             $french_days = ['Sunday'=>'Dimanche', 'Monday'=>'Lundi', 'Tuesday'=>'Mardi', 'Wednesday'=>'Mercredi', 'Thursday'=>'Jeudi', 'Friday'=>'Vendredi', 'Saturday'=>'Samedi'];
             $french_months = ['January'=>'Janvier', 'February'=>'Février', 'March'=>'Mars', 'April'=>'Avril', 'May'=>'Mai', 'June'=>'Juin', 'July'=>'Juillet', 'August'=>'Août', 'September'=>'Septembre', 'October'=>'Octobre', 'November'=>'Novembre', 'December'=>'Décembre'];
@@ -34,17 +30,17 @@
             <div class="ulif-topbar w-100 d-flex justify-content-between align-items-center">
                 <div class="ulif-search-wrapper">
                     <i class="fa fa-search"></i>
-                    <form action="<?=site_url('u/courses')?>" method="get">
+                    <form action="<?=site_url('u/courses'?>" method="get">
                         <input type="text" name="search_query" class="ulif-search-input" placeholder="Rechercher un livre, un auteur, un module...">
                     </form>
                 </div>
                 <div class="ulif-header-actions d-flex align-items-center">
-                    <a class="ulif-action-btn" href="<?=site_url('u/messages')?>">
+                    <a class="ulif-action-btn" href="<?=site_url('u/messages'?>">
                         <i class="fa fa-bell-o"></i>
                     </a>
                     <div class="ulif-profile-badge d-flex align-items-center">
                         <div class="ulif-profile-avatar">
-                            <?=strtoupper(substr($_SESSION["prenom"], 0, 1))?>
+                            <?=strtoupper(substr($_SESSION["prenom"], 0, 1)?>
                         </div>
                         <span class="ulif-profile-name ml-2"><?=$_SESSION["prenom"]." ".$_SESSION["nom"]?></span>
                     </div>
@@ -103,9 +99,9 @@
                             <div class="col-sm-5 text-md-right mt-2 mt-sm-0">
                                 <?php if ($_SESSION["niveau_adhesion"] > 1 && strtotime($_SESSION["date_fin_abonnement"]) >= strtotime(date("Y-m-d"))): ?>
                                     <?php if (!empty($user->affiliated_code)): ?>
-                                        <a href="<?=site_url('u/affiliation')?>" class="btn btn-gold-action btn-sm">Mon affiliation</a>
+                                        <a href="<?=site_url('u/affiliation'?>" class="btn btn-gold-action btn-sm">Mon affiliation</a>
                                     <?php else: ?>
-                                        <a href="<?=site_url('u/settings')?>" class="btn btn-gold-action btn-sm">Rejoindre l'affiliation</a>
+                                        <a href="<?=site_url('u/settings'?>" class="btn btn-gold-action btn-sm">Rejoindre l'affiliation</a>
                                     <?php endif; ?>
                                 <?php else: ?>
                                     <button class="btn btn-gold-action btn-sm" data-toggle="modal" data-target="#managePlanModal">S'abonner</button>
@@ -165,7 +161,7 @@
                 <div class="ulif-card d-flex align-items-center justify-content-between h-100" style="padding: 20px; margin-bottom: 0;">
                     <div>
                         <span class="text-uppercase font-weight-bold text-muted" style="font-size: 10px;">Heures d'écoute</span>
-                        <h4 class="font-weight-bold mt-1 mb-0" style="font-size: 22px; color: var(--ulif-text-dark);"><?=round($audio_minutes / 60)?></h4>
+                        <h4 class="font-weight-bold mt-1 mb-0" style="font-size: 22px; color: var(--ulif-text-dark);"><?=round($audio_minutes / 60?></h4>
                         <span class="text-muted" style="font-size: 11px;">audio</span>
                     </div>
                     <div style="font-size: 20px;"><i class="fa fa-headphones" style="color: var(--ulif-primary);"></i></div>
@@ -197,7 +193,7 @@
         <div class="row mt-4">
             <div class="col-sm-12 d-flex justify-content-between align-items-center">
                 <h3 class="ulif-card-title mb-3">Lectures en cours</h3>
-                <a href="<?=site_url('u/courses')?>" class="text-muted font-weight-bold" style="font-size: 12px; text-decoration: none;">Voir tout <i class="fa fa-chevron-right ml-1" style="font-size: 10px;"></i></a>
+                <a href="<?=site_url('u/courses'?>" class="text-muted font-weight-bold" style="font-size: 12px; text-decoration: none;">Voir tout <i class="fa fa-chevron-right ml-1" style="font-size: 10px;"></i></a>
             </div>
             
             <?php
@@ -210,7 +206,7 @@
                         <div class="col-sm-12 col-md-4 mb-3">
                             <div class="ulif-book-card d-flex flex-column justify-content-between" onclick="window.location='<?=base_url().$lg.'/f/'.$mod->id_module?>';" style="cursor: pointer;">
                                 <div class="d-flex align-items-center" style="gap: 16px;">
-                                    <img src="<?=fix_img_path($mod->img_module)?>" class="img-fluid rounded" style="width: 70px; height: 90px; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
+                                    <img src="<?=$mod->img_module?>" class="img-fluid rounded" style="width: 70px; height: 90px; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
                                     <div>
                                         <span class="text-uppercase font-weight-bold text-muted" style="font-size: 10px;">MODULE EN COURS</span>
                                         <h5 class="ulif-book-title mt-1 mb-1"><?=$mod->titre_module?></h5>
@@ -242,7 +238,7 @@
                         <div class="col-sm-12 col-md-4 mb-3">
                             <div class="ulif-book-card d-flex flex-column justify-content-between" onclick="window.location='<?=base_url().$lg.'/courses/'?>';" style="cursor: pointer;">
                                 <div class="d-flex align-items-center" style="gap: 16px;">
-                                    <img src="<?=base_url().fix_img_path($book['img'])?>" class="img-fluid rounded" style="width: 70px; height: 90px; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
+                                    <img src="<?=base_url().$book['img']?>" class="img-fluid rounded" style="width: 70px; height: 90px; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
                                     <div>
                                         <span class="text-uppercase font-weight-bold text-muted" style="font-size: 10px;">LIVRE MOCKUP</span>
                                         <h5 class="ulif-book-title mt-1 mb-1"><?=$book['title']?></h5>
@@ -270,7 +266,7 @@
         <div class="row mt-4">
             <div class="col-sm-12 d-flex justify-content-between align-items-center">
                 <h3 class="ulif-card-title mb-3">Catégories populaires</h3>
-                <a href="<?=site_url('category')?>" class="text-muted font-weight-bold" style="font-size: 12px; text-decoration: none;">Toutes les catégories <i class="fa fa-chevron-right ml-1" style="font-size: 10px;"></i></a>
+                <a href="<?=site_url('category'?>" class="text-muted font-weight-bold" style="font-size: 12px; text-decoration: none;">Toutes les catégories <i class="fa fa-chevron-right ml-1" style="font-size: 10px;"></i></a>
             </div>
             
             <div class="col-sm-12">
@@ -328,7 +324,7 @@
         <div class="row mt-4">
             <div class="col-sm-12 d-flex justify-content-between align-items-center">
                 <h3 class="ulif-card-title mb-3">Livres favoris</h3>
-                <a href="<?=site_url('u/courses')?>" class="text-muted font-weight-bold" style="font-size: 12px; text-decoration: none;">Gérer <i class="fa fa-chevron-right ml-1" style="font-size: 10px;"></i></a>
+                <a href="<?=site_url('u/courses'?>" class="text-muted font-weight-bold" style="font-size: 12px; text-decoration: none;">Gérer <i class="fa fa-chevron-right ml-1" style="font-size: 10px;"></i></a>
             </div>
             
             <?php if (!empty($user_favoris)): ?>
@@ -341,7 +337,7 @@
                                 <button style="position: absolute; top: 24px; right: 24px; border: none; background: #FFFFFF; width: 32px; height: 32px; border-radius: 50%; box-shadow: 0 4px 10px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: center; color: #DC3545; outline: none; cursor: pointer;">
                                     <i class="fa fa-heart"></i>
                                 </button>
-                                <img src="<?=fix_img_path($fav->img_module)?>" class="ulif-book-cover" onclick="window.location='<?=base_url().$lg.'/f/'.$fav->id_module?>';" style="cursor: pointer;">
+                                <img src="<?=$fav->img_module?>" class="ulif-book-cover" onclick="window.location='<?=base_url().$lg.'/f/'.$fav->id_module?>';" style="cursor: pointer;">
                                 <div>
                                     <h5 class="ulif-book-title"><?=$fav->titre_module?></h5>
                                     <span class="ulif-book-author">T. G. SONFFO</span>
@@ -361,7 +357,7 @@
                     <?php foreach ($all_modules as $mod): ?>
                         <div class="col-sm-6 col-md-4 mb-3">
                             <div class="ulif-book-card d-flex flex-column justify-content-between" onclick="window.location='<?=base_url().$lg.'/f/'.$mod->id_module?>';" style="cursor: pointer; min-height: 250px;">
-                                <img src="<?=fix_img_path($mod->img_module)?>" class="ulif-book-cover">
+                                <img src="<?=$mod->img_module?>" class="ulif-book-cover">
                                 <div>
                                     <h5 class="ulif-book-title"><?=$mod->titre_module?></h5>
                                     <span class="ulif-book-author">T. G. SONFFO</span>
@@ -377,7 +373,7 @@
         <div class="row mt-4">
             <div class="col-sm-12 d-flex justify-content-between align-items-center">
                 <h3 class="ulif-card-title mb-3">Recommandé selon vos lectures</h3>
-                <a href="<?=site_url('u/courses')?>" class="text-muted font-weight-bold" style="font-size: 12px; text-decoration: none;">Actualiser <i class="fa fa-chevron-right ml-1" style="font-size: 10px;"></i></a>
+                <a href="<?=site_url('u/courses'?>" class="text-muted font-weight-bold" style="font-size: 12px; text-decoration: none;">Actualiser <i class="fa fa-chevron-right ml-1" style="font-size: 10px;"></i></a>
             </div>
             
             <?php
@@ -387,7 +383,7 @@
             ?>
                         <div class="col-sm-6 col-md-3 mb-3">
                             <div class="ulif-book-card d-flex flex-column justify-content-between">
-                                <img src="<?=fix_img_path($rec->img_module)?>" class="ulif-book-cover" onclick="window.location='<?=base_url().$lg.'/f/'.$rec->id_module?>';" style="cursor: pointer;">
+                                <img src="<?=$rec->img_module?>" class="ulif-book-cover" onclick="window.location='<?=base_url().$lg.'/f/'.$rec->id_module?>';" style="cursor: pointer;">
                                 <div>
                                     <h5 class="ulif-book-title"><?=$rec->titre_module?></h5>
                                     <span class="ulif-book-author">T. G. SONFFO</span>
@@ -408,7 +404,7 @@
             ?>
                         <div class="col-sm-6 col-md-3 mb-3">
                             <div class="ulif-book-card d-flex flex-column justify-content-between">
-                                <img src="<?=base_url().fix_img_path($rec['img'])?>" class="ulif-book-cover" onclick="window.location='<?=base_url().$lg.'/courses/'?>';" style="cursor: pointer;">
+                                <img src="<?=base_url().$rec['img']?>" class="ulif-book-cover" onclick="window.location='<?=base_url().$lg.'/courses/'?>';" style="cursor: pointer;">
                                 <div>
                                     <h5 class="ulif-book-title"><?=$rec['title']?></h5>
                                     <span class="ulif-book-author"><?=$rec['author']?></span>
@@ -428,14 +424,14 @@
                     <div class="row align-items-center">
                         <div class="col-sm-8">
                             <span class="text-uppercase font-weight-bold text-muted" style="font-size: 11px; letter-spacing: 0.5px;">Objectif Annuel</span>
-                            <h4 class="font-weight-black mt-1" style="font-size: 26px; font-weight: 800; color: var(--ulif-text-dark);"><?=$year_done?> / <?=$year_goal?> <span style="font-size: 16px; font-weight: 700; color: var(--ulif-text-muted);">livres lus en <?=date('Y')?></span></h4>
+                            <h4 class="font-weight-black mt-1" style="font-size: 26px; font-weight: 800; color: var(--ulif-text-dark);"><?=$year_done?> / <?=$year_goal?> <span style="font-size: 16px; font-weight: 700; color: var(--ulif-text-muted);">livres lus en <?=date('Y'?></span></h4>
                             <p class="text-muted mb-0" style="font-size: 13px;">Vous êtes à <?=$annual_progress?>% de votre objectif. Continuez sur cette lancée !</p>
                             <div class="progress mt-3" style="height: 10px; border-radius: 5px; background-color: rgba(224, 150, 32, 0.08);">
                                 <div class="progress-bar" role="progressbar" style="width: <?=$annual_progress?>%; background-color: var(--ulif-primary); border-radius: 5px;" aria-valuenow="<?=$annual_progress?>" aria-valuemin="0" aria-valuemax="100"></div>
                             </div>
                         </div>
                         <div class="col-sm-4 text-md-right mt-3 mt-md-0">
-                            <a href="<?=site_url('u/courses')?>" class="btn btn-primary" style="background-color: var(--ulif-primary); border-color: var(--ulif-primary); border-radius: 30px; font-weight: 700; padding: 12px 28px; box-shadow: 0 4px 15px rgba(224, 150, 32, 0.25);">Choisir un nouveau livre</a>
+                            <a href="<?=site_url('u/courses'?>" class="btn btn-primary" style="background-color: var(--ulif-primary); border-color: var(--ulif-primary); border-radius: 30px; font-weight: 700; padding: 12px 28px; box-shadow: 0 4px 15px rgba(224, 150, 32, 0.25);">Choisir un nouveau livre</a>
                         </div>
                     </div>
                 </div>
@@ -470,12 +466,12 @@
                             ?>
                             <div class="<?=$col_size?> mb-4 mb-md-0">
                                 <div class="card h-100 p-4" style="border-radius: 20px; border: 1px solid rgba(0,0,0,0.05); box-shadow: 0 4px 15px rgba(0,0,0,0.02); background-color: #FFFFFF;">
-                                    <span class="badge badge-pill mb-2 align-self-start" style="background-color: rgba(224, 150, 32, 0.1); color: var(--ulif-primary); font-weight: 700; padding: 6px 12px;"><?=strtoupper($monthly_plan->nom_plan)?></span>
+                                    <span class="badge badge-pill mb-2 align-self-start" style="background-color: rgba(224, 150, 32, 0.1); color: var(--ulif-primary); font-weight: 700; padding: 6px 12px;"><?=strtoupper($monthly_plan->nom_plan?></span>
                                     <h4 class="font-weight-bold mt-2" style="color: var(--ulif-text-dark);"><?=$monthly_plan->prix?> <?=$monthly_plan->devise?></h4>
                                     <p class="text-muted" style="font-size: 13px; min-height: 50px;">Accès à tous les modules ULiF pendant 1 mois</p>
                                     
                                     <div class="mt-auto pt-3 border-top">
-                                        <form method="post" action="<?=base_url()?>pay" style="display:inline-block; width:100%;">
+                                        <form method="post" action="<?=base_url(?>pay" style="display:inline-block; width:100%;">
                                             <input type="hidden" name="data_id" value="0">
                                             <input type="hidden" name="id_plan" value="<?=$monthly_plan->id_plan?>">
                                             <input type="hidden" name="version" value="adhesion">
@@ -485,7 +481,7 @@
                                             </button>
                                         </form>
                                         
-                                        <form method="post" action="<?=base_url()?>pay" style="display:inline-block; width:100%;">
+                                        <form method="post" action="<?=base_url(?>pay" style="display:inline-block; width:100%;">
                                             <input type="hidden" name="data_id" value="0">
                                             <input type="hidden" name="id_plan" value="<?=$monthly_plan->id_plan?>">
                                             <input type="hidden" name="version" value="adhesion">
@@ -507,7 +503,7 @@
                                     <p class="text-muted" style="font-size: 13px; min-height: 50px;">Accès illimité à tous les modules ULiF pendant 1 an</p>
                                     
                                     <div class="mt-auto pt-3 border-top">
-                                        <form method="post" action="<?=base_url()?>pay" style="display:inline-block; width:100%;">
+                                        <form method="post" action="<?=base_url(?>pay" style="display:inline-block; width:100%;">
                                             <input type="hidden" name="data_id" value="0">
                                             <input type="hidden" name="id_plan" value="<?=$primary_annual->id_plan?>">
                                             <input type="hidden" name="version" value="adhesion">
@@ -517,7 +513,7 @@
                                             </button>
                                         </form>
                                         
-                                        <form method="post" action="<?=base_url()?>pay" style="display:inline-block; width:100%;">
+                                        <form method="post" action="<?=base_url(?>pay" style="display:inline-block; width:100%;">
                                             <input type="hidden" name="data_id" value="0">
                                             <input type="hidden" name="id_plan" value="<?=$primary_annual->id_plan?>">
                                             <input type="hidden" name="version" value="adhesion">
