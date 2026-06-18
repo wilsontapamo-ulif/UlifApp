@@ -53,7 +53,7 @@
             <div class="col-sm-12">
                 <div class="ulif-welcome-date"><?= $formatted_date ?> - Bon retour parmi nous</div>
                 <h1 class="ulif-welcome-title">Bonjour, <span><?=$_SESSION["prenom"]?></span>.</h1>
-                <p class="ulif-welcome-subtitle">Vous avez lu 3 jours d'affilée. Continuez de vous former et vous atteindrez la liberté financière.</p>
+                <p class="ulif-welcome-subtitle"><?php if ($reading_streak > 0): ?>Vous avez lu <?=$reading_streak?> jour<?=$reading_streak > 1 ? 's' : ''?> d'affilée.<?php else: ?>Commencez votre formation dès aujourd'hui.<?php endif; ?> Continuez de vous former et vous atteindrez la liberté financière.</p>
             </div>
         </div>
 
@@ -97,7 +97,15 @@
                                 </div>
                             </div>
                             <div class="col-sm-5 text-md-right mt-2 mt-sm-0">
-                                <button class="btn btn-gold-action btn-sm" data-toggle="modal" data-target="#managePlanModal">Gérer mon plan</button>
+                                <?php if ($_SESSION["niveau_adhesion"] > 1 && strtotime($_SESSION["date_fin_abonnement"]) >= strtotime(date("Y-m-d"))): ?>
+                                    <?php if (!empty($user->affiliated_code)): ?>
+                                        <a href="<?=site_url('u/affiliation')?>" class="btn btn-gold-action btn-sm">Mon affiliation</a>
+                                    <?php else: ?>
+                                        <a href="<?=site_url('u/settings')?>" class="btn btn-gold-action btn-sm">Rejoindre l'affiliation</a>
+                                    <?php endif; ?>
+                                <?php else: ?>
+                                    <button class="btn btn-gold-action btn-sm" data-toggle="modal" data-target="#managePlanModal">S'abonner</button>
+                                <?php endif; ?>
                             </div>
                         </div>
                     </div>
@@ -110,7 +118,7 @@
                     <div class="d-flex justify-content-between align-items-start">
                         <div>
                             <span class="text-uppercase font-weight-bold text-muted" style="font-size: 11px; letter-spacing: 0.5px;">Série de lecture</span>
-                            <h3 class="font-weight-black mt-1 mb-0" style="font-size: 32px; font-weight: 900; color: var(--ulif-text-dark);">12<span style="font-size: 16px; font-weight: 700; color: var(--ulif-text-muted);">j</span></h3>
+                            <h3 class="font-weight-black mt-1 mb-0" style="font-size: 32px; font-weight: 900; color: var(--ulif-text-dark);"><?=$reading_streak?><span style="font-size: 16px; font-weight: 700; color: var(--ulif-text-muted);">j</span></h3>
                         </div>
                         <div style="background: rgba(224, 150, 32, 0.1); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--ulif-primary);">
                             <i class="fa fa-fire" style="font-size: 16px;"></i>
@@ -121,13 +129,14 @@
                     <div class="streak-chart">
                         <?php
                             $days_week = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
-                            $current_day_index = (date('N') - 1); // 0 = Mon, 6 = Sun
+                            $current_day_index = (date('N') - 1);
                             foreach ($days_week as $idx => $day):
                                 $isActive = ($idx == $current_day_index) ? 'active' : '';
-                                $height = ($idx == $current_day_index) ? '60px' : (30 + rand(10, 20)) . 'px';
+                                $hasActivity = isset($weekly_chart[$idx]) && $weekly_chart[$idx] ? 'has-activity' : '';
+                                $height = $hasActivity ? '60px' : '20px';
                         ?>
-                            <div class="streak-day-bar <?=$isActive?>">
-                                <div class="streak-bar" style="height: <?=$height?>;"></div>
+                            <div class="streak-day-bar <?=$isActive?> <?=$hasActivity?>">
+                                <div class="streak-bar" style="height: <?=$height?>; <?=$hasActivity ? 'background-color: var(--ulif-primary);' : ''?>"></div>
                                 <span class="streak-label"><?=$day?></span>
                             </div>
                         <?php endforeach; ?>
@@ -142,8 +151,8 @@
                 <div class="ulif-card d-flex align-items-center justify-content-between h-100" style="padding: 20px; margin-bottom: 0;">
                     <div>
                         <span class="text-uppercase font-weight-bold text-muted" style="font-size: 10px;">Livres lus</span>
-                        <h4 class="font-weight-bold mt-1 mb-0" style="font-size: 22px; color: var(--ulif-text-dark);">27</h4>
-                        <span class="text-success font-weight-bold" style="font-size: 11px;">+4 ce mois</span>
+                        <h4 class="font-weight-bold mt-1 mb-0" style="font-size: 22px; color: var(--ulif-text-dark);"><?=$total_modules?></h4>
+                        <span class="text-success font-weight-bold" style="font-size: 11px;">+<?=$modules_this_month?> ce mois</span>
                     </div>
                     <div style="font-size: 20px;"><i class="fa fa-book" style="color: var(--ulif-primary);"></i></div>
                 </div>
@@ -152,7 +161,7 @@
                 <div class="ulif-card d-flex align-items-center justify-content-between h-100" style="padding: 20px; margin-bottom: 0;">
                     <div>
                         <span class="text-uppercase font-weight-bold text-muted" style="font-size: 10px;">Heures d'écoute</span>
-                        <h4 class="font-weight-bold mt-1 mb-0" style="font-size: 22px; color: var(--ulif-text-dark);">143</h4>
+                        <h4 class="font-weight-bold mt-1 mb-0" style="font-size: 22px; color: var(--ulif-text-dark);"><?=round($audio_minutes / 60)?></h4>
                         <span class="text-muted" style="font-size: 11px;">audio</span>
                     </div>
                     <div style="font-size: 20px;"><i class="fa fa-headphones" style="color: var(--ulif-primary);"></i></div>
@@ -162,8 +171,8 @@
                 <div class="ulif-card d-flex align-items-center justify-content-between h-100" style="padding: 20px; margin-bottom: 0;">
                     <div>
                         <span class="text-uppercase font-weight-bold text-muted" style="font-size: 10px;">Pages cette semaine</span>
-                        <h4 class="font-weight-bold mt-1 mb-0" style="font-size: 22px; color: var(--ulif-text-dark);">184</h4>
-                        <span class="text-muted" style="font-size: 11px;">objectif 200</span>
+                        <h4 class="font-weight-bold mt-1 mb-0" style="font-size: 22px; color: var(--ulif-text-dark);"><?=$pages_this_week?></h4>
+                        <span class="text-muted" style="font-size: 11px;">objectif <?=$pages_goal?></span>
                     </div>
                     <div style="font-size: 20px;"><i class="fa fa-file-text-o" style="color: var(--ulif-primary);"></i></div>
                 </div>
@@ -172,7 +181,7 @@
                 <div class="ulif-card d-flex align-items-center justify-content-between h-100" style="padding: 20px; margin-bottom: 0;">
                     <div>
                         <span class="text-uppercase font-weight-bold text-muted" style="font-size: 10px;">Vidéos terminées</span>
-                        <h4 class="font-weight-bold mt-1 mb-0" style="font-size: 22px; color: var(--ulif-text-dark);">9</h4>
+                        <h4 class="font-weight-bold mt-1 mb-0" style="font-size: 22px; color: var(--ulif-text-dark);"><?=$videos_completed?></h4>
                         <span class="text-muted" style="font-size: 11px;">ce trimestre</span>
                     </div>
                     <div style="font-size: 20px;"><i class="fa fa-video-camera" style="color: var(--ulif-primary);"></i></div>
@@ -421,10 +430,10 @@
                     <div class="row align-items-center">
                         <div class="col-sm-8">
                             <span class="text-uppercase font-weight-bold text-muted" style="font-size: 11px; letter-spacing: 0.5px;">Objectif Annuel</span>
-                            <h4 class="font-weight-black mt-1" style="font-size: 26px; font-weight: 800; color: var(--ulif-text-dark);">27 / 40 <span style="font-size: 16px; font-weight: 700; color: var(--ulif-text-muted);">livres lus en 2026</span></h4>
-                            <p class="text-muted mb-0" style="font-size: 13px;">Vous êtes à 68% de votre objectif. Continuez sur cette lancée !</p>
+                            <h4 class="font-weight-black mt-1" style="font-size: 26px; font-weight: 800; color: var(--ulif-text-dark);"><?=$year_done?> / <?=$year_goal?> <span style="font-size: 16px; font-weight: 700; color: var(--ulif-text-muted);">livres lus en <?=date('Y')?></span></h4>
+                            <p class="text-muted mb-0" style="font-size: 13px;">Vous êtes à <?=$annual_progress?>% de votre objectif. Continuez sur cette lancée !</p>
                             <div class="progress mt-3" style="height: 10px; border-radius: 5px; background-color: rgba(224, 150, 32, 0.08);">
-                                <div class="progress-bar" role="progressbar" style="width: 68%; background-color: var(--ulif-primary); border-radius: 5px;" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100"></div>
+                                <div class="progress-bar" role="progressbar" style="width: <?=$annual_progress?>%; background-color: var(--ulif-primary); border-radius: 5px;" aria-valuenow="<?=$annual_progress?>" aria-valuemin="0" aria-valuemax="100"></div>
                             </div>
                         </div>
                         <div class="col-sm-4 text-md-right mt-3 mt-md-0">

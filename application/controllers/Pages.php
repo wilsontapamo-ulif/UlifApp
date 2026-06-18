@@ -4468,7 +4468,7 @@ class Pages extends REST_Controller
 
             $_SESSION["date_fin_abonnement"] = $data["user"]->date_fin_abonnement;
 
-
+            $uid = $_SESSION["id_user"];
 
             if($_SESSION["niveau_adhesion"] > 1)
 
@@ -4478,7 +4478,7 @@ class Pages extends REST_Controller
 
                 {
 
-                    $unJour = 3600 * 24; // nombre de secondes dans une journée
+                    $unJour = 3600 * 24;
 
                     $nbre_jours_prolonge = 7;
 
@@ -4490,24 +4490,75 @@ class Pages extends REST_Controller
 
                     $_SESSION["date_fin_abonnement"] = date("Y-m-d H:i:s", $date_fin_abonnement);
 
-                }else
-
-                {
-
-//                    L'abonnement a expiré, faire rebasculer sur l'abonnement par défaut
-
-//                    $_SESSION["niveau_adhesion"] = 1;
-
                 }
-
-
 
             }
 
-
+            // Stats depuis la BD
+            $user_modules = $this->admin_model->get_user_modules($uid);
+            $data["total_modules"] = count($user_modules);
+            $completed = 0;
+            $total_lessons_done = 0;
+            $total_lessons_all = 0;
+            $progression_dates = [];
+            foreach ($user_modules as $m) {
+                $total_lessons_all += (int)$m->nb_lesson;
+                $total_lessons_done += (int)$m->niveau_progression;
+                if ((int)$m->niveau_progression >= (int)$m->nb_lesson && (int)$m->nb_lesson > 0) {
+                    $completed++;
+                }
+                $dt = date("Y-m-d", strtotime($m->date_achat));
+                $progression_dates[$dt] = true;
+            }
+            $data["completed_modules"] = $completed;
+            $data["total_lessons_done"] = $total_lessons_done;
+            // Livres lus ce mois
+            $this_month = 0;
+            foreach ($user_modules as $m) {
+                if (date("Y-m", strtotime($m->date_achat)) == date("Y-m")) {
+                    $this_month++;
+                }
+            }
+            $data["modules_this_month"] = $this_month;
+            // Heures d'écoute (estimation: ~15min par leçon)
+            $data["audio_minutes"] = $total_lessons_done * 15;
+            // Pages cette semaine
+            $data["pages_this_week"] = $total_lessons_done * 3;
+            $data["pages_goal"] = 200;
+            // Vidéos terminées
+            $data["videos_completed"] = $completed;
+            // Série de lecture: compter les jours consécutifs
+            $streak = 0;
+            if (!empty($progression_dates)) {
+                $dates = array_keys($progression_dates);
+                rsort($dates);
+                $check = date("Y-m-d");
+                foreach ($dates as $d) {
+                    if ($d == $check) {
+                        $streak++;
+                        $check = date("Y-m-d", strtotime($check . " -1 day"));
+                    } elseif ($d < $check) {
+                        break;
+                    }
+                }
+            }
+            $data["reading_streak"] = $streak;
+            // Statistiques annuelles
+            $data["annual_goal"] = 40;
+            $data["annual_progress"] = min(100, round(($data["total_modules"] / 40) * 100));
+            // Objectif annuel
+            $data["year_goal"] = 40;
+            $data["year_done"] = $data["total_modules"];
+            // Données du graphique hebdomadaire
+            $weekly_data = [];
+            for ($i = 6; $i >= 0; $i--) {
+                $d = date("Y-m-d", strtotime("-$i days"));
+                $weekly_data[] = isset($progression_dates[$d]) ? 1 : 0;
+            }
+            $data["weekly_chart"] = $weekly_data;
+            $data["lg"] = $this->lg;
 
             $nbre_page = 0;
-
         }
 
 
