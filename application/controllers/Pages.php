@@ -4561,6 +4561,8 @@ class Pages extends REST_Controller
             $data["total_app_modules"] = $this->admin_model->count_all_active_modules();
             // Favoris de l'utilisateur
             $data["user_favoris"] = $this->admin_model->get_user_favoris($uid);
+            // Tous les modules pour fallback si pas de favoris
+            $data["all_modules"] = $this->admin_model->get_modules(0, 6);
             $data["lg"] = $this->lg;
 
             $nbre_page = 0;

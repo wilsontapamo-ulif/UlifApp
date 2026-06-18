@@ -14,7 +14,11 @@
                 unset($_SESSION["message"]);
                 
             $CI =& get_instance();
-            
+
+            function fix_img_path($path) {
+                return str_replace('importations/', 'importation/', $path);
+            }
+
             // French Date Helper
             $french_days = ['Sunday'=>'Dimanche', 'Monday'=>'Lundi', 'Tuesday'=>'Mardi', 'Wednesday'=>'Mercredi', 'Thursday'=>'Jeudi', 'Friday'=>'Vendredi', 'Saturday'=>'Samedi'];
             $french_months = ['January'=>'Janvier', 'February'=>'Février', 'March'=>'Mars', 'April'=>'Avril', 'May'=>'Mai', 'June'=>'Juin', 'July'=>'Juillet', 'August'=>'Août', 'September'=>'Septembre', 'October'=>'Octobre', 'November'=>'Novembre', 'December'=>'Décembre'];
@@ -206,7 +210,7 @@
                         <div class="col-sm-12 col-md-4 mb-3">
                             <div class="ulif-book-card d-flex flex-column justify-content-between" onclick="window.location='<?=base_url().$lg.'/f/'.$mod->id_module?>';" style="cursor: pointer;">
                                 <div class="d-flex align-items-center" style="gap: 16px;">
-                                    <img src="<?=$mod->img_module?>" class="img-fluid rounded" style="width: 70px; height: 90px; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
+                                    <img src="<?=fix_img_path($mod->img_module)?>" class="img-fluid rounded" style="width: 70px; height: 90px; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
                                     <div>
                                         <span class="text-uppercase font-weight-bold text-muted" style="font-size: 10px;">MODULE EN COURS</span>
                                         <h5 class="ulif-book-title mt-1 mb-1"><?=$mod->titre_module?></h5>
@@ -238,7 +242,7 @@
                         <div class="col-sm-12 col-md-4 mb-3">
                             <div class="ulif-book-card d-flex flex-column justify-content-between" onclick="window.location='<?=base_url().$lg.'/courses/'?>';" style="cursor: pointer;">
                                 <div class="d-flex align-items-center" style="gap: 16px;">
-                                    <img src="<?=base_url().$book['img']?>" class="img-fluid rounded" style="width: 70px; height: 90px; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
+                                    <img src="<?=base_url().fix_img_path($book['img'])?>" class="img-fluid rounded" style="width: 70px; height: 90px; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
                                     <div>
                                         <span class="text-uppercase font-weight-bold text-muted" style="font-size: 10px;">LIVRE MOCKUP</span>
                                         <h5 class="ulif-book-title mt-1 mb-1"><?=$book['title']?></h5>
@@ -327,48 +331,46 @@
                 <a href="<?=site_url('u/courses')?>" class="text-muted font-weight-bold" style="font-size: 12px; text-decoration: none;">Gérer <i class="fa fa-chevron-right ml-1" style="font-size: 10px;"></i></a>
             </div>
             
-            <?php
-                if (!empty($user_favoris)):
-                    foreach ($user_favoris as $fav):
-            ?>
+            <?php if (!empty($user_favoris)): ?>
+                <div class="col-12 mb-3">
+                    <p class="text-muted" style="font-size: 13px;">Cliquez sur <i class="fa fa-heart" style="color: #DC3545;"></i> pour ajouter ou retirer des favoris.</p>
+                </div>
+                <?php foreach ($user_favoris as $fav): ?>
                         <div class="col-sm-12 col-md-4 mb-3">
                             <div class="ulif-book-card d-flex flex-column justify-content-between" style="position: relative;">
                                 <button style="position: absolute; top: 24px; right: 24px; border: none; background: #FFFFFF; width: 32px; height: 32px; border-radius: 50%; box-shadow: 0 4px 10px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: center; color: #DC3545; outline: none; cursor: pointer;">
                                     <i class="fa fa-heart"></i>
                                 </button>
-                                <img src="<?=$fav->img_module?>" class="ulif-book-cover" onclick="window.location='<?=base_url().$lg.'/f/'.$fav->id_module?>';" style="cursor: pointer;">
+                                <img src="<?=fix_img_path($fav->img_module)?>" class="ulif-book-cover" onclick="window.location='<?=base_url().$lg.'/f/'.$fav->id_module?>';" style="cursor: pointer;">
                                 <div>
                                     <h5 class="ulif-book-title"><?=$fav->titre_module?></h5>
                                     <span class="ulif-book-author">T. G. SONFFO</span>
                                 </div>
                             </div>
                         </div>
-            <?php 
-                    endforeach;
-                else:
-                    $mock_favs = [
-                        ['title' => 'Les secrets d\'un esprit millionnaire', 'author' => 'T. Harv Eker', 'img' => 'importations/assets/img/formations.jpg'],
-                        ['title' => 'L\'art de la frugalité', 'author' => 'Émilie Mottais', 'img' => 'importations/assets/img/coaching_personnel.jpg'],
-                        ['title' => 'Influence et manipulation', 'author' => 'Robert Cialdini', 'img' => 'importations/assets/img/coaching_entreprises.jpg']
-                    ];
-                    foreach ($mock_favs as $fav):
-            ?>
-                        <div class="col-sm-12 col-md-4 mb-3">
-                            <div class="ulif-book-card d-flex flex-column justify-content-between" style="position: relative;">
-                                <button style="position: absolute; top: 24px; right: 24px; border: none; background: #FFFFFF; width: 32px; height: 32px; border-radius: 50%; box-shadow: 0 4px 10px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: center; color: #DC3545; outline: none; cursor: pointer;">
-                                    <i class="fa fa-heart"></i>
-                                </button>
-                                <img src="<?=base_url().$fav['img']?>" class="ulif-book-cover" onclick="window.location='<?=base_url().$lg.'/courses/'?>';" style="cursor: pointer;">
+                <?php endforeach; ?>
+            <?php else: ?>
+                <div class="col-12">
+                    <div class="text-center py-4 mb-3" style="background-color: #FAF8F5; border-radius: 16px; border: 1px dashed rgba(0,0,0,0.1);">
+                        <i class="fa fa-heart-o" style="font-size: 32px; color: #ccc; margin-bottom: 10px;"></i>
+                        <p class="text-muted mb-0">Vous n'avez pas encore de livre favoris.</p>
+                        <p class="text-muted" style="font-size: 12px;">Explorez les livres ci-dessous et ajoutez-les à vos favoris !</p>
+                    </div>
+                </div>
+                <?php if (!empty($all_modules)): ?>
+                    <?php foreach ($all_modules as $mod): ?>
+                        <div class="col-sm-6 col-md-4 mb-3">
+                            <div class="ulif-book-card d-flex flex-column justify-content-between" onclick="window.location='<?=base_url().$lg.'/f/'.$mod->id_module?>';" style="cursor: pointer; min-height: 250px;">
+                                <img src="<?=fix_img_path($mod->img_module)?>" class="ulif-book-cover">
                                 <div>
-                                    <h5 class="ulif-book-title"><?=$fav['title']?></h5>
-                                    <span class="ulif-book-author"><?=$fav['author']?></span>
+                                    <h5 class="ulif-book-title"><?=$mod->titre_module?></h5>
+                                    <span class="ulif-book-author">T. G. SONFFO</span>
                                 </div>
                             </div>
                         </div>
-            <?php
-                    endforeach;
-                endif;
-            ?>
+                    <?php endforeach; ?>
+                <?php endif; ?>
+            <?php endif; ?>
         </div>
 
         <!-- 8. Recommendations Section -->
@@ -385,7 +387,7 @@
             ?>
                         <div class="col-sm-6 col-md-3 mb-3">
                             <div class="ulif-book-card d-flex flex-column justify-content-between">
-                                <img src="<?=$rec->img_module?>" class="ulif-book-cover" onclick="window.location='<?=base_url().$lg.'/f/'.$rec->id_module?>';" style="cursor: pointer;">
+                                <img src="<?=fix_img_path($rec->img_module)?>" class="ulif-book-cover" onclick="window.location='<?=base_url().$lg.'/f/'.$rec->id_module?>';" style="cursor: pointer;">
                                 <div>
                                     <h5 class="ulif-book-title"><?=$rec->titre_module?></h5>
                                     <span class="ulif-book-author">T. G. SONFFO</span>
@@ -406,7 +408,7 @@
             ?>
                         <div class="col-sm-6 col-md-3 mb-3">
                             <div class="ulif-book-card d-flex flex-column justify-content-between">
-                                <img src="<?=base_url().$rec['img']?>" class="ulif-book-cover" onclick="window.location='<?=base_url().$lg.'/courses/'?>';" style="cursor: pointer;">
+                                <img src="<?=base_url().fix_img_path($rec['img'])?>" class="ulif-book-cover" onclick="window.location='<?=base_url().$lg.'/courses/'?>';" style="cursor: pointer;">
                                 <div>
                                     <h5 class="ulif-book-title"><?=$rec['title']?></h5>
                                     <span class="ulif-book-author"><?=$rec['author']?></span>
