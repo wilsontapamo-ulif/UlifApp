@@ -15,15 +15,6 @@
                 
             $CI =& get_instance();
 
-            function fix_img_url($url) {
-                $wrong = 'https://test.ulif.app/';
-                $correct = 'http://ulif.sc2lhng6673.universe.wf/';
-                if (strpos($url, $wrong) === 0) {
-                    return $correct . substr($url, strlen($wrong));
-                }
-                return $url;
-            }
-
             // French Date Helper
             $french_days = ['Sunday'=>'Dimanche', 'Monday'=>'Lundi', 'Tuesday'=>'Mardi', 'Wednesday'=>'Mercredi', 'Thursday'=>'Jeudi', 'Friday'=>'Vendredi', 'Saturday'=>'Samedi'];
             $french_months = ['January'=>'Janvier', 'February'=>'Février', 'March'=>'Mars', 'April'=>'Avril', 'May'=>'Mai', 'June'=>'Juin', 'July'=>'Juillet', 'August'=>'Août', 'September'=>'Septembre', 'October'=>'Octobre', 'November'=>'Novembre', 'December'=>'Décembre'];
