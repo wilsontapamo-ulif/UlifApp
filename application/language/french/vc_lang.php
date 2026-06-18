@@ -434,7 +434,7 @@ $lang["testi"] = "témoignages";
 
 
 
-$lang["my_space"] = "Tableau de bord";
+$lang["my_space"] = "Mon espace";
 
 
 
@@ -474,7 +474,7 @@ $lang["cours"] = "Cours";
 
 
 
-$lang["my_space"] = "Tableau de bord";
+$lang["my_space"] = "Mon espace";
 
 
 
