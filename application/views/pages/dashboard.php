@@ -18,32 +18,28 @@
         </div>
         <div class="row">
             <div class="col-sm-12 bg-info rounded pl-0">
-<!--                -->
-            <?//="Niveau adhesion: ".$_SESSION["niveau_adhesion"]?>
                 <?php if($_SESSION["niveau_adhesion"] == 1):?>
                     <div class="plan_free_header">
-                        <h5 class="titre_user"><?=t("your_free_plan")?></h5></br>
-                         <p class="col-sm-12 description_user"><?=t("your_free_modules")?></p>
+                        <div class="plan_free_left">
+                            <h5 class="titre_user"><?=t("your_free_plan")?></h5>
+                            <p class="description_user mb-0"><?=t("your_free_modules")?></p>
+                        </div>
                         <button type="button" class="btn btn-sm btn_join_us btn_subscribe_year" data-toggle="modal" data-target="#annuel">
                             <i class="fa fa-check-circle"></i> <?=t("je_mabonne_annuel")?>
                         </button>
                     </div>
                 <?php elseif(strtotime($_SESSION["date_fin_abonnement"]) < strtotime(date("Y-m-d"))):?>
                     <div class="plan_free_header">
-                        <h5 class="titre_user col-sm-12 ml-0"> <?=t("expiration_plan")?> <?= date("d-m-Y", strtotime($_SESSION["date_fin_abonnement"])) ?> !</h5>
+                        <div class="plan_free_left">
+                            <h5 class="titre_user"> <?=t("expiration_plan")?> <?= date("d-m-Y", strtotime($_SESSION["date_fin_abonnement"])) ?> !</h5>
+                            <p class="description_user mb-0"><?=t("Please_renew")?></p>
+                        </div>
                         <button type="button" class="btn btn-sm btn_join_us btn_subscribe_year" data-toggle="modal" data-target="#annuel">
                             <i class="fa fa-check-circle"></i> <?=t("je_mabonne_annuel")?>
                         </button>
                     </div>
-                    <div class="mb-5">
-                        <div class="col-sm-12 ml-0 description_user text-md-left text-center">
-                            <?=t("Please_renew")?>
-<!--                            --><?php //$_SESSION["niveau_adhesion"] = 1;?>
-                        </div>
-                        <div class="description_user mt-4 col-sm-12 ml-0 text-center text-md-left">
-                            <button type="button" class="btn btn-lg btn_achat mt-1 d-none" data-toggle="modal" data-target="#mensuel">
-                                <i class="fa fa-check-circle"></i> <?=t("month_renew")?>
-                            </button>
+                    <div class="mb-3">
+                        <div class="description_user mt-3 col-sm-12 ml-0 text-center text-md-left">
                             <button type="button" class="btn btn-lg btn_achat mt-1" data-toggle="modal" data-target="#annuel">
                                 <i class="fa fa-check-circle"></i> <?=t("annual_renew")?>
                             </button>
@@ -57,7 +53,6 @@
                     <p class="description_user text-md-left text-center"><?=t("contact_admin_please")?></p>
                 <?php endif;?>
             </div>
-
         </div>
 
         <div class="row">
@@ -86,7 +81,7 @@
                         </div>
                     </div>
 
-                    <!--        Désactivation plan d'abonnement Mensuel en attendant la validation -->
+                    <!-- Désactivation plan d'abonnement Mensuel en attendant la validation -->
                     <div class="d-none row <?=($_SESSION['niveau_adhesion'] == '2')?'zone_select pb-3 mt-2 rounded':''?>">
                         <div class="col-sm-12 col-md-4">
                             <img class="img-fluid img_about_3" src="<?=base_url().'importations/assets/img/coaching_personnel.jpg'?>" alt="img_about">
@@ -210,7 +205,7 @@
                                             <input type="hidden" name="version" value="<?="adhesion"?>">
                                             <input type="hidden" name="web" value="1">
                                             <p class="text-center text-md-left">
-												<button type="submit" class="btn btn-lg btn_join_us"> <i class="fa fa-check-circle"></i> <?=t("local_pay")?></button>
+                                                <button type="submit" class="btn btn-lg btn_join_us"> <i class="fa fa-check-circle"></i> <?=t("local_pay")?></button>
                                             </p>
                                         </form>
                                         <hr>
@@ -273,27 +268,55 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 10px 15px 0;
+        padding: 10px 15px;
         width: 100%;
         flex-wrap: wrap;
         gap: 10px;
+    }
+
+    .plan_free_left
+    {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-width: 0;
+    }
+
+    .plan_free_left .titre_user
+    {
+        margin: 0;
+        font-size: 1.1rem;
+    }
+
+    .plan_free_left .description_user
+    {
+        margin: 2px 0 0 0;
+        padding: 0;
+        font-size: 0.9rem;
+        color: #f8f9fa;
     }
 
     .plan_free_header .btn_subscribe_year
     {
         margin-left: auto;
         white-space: normal;
-        padding: 6px 16px;
-        font-size: 0.75rem;
+        padding: 8px 20px;
+        font-size: 0.8rem;
         min-width: auto;
         max-width: 100%;
         flex-shrink: 0;
+        background-color: #28a745;
+        border-color: #28a745;
+        color: white;
+        border-radius: 5px;
+        font-weight: bold;
     }
 
-    .plan_free_header .titre_user
+    .plan_free_header .btn_subscribe_year:hover
     {
-        margin: 0;
-        flex-shrink: 0;
+        background-color: #218838;
+        border-color: #1e7e34;
+        color: white;
     }
 
     @media (max-width: 700.98px)
@@ -302,7 +325,7 @@
         {
             flex-direction: column;
             align-items: stretch;
-            gap: 10px;
+            gap: 12px;
         }
         
         .plan_free_header .btn_subscribe_year
@@ -312,7 +335,12 @@
             text-align: center;
         }
         
-        .plan_free_header .titre_user
+        .plan_free_left .titre_user
+        {
+            text-align: center;
+        }
+        
+        .plan_free_left .description_user
         {
             text-align: center;
         }
