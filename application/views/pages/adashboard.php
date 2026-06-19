@@ -1,5 +1,6 @@
 <div class="offset-md-2 col-sm-12 col-md-9">
 
+
     <div class="content_userspace w-100 h-100">
 
 
@@ -38,7 +39,7 @@
 
             <div class="col-sm-12 rounded bg-success mb-4">
 
-                <p class="text-center p-2">Solde du compte ULiF.app: <br>
+                <p class="text-center p-2">Solde du compte ulif.app: <br>
 
                     <strong><?=$solde->total?> </strong>XAF
 

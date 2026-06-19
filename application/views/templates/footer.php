@@ -206,7 +206,7 @@
                 <button id="pwa-close-btn" class="pwa-close-btn" aria-label="Fermer">&times;</button>
             </div>
             <div class="pwa-banner-body">
-                <h3 class="pwa-banner-title">Installez l'app ULiF</h3>
+                <h3 class="pwa-banner-title">Installez l'app ulif.app</h3>
                 <p class="pwa-banner-text">Accédez à votre espace d'apprentissage où et quand vous voulez</p>
             </div>
             <div class="pwa-banner-footer">

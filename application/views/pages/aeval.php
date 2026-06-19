@@ -22,7 +22,7 @@
 
         <div class="row">
 
-            <h5 class="col-sm-12 titre_form"><i class="fa fa-envelope-o"></i> Toutes les questions d'évaluation sur ULiF.app</h5>
+            <h5 class="col-sm-12 titre_form"><i class="fa fa-envelope-o"></i> Toutes les questions d'évaluation sur ulif.app</h5>
 
             <p class="col-sm-12 text-right">
 
