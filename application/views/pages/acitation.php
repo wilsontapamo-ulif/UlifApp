@@ -22,7 +22,7 @@
 
         <div class="row">
 
-            <h5 class="col-sm-12 titre_form"><i class="fa fa-user"></i> Toutes les citations sur ULiF.app</h5>
+            <h5 class="col-sm-12 titre_form"><i class="fa fa-user"></i> Toutes les citations sur ulif.app</h5>
 
             <p class="col-sm-12 text-right">
 

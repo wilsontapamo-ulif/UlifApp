@@ -158,7 +158,7 @@ $lang["paiement_done"] = "Le paiement a bien été effectué !";
 
 
 
-$lang["paiement_state"] = "Etat de votre paiement sur ULiF.app";
+$lang["paiement_state"] = "Etat de votre paiement sur ulif.app";
 
 
 
@@ -595,7 +595,7 @@ $lang["titre_partners"] = "nos partenaires";
 
 
 
-$lang["titre_about"] = "À propos de ULiF.app";
+$lang["titre_about"] = "À propos de ulif.app";
 
 
 
@@ -603,7 +603,7 @@ $lang["sub_titre_about"] = " Université de la Liberté Financière";
 
 
 
-$lang["description_about"] = "ULiF.app (Université de la Liberté Financière) est une plateforme révolutionnaire d'éducation financière qui vous prépare à la création, à la gestion et à la perpétuation des richesses. Elle est née d'un désir ardent de voir le monde devenir un meilleur endroit. La pauvreté, la misère, l'obscurantisme, le manque, ne sauraient régner en maîtres dans un monde bâti sur le principe même de l'abondance. Ainsi, ULiF.app ce n'est pas seulement une éducation financière, c'est une révolution économique. ULiF.app a été conçue pour donner le pouvoir aux hommes ; le pouvoir de décider de leur avenir, le pouvoir de choisir leur situation financière et leur statut économique, le pouvoir d'atteindre la lune. Par ailleurs, nous avons pris en compte la rareté de temps qui caractérise cette génération où tout est instantannée. C'est pourquoi tous les cours sont en cinq formats : PDF, audio, vidéo, ePub et PowerPoint. Vous pouvez apprendre à votre convenance. Désormais, votre éducation financière est à portée de main, et presque gratuitement !";
+$lang["description_about"] = "ulif.app (Université de la Liberté Financière) est une plateforme révolutionnaire d'éducation financière qui vous prépare à la création, à la gestion et à la perpétuation des richesses. Elle est née d'un désir ardent de voir le monde devenir un meilleur endroit. La pauvreté, la misère, l'obscurantisme, le manque, ne sauraient régner en maîtres dans un monde bâti sur le principe même de l'abondance. Ainsi, ulif.app ce n'est pas seulement une éducation financière, c'est une révolution économique. ulif.app a été conçue pour donner le pouvoir aux hommes ; le pouvoir de décider de leur avenir, le pouvoir de choisir leur situation financière et leur statut économique, le pouvoir d'atteindre la lune. Par ailleurs, nous avons pris en compte la rareté de temps qui caractérise cette génération où tout est instantannée. C'est pourquoi tous les cours sont en cinq formats : PDF, audio, vidéo, ePub et PowerPoint. Vous pouvez apprendre à votre convenance. Désormais, votre éducation financière est à portée de main, et presque gratuitement !";
 
 
 
@@ -637,11 +637,12 @@ $lang["avantage_1"] = "Accès aux citations de motivation quotidienne";
 
 
 
-$lang["avantage_2"] = "50% de réduction sur tous les produits numérique d’ULiF.app";
+
+$lang["avantage_2"] = "50% de réduction sur tous les produits numérique d’ulif.app";
 
 
 
-$lang["avantage_3"] = "Avoir 25% de réduction sur tous les produits physique d’ULiF.app";
+$lang["avantage_3"] = "Avoir 25% de réduction sur tous les produits physique d’ulif.app";
 
 
 
@@ -725,7 +726,7 @@ $lang["c1"] = "Coaching individuel";
 
 
 
-$lang["cd1"] = "Nous vous accompagnons dans la création de vos entreprises ou de vos activités génératrices de revenus (AGR). Toute grandeur est le produit d'un accompagnement de grande échelle. À ULiF.app, nous vous offrons l'accompagnement qui produit l'accomplissement. Le coaching individuel se fait à la carte et vous pouvez vous faire accompagner où que vous vous trouviez dans le monde et quel que soit votre domaine de prédilection.";
+$lang["cd1"] = "Nous vous accompagnons dans la création de vos entreprises ou de vos activités génératrices de revenus (AGR). Toute grandeur est le produit d'un accompagnement de grande échelle. À ulif.app, nous vous offrons l'accompagnement qui produit l'accomplissement. Le coaching individuel se fait à la carte et vous pouvez vous faire accompagner où que vous vous trouviez dans le monde et quel que soit votre domaine de prédilection.";
 
 
 
@@ -757,7 +758,7 @@ $lang["cd24"] = "Et bien plus encore";
 
 
 
-$lang["cd25"] = "Avec ULiF.app, vous pourrez hisser vos entreprises aux cimes du succès.";
+$lang["cd25"] = "Avec ulif.app, vous pourrez hisser vos entreprises aux cimes du succès.";
 
 
 
@@ -797,7 +798,7 @@ $lang["why_ulif"] = "Pourquoi adhérer à UL<span class='i_ulif'>i</span>F.app ?
 
 
 
-$lang["d_why1"] = "Pour tout abonnement à ULiF.app, bénéficiez de 50% de réduction sur tous nos produits (formations, accessoires, gadgets, etc.).";
+$lang["d_why1"] = "Pour tout abonnement à ulif.app, bénéficiez de 50% de réduction sur tous nos produits (formations, accessoires, gadgets, etc.).";
 
 
 
@@ -901,7 +902,7 @@ $lang["contacter"] = "Contacter ";
 
 
 
-$lang["faq"] = "FAQs sur ULiF.app ";
+$lang["faq"] = "FAQs sur ulif.app ";
 
 
 
@@ -924,7 +925,7 @@ $lang["no_messages"] = "Vous n'avez aucun message pour le moment ! ";
 
 
 
-$lang["msg"] = "J'aimerais discuter avec vous plus rapidement svp. J'étais sur le site ULiF.app et j'ai des préoccupations.";
+$lang["msg"] = "J'aimerais discuter avec vous plus rapidement svp. J'étais sur le site ulif.app et j'ai des préoccupations.";
 
 
 
@@ -1160,7 +1161,7 @@ $lang["buy"] = "Acheter";
 
 
 
-$lang["no_gadget"] = "Aucun gadget existant sur ULiF.app !";
+$lang["no_gadget"] = "Aucun gadget existant sur ulif.app !";
 
 
 
@@ -1316,7 +1317,7 @@ $lang["profession_enter"] = "Entrez votre profession";
 
 
 
-$lang["i_agree"] = "J'accepte les conditions de ULiF.app";
+$lang["i_agree"] = "J'accepte les conditions de ulif.app";
 
 
 
@@ -1358,11 +1359,11 @@ $lang["december"] = "Décembre";
 
 
 
-$lang["all_courses"] = "Tous les modules de ULiF.app";
+$lang["all_courses"] = "Tous les modules de ulif.app";
 
 
 
-$lang["consult_all_courses"] = "Consultez tous les modules disponibles sur ULiF.app !";
+$lang["consult_all_courses"] = "Consultez tous les modules disponibles sur ulif.app !";
 
 
 
@@ -1382,7 +1383,7 @@ $lang["category"] = "Catégorie";
 
 
 
-$lang["some_numbers"] = "Quelques chiffres sur votre activité sur ULiF.app !";
+$lang["some_numbers"] = "Quelques chiffres sur votre activité sur ulif.app !";
 
 
 
@@ -1470,7 +1471,7 @@ $lang["no_lesson"] = "Aucune leçon disponible";
 
 
 
-$lang["message_sent"] = "Votre message a bien été envoyé à l'équipe ULiF.app !";
+$lang["message_sent"] = "Votre message a bien été envoyé à l'équipe ulif.app !";
 
 
 
@@ -1535,7 +1536,7 @@ $lang["comptable_menu_label"] = "Comptabilité";
 // Affiliation page
 $lang["affiliate_space_title"] = "Mon espace affiliation";
 $lang["affiliate_space_subtitle"] = "Suivez vos filleuls, vos commissions reçues et celles en attente de versement.";
-$lang["affiliate_join_program_title"] = "Rejoignez le programme d'affiliation ULiF.app";
+$lang["affiliate_join_program_title"] = "Rejoignez le programme d'affiliation ulif.app";
 $lang["affiliate_join_program_description"] = "Gagnez des commissions exceptionnelles en recommandant notre plateforme à vos collègues et connaissances. Générez votre code unique dès maintenant et commencez à parrainer !";
 $lang["affiliate_generate_my_code"] = "Générer mon code d'affiliation";
 $lang["affiliate_prospect_referrals"] = "Filleuls prospects";
@@ -1546,7 +1547,7 @@ $lang["affiliate_my_code"] = "Mon code affiliation";
 $lang["affiliate_share_link_gain"] = "Partagez votre lien pour cumuler des gains";
 $lang["affiliate_unique_code"] = "Votre code unique";
 $lang["affiliate_personal_link"] = "Votre lien d'affiliation personnel :";
-$lang["affiliate_whatsapp_message"] = "Rejoignez-moi sur ULiF.app en utilisant mon code d'affiliation";
+$lang["affiliate_whatsapp_message"] = "Rejoignez-moi sur ulif.app en utilisant mon code d'affiliation";
 $lang["affiliate_share_whatsapp"] = "Partager sur WhatsApp";
 $lang["affiliate_share_facebook"] = "Partager sur Facebook";
 $lang["affiliate_my_referrals"] = "Mes filleuls";
@@ -1618,9 +1619,9 @@ $lang["settings_affiliate_url"] = "URL d'affiliation";
 $lang["settings_affiliate_copy_link"] = "Copier le lien";
 $lang["settings_affiliate_share_modal_title"] = "Partager mon lien d'affiliation";
 $lang["settings_affiliate_choose_network"] = "Choisissez un réseau pour partager votre lien d'affiliation :";
-$lang["settings_affiliate_whatsapp_message"] = "Rejoignez ULiF.app et profitez de services premium !";
-$lang["settings_affiliate_email_subject"] = "Rejoignez ULiF.app";
-$lang["settings_affiliate_email_body"] = "Bonjour,\n\nRejoignez ULiF.app en utilisant mon lien d'affiliation et accédez à nos modules de formation exclusifs :";
+$lang["settings_affiliate_whatsapp_message"] = "Rejoignez ulif.app et profitez de services premium !";
+$lang["settings_affiliate_email_subject"] = "Rejoignez ulif.app";
+$lang["settings_affiliate_email_body"] = "Bonjour,\n\nRejoignez ulif.app en utilisant mon lien d'affiliation et accédez à nos modules de formation exclusifs :";
 
 // Legacy keys still used in views
 $lang["accueil"] = "Accueil";
@@ -1638,7 +1639,7 @@ $lang["Mettre à jour cette citation"] = "Mettre à jour cette citation";
 $lang["Mettre à jour cette leçon"] = "Mettre à jour cette leçon";
 $lang["Mettre à jour cette question"] = "Mettre à jour cette question";
 $lang["Mon Affiliation"] = "Mon affiliation";
-$lang["msg_partner"] = "Bonjour, je souhaite devenir partenaire de ULiF.app.";
+$lang["msg_partner"] = "Bonjour, je souhaite devenir partenaire de ulif.app.";
 $lang["No direct script access allowed"] = "Accès direct au script non autorisé";
 $lang["Not validated !"] = "Non validé !";
 $lang["Paiement en cours"] = "Paiement en cours";
@@ -1659,8 +1660,8 @@ $lang["delete_message_confirm"] = "Êtes-vous certain de vouloir supprimer ce me
 $lang["send"] = "Envoyer";
 $lang["yes"] = "Oui";
 
-$lang["msg_update_accounts_title"] = "Bonjour, veuillez mettre à jour vos comptes sur ULiF.app.";
-$lang["msg_update_account_title"] = "Bonjour, veuillez mettre à jour votre compte sur ULiF.app.";
+$lang["msg_update_accounts_title"] = "Bonjour, veuillez mettre à jour vos comptes sur ulif.app.";
+$lang["msg_update_account_title"] = "Bonjour, veuillez mettre à jour votre compte sur ulif.app.";
 $lang["msg_account_security"] = "Il est important pour la sécurité de votre compte, de mettre des informations fiables et de rendre votre mot de passe robuste.";
 $lang["msg_plan_monthly"] = "Votre plan d'abonnement actuel est : Mensuel";
 $lang["msg_plan_annual"] = "Votre plan d'abonnement actuel est : Annuel";

@@ -28,7 +28,7 @@
 
         <div class="row">
 
-            <h5 class="col-sm-12 titre_form"><i class="fa fa-question"></i> Toutes les questions de la FAQ d'ULiF.app</h5>
+            <h5 class="col-sm-12 titre_form"><i class="fa fa-question"></i> Toutes les questions de la FAQ d'ulif.app</h5>
 
             <p class="col-sm-12 text-right">
 

@@ -24,7 +24,7 @@
 
 
 
-        <h5 class="col-sm-12 text-md-left text-center mt-0 ml-0 titre_form"><i class="fa fa-cogs"></i> Mettre à jour les paramètres ULiF.app</h5>
+        <h5 class="col-sm-12 text-md-left text-center mt-0 ml-0 titre_form"><i class="fa fa-cogs"></i> Mettre à jour les paramètres ulif.app</h5>
 
         <div class="row bg-white shadow-sm rounded">
 
@@ -110,7 +110,7 @@
 
                 <div class="form-group">
 
-                    <label for="description_cat" class="col-form-label">Conditions d'utilisation de ULiF.app :</label>
+                    <label for="description_cat" class="col-form-label">Conditions d'utilisation de ulif.app :</label>
 
                     <textarea class="form-control" name="terms" id="description_cat" class="w-100" placeholder="Ecrivez la description du message" rows="5"><?= $settings->terms?></textarea>
 

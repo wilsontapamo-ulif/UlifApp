@@ -352,7 +352,7 @@
 
 
 
-            <h5 class="col-sm-12 titre_form"><i class="fa fa-user"></i> Tous les utilisateurs de ULiF.app</h5>
+            <h5 class="col-sm-12 titre_form"><i class="fa fa-user"></i> Tous les utilisateurs de ulif.app</h5>
 
 
 

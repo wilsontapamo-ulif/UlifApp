@@ -22,7 +22,7 @@
 
         <div class="row">
 
-            <h5 class="col-sm-12 titre_form"><i class="fa fa-user"></i> Tous les partenaires d'ULiF.app</h5>
+            <h5 class="col-sm-12 titre_form"><i class="fa fa-user"></i> Tous les partenaires d'ulif.app</h5>
 
 
 
