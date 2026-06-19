@@ -1712,7 +1712,7 @@ class Pages extends REST_Controller
                     $data_new["uuid"] = $paiement["reference"];
                     $data_new["operator"] = $paiement["operator"] ?? "Orange";
                     $data_new["date_transaction"] = date("Y-m-d H:i:s");
-                    $data_new["affiliated_code"] = $data["affiliated_code"];
+                    $data_new["affiliated_code"] = isset($data["affiliated_code"]) ? $data["affiliated_code"] : null;
 
                     $this->admin_model->add_paiement($data_new);
                     log_message('debug', 'Payment record added to DB: ' . json_encode($data_new));
