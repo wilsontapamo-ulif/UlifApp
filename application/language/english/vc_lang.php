@@ -1591,6 +1591,12 @@ $lang["settings_affiliate_email_subject"] = "Join ULiF.app";
 $lang["settings_affiliate_email_body"] = "Hello,\n\nJoin ULiF.app using my affiliation link and access our exclusive training modules:";
 
 // Legacy keys still used in views
+$lang["update_lesson_title"] = "Update this lesson";
+$lang["lesson_title_label"] = "Lesson title";
+$lang["lesson_title_placeholder"] = "Enter the lesson title";
+$lang["lesson_resume_label"] = "Lesson summary";
+$lang["lesson_resume_placeholder"] = "Write the lesson summary";
+
 $lang["accueil"] = "Home";
 $lang["Citations"] = "Quotes";
 $lang["Export to Excel"] = "Export to Excel";

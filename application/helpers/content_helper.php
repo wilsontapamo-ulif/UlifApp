@@ -35,6 +35,7 @@ if (!function_exists('db_text_translation_map')) {
     function db_text_translation_map()
     {
         return [
+            // --- EXISTING STATIC TRANSLATIONS ---
             'Bonjour, veuillez mettre à jour vos comptes sur ULiF.app' => t('msg_update_accounts_title'),
             'Bonjour, veuillez mettre à jour vos comptes sur ULiF.app.' => t('msg_update_accounts_title'),
             'Bonjour, veuillez mettre à jour votre compte sur ULiF.app' => t('msg_update_account_title'),
@@ -50,6 +51,14 @@ if (!function_exists('db_text_translation_map')) {
             'Votre plan d\'abonnement actuel est : Annuel' => t('msg_plan_annual'),
             'Votre abonnement a expiré. Veuillez le renouveller' => t('expired_sub'),
             'Consultez tous les messages envoyés' => t('consult_messages'),
+
+            // --- FAQ / ACCORDÉON LINKS TRANSLATION ---
+            // Exemple demandé : « Quelles sont les cibles de ULiF ? »
+            // Hypothèse: ces textes existent en FR en base et on veut les afficher en EN côté frontend.
+            'Quelles sont les cibles de ULiF ?' => 'What are the targets of ULiF?',
+            'Quelles sont les cibles de ULiF' => 'What are the targets of ULiF',
+            'Quelles sont les cibles de ULiF . Toute personne désireuse d\'atteindre la liberté financière.' => 'What are the targets of ULiF ? Any person who wants to reach financial freedom.',
+            'Toute personne désireuse d\'atteindre la liberté financière.' => 'Any person who wishes to achieve financial freedom.',
         ];
     }
 }
