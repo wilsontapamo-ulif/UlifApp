@@ -65,9 +65,9 @@ if (file_exists(FCPATH . '.env')) {
 // Set base URL from .env or fallback
 // $config['base_url'] = getenv('BASE_URL') ?: 'https://ulif.app/';
 
-// $config['base_url'] = 'https://dev.ulif.app/';
+$config['base_url'] = 'https://dev.ulif.app/';
 
-$config['base_url'] = 'http://localhost/UlifApp/';
+// $config['base_url'] = 'http://localhost/UlifApp/';
 
 
 
