@@ -65,9 +65,9 @@ if (file_exists(FCPATH . '.env')) {
 // Set base URL from .env or fallback
 // $config['base_url'] = getenv('BASE_URL') ?: 'https://ulif.app/';
 
-$config['base_url'] = 'https://dev.ulif.app/';
+// $config['base_url'] = 'https://dev.ulif.app/';
 
-// $config['base_url'] = 'http://localhost/UlifApp/';
+$config['base_url'] = 'http://localhost/UlifApp/';
 
 
 
@@ -831,15 +831,23 @@ $config['sess_regenerate_destroy'] = FALSE;
 
 */
 
+// $config['cookie_prefix']	= '';
+
+// $config['cookie_domain']	= '';
+
+// $config['cookie_path']		= '/';
+
+// $config['cookie_secure']	= FALSE;
+
+// $config['cookie_httponly'] 	= FALSE;
+
 $config['cookie_prefix']	= '';
-
-$config['cookie_domain']	= '';
-
+// On englobe tous les sous-domaines de ulif.app si on est en prod, sinon vide pour le localhost
+$config['cookie_domain']	= ($_SERVER['HTTP_HOST'] !== 'localhost') ? '.ulif.app' : '';
 $config['cookie_path']		= '/';
-
-$config['cookie_secure']	= FALSE;
-
-$config['cookie_httponly'] 	= FALSE;
+// Devient automatiquement TRUE en production (HTTPS) et FALSE en local (HTTP)
+$config['cookie_secure']	= ($_SERVER['HTTP_HOST'] !== 'localhost') ? TRUE : FALSE;
+$config['cookie_httponly'] 	= TRUE; // Passé à TRUE pour bloquer les failles XSS (Recommandé)
 
 
 
