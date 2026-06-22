@@ -108,7 +108,7 @@
                             <i class="fa fa-clock-o text-warning"></i>
                         </div>
                         <div>
-                            <h6 class="text-muted small m-0">Montant en attente</h6>
+                            <h6 class="text-muted small m-0"><?=t("affiliate_expected_amounts")?></h6>
                             <h4 class="font-weight-bold m-0 text-dark"><?= number_format($sommes_en_attente, 0, ',', ' ') ?> <span class="small font-weight-normal text-muted" style="font-size: 11px;">F CFA</span></h4>
                         </div>
                     </div>
