@@ -1658,3 +1658,17 @@ $lang["payment_affiliation_code_placeholder"] = "Enter your affiliation code";
 $lang["operator"] = "Operator";
 
 $lang["date_error"] = "Date error";
+
+// Subscription renewal reminders (email + in-app message, triggered by CLI cron)
+$lang["renewal_reminder_renew_link"] = "Renew my subscription";
+$lang["renewal_reminder_label_end_date"] = "End date:";
+$lang["renewal_reminder_label_plan"] = "Plan:";
+$lang["renewal_reminder_plan_monthly"] = "Monthly";
+$lang["renewal_reminder_plan_annual"] = "Annual";
+$lang["renewal_reminder_email_subject"] = "Reminder: renew your ULiF subscription";
+$lang["renewal_reminder_email_body"] = "Your ULiF subscription expires in %d days.";
+$lang["renewal_reminder_message_title"] = "Subscription renewal reminder";
+$lang["renewal_reminder_internal_body"] = "Your subscription expires in %s days.";
+$lang["renewal_reminder_followup_email_subject"] = "Urgent reminder: your ULiF subscription is ending soon";
+$lang["renewal_reminder_followup_email_body"] = "We have not yet received your renewal. Your ULiF subscription expires in %d days.";
+$lang["renewal_reminder_followup_internal_body"] = "Reminder: your subscription expires in %s days. You have not renewed yet.";

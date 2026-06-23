@@ -1686,3 +1686,17 @@ $lang["payment_affiliation_code_placeholder"] = "Entrez votre code d'affiliation
 $lang["operator"] = "Opérateur";
 
 $lang["date_error"] = "Erreur de date";
+
+// Rappels de renouvellement d'abonnement (e-mail + message in-app, declenches par cron CLI)
+$lang["renewal_reminder_renew_link"] = "Renouveler mon abonnement";
+$lang["renewal_reminder_label_end_date"] = "Date de fin :";
+$lang["renewal_reminder_label_plan"] = "Plan :";
+$lang["renewal_reminder_plan_monthly"] = "Mensuel";
+$lang["renewal_reminder_plan_annual"] = "Annuel";
+$lang["renewal_reminder_email_subject"] = "Rappel : renouvellement de votre abonnement ULiF";
+$lang["renewal_reminder_email_body"] = "Votre abonnement ULiF arrive à échéance dans %d jours.";
+$lang["renewal_reminder_message_title"] = "Rappel de renouvellement d'abonnement";
+$lang["renewal_reminder_internal_body"] = "Votre abonnement expire dans %s jours.";
+$lang["renewal_reminder_followup_email_subject"] = "Rappel urgent : votre abonnement ULiF expire bientôt";
+$lang["renewal_reminder_followup_email_body"] = "Nous n'avons pas encore reçu votre renouvellement. Votre abonnement ULiF expire dans %d jours.";
+$lang["renewal_reminder_followup_internal_body"] = "Rappel : votre abonnement expire dans %s jours. Vous n'avez pas encore renouvelé.";

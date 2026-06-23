@@ -104,7 +104,13 @@
 
             <li class="nav-item <?=($page == 'messages')?'active':''?>">
 
-                <?=anchor('u/messages', '<i class="fa fa-envelope-o"></i> '.t('Messages'), ['class'=> "nav-link"]);?>
+                <?php
+                    $messages_badge = '';
+                    if (!empty($unread_messages_count) && (int) $unread_messages_count > 0) {
+                        $messages_badge = ' <span class="badge badge-pill" style="background-color:#E09620;font-size:11px;">' . (int) $unread_messages_count . '</span>';
+                    }
+                ?>
+                <?=anchor('u/messages', '<i class="fa fa-envelope-o"></i> '.t('Messages').$messages_badge, ['class'=> "nav-link"]);?>
 
             </li>
 
@@ -278,7 +284,13 @@
 
 
 
-            <?=anchor('u/messages', '<i class="fa fa-envelope-o"></i> '.t('Messages'), ['class'=> "dropdown-item"]);?>
+            <?php
+                $messages_badge_mobile = '';
+                if (!empty($unread_messages_count) && (int) $unread_messages_count > 0) {
+                    $messages_badge_mobile = ' <span class="badge badge-pill" style="background-color:#E09620;font-size:11px;">' . (int) $unread_messages_count . '</span>';
+                }
+            ?>
+            <?=anchor('u/messages', '<i class="fa fa-envelope-o"></i> '.t('Messages').$messages_badge_mobile, ['class'=> "dropdown-item"]);?>
 
 
 

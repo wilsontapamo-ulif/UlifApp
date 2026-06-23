@@ -3252,7 +3252,7 @@ class Pages extends REST_Controller
 
                 unset($_SESSION['message_prive']);*/
 
-            $data["messages"] = $this->admin_model->get_messages(0, 100);
+            $data["messages"] = $this->admin_model->get_admin_messages(0, 100);
 
             $nbre_page = 0;
 
@@ -4424,6 +4424,9 @@ class Pages extends REST_Controller
 
         $data["user"] = $this->admin_model->get_user($_SESSION["id_user"]);
 
+        // Badge sidebar : messages non lus (inclut les rappels de renouvellement in-app)
+        $data["unread_messages_count"] = $this->admin_model->count_unread_user_messages($_SESSION["id_user"]);
+
         // récupération des modules de l'utilisateur
 
 
@@ -4642,9 +4645,11 @@ class Pages extends REST_Controller
 
         {
 
+            $data["messages"] = $this->admin_model->get_user_messages($_SESSION["id_user"], 0, 100);
 
+            $this->admin_model->mark_user_messages_as_read($_SESSION["id_user"]);
 
-            $data["messages"] = $this->admin_model->get_messages(0, 100);
+            $data["unread_messages_count"] = 0;
 
             $nbre_page = 0;
 
