@@ -10,21 +10,21 @@
   "background_color": "#FFFFFF",
   "icons": [
     {
-      "src": "./importations/assets/img/logo.png",
+      "src": "./applogo.jpg",
       "sizes": "192x192",
-      "type": "image/png",
+      "type": "image/jpeg",
       "purpose": "any"
     },
     {
-      "src": "./importations/assets/img/logo.png",
+      "src": "./applogo.jpg",
       "sizes": "512x512",
-      "type": "image/png",
+      "type": "image/jpeg",
       "purpose": "any"
     },
     {
-      "src": "./importations/assets/img/logo.png",
+      "src": "./applogo.jpg",
       "sizes": "192x192",
-      "type": "image/png",
+      "type": "image/jpeg",
       "purpose": "maskable"
     }
   ],
@@ -44,11 +44,11 @@
       "description": "Accéder à votre tableau de bord ULiF",
       "url": "./u/dashboard",
       "icons": [
-        {
-          "src": "./importations/assets/img/logo.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
+    {
+      "src": "./applogo.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    }
       ]
     }
   ]

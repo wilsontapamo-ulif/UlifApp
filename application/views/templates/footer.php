@@ -202,7 +202,7 @@
     <div id="pwa-install-banner" class="pwa-banner" style="display: none;">
         <div class="pwa-banner-content">
             <div class="pwa-banner-header">
-                <img src="<?=base_url().'importations/assets/img/logo.png'?>" alt="ULiF" class="pwa-banner-logo">
+                <img src="<?=base_url().'applogo.jpg'?>" alt="ULiF" class="pwa-banner-logo">
                 <button id="pwa-close-btn" class="pwa-close-btn" aria-label="Fermer">&times;</button>
             </div>
             <div class="pwa-banner-body">
@@ -385,6 +385,137 @@
         }
     </style>
 
+    <!-- PWA Update Notification Banner -->
+    <div id="pwa-update-banner" class="pwa-update-banner" style="display: none;">
+        <div class="pwa-update-content">
+            <div class="pwa-update-body">
+                <span class="pwa-update-icon">&#x1f504;</span>
+                <div class="pwa-update-text">
+                    <strong>Mise à jour disponible</strong>
+                    <p>Une nouvelle version de l'app ULiF est disponible. Rafraîchir pour profiter des dernières améliorations.</p>
+                </div>
+            </div>
+            <div class="pwa-update-footer">
+                <button id="pwa-update-close-btn" class="pwa-update-skip-btn">Plus tard</button>
+                <button id="pwa-update-refresh-btn" class="pwa-update-refresh-btn">Rafraîchir</button>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .pwa-update-banner {
+            position: fixed;
+            bottom: 20px;
+            left: 12px;
+            right: 12px;
+            z-index: 10001;
+            animation: pwaSlideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes pwaSlideUp {
+            from {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .pwa-update-content {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(224, 150, 32, 0.2);
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .pwa-update-body {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .pwa-update-icon {
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+
+        .pwa-update-text {
+            flex: 1;
+        }
+
+        .pwa-update-text strong {
+            display: block;
+            color: #E09620;
+            font-size: 16px;
+            margin-bottom: 4px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        .pwa-update-text p {
+            margin: 0;
+            color: #666;
+            font-size: 13px;
+            line-height: 1.4;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        .pwa-update-footer {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+        }
+
+        .pwa-update-skip-btn {
+            background: transparent;
+            border: 1px solid #ddd;
+            color: #666;
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            cursor: pointer;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            transition: all 0.2s ease;
+        }
+
+        .pwa-update-skip-btn:hover {
+            background: #f5f5f5;
+        }
+
+        .pwa-update-refresh-btn {
+            background: #E09620;
+            border: none;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            transition: all 0.2s ease;
+        }
+
+        .pwa-update-refresh-btn:hover {
+            background: #c47d14;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(224, 150, 32, 0.3);
+        }
+
+        @media (min-width: 769px) {
+            .pwa-update-banner {
+                left: auto;
+                right: 20px;
+                bottom: 20px;
+                max-width: 380px;
+            }
+        }
+    </style>
+
 <div class="">
 
     <script src="<?= import_url('js/jquery-3.3.1.slim.min.js'); ?>"></script>
@@ -453,12 +584,60 @@
 
     </script>
 
-    <!-- Service Worker Registration -->
+    <!-- Service Worker Registration + Update Detection -->
     <script>
         if ('serviceWorker' in navigator) {
+            let swRegistration = null;
+            const updateBanner = document.getElementById('pwa-update-banner');
+
             navigator.serviceWorker.register('<?=base_url()?>sw.js')
-                .then(reg => console.log('SW registered:', reg))
+                .then(reg => {
+                    swRegistration = reg;
+                    console.log('SW registered:', reg);
+
+                    // Detect when a new SW is found
+                    reg.addEventListener('updatefound', () => {
+                        const newWorker = reg.installing;
+                        newWorker.addEventListener('statechange', () => {
+                            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                                // New version is installed and waiting
+                                if (updateBanner) updateBanner.style.display = 'block';
+                            }
+                        });
+                    });
+                })
                 .catch(err => console.log('SW registration failed:', err));
+
+            // Refresh when controller changes (after skipWaiting)
+            let refreshing = false;
+            navigator.serviceWorker.addEventListener('controllerchange', () => {
+                if (refreshing) return;
+                refreshing = true;
+                window.location.reload();
+            });
+
+            // Update button handlers
+            document.addEventListener('DOMContentLoaded', () => {
+                const refreshBtn = document.getElementById('pwa-update-refresh-btn');
+                const closeBtn = document.getElementById('pwa-update-close-btn');
+
+                if (refreshBtn) {
+                    refreshBtn.addEventListener('click', () => {
+                        if (updateBanner) updateBanner.style.display = 'none';
+                        if (swRegistration && swRegistration.waiting) {
+                            swRegistration.waiting.postMessage({ action: 'skipWaiting' });
+                        } else {
+                            window.location.reload();
+                        }
+                    });
+                }
+
+                if (closeBtn) {
+                    closeBtn.addEventListener('click', () => {
+                        if (updateBanner) updateBanner.style.display = 'none';
+                    });
+                }
+            });
         }
     </script>
 

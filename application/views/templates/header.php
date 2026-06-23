@@ -74,16 +74,16 @@ header('Content-type: text/html; charset=UTF-8');
 
 
 
-    <link rel="shortcut icon" type="image/png" href="<?=base_url().'importations/assets/img/logo.png'?>"/>
+    <link rel="shortcut icon" type="image/jpeg" href="<?=base_url().'applogo.jpg'?>"/>
 
-    <link rel="icon" type="image/x-icon" href="<?=base_url().'importations/assets/img/logo.ico'?>">
+    <link rel="icon" type="image/jpeg" href="<?=base_url().'applogo.jpg'?>">
 
     <!-- PWA Manifest & Apple Meta Tags -->
     <link rel="manifest" href="<?=base_url()?>manifest.json">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="ULiF">
-    <link rel="apple-touch-icon" href="<?=base_url().'importations/assets/img/logo.png'?>">
+    <link rel="apple-touch-icon" href="<?=base_url().'applogo.jpg'?>">
 
     <link rel="stylesheet" type="text/css" href="<?=import_url('css/bootstrap.css');?>" >
 
