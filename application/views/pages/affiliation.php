@@ -35,6 +35,7 @@
             $total_prospects = 0;
             $total_valides = 0;
             $sommes_recues = 0;
+            $sommes_en_attente = 0;
             if (!empty($affiliations_list)) {
                 foreach ($affiliations_list as $aff) {
                     if ($aff["is_regularized"] == 1) {
@@ -42,6 +43,7 @@
                         $sommes_recues += $aff["paid_out_amount"];
                     } else {
                         $total_prospects++;
+                        $sommes_en_attente += $aff["paid_out_amount"];
                     }
                 }
             }
@@ -98,7 +100,7 @@
                 </div>
             </div>
 
-            <!-- Card 4: Expected Amounts -->
+            <!-- Card 4: Pending Amount (is_regularized = 0) -->
             <div class="col-lg-3 col-md-6 col-sm-12 mb-3 px-1">
                 <div class="card border-0 shadow-sm stat-card w-100">
                     <div class="card-body p-3 d-flex align-items-center">
@@ -106,8 +108,8 @@
                             <i class="fa fa-clock-o text-warning"></i>
                         </div>
                         <div>
-                            <!--ULPHAZ2-153 anguemnang commented. correct before uncommenting - 14.06.2026<h6 class="text-muted small m-0"><?=t("affiliate_expected_amounts")?></h6>
-                            <h4 class="font-weight-bold m-0 text-dark">< ?= number_format($sommes_attendues, 0, ',', ' ') ?> <span class="small font-weight-normal text-muted" style="font-size: 11px;">F CFA</span></h4>-->
+                            <h6 class="text-muted small m-0"><?=t("affiliate_expected_amounts")?></h6>
+                            <h4 class="font-weight-bold m-0 text-dark"><?= number_format($sommes_en_attente, 0, ',', ' ') ?> <span class="small font-weight-normal text-muted" style="font-size: 11px;">F CFA</span></h4>
                         </div>
                     </div>
                 </div>

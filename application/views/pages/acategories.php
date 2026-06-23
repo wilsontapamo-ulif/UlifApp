@@ -22,7 +22,7 @@
 
         <div class="row">
 
-            <h5 class="col-sm-12 text-md-left text-center mt-0 ml-0 titre_form"><i class="fa fa-list"></i> Toutes les catégories d'ULiF.app</h5>
+            <h5 class="col-sm-12 text-md-left text-center mt-0 ml-0 titre_form"><i class="fa fa-list"></i> Toutes les catégories d'ulif.app</h5>
 
             <p class="col-sm-12 text-right">
 

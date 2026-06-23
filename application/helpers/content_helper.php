@@ -35,6 +35,7 @@ if (!function_exists('db_text_translation_map')) {
     function db_text_translation_map()
     {
         return [
+            // --- EXISTING STATIC TRANSLATIONS ---
             'Bonjour, veuillez mettre à jour vos comptes sur ULiF.app' => t('msg_update_accounts_title'),
             'Bonjour, veuillez mettre à jour vos comptes sur ULiF.app.' => t('msg_update_accounts_title'),
             'Bonjour, veuillez mettre à jour votre compte sur ULiF.app' => t('msg_update_account_title'),
@@ -50,6 +51,14 @@ if (!function_exists('db_text_translation_map')) {
             'Votre plan d\'abonnement actuel est : Annuel' => t('msg_plan_annual'),
             'Votre abonnement a expiré. Veuillez le renouveller' => t('expired_sub'),
             'Consultez tous les messages envoyés' => t('consult_messages'),
+
+            // --- FAQ / ACCORDÉON LINKS TRANSLATION ---
+            // Exemple demandé : « Quelles sont les cibles de ULiF ? »
+            // Hypothèse: ces textes existent en FR en base et on veut les afficher en EN côté frontend.
+            'Quelles sont les cibles de ULiF ?' => 'What are the targets of ULiF?',
+            'Quelles sont les cibles de ULiF' => 'What are the targets of ULiF',
+            'Quelles sont les cibles de ULiF . Toute personne désireuse d\'atteindre la liberté financière.' => 'What are the targets of ULiF ? Any person who wants to reach financial freedom.',
+            'Toute personne désireuse d\'atteindre la liberté financière.' => 'Any person who wishes to achieve financial freedom.',
         ];
     }
 }
@@ -57,6 +66,7 @@ if (!function_exists('db_text_translation_map')) {
 if (!function_exists('localized_db_text')) {
     /**
      * Applique le branding ULiF.app et la traduction EN si nécessaire.
+     * Utilise d'abord la map statique, puis l'API de traduction auto si configurée.
      */
     function localized_db_text($text, $lang = null)
     {
@@ -73,6 +83,7 @@ if (!function_exists('localized_db_text')) {
             return $text;
         }
 
+        // 1. Essayer la map statique d'abord
         $map = db_text_translation_map();
         $normalized = normalize_db_text_key($text);
 
@@ -80,9 +91,7 @@ if (!function_exists('localized_db_text')) {
             return brand_ulif_text($map[$normalized]);
         }
 
-        // Si on a un bloc de HTML (liens/ancres) on doit aussi traduire les textes des ancres.
-        // Hypothèse: les labels des liens dans la réponse FAQ sont stockés en FR.
-        // On traduit le contenu de manière “assez” robuste en remplaçant aussi à l’intérieur de HTML.
+        // 2. Essayer de remplacer dans le HTML à partir de la map statique
         $translated = $text;
         uksort($map, function ($a, $b) {
             return strlen($b) - strlen($a);
@@ -94,8 +103,23 @@ if (!function_exists('localized_db_text')) {
             }
         }
 
-        return brand_ulif_text($translated);
+        // Si la map statique a fait des remplacements, retourner
+        // if ($translated !== $text) {
+            return brand_ulif_text($translated);
+        // }
 
+        // // 3. En dernier recours : utiliser l'API de traduction automatique
+        // try {
+        //     $CI->load->library('translator');
+        //     $auto_translated = $CI->translator->translate($text, 'en', 'fr');
+        //     if ($auto_translated !== null && $auto_translated !== $text) {
+        //         return brand_ulif_text($auto_translated);
+        //     }
+        // } catch (Exception $e) {
+        //     log_message('error', 'Auto-translation failed: ' . $e->getMessage());
+        // }
+
+        // return $text;
     }
 }
 

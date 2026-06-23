@@ -126,7 +126,7 @@ $lang["testi"] = "testimonials";
 
 
 
-$lang["my_space"] = "Dashboard";
+$lang["my_space"] = "My Space";
 
 
 
@@ -166,7 +166,7 @@ $lang["cours"] = "Courses";
 
 
 
-$lang["my_space"] = "Dashboard";
+$lang["my_space"] = "My space";
 
 
 
@@ -230,7 +230,7 @@ $lang["titre_works"] = "How does UL<span class='i_ulif'>i</span>F.app work ?";
 
 
 
-$lang["description_works"] = "For any ULiF.app subscription, get 50% off all our products (training, seminars, coaching, etc.) Also get the ability to download our materials for personal offline use.";
+$lang["description_works"] = "For any ulif.app subscription, get 50% off all our products (training, seminars, coaching, etc.) Also get the ability to download our materials for personal offline use.";
 
 
 
@@ -286,7 +286,8 @@ $lang["titre_partners"] = "our partners";
 
 
 
-$lang["titre_about"] = "about ULiF.app";
+
+$lang["titre_about"] = "about ulif.app";
 
 
 
@@ -294,7 +295,7 @@ $lang["sub_titre_about"] = " University of Financial Freedom";
 
 
 
-$lang["description_about"] = "ULiF.app (University of Financial Freedom) is a revolutionary financial education platform that prepares you to create, manage and perpetuate wealth. She was born out of a burning desire to see the world become a better place. Poverty, misery, obscurantism, lack, cannot reign supreme in a world built on the very principle of abundance. Thus, ULiF.app is not only a financial education, it is an economic revolution. ULiF.app was designed to empower men; the power to decide their future, the power to choose their financial situation and economic status, the power to reach the moon. In addition, we have taken into account the scarcity of time that characterizes this generation where everything is instantaneous. That's why all courses are in five formats: PDF, audio, video, ePub and PowerPoint. You can learn at your convenience. Now your financial education is at your fingertips, and almost free !";
+$lang["description_about"] = "ulif.app (University of Financial Freedom) is a revolutionary financial education platform that prepares you to create, manage and perpetuate wealth. She was born out of a burning desire to see the world become a better place. Poverty, misery, obscurantism, lack, cannot reign supreme in a world built on the very principle of abundance. Thus, ulif.app is not only a financial education, it is an economic revolution. ulif.app was designed to empower men; the power to decide their future, the power to choose their financial situation and economic status, the power to reach the moon. In addition, we have taken into account the scarcity of time that characterizes this generation where everything is instantaneous. That's why all courses are in five formats: PDF, audio, video, ePub and PowerPoint. You can learn at your convenience. Now your financial education is at your fingertips, and almost free !";
 
 
 
@@ -328,12 +329,11 @@ $lang["avantage_1"] = "Access to Daily Motivational Quotes";
 
 
 
-$lang["avantage_2"] = "50% discount on all ULiF.app digital products";
+$lang["avantage_2"] = "50% discount on all ulif.app digital products";
 
 
 
-$lang["avantage_3"] = "Get 25% discount on all ULiF.app physical products";
-
+$lang["avantage_3"] = "Get 25% discount on all ulif.app physical products";
 
 
 $lang["avantage_4"] = "Notification of seminars with its advantages";
@@ -416,7 +416,7 @@ $lang["c1"] = "Individual coaching";
 
 
 
-$lang["cd1"] = "We support you in the creation of your businesses or your income-generating activities (IGA). All greatness is the product of large-scale accompaniment. At ULiF.app, we provide you with the guidance that produces fulfillment. Individual coaching is à la carte and you can be accompanied wherever you are in the world and whatever your chosen field.";
+$lang["cd1"] = "We support you in the creation of your businesses or your income-generating activities (IGA). All greatness is the product of large-scale accompaniment. At ulif.app, we provide you with the guidance that produces fulfillment. Individual coaching is à la carte and you can be accompanied wherever you are in the world and whatever your chosen field.";
 
 
 
@@ -448,7 +448,7 @@ $lang["cd24"] = "And much more";
 
 
 
-$lang["cd25"] = "With ULiF.app, you will be able to raise your businesses to the heights of success.";
+$lang["cd25"] = "With ulif.app, you will be able to raise your businesses to the heights of success.";
 
 
 
@@ -488,7 +488,8 @@ $lang["why_ulif"] = "Why join UL<span class='i_ulif'>i</span>F.app?";
 
 
 
-$lang["d_why1"] = "For any subscription to ULiF.app, benefit from a 50% reduction on all our products (training, accessories, gadgets, etc.).";
+
+$lang["d_why1"] = "For any subscription to ulif.app, benefit from a 50% reduction on all our products (training, accessories, gadgets, etc.).";
 
 
 
@@ -588,7 +589,7 @@ $lang["contacter"] = "Contact ";
 
 
 
-$lang["faq"] = "ULiF.app FAQs";
+$lang["faq"] = "ulif.app FAQs";
 
 
 
@@ -608,7 +609,7 @@ $lang["no_messages"] = "You have no message for the moment !";
 
 
 
-$lang["msg"] = "I would like to discuss with you more quickly please. I was on the ULiF.app site and have some concerns.";
+$lang["msg"] = "I would like to discuss with you more quickly please. I was on the ulif.app site and have some concerns.";
 
 
 
@@ -844,7 +845,7 @@ $lang["buy"] = "Buy";
 
 
 
-$lang["no_gadget"] = "No existing gadget on ULiF.app !";
+$lang["no_gadget"] = "No existing gadget on ulif.app !";
 
 
 
@@ -1000,7 +1001,7 @@ $lang["profession_enter"] = "Enter your profession";
 
 
 
-$lang["i_agree"] = "I accept the ULiF.app terms";
+$lang["i_agree"] = "I accept the ulif.app terms";
 
 
 
@@ -1046,12 +1047,11 @@ $lang["december"] = "December";
 
 
 
-$lang["all_courses"] = "All ULiF.app modules";
+$lang["all_courses"] = "All ulif.app modules";
 
 
 
-$lang["consult_all_courses"] = "Check out all the modules available on ULiF.app!";
-
+$lang["consult_all_courses"] = "Check out all the modules available on ulif.app!";
 
 
 $lang["title"] = "Title";
@@ -1070,7 +1070,7 @@ $lang["category"] = "Category";
 
 
 
-$lang["some_numbers"] = "Some figures on your activity on ULiF.app!";
+$lang["some_numbers"] = "Some figures on your activity on ulif.app!";
 
 
 
@@ -1210,7 +1210,7 @@ $lang["paiement_done"] = "The payment has been made !";
 
 
 
-$lang["paiement_state"] = "Status of your payment on ULiF.APP";
+$lang["paiement_state"] = "Status of your payment on ulif.app";
 
 
 
@@ -1434,7 +1434,7 @@ $lang["no_lesson"] = "No lessons available";
 
 
 
-$lang["message_sent"] = "Your message has been sent to the ULiF.app team !";
+$lang["message_sent"] = "Your message has been sent to the ulif.app team !";
 
 
 
@@ -1503,7 +1503,7 @@ $lang["comptable_menu_label"] = "Accounting";
 // Affiliation page
 $lang["affiliate_space_title"] = "My affiliation space";
 $lang["affiliate_space_subtitle"] = "Track your referrals, received commissions, and commissions awaiting payment.";
-$lang["affiliate_join_program_title"] = "Join the ULiF.app affiliation program";
+$lang["affiliate_join_program_title"] = "Join the ulif.app affiliation program";
 $lang["affiliate_join_program_description"] = "Earn exceptional commissions by recommending our platform to your colleagues and contacts. Generate your unique code now and start referring!";
 $lang["affiliate_generate_my_code"] = "Generate my affiliation code";
 $lang["affiliate_prospect_referrals"] = "Prospect referrals";
@@ -1514,7 +1514,7 @@ $lang["affiliate_my_code"] = "My affiliation code";
 $lang["affiliate_share_link_gain"] = "Share your link to earn rewards";
 $lang["affiliate_unique_code"] = "Your unique code";
 $lang["affiliate_personal_link"] = "Your personal affiliation link:";
-$lang["affiliate_whatsapp_message"] = "Join me on ULiF.app using my affiliation code";
+$lang["affiliate_whatsapp_message"] = "Join me on ulif.app using my affiliation code";
 $lang["affiliate_share_whatsapp"] = "Share on WhatsApp";
 $lang["affiliate_share_facebook"] = "Share on Facebook";
 $lang["affiliate_my_referrals"] = "My referrals";
@@ -1586,11 +1586,17 @@ $lang["settings_affiliate_url"] = "Affiliation URL";
 $lang["settings_affiliate_copy_link"] = "Copy link";
 $lang["settings_affiliate_share_modal_title"] = "Share my affiliation link";
 $lang["settings_affiliate_choose_network"] = "Choose a network to share your affiliation link:";
-$lang["settings_affiliate_whatsapp_message"] = "Join ULiF.app and enjoy premium services!";
-$lang["settings_affiliate_email_subject"] = "Join ULiF.app";
-$lang["settings_affiliate_email_body"] = "Hello,\n\nJoin ULiF.app using my affiliation link and access our exclusive training modules:";
+$lang["settings_affiliate_whatsapp_message"] = "Join ulif.app and enjoy premium services!";
+$lang["settings_affiliate_email_subject"] = "Join ulif.app";
+$lang["settings_affiliate_email_body"] = "Hello,\n\nJoin ulif.app using my affiliation link and access our exclusive training modules:";
 
 // Legacy keys still used in views
+$lang["update_lesson_title"] = "Update this lesson";
+$lang["lesson_title_label"] = "Lesson title";
+$lang["lesson_title_placeholder"] = "Enter the lesson title";
+$lang["lesson_resume_label"] = "Lesson summary";
+$lang["lesson_resume_placeholder"] = "Write the lesson summary";
+
 $lang["accueil"] = "Home";
 $lang["Citations"] = "Quotes";
 $lang["Export to Excel"] = "Export to Excel";
@@ -1606,7 +1612,7 @@ $lang["Mettre à jour cette citation"] = "Update this quote";
 $lang["Mettre à jour cette leçon"] = "Update this lesson";
 $lang["Mettre à jour cette question"] = "Update this question";
 $lang["Mon Affiliation"] = "My affiliation";
-$lang["msg_partner"] = "Hello, I would like to become a ULiF.app partner.";
+$lang["msg_partner"] = "Hello, I would like to become a ulif.app partner.";
 $lang["No direct script access allowed"] = "No direct script access allowed";
 $lang["Not validated !"] = "Not validated!";
 $lang["Paiement en cours"] = "Payment in progress";
@@ -1629,8 +1635,8 @@ $lang["delete_message_confirm"] = "Are you sure you want to delete this message?
 $lang["send"] = "Send";
 $lang["yes"] = "Yes";
 
-$lang["msg_update_accounts_title"] = "Hello, please update your accounts on ULiF.app.";
-$lang["msg_update_account_title"] = "Hello, please update your account on ULiF.app.";
+$lang["msg_update_accounts_title"] = "Hello, please update your accounts on ulif.app.";
+$lang["msg_update_account_title"] = "Hello, please update your account on ulif.app.";
 $lang["msg_account_security"] = "For the security of your account, it is important to provide reliable information and use a strong password.";
 $lang["msg_plan_monthly"] = "Your current subscription plan is: Monthly";
 $lang["msg_plan_annual"] = "Your current subscription plan is: Annual";
@@ -1652,3 +1658,17 @@ $lang["payment_affiliation_code_placeholder"] = "Enter your affiliation code";
 $lang["operator"] = "Operator";
 
 $lang["date_error"] = "Date error";
+
+// Subscription renewal reminders (email + in-app message, triggered by CLI cron)
+$lang["renewal_reminder_renew_link"] = "Renew my subscription";
+$lang["renewal_reminder_label_end_date"] = "End date:";
+$lang["renewal_reminder_label_plan"] = "Plan:";
+$lang["renewal_reminder_plan_monthly"] = "Monthly";
+$lang["renewal_reminder_plan_annual"] = "Annual";
+$lang["renewal_reminder_email_subject"] = "Reminder: renew your ULiF subscription";
+$lang["renewal_reminder_email_body"] = "Your ULiF subscription expires in %d days.";
+$lang["renewal_reminder_message_title"] = "Subscription renewal reminder";
+$lang["renewal_reminder_internal_body"] = "Your subscription expires in %s days.";
+$lang["renewal_reminder_followup_email_subject"] = "Urgent reminder: your ULiF subscription is ending soon";
+$lang["renewal_reminder_followup_email_body"] = "We have not yet received your renewal. Your ULiF subscription expires in %d days.";
+$lang["renewal_reminder_followup_internal_body"] = "Reminder: your subscription expires in %s days. You have not renewed yet.";

@@ -2342,6 +2342,19 @@ class Admin_model extends CI_Model
 
     }
 
+    /**
+     * Messages visibles dans l'espace admin (exclut les notifications utilisateur seules)
+     */
+    public function get_admin_messages($debut = 0, $limit = 100)
+    {
+        return $this->db->select("*")
+            ->where('show_admin', 1)
+            ->order_by('date_envoi', 'DESC')
+            ->limit($limit, $debut)
+            ->get('message')
+            ->result();
+    }
+
 
 
     /**
@@ -3145,5 +3158,56 @@ class Admin_model extends CI_Model
 
 
 
+
+
+    /**
+     * Messages visibles dans l'espace utilisateur :
+     * - messages personnels (id_user) ex. rappels d'abonnement
+     * - messages globaux partages (show_admin = 1)
+     */
+    public function get_user_messages($id_user, $debut = 0, $limit = 100)
+    {
+        return $this->db->select("*")
+            ->from('message')
+            ->where('show_user', 1)
+            ->group_start()
+                ->where('id_user', (int) $id_user)
+                ->or_where('show_admin', 1)
+            ->group_end()
+            ->order_by('date_envoi', 'DESC')
+            ->limit($limit, $debut)
+            ->get()
+            ->result();
+    }
+
+    /**
+     * Nombre de messages non lus visibles dans l'espace utilisateur.
+     * Utilise is_read_user (ex. rappels de renouvellement crees par le cron).
+     */
+    public function count_unread_user_messages($id_user)
+    {
+        return (int) $this->db->from('message')
+            ->where('show_user', 1)
+            ->group_start()
+                ->where('id_user', (int) $id_user)
+                ->or_where('show_admin', 1)
+            ->group_end()
+            ->where('is_read_user', 0)
+            ->count_all_results();
+    }
+
+    /**
+     * Marque comme lus les messages visibles dans l'espace utilisateur
+     */
+    public function mark_user_messages_as_read($id_user)
+    {
+        $this->db->where('show_user', 1)
+            ->group_start()
+                ->where('id_user', (int) $id_user)
+                ->or_where('show_admin', 1)
+            ->group_end()
+            ->where('is_read_user', 0)
+            ->update('message', array('is_read_user' => 1));
+    }
 
 }

@@ -1,37 +1,28 @@
 <div class="offset-md-2 col-sm-12">
 
 
-
     <div class="content_userspace w-100 h-100">
-
 
 
         <?php if($flash_message !=""):?>
 
 
-
             <div class="row">
-
 
 
                 <div class="mt-3 text-center bg-success text-white col-sm-12 rounded shadow-sm p-1  col-md-8 offset-md-2 mb-2" style="font-size: medium;">
 
 
-
                     <?=$flash_message?>
-
 
 
                 </div>
 
 
-
             </div>
 
 
-
         <?php endif;?>
-
 
 
         <?php unset($_SESSION["message_prive"]);?>
@@ -45,13 +36,10 @@
 
 
 
-
         <div class="row bg-info rounded">
 
 
-
             <h5 class="text-center col-sm-12 titre_read_course">Module : <?= (strlen($module->titre_module) <= 100)?$module->titre_module:substr($module->titre_module, 0, 100).'...' ?>
-
 
 
                 (<?= $lesson->position.'/'.count($lessons)?>)
@@ -61,9 +49,7 @@
             <span><?= (strlen($lesson->titre) <= 70)?$lesson->titre:substr($lesson->titre, 0, 70).'...' ?></span>
 
 
-
         </div>
-
 
 
 
@@ -78,7 +64,19 @@
 
                         <a title="<?=t('back')?>" class="lesson-format-btn lesson-format-btn-back" href="<?=site_url('u/courses')?>"><i class="fa fa-arrow-left"></i> <?=t('back')?></a>                      <button type="button" onclick='load_version(<?=json_encode((string)$lesson->t_pdf)?>, "pdf")' data-toggle="modal" data-target="<?= '#preview_version' ?>"><i class="fa fa-file-pdf-o" aria-hidden="true"></i> PDF</button>
 
-                        <a target="_blank" rel="noopener" class="lesson-format-btn" href="<?=htmlspecialchars((string)$module->t_ebook, ENT_QUOTES, 'UTF-8')?>"><i class="fa fa-book" aria-hidden="true"></i> EPUB</a>               
+                       <?php
+// Extraire le nom du fichier depuis l'URL stockée en BD
+// ex: https://ulif.app/uploads/ebook/lesson1686104611.epub → lesson1686104611.epub
+$epub_filename = basename((string)$module->t_ebook);
+$epub_proxy_url = site_url('ebook/serve?f=' . urlencode($epub_filename));
+?>
+
+<button type="button" 
+    onclick='load_version(<?=json_encode($epub_proxy_url)?>, "epub")' 
+    data-toggle="modal" 
+    data-target="<?= '#preview_version' ?>">
+    <i class="fa fa-book" aria-hidden="true"></i> EPUB
+</button>
 
                         <button type="button" onclick='load_version(<?=json_encode((string)$lesson->t_pptx)?>, "pptx")' data-toggle="modal" data-target="<?= '#preview_version' ?>"><i class="fa fa-file-powerpoint-o" aria-hidden="true"></i> PPTX</button>
 
@@ -101,7 +99,6 @@
                             <input type="number" name="web" value="1" hidden>
 
 
-
                             <button type="submit" class="ended_button"> <i class="fa fa-check-circle"></i> <?=t("i_ended")?></button>
 
                         </form>
@@ -115,7 +112,6 @@
                 <div class="card-body p-0 position-relative iframe-container">
 
 
-
                     <!-- Overlay to hide Google Drive pop-out & external controls -->
                     <div class="pdf-secure-overlay">
                         <img src="<?=base_url().'importations/assets/img/logo.png'?>" class="secure-overlay-logo" alt="ULiF Secure">
@@ -124,13 +120,10 @@
                     <iframe id="if_principal" src="<?= $lesson->t_pdf ?>" loading="lazy" class="w-100" style="height: calc(100vh - 150px); border: none;" frameborder="0"></iframe>
 
 
-
                 </div>
 
 
-
             </div>
-
 
 
         </div>
@@ -140,36 +133,28 @@
 
 
 
-
         <div class="row">
-
 
 
             <!-- Modal Pour les 5 versions ! -->
 
 
-
             <div class="modal fade" id="<?= 'preview_version' ?>" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
-
 
 
                 <div class="modal-dialog modal-dialog-centered lesson-preview-dialog" role="document">
 
 
-
                     <div class="modal-content lesson-preview-modal">
 
 
-
                         <div class="modal-header lesson-preview-header">
-
 
 
                             <div>
                                 <span class="lesson-preview-kicker">Lecture</span>
                                 <h5 class="modal-title lesson-preview-title" id="exampleModalLongTitle"><?= (strlen($lesson->titre) <= 70)?$lesson->titre:substr($lesson->titre, 0, 70).'...' ?></h5>
                             </div>
-
 
 
                             <div class="lesson-preview-actions">
@@ -182,18 +167,14 @@
                                 <button onclick="close_version()" type="button" class="lesson-preview-icon-btn" data-dismiss="modal" aria-label="Close" title="Fermer">
 
 
-
                                     <span aria-hidden="true">&times;</span>
-
 
 
                                 </button>
                             </div>
 
 
-
                         </div>
-
 
 
                         <div class="modal-body p-0 position-relative modal-iframe-container lesson-preview-body">
@@ -204,53 +185,42 @@
                             </div>
 
 
-
-                            <div class="lesson-preview-stage">
-                                <iframe id="content_version" src="" class="w-100 lesson-preview-frame" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen style="border: none;"></iframe>
-                                <video id="lesson_video_player" class="lesson-video-player" controls playsinline preload="metadata" controlsList="nodownload"></video>
-                                <audio id="lesson_audio_player" class="lesson-audio-player" controls preload="metadata" controlsList="nodownload"></audio>
-                            </div>
-
+                           <div class="lesson-preview-stage">
+    <iframe id="content_version" src="" class="w-100 lesson-preview-frame" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen style="border: none;"></iframe>
+    <video id="lesson_video_player" class="lesson-video-player" controls playsinline preload="metadata" controlsList="nodownload"></video>
+    <audio id="lesson_audio_player" class="lesson-audio-player" controls preload="metadata" controlsList="nodownload"></audio>
+    <div id="lesson_epub_viewer" class="lesson-epub-viewer"></div>
+</div>
 
 
                             <p class="text-center lesson-preview-help">
 
 
-
                                 <?=t("if_not_load")?>
-
 
 
                             </p>
 
 
-
                         </div>
-
 
 
                         <div class="modal-footer lesson-preview-footer">
 
 
-
                             <button onclick="close_version()" type="button" class="btn btn_add lesson-preview-close-btn" data-dismiss="modal"><?=t("close")?></button>
-
 
 
                         </div>
 
 
-
                     </div>
-
 
 
                 </div>
 
 
-
             </div>
-
 
 
         </div>
@@ -260,10 +230,13 @@
 
 
 
-
     </div>
 
 </div>
+
+<!-- EPUB.js — doit être chargé AVANT tout le JS de la page -->
+<script src="<?=base_url()?>importations/js/jszip.min.js"></script>
+<script src="<?=base_url()?>importations/js/epub.min.js"></script>
 
 <style>
 
@@ -338,7 +311,6 @@
         border-radius: 0.25rem;
 
     }
-
 
 
     .row.bg-info.rounded {
@@ -446,7 +418,6 @@
             grid-template-columns: 50% 50%;
 
 
-
         }
 
         .buttons-filter + .col-sm-12.card.ombre
@@ -514,7 +485,6 @@
         }
 
     }
-
 
 
     /* Secure PDF Viewer Overlay Styles */
@@ -1060,12 +1030,57 @@
             pointer-events: none !important;
         }
 
+
     }
+
+
+    /* css epub  */
+        .lesson-epub-viewer {
+    background: #fff;
+    height: 100%;
+    inset: 0;
+    overflow: auto;
+    position: absolute;
+    width: 100%;
+}
+
+.lesson-preview-body:not(.is-epub) .lesson-epub-viewer {
+    display: none;
+}
+
+.lesson-preview-body.is-epub .lesson-preview-frame,
+.lesson-preview-body.is-epub .lesson-video-player,
+.lesson-preview-body.is-epub .lesson-audio-player {
+    display: none;
+}
+
+/* EPUB via Drive → affiche l'iframe, cache le viewer epub */
+.lesson-preview-body.is-epub.is-epub-drive .lesson-epub-viewer {
+    display: none !important;
+}
+
+.lesson-preview-body.is-epub.is-epub-drive .lesson-preview-frame {
+    display: block !important;
+}
+
+/* EPUB stage : fond blanc pour la lecture */
+.lesson-preview-body.is-epub .lesson-preview-stage {
+    background: #ffffff;
+    aspect-ratio: unset;
+    min-height: 500px;
+    max-height: calc(100vh - 190px);
+}
+
+/* Cacher l'overlay logo sur l'epub */
+.lesson-preview-body.is-epub .modal-overlay {
+    display: none;
+}
+
 
 </style>
 
-<script>
 
+<script>
 
 
 
@@ -1079,9 +1094,7 @@
 
 
 
-
     var pdfPrincipal = document.getElementById('if_principal');
-
 
 
     var lienPrincipal = pdfPrincipal.src;
@@ -1091,73 +1104,55 @@
 
 
 
-
     var driveP = -1;
-
 
 
     driveP = lienPrincipal.search('drive.google.com/file/');
 
 
-
     if(driveP >=0)
-
 
 
     {
 
 
-
         // Il s'agit d'un lien google drive, donc on procède au remplacement de sharing par preview
-
 
 
         if(lienPrincipal.search('view?usp=sharing') >= 0)
 
 
-
         {
-
 
 
             if(lienPrincipal.search('&embedded=true') >= 0)
 
 
-
             {
-
 
 
                 lienPrincipal = lienPrincipal.replaceAll('view?usp=sharing&embedded=true', 'preview');
 
 
-
             }else
-
 
 
             {
 
 
-
                 lienPrincipal = lienPrincipal.replaceAll('view?usp=sharing', 'preview');
-
 
 
             }
 
 
-
         }else
-
 
 
         {
 
 
-
             lienPrincipal = lienPrincipal.replaceAll('view', 'preview');
-
 
 
         }
@@ -1167,21 +1162,16 @@
 
 
 
-
     }else
-
 
 
     {
 
 
-
         //    Il s'agit d'un lien normal
 
 
-
     }
-
 
 
 
@@ -1199,9 +1189,7 @@
 
 
 
-
     //Début de fonction pour le cas des autres versions
-
 
 
 
@@ -1211,29 +1199,22 @@
     function load_pdf(lien)
 
 
-
     {
-
 
 
         console.log(lien);
 
 
-
         pdf = document.getElementById('content_modal');
-
 
 
         pdf.src='https://docs.google.com/viewer?url='+lien+'&embedded=true';
 
 
-
         // alert ('ok');
 
 
-
     }
-
 
 
 
@@ -1321,6 +1302,8 @@
             audioPlayer.removeAttribute('src');
             audioPlayer.load();
         }
+
+        close_lesson_epub(); // ← AJOUTE CETTE LIGNE
     }
 
     function prepare_lesson_video(lien)
@@ -1390,7 +1373,7 @@
         if(!previewModal || !previewBody)
             return;
 
-        previewBody.classList.remove('is-pdf', 'is-pptx', 'is-video', 'is-audio', 'is-document', 'is-video-fallback', 'is-audio-fallback');
+        previewBody.classList.remove('is-pdf', 'is-pptx', 'is-video', 'is-audio', 'is-document', 'is-epub', 'is-video-fallback', 'is-audio-fallback');
         previewBody.classList.add('is-' + type);
         previewModal.setAttribute('data-media-type', type);
     }
@@ -1594,7 +1577,6 @@
     function load_version(lien, type)
 
 
-
     {
         type = type || 'document';
         lien = clean_lesson_url(lien);
@@ -1613,14 +1595,16 @@
             prepare_lesson_video(lien);
         }else if(type === 'audio')
         {
-            prepare_lesson_audio(lien);
-        }else if(version_u)
-        {
-            version_u.src = get_document_preview_url(lien, type);
-        }
+           prepare_lesson_audio(lien);
+    }else if(type === 'epub')          // ← AJOUTE CE BLOC
+    {
+        prepare_lesson_epub(lien);
+    }else if(version_u)
+    {
+        version_u.src = get_document_preview_url(lien, type);
+    }
 
         return;
-
 
 
         type = type || 'document';
@@ -1632,9 +1616,7 @@
         close_lesson_pip();
 
 
-
         console.log(lien);
-
 
 
         // lien = 'https://drive.google.com/file/d/1rAZCLvQvQBIcWNpwyDJxyG3-0dHt4_9J/view?usp=sharing';
@@ -1644,73 +1626,55 @@
 
 
 
-
         var drive = -1;
-
 
 
         drive = lien.search('drive.google.com/file/');
 
 
-
         if(drive >=0 && lien.search('/preview') < 0)
-
 
 
         {
 
 
-
             // Il s'agit d'un lien google drive, donc on procède au remplacement de sharing par preview
-
 
 
             if(lien.search('view?usp=sharing') >= 0)
 
 
-
             {
-
 
 
                 if(lien.search('&embedded=true') >= 0)
 
 
-
                 {
-
 
 
                     lien = lien.replaceAll('view?usp=sharing&embedded=true', 'preview');
 
 
-
                 }else
-
 
 
                 {
 
 
-
                     lien = lien.replaceAll('view?usp=sharing', 'preview');
-
 
 
                 }
 
 
-
             }else
-
 
 
             {
 
 
-
                 lien = lien.replaceAll('view', 'preview');
-
 
 
             }
@@ -1720,21 +1684,16 @@
 
 
 
-
         }else
-
 
 
         {
 
 
-
 /*            //    Il s'agit d'un lien normal ou PPTX
 
 
-
             var drivepptx = -1;
-
 
 
             drivepptx = lien.search('docs.google.com/presentation/');
@@ -1744,17 +1703,13 @@
 
 
 
-
             if(drivepptx >= 0)
-
 
 
             {
 
 
-
                 lien = lien.replaceAll('/edit?usp=sharing', ' ');
-
 
 
                 var debut = lien.split(" ");
@@ -1764,17 +1719,13 @@
 
 
 
-
                 lien = 'https://view.officeapps.live.com/op/view.aspx?src='+debut[0];
-
 
 
                 console.log('lien : '+lien);
 
 
-
             }*/
-
 
 
         }
@@ -1788,9 +1739,7 @@
 
 
 
-
         version_u = document.getElementById('content_version');
-
 
 
         var videoPlayer = document.getElementById('lesson_video_player');
@@ -1812,9 +1761,7 @@
         }
 
 
-
         // alert ('ok');
-
 
 
     }
@@ -1824,9 +1771,7 @@
 
 
 
-
     function close_version()
-
 
 
     {
@@ -1835,13 +1780,10 @@
         return;
 
 
-
         version_u = document.getElementById('content_version');
 
 
-
         close_lesson_pip();
-
 
 
         var videoPlayer = document.getElementById('lesson_video_player');
@@ -1855,9 +1797,7 @@
         }
 
 
-
         version_u.src='';
-
 
 
     }
@@ -1872,7 +1812,82 @@
 
 
 
+// code js pour lecture de fichier epub 
+var currentEpubBook = null;
+var currentEpubRendition = null;
 
+
+function prepare_lesson_epub(lien)
+{
+    var viewerDiv = document.getElementById('lesson_epub_viewer');
+    var previewBody = document.querySelector('#preview_version .lesson-preview-body');
+
+    if(!viewerDiv || !lien) return;
+
+    // Afficher le spinner
+    viewerDiv.style.display = '';
+    viewerDiv.innerHTML =
+        '<p style="color:#aaa;text-align:center;padding:40px;">' +
+        '<i class="fa fa-spinner fa-spin" style="font-size:2rem;color:#e09620;"></i>' +
+        '<br><br>Chargement du livre...</p>';
+
+    fetch(lien, { credentials: 'same-origin' })
+    .then(function(response) {
+        if(!response.ok) throw new Error('Erreur HTTP ' + response.status);
+        return response.arrayBuffer();
+    })
+    .then(function(buffer) {
+        // Vérifier que c'est bien un fichier EPUB/ZIP (commence par PK)
+        var bytes = new Uint8Array(buffer.slice(0, 2));
+        if(bytes[0] !== 0x50 || bytes[1] !== 0x4B)
+            throw new Error('Format de fichier invalide');
+
+        viewerDiv.innerHTML = '';
+
+        currentEpubBook = ePub(buffer);
+        currentEpubRendition = currentEpubBook.renderTo(viewerDiv, {
+            width:  "100%",
+            height: "100%",
+            flow:   "scrolled-doc"
+        });
+
+        currentEpubRendition.display();
+    })
+    .catch(function(err) {
+        viewerDiv.innerHTML =
+            '<div style="padding:30px;text-align:center;color:#555;">' +
+            '<i class="fa fa-exclamation-triangle" style="font-size:2rem;color:#e09620;"></i>' +
+            '<p style="margin-top:16px;">Impossible de charger le livre.</p>' +
+            '<small style="color:#aaa;">' + err.message + '</small>' +
+            '</div>';
+        console.error('EPUB error:', err);
+    });
+}
+
+
+
+
+function close_lesson_epub()
+{
+    var viewerDiv = document.getElementById('lesson_epub_viewer');
+    var previewBody = document.querySelector('#preview_version .lesson-preview-body');
+
+    if(currentEpubRendition)
+    {
+        try { currentEpubRendition.destroy(); } catch(e) {}
+        currentEpubRendition = null;
+    }
+    currentEpubBook = null;
+
+    if(viewerDiv)
+    {
+        viewerDiv.innerHTML = '';
+        viewerDiv.style.display = '';
+    }
+
+    if(previewBody)
+        previewBody.classList.remove('is-epub-drive');
+}
 
 
 
@@ -1884,3 +1899,5 @@
 
 
 </script>
+
+

@@ -12,7 +12,7 @@
 
             <div class="col-sm-12 col-md-4 stats_box_no_color bg-success">
 
-                Solde du compte ULiF.app: <br>
+                Solde du compte ulif.app: <br>
 
                 20 0000 XAF
 

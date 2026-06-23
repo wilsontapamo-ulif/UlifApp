@@ -979,9 +979,11 @@ class Pages extends REST_Controller
 
                     $data["plan"] = $plan;
 
-                    // $data["prix"] = $plan->prix;
-                   
                     $data["prix"] = $plan->prix;
+                   
+
+                    $data["prix"] = $plan->prix;
+
 
 
 
@@ -1526,7 +1528,7 @@ class Pages extends REST_Controller
                         $data_code["affiliated_user_id"] = $userAffiliation->id_user;
                         $data_code["affiliated_code"] = $affiliated_code;
                         $data_code["subscriber_id"] = $paiement->id_user;
-                        $data_code["is_regularized"] = true;  // Paiement confirmé = régularisé
+                        $data_code["is_regularized"] = false;  // À régulariser par l'admin
                         $data_code["subscription_date"] = date("Y-m-d H:i:s");
                         $data_code["paid_out_amount"] = $commission;
                         $data_code["paid_out_date"] = date("Y-m-d H:i:s");
@@ -1710,7 +1712,7 @@ class Pages extends REST_Controller
                     $data_new["uuid"] = $paiement["reference"];
                     $data_new["operator"] = $paiement["operator"] ?? "Orange";
                     $data_new["date_transaction"] = date("Y-m-d H:i:s");
-                    $data_new["affiliated_code"] = $data["affiliated_code"];
+                    $data_new["affiliated_code"] = isset($data["affiliated_code"]) ? $data["affiliated_code"] : null;
 
                     $this->admin_model->add_paiement($data_new);
                     log_message('debug', 'Payment record added to DB: ' . json_encode($data_new));
@@ -2211,7 +2213,7 @@ class Pages extends REST_Controller
                             $data_code["affiliated_user_id"] = $userAffiliation->id_user;
                             $data_code["affiliated_code"] = $_SESSION['affiliated_code'];
                             $data_code["subscriber_id"] = $_SESSION["id_user"];
-                            $data_code["is_regularized"] = true;  // Paiement confirmé = régularisé
+                            $data_code["is_regularized"] = false;  // À régulariser par l'admin
                             $data_code["subscription_date"] = date("Y-m-d H:i:s");
                             $data_code["paid_out_amount"] = $commission;
                             $data_code["paid_out_date"] = date("Y-m-d H:i:s");
@@ -3250,7 +3252,7 @@ class Pages extends REST_Controller
 
                 unset($_SESSION['message_prive']);*/
 
-            $data["messages"] = $this->admin_model->get_messages(0, 100);
+            $data["messages"] = $this->admin_model->get_admin_messages(0, 100);
 
             $nbre_page = 0;
 
@@ -4422,6 +4424,9 @@ class Pages extends REST_Controller
 
         $data["user"] = $this->admin_model->get_user($_SESSION["id_user"]);
 
+        // Badge sidebar : messages non lus (inclut les rappels de renouvellement in-app)
+        $data["unread_messages_count"] = $this->admin_model->count_unread_user_messages($_SESSION["id_user"]);
+
         // récupération des modules de l'utilisateur
 
 
@@ -4706,9 +4711,11 @@ class Pages extends REST_Controller
 
         {
 
+            $data["messages"] = $this->admin_model->get_user_messages($_SESSION["id_user"], 0, 100);
 
+            $this->admin_model->mark_user_messages_as_read($_SESSION["id_user"]);
 
-            $data["messages"] = $this->admin_model->get_messages(0, 100);
+            $data["unread_messages_count"] = 0;
 
             $nbre_page = 0;
 

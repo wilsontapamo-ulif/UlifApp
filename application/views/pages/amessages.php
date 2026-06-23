@@ -286,7 +286,15 @@
 
 
 
-                            <td><?=substr($rubrique->description, 0, 150)?></td>
+                            <td>
+                                <?php
+                                    $desc_plain = strip_tags($rubrique->description);
+                                    $desc_preview = (strlen($desc_plain) > 150)
+                                        ? substr($desc_plain, 0, 150) . '...'
+                                        : $desc_plain;
+                                    echo htmlspecialchars($desc_preview, ENT_QUOTES, 'UTF-8');
+                                ?>
+                            </td>
 
 
 
