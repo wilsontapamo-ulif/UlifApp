@@ -11,8 +11,6 @@
             if(isset($_SESSION["message"]))
                 unset($_SESSION["message"]);
         ?>
-
-
         <div class="row">
             <h5 class="col-sm-12 text-md-left text-center titre_user_space mt-0"><?=t("welcome_back")?>,  <?=$_SESSION["nom"]." ".$_SESSION["prenom"]?> !</h5>
         </div>
@@ -292,8 +290,8 @@
     {
         margin: 2px 0 0 0;
         padding: 0;
-        font-size: 0.9rem;
-        color: #f8f9fa;
+        font-size: 0.12rem;
+        color: #030303;
     }
 
     .plan_free_header .btn_subscribe_year
@@ -305,8 +303,8 @@
         min-width: auto;
         max-width: 100%;
         flex-shrink: 0;
-        background-color: #28a745;
-        border-color: #28a745;
+        background-color: #0F1310;
+        border-color: #090F0A;
         color: white;
         border-radius: 5px;
         font-weight: bold;
