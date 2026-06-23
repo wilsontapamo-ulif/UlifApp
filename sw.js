@@ -1,22 +1,22 @@
-/* sw.js — ULiF simple Service Worker
+/* sw.js — ULiF Service Worker
    - Precaches a minimal set
    - Network-first fetch handler
+   - Handles update notifications
 */
 
-const PRECACHE = 'ulif-precache-v1';
-const RUNTIME = 'ulif-runtime-v1';
+const PRECACHE = 'ulif-precache-v2';
+const RUNTIME = 'ulif-runtime-v2';
 
 const PRECACHE_URLS = [
   '/',
   '/index.php',
-  '/importations/assets/img/logo.png',
+  '/applogo.jpg',
   '/importations/assets/img/logo2.png',
   '/importations/css/style.css',
   '/importations/js/ulif.js'
 ];
 
 self.addEventListener('install', event => {
-  self.skipWaiting();
   event.waitUntil(
     caches.open(PRECACHE).then(cache => cache.addAll(PRECACHE_URLS))
   );
@@ -48,4 +48,11 @@ self.addEventListener('fetch', event => {
       return caches.match(event.request).then(cached => cached || caches.match('/'));
     })
   );
+});
+
+// Listen for skipWaiting message from the page
+self.addEventListener('message', event => {
+  if (event.data && event.data.action === 'skipWaiting') {
+    self.skipWaiting();
+  }
 });
