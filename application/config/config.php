@@ -67,7 +67,9 @@ $config['base_url'] = getenv('BASE_URL') ?: 'https://ulif.app/';
 
 //$config['base_url'] = 'https://dev.ulif.app/';
 
-//$config['base_url'] = 'http://localhost/ulif/';
+// $config['base_url'] = 'http://localhost/UlifApp/';
+// $protocol = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') ? 'https' : 'http';
+// $config['base_url'] = $protocol . '://' . $_SERVER['HTTP_HOST'] . '/UlifApp/';
 
 
 
@@ -231,7 +233,7 @@ $config['charset'] = 'UTF-8';
 
 */
 
-$config['enable_hooks'] = FALSE;
+$config['enable_hooks'] = TRUE;
 
 
 
