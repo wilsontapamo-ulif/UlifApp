@@ -94,7 +94,8 @@ class Subscription_reminder_model extends CI_Model
                 'NOT EXISTS (SELECT 1 FROM ' . $this->reminder_table . ' sr_sent'
                 . ' WHERE sr_sent.id_user = user.id_user'
                 . ' AND sr_sent.reminder_type = ' . $this->db->escape($exclude_reminder_type)
-                . ' AND DATE(sr_sent.date_fin_abonnement) = ' . $contractual_date . ')',
+                . ' AND DATE(sr_sent.date_fin_abonnement) = ' . $contractual_date
+                . ' AND (sr_sent.email_sent = 1 OR sr_sent.message_sent = 1))',
                 NULL,
                 FALSE
             );
@@ -110,6 +111,10 @@ class Subscription_reminder_model extends CI_Model
         $count = $this->db->where('id_user', (int) $id_user)
             ->where('date_fin_abonnement', $date_fin)
             ->where('reminder_type', $reminder_type)
+            ->group_start()
+                ->where('email_sent', 1)
+                ->or_where('message_sent', 1)
+            ->group_end()
             ->count_all_results($this->reminder_table);
         return $count > 0;
     }
@@ -153,7 +158,8 @@ class Subscription_reminder_model extends CI_Model
             'NOT EXISTS (SELECT 1 FROM ' . $this->reminder_table . ' sr_followup'
             . ' WHERE sr_followup.id_user = user.id_user'
             . ' AND sr_followup.reminder_type = ' . $this->db->escape($followup_reminder_type)
-            . ' AND DATE(sr_followup.date_fin_abonnement) = ' . $contractual_date_user . ')',
+            . ' AND DATE(sr_followup.date_fin_abonnement) = ' . $contractual_date_user
+            . ' AND (sr_followup.email_sent = 1 OR sr_followup.message_sent = 1))',
             NULL,
             FALSE
         );
