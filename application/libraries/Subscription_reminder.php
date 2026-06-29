@@ -21,6 +21,7 @@ class Subscription_reminder
         $this->CI =& get_instance();
         $this->CI->config->load('subscription_reminder', TRUE);
         $this->CI->load->model('subscription_reminder_model');
+        $this->CI->load->model('admin_model');
         $this->CI->load->library('mailer');
     }
 
@@ -185,24 +186,21 @@ class Subscription_reminder
                 'renewal_reminder'
             );
             $email_sent = $mail_ok ? 1 : 0;
-        } else {
-            // Localhost : pas d'envoi SMTP, mais on considere l'e-mail comme OK pour tester le flux
-            $email_sent = 1;
         }
 
         // Message visible dans l'espace utilisateur (badge via is_read_user)
-        $message_id = $this->CI->admin_model->add_message(array(
-            'id_user' => $subscriber->id_user,
-            'libelle' => t('renewal_reminder_message_title'),
-            'description' => $internal_message,
-            'date_envoi' => $this->reminder_now_utc(),
-            'show_admin' => 0,
-            'show_user' => 1,
-            'is_read_user' => 0
-        ));
+        $message_id = $this->create_user_notification(
+            $subscriber->id_user,
+            t('renewal_reminder_message_title'),
+            $internal_message
+        );
         $message_sent = $message_id ? 1 : 0;
 
-        if (!$email_sent && !$message_sent) {
+        $delivery_ok = $this->should_skip_mail()
+            ? ($message_sent === 1)
+            : ($email_sent === 1 || $message_sent === 1);
+
+        if (!$delivery_ok) {
             $id_user = (int) $subscriber->id_user;
             $result['message'] = 'Echec envoi id_user=' . $id_user . ' (' . $subscriber->email . ')';
             log_message(
@@ -210,6 +208,8 @@ class Subscription_reminder
                 'Subscription reminder: echec id_user=' . $id_user
                 . ' type=' . $reminder_type
                 . ' email=' . $subscriber->email
+                . ' email_sent=' . $email_sent
+                . ' message_sent=' . $message_sent
                 . ' contractual_end=' . $date_fin
             );
             return $result;
@@ -351,19 +351,56 @@ class Subscription_reminder
     }
 
     /**
-     * En local (localhost), l'e-mail est ignore si skip_mail_on_localhost est actif.
+     * En local (localhost, *.test, etc.), l'e-mail est ignore si skip_mail_on_localhost est actif.
      */
     protected function should_skip_mail()
     {
         if (empty($this->get_reminder_config('subscription_reminder_skip_mail_on_localhost'))) {
             return FALSE;
         }
+        return $this->is_local_environment();
+    }
+
+    /**
+     * Detecte un environnement de developpement local (Laragon, XAMPP, etc.).
+     */
+    protected function is_local_environment()
+    {
         $base = base_url();
         $host = isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : '';
-        return (stripos($base, 'localhost') !== FALSE)
-            || (stripos($base, '127.0.0.1') !== FALSE)
-            || (stripos($host, 'localhost') !== FALSE)
-            || (stripos($host, '127.0.0.1') !== FALSE);
+        $host_name = preg_replace('/:\d+$/', '', $host);
+        $needles = array('localhost', '127.0.0.1', '::1', '.test', '.local');
+
+        foreach ($needles as $needle) {
+            if (stripos($base, $needle) !== FALSE
+                || stripos($host, $needle) !== FALSE
+                || stripos($host_name, $needle) !== FALSE) {
+                return TRUE;
+            }
+        }
+
+        return FALSE;
+    }
+
+    /**
+     * Cree une notification in-app ; compatible si la colonne is_read_user n'existe pas encore.
+     */
+    protected function create_user_notification($id_user, $title, $body)
+    {
+        $data = array(
+            'id_user' => (int) $id_user,
+            'libelle' => $title,
+            'description' => $body,
+            'date_envoi' => $this->reminder_now_utc(),
+            'show_admin' => 0,
+            'show_user' => 1,
+        );
+
+        if ($this->CI->db->field_exists('is_read_user', 'message')) {
+            $data['is_read_user'] = 0;
+        }
+
+        return $this->CI->admin_model->add_message($data);
     }
 
     /** Horodatage UTC pour sent_at et date_envoi. */
