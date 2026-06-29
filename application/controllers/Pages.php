@@ -2201,14 +2201,17 @@ class Pages extends REST_Controller
                         log_message('error', 'FB CAPI Stripe Purchase error: ' . $e->getMessage());
                     }
 
-                    // BUGFIX 2-63: Enregistrer l'affiliation avec commission (20%) APRÈS confirmation du paiement
-                    if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null && $_SESSION['affiliated_code'] != "")
-                    {
-                        $userAffiliation = $this->admin_model->get_affiliate_user($_SESSION['affiliated_code']);
-                        if($userAffiliation != null && ($userAffiliation->id_user != $_SESSION['id_user']))
-                        {
-                            // Calculer la commission: 20% du prix d'achat
-                            $commission = round($paiement->prix_achat * 0.20, 2);
+                    // BUGFIX 2-63: Enregistrer l'affiliation APRÈS confirmation du paiement
+if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null && $_SESSION['affiliated_code'] != "")
+{
+    $userAffiliation = $this->admin_model->get_affiliate_user($_SESSION['affiliated_code']);
+    if($userAffiliation != null && ($userAffiliation->id_user != $_SESSION['id_user']))
+    {
+        $plan = $this->admin_model->get_first_subscription_plan();
+        $commission_rate = !empty($plan->commission_percentage) ? ((float)$plan->commission_percentage / 100) : 0.20;
+
+        // Calculer la commission depuis la BD
+        $commission = round($paiement->prix_achat * $commission_rate, 2);
                             
                             $data_code["affiliated_user_id"] = $userAffiliation->id_user;
                             $data_code["affiliated_code"] = $_SESSION['affiliated_code'];
