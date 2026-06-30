@@ -1321,6 +1321,106 @@ class Pages extends REST_Controller
 
 
 
+    public function payout_commission($amount, $to_number, $description, $external_reference)
+
+    {
+
+        $lien = "https://campay.net/api/withdraw/";
+
+
+
+        $parameters_array = array(
+
+            "amount" => $amount,
+
+            "to" => $to_number,
+
+            "description" => $description,
+
+            "external_reference" => $external_reference . "-" . time(),
+
+            "currency" => "XAF"
+
+        );
+
+
+
+        $parameters = json_encode($parameters_array);
+
+
+
+        $curl = curl_init();
+
+
+
+        curl_setopt_array($curl, array(
+
+            CURLOPT_URL => $lien,
+
+            CURLOPT_RETURNTRANSFER => true,
+
+            CURLOPT_ENCODING => '',
+
+            CURLOPT_MAXREDIRS => 10,
+
+            CURLOPT_TIMEOUT => 0,
+
+            CURLOPT_FOLLOWLOCATION => true,
+
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+
+            CURLOPT_CUSTOMREQUEST => 'POST',
+
+            CURLOPT_POSTFIELDS => $parameters,
+
+            CURLOPT_HTTPHEADER => array(
+
+                'Authorization: Token '.$this->token_permanent_api_d,
+
+                'Content-Type: application/json'
+
+            ),
+
+        ));
+
+
+
+        $response = curl_exec($curl);
+
+        $err = curl_error($curl);
+
+        curl_close($curl);
+
+
+
+        log_message('all', 'cURL URL (Withdraw): ' . $lien);
+
+        log_message('all', 'cURL POST Fields (Withdraw): ' . $parameters);
+
+        log_message('all', 'cURL Response (Withdraw): ' . $response);
+
+
+
+        if($err)
+
+        {
+
+            log_message('error', 'cURL Error (Withdraw): ' . $err);
+
+            return false;
+
+        }else
+
+        {
+
+            return json_decode($response, true);
+
+        }
+
+    }
+
+
+
     public function pay_notification_get()
 
     {
@@ -1525,13 +1625,76 @@ class Pages extends REST_Controller
                         // Calculer la commission: 20% du prix d'achat
                         $commission = round($paiement->prix_achat * 0.20, 2);
                         
+                        // Récupérer et formater le numéro de téléphone du parrain
+                        $sponsor_phone = isset($userAffiliation->telephone) ? trim($userAffiliation->telephone) : '';
+                        $payout_success = false;
+                        $campay_payout_ref = null;
+                        $payout_tx_id = null;
+
+                        if (!empty($sponsor_phone)) {
+                            // Supprimer les espaces, tirets et signes plus
+                            $sponsor_phone = preg_replace('/[\s\-\+]/', '', $sponsor_phone);
+                            // Enlever 00 si présent au début
+                            if (strpos($sponsor_phone, '00') === 0) {
+                                $sponsor_phone = substr($sponsor_phone, 2);
+                            }
+                            // Formater vers 237... si 9 chiffres
+                            if (strlen($sponsor_phone) == 9 && (strpos($sponsor_phone, '6') === 0 || strpos($sponsor_phone, '2') === 0)) {
+                                $sponsor_phone = '237' . $sponsor_phone;
+                            }
+
+                            // Construire le libellé avec les initiales du filleul
+                            $referred_first = $user->prenom ?? '';
+                            $referred_last = $user->nom ?? '';
+                            $initials = '';
+                            if (!empty($referred_first)) {
+                                $initials .= strtoupper(substr(trim($referred_first), 0, 1));
+                            }
+                            if (!empty($referred_last)) {
+                                $initials .= strtoupper(substr(trim($referred_last), 0, 1));
+                            }
+                            $description = "Commission ULiF App " . $initials;
+                            $external_reference = "PAYOUT-" . $affiliated_code;
+
+                            log_message('debug', 'Initiating payout_commission to: ' . $sponsor_phone . ' with amount: ' . $commission);
+                            
+                            $payout_response = $this->payout_commission($commission, $sponsor_phone, $description, $external_reference);
+
+                            if ($payout_response && is_array($payout_response)) {
+                                if (isset($payout_response['reference'])) {
+                                    $campay_payout_ref = $payout_response['reference'];
+                                    $payout_tx_id = $payout_response['reference'];
+                                    
+                                    $status = $payout_response['status'] ?? '';
+                                    if ($status === 'SUCCESSFUL' || $status === 'PENDING' || $status === '') {
+                                        $payout_success = true;
+                                        log_message('debug', 'CamPay payout succeeded or pending: ' . $campay_payout_ref);
+                                    } else {
+                                        log_message('error', 'CamPay payout status was failed: ' . $status);
+                                    }
+                                } else {
+                                    log_message('error', 'CamPay payout response lacked reference: ' . json_encode($payout_response));
+                                }
+                            } else {
+                                log_message('error', 'CamPay payout call failed to return a valid response.');
+                            }
+                        } else {
+                            log_message('error', 'Sponsor phone number is empty, cannot perform automatic payout.');
+                        }
+
                         $data_code["affiliated_user_id"] = $userAffiliation->id_user;
                         $data_code["affiliated_code"] = $affiliated_code;
                         $data_code["subscriber_id"] = $paiement->id_user;
-                        $data_code["is_regularized"] = false;  // À régulariser par l'admin
+                        $data_code["is_regularized"] = $payout_success ? 1 : 0;
                         $data_code["subscription_date"] = date("Y-m-d H:i:s");
                         $data_code["paid_out_amount"] = $commission;
                         $data_code["paid_out_date"] = date("Y-m-d H:i:s");
+                        
+                        if ($payout_success) {
+                            $data_code["campay_payout_reference"] = $campay_payout_ref;
+                            $data_code["payout_transaction_id"] = $payout_tx_id;
+                        }
+
                         $this->admin_model->add_affiliate($data_code);
 
                         // Send email to sponsor/affiliate
