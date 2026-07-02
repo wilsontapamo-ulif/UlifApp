@@ -1045,7 +1045,8 @@ class Admin extends REST_Controller
                     $mail_data = array(
                         "username" => $generated_user->prenom . " " . $generated_user->nom,
                         "code" => $new_data['affiliated_code'],
-                        "aff_url" => base_url() . "fr/u/pay?affiliation_code=" . $new_data['affiliated_code']
+                        "aff_url" => base_url() . "fr/u/pay?affiliation_code=" . $new_data['affiliated_code'],
+                        "profile_url" => base_url() . "fr/u/settings"
                     );
                     @$this->mailer->sendMailMessage($generated_user->email, "Votre Code d'Affiliation Personnel ULiF", $mail_data, "affiliation_generated");
                 }
@@ -1305,7 +1306,8 @@ class Admin extends REST_Controller
                     $mail_data = array(
                         "username" => $generated_user->prenom . " " . $generated_user->nom,
                         "code" => $new_data['affiliated_code'],
-                        "aff_url" => base_url() . "fr/u/pay?affiliation_code=" . $new_data['affiliated_code']
+                        "aff_url" => base_url() . "fr/u/pay?affiliation_code=" . $new_data['affiliated_code'],
+                        "profile_url" => base_url() . "fr/u/settings"
                     );
                     @$this->mailer->sendMailMessage($generated_user->email, "Votre Code d'Affiliation Personnel ULiF", $mail_data, "affiliation_generated");
                 }
