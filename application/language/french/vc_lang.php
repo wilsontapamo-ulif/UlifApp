@@ -436,6 +436,8 @@ $lang["testi"] = "témoignages";
 
 $lang["my_space"] = "Mon espace";
 
+$lang["profil"] = "Profil";
+
 
 
 $lang["login"] = "Connexion";
@@ -1577,6 +1579,12 @@ $lang["admin_menu_admin_info"] = "Infos admin";
 $lang["admin_menu_all_users"] = "Tous les utilisateurs";
 $lang["admin_menu_settings"] = "Paramètres";
 $lang["admin_menu_logout"] = "Déconnexion";
+$lang["admin_menu_more"] = "Plus";
+$lang["admin_menu_more_title"] = "Autres options";
+$lang["Faq"] = "FAQ";
+$lang["admin_menu_affiliation"] = "Affiliations";
+$lang["admin_menu_help"] = "Aide";
+$lang["admin_menu_stats"] = "Statistiques";
 
 // Accounting affiliation page
 $lang["affiliations_table"] = "Tableau des affiliations";

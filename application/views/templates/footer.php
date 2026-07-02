@@ -4,7 +4,7 @@
 
     {
 
-        margin-bottom: 110px;
+        margin-bottom: 0; /* Supprime la bande blanche entre le header et la première section de chaque page. */
 
     }
 
@@ -88,7 +88,7 @@
 
         {
 
-            margin-bottom: 90px;
+            margin-bottom: 0; /* Aligné avec le retrait global de l'espace sous le header. */
 
         }
 

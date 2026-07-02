@@ -1,4 +1,5 @@
-<div class="bg_principal">
+<!-- Première section accueil : classe dédiée pour l'ajustement mobile du titre sous le header fixe. -->
+<div class="bg_principal section_accueil_hero">
 
     <div class="container">
 

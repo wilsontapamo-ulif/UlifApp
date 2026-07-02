@@ -74,16 +74,13 @@ class Pages extends REST_Controller
 
         //        $data["user_art"] = $art;
 
+        // Déclenche MY_Lang avant de lire la langue pour aligner $this->lg sur l'URL courante.
+        $this->lang->load('vc', $this->config->item("language"));
+
         $lg = $this->config->item("language");
-        $lga = $this->config->item("language_abbr");
-
-
-
-        $this->lg = $lga;
+        $this->lg = $this->config->item("language_abbr");
         $this->adresse = base_url();
         $this->footer = $this->admin_model->get_settings();
-
-        $this->lang->load('vc', $lg);
         $this->load->library('pagination');
         $this->load->library("session");
 
@@ -421,37 +418,50 @@ class Pages extends REST_Controller
 
     {
 
-        $url= $_SERVER['HTTP_REFERER'];
+        // Valide la langue cible et prépare la redirection vers la même page dans l'autre langue.
+        $lang_uri_abbr = $this->config->item('lang_uri_abbr');
 
+        if (!isset($lang_uri_abbr[$lgn])) {
 
-
-        if($lgn == "en")
-
-        {
-
-            $url = str_replace("fr",$lgn ,$url);
-
-            $this->config->set_item("language", "english");
-
-        }else
-
-        {
-
-            $url = str_replace("en",$lgn ,$url);
-
-            $this->config->set_item("language", "french");
+            $lgn = $this->config->item('language_abbr');
 
         }
 
+        $current_abbr = $this->config->item('language_abbr');
 
+        $referer = isset($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : '';
+
+        if ($referer !== '') {
+
+            $url = preg_replace(
+
+                '#(/'.preg_quote($current_abbr, '#').')(/|$)#',
+
+                '/'.$lgn.'$2',
+
+                $referer,
+
+                1
+
+            );
+
+        } else {
+
+            $url = base_url().$lgn.'/';
+
+        }
+
+        $this->config->set_item('language', $lang_uri_abbr[$lgn]);
+
+        $this->config->set_item('language_abbr', $lgn);
 
         $this->lg = $lgn;
+
+        set_cookie('user_lang', $lgn, $this->config->item('sess_expiration'));
 
         $this->lang->load('vc', $this->config->item("language"));
 
         redirect($url);
-
-
 
     }
 
@@ -2846,6 +2856,9 @@ class Pages extends REST_Controller
 
         $data["user"] = $this->admin_model->get_user($_SESSION["id_user"]);
 
+        // Badge header mobile : messages non lus (cloche notifications admin).
+        $data["unread_messages_count"] = $this->admin_model->count_unread_user_messages($_SESSION["id_user"]);
+
         // récupération des modules de l'utilisateur
 
 
@@ -3409,6 +3422,17 @@ class Pages extends REST_Controller
 
 
             $data["help"] = $this->article_model->get_paiements($id_param, $id_param2, 0, 100);
+
+            $nbre_page = 0;
+
+        }
+
+
+
+        // Page hub mobile « + » : regroupe les options du menu desktop absentes du bottom nav.
+        if($page == "amore")
+
+        {
 
             $nbre_page = 0;
 
@@ -4877,7 +4901,22 @@ class Pages extends REST_Controller
 
         $this->load->view('templates/base_page');
 
-        $this->load->view('templates/user_menu');
+        // Comptabilité admin : menu admin mobile (bottom nav + header) au lieu du menu user.
+        if($page == "comptable" && $_SESSION["type_compte"] == "admin")
+
+        {
+
+            $this->load->view('templates/admin_menu');
+
+        }
+
+        else
+
+        {
+
+            $this->load->view('templates/user_menu');
+
+        }
 
 //        $this->load->view('templates/option_menu');
 
