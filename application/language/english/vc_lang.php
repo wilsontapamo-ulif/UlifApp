@@ -204,6 +204,49 @@ $lang["text_principal_md"] = "financial education that produces <span class='tex
 
 
 
+/* suzy et ivan tache mobapp 45 — i18n keys for hero section redesign (scrolling quote, subtitle, stats, floating cards). */
+
+$lang["hero_quote_marquee"] = "Total financial independence is the result of radical financial education — Financial freedom begins when your money works for you.";
+
+$lang["hero_title_part1"] = "Financial education that produces";
+
+$lang["hero_title_accent"] = "financial freedom";
+
+$lang["hero_subtitle"] = "A platform for financial education, personal growth and entrepreneurial development to master your finances and unlock financial freedom.";
+
+$lang["hero_stat_1_value"] = "5";
+
+$lang["hero_stat_1_label"] = "Course formats";
+
+$lang["hero_stat_2_value"] = "50%";
+
+$lang["hero_stat_2_label"] = "Member discount";
+
+$lang["hero_stat_3_value"] = "5+";
+
+$lang["hero_stat_3_label"] = "Popular categories";
+
+$lang["hero_badge_1"] = "Online courses";
+
+$lang["hero_badge_2"] = "Seminars";
+
+$lang["hero_card_formats"] = "5 formats — PDF, audio, video, ePub & PPT";
+
+$lang["hero_card_skills_title"] = "Grow your skills";
+
+$lang["hero_skill_1"] = "Entrepreneurship";
+
+$lang["hero_skill_2"] = "Investment";
+
+$lang["hero_skill_3"] = "Savings";
+
+$lang["hero_card_free"] = "Free courses available";
+
+/* suzy et ivan tache mobapp 45 — Hero CTA button label (replaces « Register on ulif.app »). */
+$lang["hero_btn_start"] = "Start now";
+
+
+
 $lang["btn_inscription"] = "Register on ul<span class='i_ulif'>i</span>f.app";
 
 

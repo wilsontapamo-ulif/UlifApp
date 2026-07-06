@@ -516,6 +516,49 @@ $lang["text_principal_md"] = "l'éducation financière qui produit <span class='
 
 
 
+/* suzy et ivan tache mobapp 45 — Clés i18n pour la section hero redesign (citation défilante, sous-titre, stats, cartes flottantes). */
+
+$lang["hero_quote_marquee"] = "L'indépendance financière totale est le résultat d'une éducation financière radicale — La liberté financière commence lorsque votre argent travaille pour vous.";
+
+$lang["hero_title_part1"] = "L'éducation financière qui produit";
+
+$lang["hero_title_accent"] = "la liberté financière";
+
+$lang["hero_subtitle"] = "Une plateforme d'éducation financière, de croissance personnelle et de développement entrepreneurial pour maîtriser vos finances et ouvrir les portes de votre liberté financière.";
+
+$lang["hero_stat_1_value"] = "5";
+
+$lang["hero_stat_1_label"] = "Formats de cours";
+
+$lang["hero_stat_2_value"] = "50%";
+
+$lang["hero_stat_2_label"] = "Réduction abonnés";
+
+$lang["hero_stat_3_value"] = "5+";
+
+$lang["hero_stat_3_label"] = "Catégories populaires";
+
+$lang["hero_badge_1"] = "Formations en ligne";
+
+$lang["hero_badge_2"] = "Séminaires";
+
+$lang["hero_card_formats"] = "5 formats — PDF, audio, vidéo, ePub & PPT";
+
+$lang["hero_card_skills_title"] = "Développez vos compétences";
+
+$lang["hero_skill_1"] = "Entrepreneuriat";
+
+$lang["hero_skill_2"] = "Investissement";
+
+$lang["hero_skill_3"] = "Épargne";
+
+$lang["hero_card_free"] = "Cours gratuits accessibles";
+
+/* suzy et ivan tache mobapp 45 — Libellé du bouton CTA hero accueil (remplace « S'inscrire sur ulif.app »). */
+$lang["hero_btn_start"] = "Commencer maintenant";
+
+
+
 $lang["btn_inscription"] = "S'inscrire sur ul<span class='i_ulif'>i</span>f.app";
 
 
