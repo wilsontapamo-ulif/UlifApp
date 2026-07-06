@@ -2316,10 +2316,10 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
     }
 
-    /* Conserve le bouton WhatsApp flottant en bas à gauche sur desktop uniquement. */
+    /* WhatsApp flottant masqué : le contact est désormais dans les icônes sociales du footer. */
     .ulif_whatsapp_float {
 
-        display: block;
+        display: none !important;
 
     }
 
@@ -5027,3 +5027,148 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
     background-color:#e09620 ; 
     border: 1px solid #e09620;
 }
+
+/* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Footer public modulaire : alignement bloc marque, colonnes et réseaux. */
+
+.ulif_whatsapp_float { display: none !important; } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Masque le bouton WhatsApp flottant (déjà dans le footer). */
+
+.app_footer .container { /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Respiration interne du footer public. */
+    padding-top: 40px; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Espace haut cohérent avec la grille. */
+    padding-bottom: 28px; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Espace bas avant la bande copyright. */
+}
+
+.ulif_footer_main_row { /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Ligne principale logo + colonnes de liens. */
+    align-items: flex-start; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Aligne le haut des colonnes sur desktop. */
+}
+
+.ulif_footer_brand_col { /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Colonne marque ULiF. */
+    margin-bottom: 20px; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Espace sous la marque sur mobile. */
+}
+
+.ulif_footer_brand { /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Bloc logo + résumé. */
+    display: flex; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Empile logo et texte. */
+    flex-direction: column; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Disposition verticale. */
+    align-items: flex-start; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Alignement à gauche desktop. */
+}
+
+.ulif_footer_brand_logo_link { /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Lien autour du logo footer. */
+    display: inline-block; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Évite l'espace inline sous l'image. */
+    margin-bottom: 14px; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Espace avant le résumé. */
+}
+
+.ulif_footer_brand_logo { /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Taille du logo footer. */
+    width: 96px; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Largeur adaptée à la colonne marque. */
+    height: auto; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Conserve les proportions. */
+}
+
+.ulif_footer_brand_summary { /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Texte descriptif sous le logo. */
+    color: #FFFFFF; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Texte blanc sur fond #333. */
+    font-size: 0.9rem; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Taille lisible. */
+    line-height: 1.6; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Interligne confortable. */
+    margin: 0; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Retire la marge Bootstrap par défaut. */
+    max-width: 300px; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Largeur de lecture optimale. */
+}
+
+.ulif_footer_links_row { /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Grille des 4 colonnes de liens. */
+    width: 100%; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Occupe toute la colonne droite. */
+}
+
+.app_footer .ulif_footer_links_row .titre_footer { /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Corrige le décalage vertical des titres de colonnes. */
+    margin-top: 0; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Annule le margin-top: 50px global qui cassait l'alignement. */
+    margin-bottom: 14px; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Espace réduit sous le titre. */
+}
+
+.app_footer .ulif_footer_links_row .box_lien_footer { /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Resserre les liens dans la nouvelle grille. */
+    margin-bottom: 6px; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Espacement vertical compact. */
+    margin-top: 0; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Supprime les marges hautes parasites. */
+}
+
+.ulif_footer_social_row { /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Ligne réseaux sociaux sous les colonnes. */
+    margin-top: 28px; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Sépare la zone sociale du bloc principal. */
+    padding-top: 20px; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Respiration au-dessus de la barre sociale. */
+    border-top: 1px solid rgba(255, 255, 255, 0.12); /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Séparateur discret. */
+}
+
+.ulif_footer_social_bar { /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Barre horizontale label + icônes. */
+    display: flex; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Aligne label et boutons sur une ligne. */
+    flex-wrap: wrap; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Retour à la ligne si besoin. */
+    align-items: center; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Centrage vertical des éléments. */
+    justify-content: flex-start; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Alignement gauche desktop. */
+    gap: 14px; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Espace entre label et icônes. */
+}
+
+.app_footer .ulif_footer_social_label.suivez_nous { /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Libellé « Suivez-nous » dans la barre sociale. */
+    margin-top: 0; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Annule le margin-top: 30px global. */
+    margin-bottom: 0; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Aligne proprement avec les icônes. */
+    display: inline-block; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Comportement inline dans le flex. */
+}
+
+.ulif_social_links { /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Groupe des boutons réseaux sociaux. */
+    display: flex; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Icônes alignées horizontalement. */
+    flex-wrap: wrap; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Autorise le retour à la ligne mobile. */
+    align-items: center; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Centrage vertical des icônes. */
+    gap: 12px; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Espace entre chaque bouton social. */
+}
+
+/* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Animation rebond en chaîne des icônes sociales footer. */
+@keyframes ulif_social_chain_bounce {
+
+    0%, 20%, 100% { transform: translateY(0); } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Position repos. */
+
+    10% { transform: translateY(-12px); } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Pic du rebond. */
+
+}
+
+.ulif_social_btn { /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Bouton icône réseau social rond. */
+    display: inline-flex; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Centre l'icône Font Awesome. */
+    align-items: center; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Centrage vertical. */
+    justify-content: center; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Centrage horizontal. */
+    flex-shrink: 0; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Conserve le cercle parfait en flex. */
+    width: 40px; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Cercle de diamètre fixe. */
+    height: 40px; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Cercle de diamètre fixe. */
+    border-radius: 50%; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Icônes entièrement rondes. */
+    overflow: hidden; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Force le rendu circulaire. */
+    color: #FFFFFF; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Icône blanche. */
+    font-size: 18px; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Taille d'icône lisible. */
+    line-height: 1; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Évite toute déformation verticale. */
+    text-decoration: none; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Pas de soulignement lien. */
+    animation: ulif_social_chain_bounce 2.5s ease-in-out infinite; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Rebond continu en chaîne. */
+    transition: box-shadow 0.2s ease; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Transition ombre au survol. */
+}
+
+/* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Décalage temporel pour l'effet de vague entre les icônes. */
+.ulif_social_btn:nth-child(1) { animation-delay: 0s; } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Facebook en premier. */
+.ulif_social_btn:nth-child(2) { animation-delay: 0.5s; } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Instagram en second. */
+.ulif_social_btn:nth-child(3) { animation-delay: 1s; } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — YouTube en troisième. */
+.ulif_social_btn:nth-child(4) { animation-delay: 1.5s; } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Twitter en quatrième. */
+.ulif_social_btn:nth-child(5) { animation-delay: 2s; } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — WhatsApp en cinquième. */
+
+.ulif_social_btn:hover { /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Survol bouton social. */
+    color: #FFFFFF; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Conserve l'icône blanche. */
+    text-decoration: none; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Pas de soulignement. */
+    animation-play-state: paused; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Pause le rebond au survol. */
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22); /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Ombre au survol. */
+}
+
+.ulif_social_btn--facebook { background-color: #1877F2; } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Couleur officielle Facebook. */
+.ulif_social_btn--instagram { background-color: #E4405F; } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Couleur officielle Instagram. */
+.ulif_social_btn--youtube { background-color: #FF0000; } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Couleur officielle YouTube. */
+.ulif_social_btn--twitter { background-color: #1DA1F2; } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Couleur officielle Twitter/X. */
+.ulif_social_btn--whatsapp { background-color: #25D366; } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Couleur officielle WhatsApp. */
+
+@media only screen and (min-width: 992px) {
+    .ulif_footer_brand_col { margin-bottom: 0; padding-right: 20px; } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Colonne marque desktop sans marge basse. */
+    .ulif_footer_links_row > [class*="col-"]:nth-child(-n+2) .titre_footer { margin-top: 0; } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Première rangée de titres alignée en haut. */
+}
+
+@media only screen and (max-width: 991.98px) {
+    .ulif_footer_brand { align-items: center; text-align: center; } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Marque centrée sur mobile. */
+    .ulif_footer_brand_summary { max-width: 100%; } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Résumé pleine largeur mobile. */
+    .app_footer .ulif_footer_links_row .titre_footer { margin-top: 22px; text-align: center; } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Titres colonnes centrés mobile. */
+    .app_footer .ulif_footer_links_row .titre_footer::after { margin-left: auto; margin-right: auto; } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Filet centré sous les titres mobile. */
+    .app_footer .ulif_footer_links_row .box_lien_footer { text-align: center; } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Liens centrés mobile. */
+    .ulif_footer_social_bar { justify-content: center; } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Barre sociale centrée mobile. */
+    .ulif_social_links { justify-content: center; } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Icônes sociales centrées mobile. */
+}
+
+/* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Fin styles footer public modulaire. */

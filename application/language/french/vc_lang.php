@@ -1020,6 +1020,9 @@ $lang["become_partner"] = "Devenir partenaire";
 
 $lang["follow_us"] = "Suivez-nous";
 
+/* Résumé court ULiF affiché dans le footer public (bloc marque). */
+$lang["footer_summary"] = "Plateforme d'éducation financière qui vous prépare à créer, gérer et perpétuer vos richesses. Apprenez à votre rythme, où que vous soyez.";
+
 
 
 

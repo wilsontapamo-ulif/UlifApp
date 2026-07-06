@@ -6,11 +6,28 @@
 
 
 
-        <div class="row">
+        <!-- Ligne supérieure : marque ULiF + colonnes de liens en disposition compacte. -->
+        <div class="row ulif_footer_main_row">
 
 
 
-            <div class="col-sm-12 col-md-3">
+            <!-- Bloc logo + résumé (partial réutilisable). -->
+            <div class="col-12 col-lg-4 ulif_footer_brand_col">
+
+                <?php $this->load->view('templates/partials/ulif_footer_brand'); ?>
+
+            </div>
+
+
+
+            <!-- Colonnes de navigation regroupées pour limiter la hauteur du footer. -->
+            <div class="col-12 col-lg-8">
+
+                <div class="row ulif_footer_links_row">
+
+
+
+            <div class="col-6 col-md-3">
 
 
 
@@ -90,7 +107,7 @@
 
 
 
-            <div class="col-sm-12 col-md-3">
+            <div class="col-6 col-md-3">
 
 
 
@@ -166,7 +183,7 @@
 
 
 
-            <div class="col-sm-12 col-md-3">
+            <div class="col-6 col-md-3">
 
 
 
@@ -234,7 +251,7 @@
 
 
 
-            <div class="col-sm-12 col-md-3">
+            <div class="col-6 col-md-3">
 
 
 
@@ -306,92 +323,34 @@
 
 
 
+                </div>
+
+            </div>
+
+
+
         </div>
 
 
 
-        <div class="row">
+        <!-- Ligne réseaux sociaux : libellé + icônes alignés horizontalement (partial réutilisable). -->
+        <div class="row ulif_footer_social_row">
 
 
 
-            <div class="col col-sm-12">
+            <div class="col-12">
 
 
 
-                <div align="center" class="suivez_nous">
+                <div class="ulif_footer_social_bar">
 
 
 
-                    <?=t("follow_us")?>
+                    <span class="suivez_nous ulif_footer_social_label"><?=t("follow_us")?></span>
 
 
 
-                </div>
-
-
-
-                <div align="center">
-
-
-
-                    <a href="<?= $footer->lien_f?>" target="_blank" class="lien_rs">
-
-
-
-                        <img src="<?=base_url().'importations/assets/img/facebook.png'?>" class="img_rs">
-
-
-
-                    </a>
-
-
-
-                    <a href="<?= $footer->lien_i?>" target="_blank" class="lien_rs">
-
-
-
-                        <img src="<?=base_url().'importations/assets/img/insta.png'?>" class="img_rs">
-
-
-
-                    </a>
-
-
-
-                    <a href="<?= $footer->lien_y?>" target="_blank" class="lien_rs">
-
-
-
-                        <img src="<?=base_url().'importations/assets/img/youtube.png'?>" class="img_rs">
-
-
-
-                    </a>
-
-
-
-                    <a href="<?= $footer->lien_l?>" target="_blank" class="lien_rs">
-
-
-
-                        <img src="<?=base_url().'importations/assets/img/twitter2.png'?>" class="img_rs">
-
-
-
-                    </a>
-
-
-
-                    <!-- WhatsApp : même lien que le bouton flottant desktop, icône orange charte ULiF. -->
-                    <a href="<?='https://wa.me/237690462829?text='.urlencode(t('msg'))?>" class="lien_rs ulif_rs_whatsapp" aria-label="WhatsApp">
-
-
-
-                        <i class="fa fa-whatsapp ulif_rs_icon_whatsapp" aria-hidden="true"></i>
-
-
-
-                    </a>
+                    <?php $this->load->view('templates/partials/ulif_social_links'); ?>
 
 
 

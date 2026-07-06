@@ -704,6 +704,9 @@ $lang["become_partner"] = "To become partner";
 
 $lang["follow_us"] = "Follow us";
 
+/* Brief ULiF summary shown in the public footer brand block. */
+$lang["footer_summary"] = "A financial education platform that prepares you to create, manage and grow your wealth. Learn at your own pace, wherever you are.";
+
 
 
 

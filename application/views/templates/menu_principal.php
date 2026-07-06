@@ -189,24 +189,4 @@ $ulif_target_lang = ($lg === 'en') ? 'fr' : 'en';
     <!-- Réserve l'espace du header mobile fixe sans bande blanche entre le menu et le contenu. -->
     <div class="ulif_header_flow_spacer" aria-hidden="true"></div>
 
-    <!-- Bouton WhatsApp flottant : visible sur desktop uniquement (mobile → footer). -->
-    <div class="container ulif_whatsapp_float">
-
-        <div class="row">
-
-            <div class="fixed-bottom col-sm-1" style="width: 100px;">
-
-                <a href="<?='https://wa.me/237690462829?text='.urlencode(t('msg'))?>">
-
-                    <img class="img-fluid img_about mt-0" src="<?=base_url().'importations/assets/img/whatsapp.png'?>"
-                        alt="Logo WhatsApp" style="width: 70px; height: 70px;">
-
-                </a>
-
-            </div>
-
-        </div>
-
-    </div>
-
 </div>
