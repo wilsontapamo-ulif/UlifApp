@@ -388,6 +388,588 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
 
 
+/* suzy et ivan tache mobapp 45 — Styles hero accueil v2 : layout deux colonnes, badge confiance, titre serif accent, stats, cartes flottantes, vidéo réduite (design inspiré enlango, couleurs ULiF). */
+
+.section_accueil_hero_v2.bg_principal
+
+{
+
+    background-image: none;
+
+    background-color: #FFFFFF;
+
+    padding-top: 0;
+
+    padding-bottom: 72px;
+
+}
+
+
+
+.hero_enlango_row
+
+{
+
+    min-height: 520px;
+
+}
+
+
+
+.hero_enlango_content
+
+{
+
+    padding-right: 24px;
+
+}
+
+
+
+/* suzy et ivan tache mobapp 45 — Bandeau citation défilant droite → gauche (remplace hero_trust_badge). */
+
+.hero_quote_ticker
+
+{
+
+    width: 100vw;
+
+    position: relative;
+
+    left: 50%;
+
+    margin-left: -50vw;
+
+    overflow: hidden;
+
+    background: rgba(224, 150, 32, 0.08);
+
+    border-bottom: 1px solid rgba(224, 150, 32, 0.22);
+
+    padding: 12px 0;
+
+    margin-bottom: 32px;
+
+}
+
+
+
+.hero_quote_ticker_track
+
+{
+
+    display: flex;
+
+    width: max-content;
+
+    animation: hero_quote_scroll 32s linear infinite;
+
+}
+
+
+
+.hero_quote_ticker_item
+
+{
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding-right: 80px;
+
+    white-space: nowrap;
+
+    font-size: 0.92rem;
+
+    font-style: italic;
+
+    font-weight: 500;
+
+    color: #8A5A10;
+
+}
+
+
+
+.hero_quote_ticker_item .fa-quote-left
+
+{
+
+    color: #E09620;
+
+    font-size: 0.85rem;
+
+}
+
+
+
+@keyframes hero_quote_scroll
+
+{
+
+    0% { transform: translateX(0); }
+
+    100% { transform: translateX(-50%); }
+
+}
+
+
+
+@media (prefers-reduced-motion: reduce)
+
+{
+
+    .hero_quote_ticker_track
+
+    {
+
+        animation: none;
+
+    }
+
+}
+
+
+
+.hero_enlango_title
+
+{
+
+    margin-top: 0;
+
+    margin-bottom: 20px;
+
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+    font-size: clamp(1.75rem, 3.2vw, 2.65rem);
+
+    font-weight: 800;
+
+    line-height: 1.2;
+
+    text-transform: none;
+
+    color: #1A1A1A;
+
+    letter-spacing: -0.02em;
+
+}
+
+
+
+.hero_title_accent
+
+{
+
+    color: #E09620;
+
+    font-family: Georgia, 'Times New Roman', Times, serif;
+
+    font-style: italic;
+
+    font-weight: 700;
+
+}
+
+
+
+.hero_avatar_stack
+
+{
+
+    display: inline-flex;
+
+    align-items: center;
+
+    vertical-align: middle;
+
+    margin: 0 6px;
+
+}
+
+
+
+.hero_avatar_item
+
+{
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 34px;
+
+    height: 34px;
+
+    margin-left: -10px;
+
+    border: 2px solid #FFFFFF;
+
+    border-radius: 50%;
+
+    background: linear-gradient(135deg, #F5C067 0%, #E09620 100%);
+
+    color: #FFFFFF;
+
+    font-size: 0.75rem;
+
+    box-shadow: 0 2px 8px rgba(224, 150, 32, 0.35);
+
+}
+
+
+
+.hero_avatar_item:first-child
+
+{
+
+    margin-left: 0;
+
+}
+
+
+
+.hero_enlango_subtitle
+
+{
+
+    max-width: 480px;
+
+    margin-bottom: 28px;
+
+    font-size: 1.05rem;
+
+    line-height: 1.65;
+
+    color: #666666;
+
+}
+
+
+
+.hero_cta_wrap
+
+{
+
+    margin-bottom: 36px;
+
+}
+
+
+
+.hero_btn_cta
+
+{
+
+    display: inline-block;
+
+    min-width: 240px;
+
+    padding: 14px 32px;
+
+    background-color: #E09620;
+
+    border: none;
+
+    border-radius: 999px;
+
+    color: #FFFFFF;
+
+    font-size: 1rem;
+
+    font-weight: 600;
+
+    text-transform: none;
+
+    letter-spacing: 0;
+
+    box-shadow: 0 8px 24px rgba(224, 150, 32, 0.35);
+
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+
+}
+
+
+
+.hero_btn_cta:hover,
+
+.hero_btn_cta:focus
+
+{
+
+    background-color: #C8841A;
+
+    color: #FFFFFF;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 12px 28px rgba(224, 150, 32, 0.42);
+
+}
+
+
+
+.hero_stats_row
+
+{
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 28px 36px;
+
+}
+
+
+
+.hero_stat_item
+
+{
+
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 90px;
+
+}
+
+
+
+.hero_stat_value
+
+{
+
+    font-size: 1.75rem;
+
+    font-weight: 800;
+
+    line-height: 1.1;
+
+    color: #1A1A1A;
+
+}
+
+
+
+.hero_stat_label
+
+{
+
+    margin-top: 4px;
+
+    font-size: 0.85rem;
+
+    color: #888888;
+
+    line-height: 1.3;
+
+}
+
+
+
+.hero_enlango_visual
+
+{
+
+    position: relative;
+
+    padding-left: 12px;
+
+    overflow: visible;
+
+}
+
+
+
+.hero_visual_wrapper
+
+{
+
+    position: relative;
+
+    max-width: 92%;
+
+    margin: 0 auto;
+
+    padding: 24px 0 40px;
+
+    overflow: visible;
+
+}
+
+
+
+.hero_video_frame.image_accueil
+
+{
+
+    position: relative;
+
+    z-index: 1;
+
+    width: 100%;
+
+    height: auto;
+
+    margin-top: 0;
+
+    margin-left: 0;
+
+    border-radius: 24px;
+
+    overflow: hidden;
+
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+
+}
+
+
+
+.hero_cadre_video.cadre_video
+
+{
+
+    border: none;
+
+    border-radius: 24px;
+
+}
+
+
+
+.hero_float_badges_top
+
+{
+
+    position: absolute;
+
+    top: 0;
+
+    right: -8px;
+
+    z-index: 3;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-end;
+
+    gap: 8px;
+
+}
+
+
+
+.hero_float_pill
+
+{
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 8px 14px;
+
+    background: #FFFFFF;
+
+    border-radius: 999px;
+
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+
+    font-size: 0.78rem;
+
+    font-weight: 600;
+
+    color: #333333;
+
+    white-space: nowrap;
+
+}
+
+
+
+.hero_float_pill .fa-check-circle
+
+{
+
+    color: #E09620;
+
+}
+
+
+
+.hero_float_card
+
+{
+
+    position: absolute;
+
+    z-index: 3;
+
+    border-radius: 12px;
+
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+}
+
+
+
+.hero_float_card_accent
+
+{
+
+    padding: 12px 16px;
+
+    background: #E09620;
+
+    color: #FFFFFF;
+
+    font-size: 0.8rem;
+
+    font-weight: 600;
+
+    line-height: 1.35;
+
+    max-width: 180px;
+
+}
+
+
+
+.hero_float_card_bottom
+
+{
+
+    bottom: 12px;
+
+    right: -12px;
+
+    max-width: 200px;
+
+}
+
+
+
+.section_accueil_hero_v2 .titre_section_principal
+
+{
+
+    margin-top: 0;
+
+}
+
+
+
 #mobile_app_bg > svg {
 
     display: block;
@@ -1778,6 +2360,77 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
     }
 
+    /* suzy et ivan tache mobapp 45 — Hero v2 tablette/mobile : cartes flottantes repositionnées, vidéo pleine largeur. */
+    .section_accueil_hero_v2.bg_principal {
+
+        padding-top: 32px;
+
+        padding-bottom: 48px;
+
+    }
+
+    .hero_enlango_content {
+
+        padding-right: 15px;
+
+        margin-bottom: 32px;
+
+    }
+
+    .hero_enlango_title {
+
+        text-align: center;
+
+    }
+
+    .hero_enlango_subtitle {
+
+        max-width: 100%;
+
+        text-align: center;
+
+        margin-left: auto;
+
+        margin-right: auto;
+
+    }
+
+    .hero_cta_wrap {
+
+        text-align: center;
+
+    }
+
+    .hero_stats_row {
+
+        justify-content: center;
+
+    }
+
+    .hero_visual_wrapper {
+
+        max-width: 100%;
+
+        padding-top: 56px;
+
+    }
+
+    .hero_float_card_bottom {
+
+        right: 0;
+
+        bottom: 0;
+
+    }
+
+    .hero_float_badges_top {
+
+        right: 0;
+
+        top: 0;
+
+    }
+
     .section_accueil_hero .titre_section_principal {
 
         margin-top: 12px; /* Réduit la marge haute du titre sur mobile pour un cadrage plus naturel. */
@@ -2422,6 +3075,51 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
         text-align: center;
 
         margin-top: 20px;
+
+    }
+
+    /* suzy et ivan tache mobapp 45 — Hero v2 petit écran : stats empilées, cartes flottantes masquées pour lisibilité. */
+    .hero_enlango_title {
+
+        font-size: 1.55rem;
+
+    }
+
+    .hero_stats_row {
+
+        gap: 20px 24px;
+
+    }
+
+    .hero_stat_value {
+
+        font-size: 1.45rem;
+
+    }
+
+    .hero_float_card_bottom {
+
+        max-width: 160px;
+
+        font-size: 0.72rem;
+
+        padding: 10px 12px;
+
+    }
+
+    .hero_float_pill {
+
+        font-size: 0.68rem;
+
+        padding: 6px 10px;
+
+    }
+
+    .hero_btn_cta {
+
+        min-width: 100%;
+
+        max-width: 320px;
 
     }
 
