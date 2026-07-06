@@ -382,6 +382,19 @@
 
 
 
+                    <!-- WhatsApp : même lien que le bouton flottant desktop, icône orange charte ULiF. -->
+                    <a href="<?='https://wa.me/237690462829?text='.urlencode(t('msg'))?>" class="lien_rs ulif_rs_whatsapp" aria-label="WhatsApp">
+
+
+
+                        <i class="fa fa-whatsapp ulif_rs_icon_whatsapp" aria-hidden="true"></i>
+
+
+
+                    </a>
+
+
+
                 </div>
 
 

@@ -128,6 +128,8 @@ $lang["testi"] = "testimonials";
 
 $lang["my_space"] = "My Space";
 
+$lang["profil"] = "Profile";
+
 
 
 $lang["login"] = "Login";
@@ -1544,6 +1546,12 @@ $lang["admin_menu_admin_info"] = "Admin info";
 $lang["admin_menu_all_users"] = "All users";
 $lang["admin_menu_settings"] = "Settings";
 $lang["admin_menu_logout"] = "Log out";
+$lang["admin_menu_more"] = "More";
+$lang["admin_menu_more_title"] = "More options";
+$lang["Faq"] = "FAQ";
+$lang["admin_menu_affiliation"] = "Affiliations";
+$lang["admin_menu_help"] = "Help";
+$lang["admin_menu_stats"] = "Statistics";
 
 // Accounting affiliation page
 $lang["affiliations_table"] = "Affiliations table";

@@ -87,6 +87,15 @@ class Admin_model extends CI_Model
      */
 
 
+    public function get_first_subscription_plan()
+{
+    return $this->db->order_by('id_plan', 'ASC')
+        ->limit(1)
+        ->get('subscription_plans')
+        ->row();
+}
+
+
 
     public function get_users_by_email($email)
 
