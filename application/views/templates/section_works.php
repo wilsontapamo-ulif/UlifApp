@@ -12,7 +12,7 @@
                 </p>
             </div>
             <div class="col-sm-12 col-md-6">
-                <iframe class="embed-responsive-item w-100" style="border: 3px solid #E09620; border-radius: 5px;" src="https://drive.google.com/file/d/1rAZCLvQvQBIcWNpwyDJxyG3-0dHt4_9J/preview" height="380" allow="autoplay"></iframe>
+                <iframe class="embed-responsive-item w-100" style="border: 3px solid #E09620; border-radius: 5px;" src="https://drive.google.com/file/d/1vyg2VZomtRk6xgsLoLGq9vq8fU1pm1z2/preview" height="380" allow="autoplay"></iframe>
             </div>
             <div class="col-sm-12 col-md-6">
                 <div class="mt-4">
