@@ -159,8 +159,56 @@
     width: 100%;
     height: 100%;
 }
-.page_services .hero_services_v2 .floating_img_card {
+
+/* Entrance wrapper for staggered slide-in from the right */
+.page_services .hero_services_v2 .floating_img_entrance {
     position: absolute;
+    opacity: 0;
+    animation: slide-in-from-right 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.page_services .hero_services_v2 .floating_img_entrance_1 {
+    width: 260px;
+    height: 170px;
+    top: 5%;
+    left: 8%;
+    z-index: 2;
+    animation-delay: 0.2s;
+}
+.page_services .hero_services_v2 .floating_img_entrance_2 {
+    width: 220px;
+    height: 150px;
+    bottom: 5%;
+    right: 8%;
+    z-index: 3;
+    animation-delay: 0.5s;
+}
+.page_services .hero_services_v2 .floating_img_entrance_3 {
+    width: 190px;
+    height: 130px;
+    top: 40%;
+    left: 45%;
+    z-index: 1;
+    animation-delay: 0.8s;
+}
+
+@keyframes slide-in-from-right {
+    0% {
+        opacity: 0;
+        transform: translateX(180px) scale(0.85);
+        filter: blur(8px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* Floating card styling inside entrance wrapper */
+.page_services .hero_services_v2 .floating_img_card {
+    width: 100%;
+    height: 100%;
+    position: relative;
     border-radius: var(--radius);
     border: 2px solid rgba(224, 150, 32, 0.4);
     box-shadow: 0 15px 35px rgba(0,0,0,0.35), 0 0 15px rgba(224, 150, 32, 0.2);
@@ -188,28 +236,13 @@
     100% { transform: translateX(100%); }
 }
 
-.page_services .hero_services_v2 .floating_img_card_1 {
-    width: 260px;
-    height: 170px;
-    top: 5%;
-    left: 8%;
-    z-index: 2;
+.page_services .hero_services_v2 .floating_img_entrance_1 .floating_img_card {
     animation: float-drift-1 6s infinite alternate ease-in-out;
 }
-.page_services .hero_services_v2 .floating_img_card_2 {
-    width: 220px;
-    height: 150px;
-    bottom: 5%;
-    right: 8%;
-    z-index: 3;
+.page_services .hero_services_v2 .floating_img_entrance_2 .floating_img_card {
     animation: float-drift-2 7s infinite alternate ease-in-out;
 }
-.page_services .hero_services_v2 .floating_img_card_3 {
-    width: 190px;
-    height: 130px;
-    top: 40%;
-    left: 45%;
-    z-index: 1;
+.page_services .hero_services_v2 .floating_img_entrance_3 .floating_img_card {
     animation: float-drift-3 8s infinite alternate ease-in-out;
 }
 @keyframes float-drift-1 {
@@ -1243,19 +1276,15 @@
     .page_services .bento_center_badge {
         display: none;
     }
-    .page_services .hero_services_v2 .hero_right_images {
-        height: 320px;
-        margin-top: 40px;
-    }
-    .page_services .hero_services_v2 .floating_img_card_1 {
+    .page_services .hero_services_v2 .floating_img_entrance_1 {
         width: 200px;
         height: 130px;
     }
-    .page_services .hero_services_v2 .floating_img_card_2 {
+    .page_services .hero_services_v2 .floating_img_entrance_2 {
         width: 170px;
         height: 115px;
     }
-    .page_services .hero_services_v2 .floating_img_card_3 {
+    .page_services .hero_services_v2 .floating_img_entrance_3 {
         width: 140px;
         height: 100px;
         left: 48%;
@@ -1318,17 +1347,23 @@
                 </div>
             </div>
             
-            <!-- Floating Images (Right side) -->
+            <!-- Floating Images (Right side) with entrance wrapper -->
             <div class="col-sm-12 col-lg-6 hero_right_images" data-aos="fade-left" data-aos-duration="1000">
                 <div class="floating_hero_images">
-                    <div class="floating_img_card floating_img_card_1">
-                        <img src="<?=base_url().'importations/assets/img/formations.jpg'?>" alt="Formations ULiF">
+                    <div class="floating_img_entrance floating_img_entrance_1">
+                        <div class="floating_img_card">
+                            <img src="<?=base_url().'importations/assets/img/formations.jpg'?>" alt="Formations ULiF">
+                        </div>
                     </div>
-                    <div class="floating_img_card floating_img_card_2">
-                        <img src="<?=base_url().'importations/assets/img/coaching_entreprises.jpg'?>" alt="Coaching ULiF">
+                    <div class="floating_img_entrance floating_img_entrance_2">
+                        <div class="floating_img_card">
+                            <img src="<?=base_url().'importations/assets/img/coaching_entreprises.jpg'?>" alt="Coaching ULiF">
+                        </div>
                     </div>
-                    <div class="floating_img_card floating_img_card_3">
-                        <img src="<?=base_url().'importations/assets/img/seminaires.jpg'?>" alt="Séminaires ULiF">
+                    <div class="floating_img_entrance floating_img_entrance_3">
+                        <div class="floating_img_card">
+                            <img src="<?=base_url().'importations/assets/img/seminaires.jpg'?>" alt="Séminaires ULiF">
+                        </div>
                     </div>
                 </div>
             </div>
