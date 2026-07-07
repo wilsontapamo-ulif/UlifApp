@@ -16,4 +16,4 @@ repomix-output.xml
 tests-e2e/node_modules/
 tests-e2e/playwright-report/
 tests-e2e/test-results/
-.github\workflows\e2e-tests.yml
+.github/workflows/e2e-tests.yml
