@@ -291,7 +291,7 @@
         margin: 2px 0 0 0;
         padding: 0;
         font-size: 0.12rem;
-        color: #030303;
+        color: #EFEEFA;
     }
 
     .plan_free_header .btn_subscribe_year

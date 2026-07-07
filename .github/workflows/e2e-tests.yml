@@ -1,0 +1,97 @@
+# ============================================================
+# WORKFLOW GITHUB ACTIONS - TESTS E2E AVEC PLAYWRIGHT
+# ============================================================
+# Ce fichier dit à GitHub Actions :
+#   "Quand quelqu'un pousse du code sur la branche dev
+#    ou ouvre une PR vers dev, exécute ces tests"
+#
+# Cache des navigateurs :
+#   Les navigateurs Playwright (Chromium, Firefox...) pèsent
+#   ~400 Mo chacun. Le cache évite de les retélécharger à
+#   chaque exécution, ce qui peut faire gagner 2 à 3 minutes.
+# ============================================================
+name: 🎭 Tests E2E - Smoke Tests
+
+# ============================================================
+# DÉCLENCHEURS
+# ============================================================
+on:
+  push:
+    branches: [ dev ]        # Sur push vers dev
+  pull_request:
+    branches: [ dev ]        # Sur PR vers dev
+  workflow_dispatch:          # Déclenchement manuel possible
+
+# ============================================================
+# JOB : Smoke Tests sur Chromium
+# ============================================================
+jobs:
+  smoke-tests:
+    name: Smoke Tests (Chromium)
+    runs-on: ubuntu-latest
+
+    steps:
+      # ---- Étape 1 : Récupérer le code source ----
+      - name: 📥 Checkout du code
+        uses: actions/checkout@v4
+
+      # ---- Étape 2 : Setup Node.js ----
+      - name: ⚡ Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+          cache-dependency-path: tests-e2e/package-lock.json
+
+      # ---- Étape 3 : Installer les dépendances npm ----
+      - name: 📦 Installation des dépendances
+        run: |
+          cd tests-e2e
+          npm ci
+
+      # ---- Étape 4 : Cache des navigateurs Playwright ----
+      # Les navigateurs sont lourds (~400 Mo).
+      # Le cache les conserve entre les runs pour éviter
+      # de les retélécharger à chaque fois.
+      - name: 🌐 Cache des navigateurs Playwright
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-browsers-${{ hashFiles('tests-e2e/package-lock.json') }}
+
+      # ---- Étape 5 : Installer les navigateurs (si pas en cache) ----
+      # Si le cache a été trouvé, cette étape est sautée
+      - name: 🚀 Installation des navigateurs Playwright
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: |
+          cd tests-e2e
+          npx playwright install chromium
+        # Seulement Chromium pour les Smoke Tests (rapide)
+
+      # ---- Étape 6 : Exécuter les tests ----
+      - name: 🧪 Exécution des Smoke Tests
+        run: |
+          cd tests-e2e
+          npx playwright test
+        # Mode headless (sans interface graphique)
+        # Résultats affichés en temps réel dans l'onglet "Summary"
+
+      # ---- Étape 7 : Upload du rapport HTML ----
+      # Même si les tests échouent, on veut voir le rapport
+      - name: 📊 Upload du rapport Playwright
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: tests-e2e/playwright-report/
+          retention-days: 30
+
+      # ---- Étape 8 : Upload des traces en cas d'échec ----
+      - name: 🐛 Upload des captures d'échec
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: tests-e2e/test-results/
+          retention-days: 30
