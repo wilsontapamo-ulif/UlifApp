@@ -413,7 +413,7 @@
         <div class="container">
             <span class="hero_eyebrow"><?=t("discover")?></span>
             <h1><?="Nos services"?></h1>
-            <p><?=t("Decouvrez nos services")?></p>
+            <p><?=t("Découvrez nos services")?></p>
         </div>
     </div>
 </div>
