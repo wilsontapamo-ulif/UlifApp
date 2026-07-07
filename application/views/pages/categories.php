@@ -88,7 +88,10 @@
 
 .page_services .titre_section{
     position:relative;
-    display:inline-block;
+    display:inline-block !important;
+    text-align:left !important;
+    width:fit-content;
+    max-width:100%;
     font-weight:800;
     font-size:clamp(24px, 3vw, 32px);
     color:var(--ink);
@@ -99,15 +102,12 @@
 .page_services .titre_section::after{
     content:"";
     position:absolute;
-    left:2px;
+    left:0;
     bottom:0;
     width:48px;
     height:3px;
     border-radius:2px;
     background:var(--primary);
-}
-.page_services .row_intro .titre_section::after{
-    left:0;
 }
 
 .page_services p{
@@ -235,6 +235,7 @@
 }
 
 .page_services .service_card{
+    position:relative;
     height:100%;
     display:flex;
     flex-direction:column;
@@ -251,13 +252,11 @@
     border-color:rgba(224,150,32,.22);
 }
 
-/* ---- Card header: hero-style image with overlay, number + title on it ---- */
+/* ---- Card header: image with overlay, number on the left ---- */
 .page_services .card_header{
     position:relative;
     height:172px;
     flex-shrink:0;
-    background-size:cover;
-    background-position:center;
     overflow:hidden;
 }
 .page_services .card_header::before{
@@ -265,8 +264,7 @@
     position:absolute;
     inset:0;
     z-index:1;
-    background:linear-gradient(180deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.4) 45%, rgba(0,0,0,.30) 100%);
-    transition:background .35s ease;
+    background:linear-gradient(180deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,.22) 55%, rgba(0,0,0,.12) 100%);
 }
 .page_services .card_header .card_header_bg{
     position:absolute;
@@ -282,7 +280,11 @@
 .page_services .card_header_content{
     position:relative;
     z-index:2;
-    padding:18px 22px;
+    height:100%;
+    padding:16px 16px;
+    display:flex;
+    align-items:flex-start;
+    justify-content:flex-start;
 }
 .page_services .card_number{
     display:inline-flex;
@@ -296,58 +298,158 @@
     font-size:12.5px;
     font-weight:800;
     letter-spacing:.02em;
-    margin-bottom:10px;
     box-shadow:0 2px 8px rgba(0,0,0,.2);
-}
-.page_services .card_title{
-    color:#fff;
-    font-weight:800;
-    font-size:19px;
-    line-height:1.3;
-    margin:0;
-    text-shadow:0 1px 3px rgba(0,0,0,.5);
+    flex-shrink:0;
 }
 
+/* ---- Card body: title + CTA row (Contactez-nous + Voir plus) ---- */
 .page_services .service_card .card_body{
     display:flex;
     flex-direction:column;
     flex:1 1 auto;
-    padding:22px 24px 22px;
+    padding:22px 24px 24px;
     text-align:left;
 }
-.page_services .service_card .card_body p{
-    text-align:left;
-    font-size:14.5px;
-    line-height:1.6;
+.page_services .service_card .card_body .titre_section{
+    font-size:19px;
+    padding-bottom:10px;
+    margin-bottom:0;
 }
-.page_services .service_card .card_body .card_text{
-    flex:1 1 auto;
-    margin-bottom:16px;
-}
-.page_services .service_card .card_body .card_text ol li,
-.page_services .service_card .card_body .card_text ul li{
-    border-bottom:none;
-    padding:5px 0 5px 24px;
-    font-size:14.5px;
-    line-height:1.5;
-}
-.page_services .service_card .card_body .card_text ol li::before,
-.page_services .service_card .card_body .card_text ul li::before{
-    top:6px;
-}
+
 .page_services .service_card .card_body .card_cta{
     margin-top:auto;
+    padding-top:18px;
+    display:flex;
+    align-items:stretch;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:nowrap;
     text-align:left;
 }
+
+/* Les deux boutons partagent EXACTEMENT le même modèle de boîte
+   (hauteur, line-height, box-sizing, centrage interne) pour éviter
+   tout décalage vertical causé par des styles externes qui pourraient
+   s'appliquer au bouton "Contactez-nous". */
+.page_services .service_card .card_body .card_cta .btn_join_us,
+.page_services .service_card .card_body .card_cta .card_more_btn{
+    box-sizing:border-box !important;
+    height:42px !important;
+    min-height:42px !important;
+    max-height:42px !important;
+    margin:0 !important;
+    line-height:1 !important;
+    display:inline-flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    vertical-align:middle !important;
+}
+
 .page_services .service_card .card_body .card_cta .btn_join_us{
-    padding:10px 26px;
+    padding:0 22px !important;
+    font-size:14px !important;
+    flex-shrink:1;
+    white-space:nowrap;
+}
+
+.page_services .card_more_btn{
+    gap:6px;
+    padding:0 14px !important;
+    background:transparent;
+    border:1px solid rgba(20,20,30,.16);
+    color:var(--ink-soft);
+    font-weight:600;
+    font-size:13.5px;
+    border-radius:8px;
+    cursor:pointer;
+    white-space:nowrap;
+    flex-shrink:0;
+    transition:background .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.page_services .card_more_btn:hover{
+    background:var(--bg-alt);
+    border-color:rgba(20,20,30,.28);
+    color:var(--ink);
+}
+.page_services .card_more_btn svg{
+    display:block;
+    transition:transform .2s ease;
+}
+.page_services .card_more_btn[aria-expanded="true"] svg{
+    transform:rotate(180deg);
+}
+
+/* ---------- Detail popover (discrete, anchored under the trigger) ---------- */
+.page_services .card_popover{
+    position:fixed;
+    z-index:1000;
+    width:320px;
+    max-width:calc(100vw - 32px);
+    max-height:70vh;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+    background:#fff;
+    border-radius:14px;
+    border-top:3px solid var(--primary);
+    box-shadow:0 18px 46px rgba(20,20,30,.2);
+    padding:22px 22px 20px;
+    text-align:left;
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(6px);
+    transition:opacity .2s ease, transform .2s ease, visibility .2s ease;
+    pointer-events:none;
+}
+.page_services .card_popover.is-open{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
+    pointer-events:auto;
+}
+.page_services .card_popover_close{
+    position:absolute;
+    top:14px;
+    right:14px;
+    width:28px;
+    height:28px;
+    border-radius:50%;
+    border:none;
+    background:var(--bg-alt);
+    color:var(--ink-soft);
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition:background .2s ease, color .2s ease;
+}
+.page_services .card_popover_close:hover{
+    background:var(--primary-soft);
+    color:var(--primary-dark);
+}
+.page_services .card_popover_title{
+    font-weight:800;
+    font-size:16.5px;
+    color:var(--ink);
+    margin:0 30px 12px 0;
+}
+.page_services .card_popover p{
     font-size:14.5px;
+    line-height:1.7;
+    margin-bottom:10px;
+}
+.page_services .card_popover ul li,
+.page_services .card_popover ol li{
+    font-size:14px;
+    line-height:1.6;
+    padding:6px 0 6px 24px;
+    border-bottom:none;
 }
 
 .page_services .contact_block{
-    margin-top:4px;
+    margin-top:8px;
     margin-bottom:0;
-    padding:13px 15px;
+    padding:14px 16px;
     background:var(--primary-soft);
     border-left:3px solid var(--primary);
     border-radius:8px;
@@ -356,74 +458,25 @@
 .page_services .contact_block h5{
     font-weight:800;
     color:var(--ink);
-    margin-bottom:6px;
-    font-size:14px;
+    margin-bottom:7px;
+    font-size:14.5px;
 }
 .page_services .contact_block strong{
     color:var(--primary-dark);
 }
 .page_services .contact_block p{
-    font-size:13.5px;
-    margin-bottom:4px;
+    font-size:14.5px;
+    margin-bottom:5px;
 }
 .page_services .contact_block ul{
-    margin:4px 0;
+    margin:5px 0;
 }
 .page_services .contact_block ul li{
     border-bottom:none;
-    padding:2px 0 2px 22px;
+    padding:3px 0 3px 22px;
     font-weight:600;
     color:var(--ink);
-    font-size:13.5px;
-}
-
-/* ---------- "Lire plus" — unified animated dropdown ---------- */
-/* Same wording and behavior on every card that has more to show. Plain,
-   quiet trigger — no background box, just a text link with an arrow —
-   sober and consistent with a professional platform. */
-.page_services .btn_more{
-    display:inline-flex;
-    align-items:center;
-    gap:6px;
-    background:none;
-    border:none;
-    padding:0;
-    color:var(--primary-dark);
-    font-weight:700;
-    font-size:13.5px;
-    cursor:pointer;
-    margin-top:2px;
-}
-.page_services .btn_more:hover{
-    color:var(--primary);
-}
-.page_services .btn_more_icon{
-    flex-shrink:0;
-    transition:transform .3s ease;
-}
-.page_services .btn_more.is-open .btn_more_icon{
-    transform:rotate(180deg);
-}
-
-.page_services .dropdown_panel{
-    max-height:0;
-    overflow:hidden;
-    opacity:0;
-    transition:max-height .45s ease, opacity .35s ease;
-}
-.page_services .dropdown_panel.is-open{
-    opacity:1;
-}
-.page_services .dropdown_panel .dropdown_inner{
-    padding-top:12px;
-}
-.page_services .dropdown_panel ul li{
-    padding:5px 0 5px 24px;
     font-size:14.5px;
-}
-.page_services .dropdown_panel p{
-    font-size:14.5px;
-    margin:6px 0 0;
 }
 
 /* ---------- SCROLL REVEAL ---------- */
@@ -443,7 +496,7 @@
         transform:none;
         transition:none;
     }
-    .page_services .dropdown_panel{
+    .page_services .card_popover{
         transition:none;
     }
 }
@@ -469,6 +522,21 @@
     .page_services .service_card{
         height:auto;
     }
+    /* Boutons un peu réduits dès que les cartes passent en pleine largeur */
+    .page_services .service_card .card_body .card_cta .btn_join_us,
+    .page_services .service_card .card_body .card_cta .card_more_btn{
+        height:40px !important;
+        min-height:40px !important;
+        max-height:40px !important;
+    }
+    .page_services .service_card .card_body .card_cta .btn_join_us{
+        padding:0 18px !important;
+        font-size:13.5px !important;
+    }
+    .page_services .card_more_btn{
+        padding:0 12px !important;
+        font-size:13px;
+    }
 }
 @media (max-width:575px){
     .page_services .hero_services{
@@ -488,6 +556,32 @@
     }
     .page_services .card_header{
         height:150px;
+    }
+    .page_services .card_popover{
+        width:calc(100vw - 32px);
+    }
+    .page_services .service_card .card_body .card_cta{
+        gap:8px;
+    }
+    /* Boutons encore plus compacts sur très petit écran */
+    .page_services .service_card .card_body .card_cta .btn_join_us,
+    .page_services .service_card .card_body .card_cta .card_more_btn{
+        height:36px !important;
+        min-height:36px !important;
+        max-height:36px !important;
+    }
+    .page_services .service_card .card_body .card_cta .btn_join_us{
+        padding:0 14px !important;
+        font-size:12.5px !important;
+    }
+    .page_services .card_more_btn{
+        padding:0 10px !important;
+        font-size:12px;
+        gap:4px;
+    }
+    .page_services .card_more_btn svg{
+        width:12px;
+        height:12px;
     }
 }
 </style>
@@ -549,102 +643,78 @@
 
             <!-- Coaching personnel -->
             <div class="service_card reveal">
-                <div class="card_header" style="background-image:url('<?=base_url().'importations/assets/img/coaching_personnel.jpg'?>')">
+                <div class="card_header">
                     <div class="card_header_bg" style="background-image:url('<?=base_url().'importations/assets/img/coaching_personnel.jpg'?>')"></div>
                     <div class="card_header_content">
                         <span class="card_number">01</span>
-                        <h2 class="card_title"><?=t("c1")?></h2>
                     </div>
                 </div>
                 <div class="card_body">
-                    <div class="card_text">
-                        <p><?=t("cd1")?></p>
-                    </div>
+                    <h2 class="titre_section"><?=t("c1")?></h2>
                     <div class="card_cta">
                         <a href="<?=base_url().$lg.'/contact/'?>" class="btn btn-lg btn_join_us"><?=t("contact_us_2")?></a>
+                        <button type="button" class="card_more_btn" aria-expanded="false" aria-label="Voir plus"
+                                data-popover-target="popover-coaching-personnel"
+                                onclick="togglePopover('popover-coaching-personnel')"
+                                onmouseenter="hoverOpenPopover('popover-coaching-personnel')"
+                                onmouseleave="hoverMaybeClosePopover('popover-coaching-personnel')">
+                            <span>Voir plus</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
                     </div>
                 </div>
             </div>
 
             <!-- Coaching entreprises -->
             <div class="service_card reveal">
-                <div class="card_header" style="background-image:url('<?=base_url().'importations/assets/img/coaching_entreprises.jpg'?>')">
+                <div class="card_header">
                     <div class="card_header_bg" style="background-image:url('<?=base_url().'importations/assets/img/coaching_entreprises.jpg'?>')"></div>
                     <div class="card_header_content">
                         <span class="card_number">02</span>
-                        <h2 class="card_title"><?=t("c2")?></h2>
                     </div>
                 </div>
                 <div class="card_body">
-                    <div class="card_text">
-                        <p><?=t("cd2")?></p>
-
-                        <button type="button" class="btn_more" aria-expanded="false"
-                                data-label-closed="Lire plus" data-label-open="Lire moins"
-                                onclick="toggleCardDetails(this)">
-                            <span class="btn_more_label">Lire plus</span>
-                            <svg class="btn_more_icon" width="13" height="13" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                        </button>
-
-                        <div class="dropdown_panel">
-                            <div class="dropdown_inner">
-                                <ul>
-                                    <li><?=t("cd21")?></li>
-                                    <li><?=t("cd22")?></li>
-                                    <li><?=t("cd23")?></li>
-                                    <li><?=t("cd24")?></li>
-                                </ul>
-                                <p><?=t("cd25")?></p>
-                            </div>
-                        </div>
-                    </div>
+                    <h2 class="titre_section"><?=t("c2")?></h2>
                     <div class="card_cta">
                         <a href="<?=base_url().$lg.'/contact/'?>" class="btn btn-lg btn_join_us"><?=t("contact_us_2")?></a>
+                        <button type="button" class="card_more_btn" aria-expanded="false" aria-label="Voir plus"
+                                data-popover-target="popover-coaching-entreprises"
+                                onclick="togglePopover('popover-coaching-entreprises')"
+                                onmouseenter="hoverOpenPopover('popover-coaching-entreprises')"
+                                onmouseleave="hoverMaybeClosePopover('popover-coaching-entreprises')">
+                            <span>Voir plus</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
                     </div>
                 </div>
             </div>
 
             <!-- Seminaires -->
             <div class="service_card reveal">
-                <div class="card_header" style="background-image:url('<?=base_url().'importations/assets/img/seminaires.jpg'?>')">
+                <div class="card_header">
                     <div class="card_header_bg" style="background-image:url('<?=base_url().'importations/assets/img/seminaires.jpg'?>')"></div>
                     <div class="card_header_content">
                         <span class="card_number">03</span>
-                        <h2 class="card_title"><?=t("seminars_part")?></h2>
                     </div>
                 </div>
                 <div class="card_body">
-                    <div class="card_text">
-                        <p><?=t("sp_1")?></p>
-
-                        <button type="button" class="btn_more" aria-expanded="false"
-                                data-label-closed="Lire plus" data-label-open="Lire moins"
-                                onclick="toggleCardDetails(this)">
-                            <span class="btn_more_label">Lire plus</span>
-                            <svg class="btn_more_icon" width="13" height="13" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                        </button>
-
-                        <div class="dropdown_panel">
-                            <div class="dropdown_inner">
-                                <div class="contact_block">
-                                    <h5><?=t("contact_us_2")?></h5>
-                                    <p class="mb-1"><?=t("sp_2")?> <strong>contact@ulif.app</strong></p>
-                                    <p class="mb-1"><?=t("call")?></p>
-                                    <ul>
-                                        <li>(+237) 655 662 728</li>
-                                        <li>(+237) 651 648 287</li>
-                                    </ul>
-                                    <p class="mb-0"><?=t("call_2")?></p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <h2 class="titre_section"><?=t("seminars_part")?></h2>
                     <div class="card_cta">
                         <a href="<?=base_url().$lg.'/contact/'?>" class="btn btn-lg btn_join_us"><?=t("contact_us_2")?></a>
+                        <button type="button" class="card_more_btn" aria-expanded="false" aria-label="Voir plus"
+                                data-popover-target="popover-seminaires"
+                                onclick="togglePopover('popover-seminaires')"
+                                onmouseenter="hoverOpenPopover('popover-seminaires')"
+                                onmouseleave="hoverMaybeClosePopover('popover-seminaires')">
+                            <span>Voir plus</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -653,34 +723,182 @@
     </div>
 </section>
 
-<script>
-function toggleCardDetails(btn){
-    var panel = btn.nextElementSibling;
-    var label = btn.querySelector('.btn_more_label');
-    var isOpen = btn.classList.toggle('is-open');
-    var labelClosed = btn.getAttribute('data-label-closed');
-    var labelOpen = btn.getAttribute('data-label-open');
+<!-- ============ DETAIL POPOVERS (outside the cards, viewport-fixed, positioned via JS) ============ -->
+<div class="card_popover" id="popover-coaching-personnel"
+     onmouseenter="cancelPopoverClose()" onmouseleave="hoverMaybeClosePopover('popover-coaching-personnel')">
+    <button type="button" class="card_popover_close" aria-label="Fermer" onclick="closePopover('popover-coaching-personnel')">
+        <svg width="12" height="12" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+    </button>
+    <h3 class="card_popover_title"><?=t("c1")?></h3>
+    <p><?=t("cd1")?></p>
+</div>
 
-    if(isOpen){
-        panel.classList.add('is-open');
-        panel.style.maxHeight = panel.scrollHeight + 'px';
-        label.textContent = labelOpen;
-    } else {
-        panel.style.maxHeight = panel.scrollHeight + 'px';
-        requestAnimationFrame(function(){
-            panel.style.maxHeight = '0px';
-        });
-        panel.classList.remove('is-open');
-        label.textContent = labelClosed;
-    }
-    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+<div class="card_popover" id="popover-coaching-entreprises"
+     onmouseenter="cancelPopoverClose()" onmouseleave="hoverMaybeClosePopover('popover-coaching-entreprises')">
+    <button type="button" class="card_popover_close" aria-label="Fermer" onclick="closePopover('popover-coaching-entreprises')">
+        <svg width="12" height="12" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+    </button>
+    <h3 class="card_popover_title"><?=t("c2")?></h3>
+    <p><?=t("cd2")?></p>
+    <ul>
+        <li><?=t("cd21")?></li>
+        <li><?=t("cd22")?></li>
+        <li><?=t("cd23")?></li>
+        <li><?=t("cd24")?></li>
+    </ul>
+    <p><?=t("cd25")?></p>
+</div>
+
+<div class="card_popover" id="popover-seminaires"
+     onmouseenter="cancelPopoverClose()" onmouseleave="hoverMaybeClosePopover('popover-seminaires')">
+    <button type="button" class="card_popover_close" aria-label="Fermer" onclick="closePopover('popover-seminaires')">
+        <svg width="12" height="12" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+    </button>
+    <h3 class="card_popover_title"><?=t("seminars_part")?></h3>
+    <p><?=t("sp_1")?></p>
+    <div class="contact_block">
+        <h5><?=t("contact_us_2")?></h5>
+        <p class="mb-1"><?=t("sp_2")?> <strong>contact@ulif.app</strong></p>
+        <p class="mb-1"><?=t("call")?></p>
+        <ul>
+            <li>(+237) 655 662 728</li>
+            <li>(+237) 651 648 287</li>
+        </ul>
+        <p class="mb-0"><?=t("call_2")?></p>
+    </div>
+</div>
+
+<script>
+var openPopoverId = null;
+var popoverCloseTimer = null;
+
+function isFinePointer(){
+    return window.matchMedia('(hover:hover) and (pointer:fine)').matches;
 }
 
-// Once the open transition finishes, switch to 'none' so the content
-// can reflow naturally (e.g. on window resize) without being capped.
-document.addEventListener('transitionend', function(e){
-    if(e.target.classList && e.target.classList.contains('dropdown_panel') && e.target.classList.contains('is-open')){
-        e.target.style.maxHeight = 'none';
+function getPopoverTrigger(id){
+    return document.querySelector('[data-popover-target="' + id + '"]');
+}
+
+function positionPopover(id){
+    var popover = document.getElementById(id);
+    var btn = getPopoverTrigger(id);
+    if(!popover || !btn) return;
+
+    var rect = btn.getBoundingClientRect();
+    var popoverWidth = popover.offsetWidth || 320;
+    var viewportWidth = window.innerWidth;
+    var viewportHeight = window.innerHeight;
+
+    var left = rect.right - popoverWidth;
+    if(left < 12) left = 12;
+    if(left + popoverWidth > viewportWidth - 12) left = viewportWidth - popoverWidth - 12;
+
+    var top = rect.bottom + 10;
+    var estimatedHeight = popover.offsetHeight || 200;
+    if(top + estimatedHeight > viewportHeight - 12){
+        top = rect.top - estimatedHeight - 10;
+        if(top < 12) top = 12;
+    }
+
+    popover.style.left = left + 'px';
+    popover.style.top = top + 'px';
+}
+
+function openPopover(id){
+    closeAllPopovers(id);
+    var popover = document.getElementById(id);
+    if(!popover) return;
+    popover.classList.add('is-open');
+    positionPopover(id);
+    // Toujours démarrer le contenu en haut, jamais scrollé automatiquement en bas
+    popover.scrollTop = 0;
+    openPopoverId = id;
+    var btn = getPopoverTrigger(id);
+    if(btn){ btn.setAttribute('aria-expanded', 'true'); }
+}
+
+function closePopover(id){
+    var popover = document.getElementById(id);
+    if(!popover) return;
+    popover.classList.remove('is-open');
+    var btn = getPopoverTrigger(id);
+    if(btn){ btn.setAttribute('aria-expanded', 'false'); }
+    if(openPopoverId === id){ openPopoverId = null; }
+}
+
+function closeAllPopovers(exceptId){
+    document.querySelectorAll('.page_services .card_popover.is-open').forEach(function(p){
+        if(p.id !== exceptId){ closePopover(p.id); }
+    });
+}
+
+function togglePopover(id){
+    var popover = document.getElementById(id);
+    if(!popover) return;
+    if(popover.classList.contains('is-open')){
+        closePopover(id);
+    } else {
+        openPopover(id);
+    }
+}
+
+function cancelPopoverClose(){
+    if(popoverCloseTimer){
+        clearTimeout(popoverCloseTimer);
+        popoverCloseTimer = null;
+    }
+}
+
+function hoverOpenPopover(id){
+    if(!isFinePointer()) return;
+    cancelPopoverClose();
+    openPopover(id);
+}
+function hoverMaybeClosePopover(id){
+    if(!isFinePointer()) return;
+    cancelPopoverClose();
+    popoverCloseTimer = setTimeout(function(){
+        closePopover(id);
+    }, 250);
+}
+
+document.addEventListener('click', function(e){
+    if(!openPopoverId) return;
+    var popover = document.getElementById(openPopoverId);
+    var btn = getPopoverTrigger(openPopoverId);
+    var clickedInsidePopover = popover && popover.contains(e.target);
+    var clickedTrigger = btn && btn.contains(e.target);
+    if(!clickedInsidePopover && !clickedTrigger){
+        closePopover(openPopoverId);
+    }
+});
+
+// Ferme le popover si on scrolle la PAGE, mais pas si le scroll se
+// produit à l'intérieur du popover lui-même (sinon il se fermait tout
+// seul dès qu'on essayait de lire son contenu en scrollant).
+window.addEventListener('scroll', function(e){
+    if(!openPopoverId) return;
+    var popover = document.getElementById(openPopoverId);
+    if(popover && e.target && (e.target === popover || (popover.contains && popover.contains(e.target)))){
+        return;
+    }
+    closePopover(openPopoverId);
+}, true);
+
+window.addEventListener('resize', function(){
+    if(openPopoverId){ closePopover(openPopoverId); }
+});
+
+document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && openPopoverId){
+        closePopover(openPopoverId);
     }
 });
 
