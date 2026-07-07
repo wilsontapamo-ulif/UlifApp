@@ -7,7 +7,7 @@ $ulif_target_lang = ($lg === 'en') ? 'fr' : 'en';
 
     <!-- Navbar content -->
 
-    <nav class="navbar fixed-top navbar-expand-lg navbar-custom">
+    <nav class="navbar fixed-top navbar-expand-lg navbar-custom ulif-navbar-at-top">
 
         <!-- Conserve w-100 pour le centrage desktop ; le mobile le surcharge en CSS. -->
         <span class="navbar-brand w-100" style="position: relative">
