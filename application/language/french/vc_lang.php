@@ -1754,3 +1754,125 @@ $lang["renewal_reminder_internal_body"] = "Votre abonnement expire dans %s jours
 $lang["renewal_reminder_followup_email_subject"] = "Rappel urgent : votre abonnement ULiF expire bientôt";
 $lang["renewal_reminder_followup_email_body"] = "Nous n'avons pas encore reçu votre renouvellement. Votre abonnement ULiF expire dans %d jours.";
 $lang["renewal_reminder_followup_internal_body"] = "Rappel : votre abonnement expire dans %s jours. Vous n'avez pas encore renouvelé.";
+
+// ============================================================
+// Clés de la page "À propos" (about.php)
+// ============================================================
+$lang["slogan_about"] = "Transformez votre avenir financier dès aujourd'hui";
+$lang["hero_about_texte"] = "Découvrez une plateforme d'éducation financière complète qui vous prépare à créer, gérer et perpétuer des richesses. Rejoignez des milliers d'apprenants à travers le monde.";
+$lang["btn_decouvrir"] = "Découvrir nos cours";
+$lang["btn_contact"] = "Nous contacter";
+$lang["badge_qui_sommes_nous"] = "Qui sommes-nous";
+$lang["qui_sommes_nous_titre"] = "La référence en éducation financière";
+$lang["qui_sommes_nous_texte"] = "ulif.app (Université de la Liberté Financière) est une plateforme révolutionnaire d'éducation financière qui vous prépare à la création, à la gestion et à la perpétuation des richesses. Elle est née d'un désir ardent de voir le monde devenir un meilleur endroit. La pauvreté, la misère, l'obscurantisme, le manque, ne sauraient régner en maîtres dans un monde bâti sur le principe même de l'abondance. Ainsi, ulif.app ce n'est pas seulement une éducation financière, c'est une révolution économique.";
+$lang["vision_titre"] = "Notre vision";
+$lang["vision_texte"] = "Nous envisionnons un monde où chaque individu a accès aux connaissances et aux outils nécessaires pour atteindre l'indépendance financière. Notre vision est de démocratiser l'éducation financière et de donner à chacun le pouvoir de décider de son avenir économique, quel que soit son point de départ.";
+$lang["valeurs_titre"] = "Nos valeurs fondamentales";
+$lang["valeur_intelligence_titre"] = "Intelligence Financière";
+$lang["valeur_intelligence_texte"] = "Nous croyons au pouvoir de la connaissance. Notre mission est de développer l'intelligence financière de chacun pour permettre des décisions éclairées et stratégiques.";
+$lang["valeur_performance_titre"] = "Performance";
+$lang["valeur_performance_texte"] = "Nous nous engageons à offrir des formations de haute qualité qui produisent des résultats concrets et mesurables dans la vie de nos apprenants.";
+$lang["valeur_resilience_titre"] = "Résilience";
+$lang["valeur_resilience_texte"] = "Dans un monde en constante évolution, nous enseignons l'adaptabilité et la persévérance nécessaires pour surmonter les défis économiques et bâtir un avenir solide.";
+$lang["carousel_titre"] = "Ils nous font confiance";
+$lang["partners_titre"] = "Nos partenaires";
+$lang["cta_about_titre"] = "Prêt à transformer votre vie financière ?";
+$lang["cta_about_texte"] = "Rejoignez dès maintenant la communauté ulif.app et commencez votre voyage vers la liberté financière.";
+
+// Pour la section Qui sommes-nous
+$lang['qui_card1_titre'] = 'Innovation';
+$lang['qui_card1_texte'] = 'Nous repoussons les limites de l\'éducation financière...';
+$lang['qui_card2_titre'] = 'Communauté';
+$lang['qui_card2_texte'] = 'Une communauté grandissante de learners...';
+$lang['qui_card3_titre'] = 'Excellence';
+$lang['qui_card3_texte'] = 'Des formations de qualité supérieure...';
+$lang['stat_pays'] = 'Pays';
+
+// Pour la section Vision
+$lang['vision_step1_titre'] = 'Inclusion Financière';
+$lang['vision_step1_texte'] = 'Rendre l\'éducation financière accessible à tous...';
+$lang['vision_step2_titre'] = 'Autonomisation';
+$lang['vision_step2_texte'] = 'Donner les outils pour maîtriser son avenir financier...';
+$lang['vision_step3_titre'] = 'Transformation Digitale';
+$lang['vision_step3_texte'] = 'Utiliser la technologie pour simplifier l\'apprentissage...';
+
+
+// HERO
+$lang['slogan_about'] = 'Découvrez qui nous sommes';
+$lang['sub_titre_about'] = 'L\'éducation financière qui produit la liberté financière';
+$lang['hero_about_texte'] = 'Nous croyons que l\'éducation financière est la clé de l\'autonomie et de la liberté. Depuis 2019, nous formons des milliers de personnes à travers le monde.';
+$lang['btn_decouvrir'] = 'Découvrir nos formations';
+$lang['btn_contact'] = 'Nous contacter';
+
+// SLOGAN SECTION
+$lang['slogan_badge'] = 'Notre Slogan';
+$lang['slogan_principal'] = 'L\'éducation financière qui produit la liberté financière';
+$lang['slogan_description'] = 'Chez ulif.app, nous croyons fermement que la connaissance financière est le premier pas vers une vie libre et épanouie. Notre mission est de rendre l\'éducation financière accessible à tous, partout dans le monde.';
+
+// QUI SOMMES-NOUS
+$lang['badge_qui_sommes_nous'] = 'Qui sommes-nous';
+$lang['qui_sommes_nous_titre'] = 'Une équipe passionnée au service de votre réussite financière';
+$lang['qui_sommes_nous_texte'] = 'ulif.app est une plateforme d\'éducation financière innovante qui combine expertise pédagogique et technologie de pointe. Notre équipe d\'experts en finance, pédagogie et développement digital travaille chaque jour pour créer des formations accessibles, pratiques et adaptées aux réalités de chacun.';
+$lang['qui_card1_titre'] = 'Innovation Pédagogique';
+$lang['qui_card1_texte'] = 'Nous repoussons les limites de l\'éducation financière en utilisant des méthodes d\'apprentissage modernes et interactives pour une meilleure compréhension.';
+$lang['qui_card2_titre'] = 'Communauté Engagée';
+$lang['qui_card2_texte'] = 'Une communauté grandissante de learners qui partagent leurs expériences et s\'entraident pour atteindre leurs objectifs financiers.';
+$lang['qui_card3_titre'] = 'Excellence Académique';
+$lang['qui_card3_texte'] = 'Des formations de qualité supérieure conçues par des experts reconnus, avec un contenu actualisé et des certifications reconnues.';
+$lang['stat_annee'] = 'Année de création';
+$lang['stat_utilisateurs'] = 'Utilisateurs dans le monde';
+$lang['stat_formations'] = 'Formations disponibles';
+$lang['stat_pays'] = 'Pays représentés';
+
+// VISION
+$lang['vision_badge'] = 'Notre Vision';
+$lang['vision_titre'] = 'Construire un monde où l\'éducation financière est un droit pour tous';
+$lang['vision_texte'] = 'Nous imaginons un futur où chaque individu, peu importe son origine ou sa situation, a les clés pour comprendre et maîtriser ses finances personnelles. Notre vision est de créer un écosystème éducatif inclusif qui transforme les vies.';
+$lang['vision_step1_titre'] = 'Inclusion Financière';
+$lang['vision_step1_texte'] = 'Rendre l\'éducation financière accessible à tous, sans barrières géographiques, économiques ou sociales.';
+$lang['vision_step2_titre'] = 'Autonomisation';
+$lang['vision_step2_texte'] = 'Donner les outils et les connaissances pour que chacun puisse maîtriser son avenir financier en toute confiance.';
+$lang['vision_step3_titre'] = 'Transformation Digitale';
+$lang['vision_step3_texte'] = 'Utiliser les technologies innovantes pour simplifier l\'apprentissage et rendre l\'éducation financière plus engageante.';
+
+// VALEURS
+$lang['valeurs_badge'] = 'Nos Valeurs';
+$lang['valeurs_titre'] = 'Des valeurs qui nous guident au quotidien';
+$lang['valeurs_sous_titre'] = 'Les principes fondamentaux qui animent notre équipe et façonnent notre manière de travailler';
+$lang['valeur_intelligence_titre'] = 'Intelligence Collective';
+$lang['valeur_intelligence_texte'] = 'Nous croyons en la puissance de l\'intelligence collective. Chaque idée compte et chaque voix est écoutée pour construire ensemble des solutions meilleures.';
+$lang['valeur_performance_titre'] = 'Performance et Résultats';
+$lang['valeur_performance_texte'] = 'Nous nous engageons à fournir des formations de qualité qui produisent des résultats concrets et mesurables dans la vie de nos apprenants.';
+$lang['valeur_resilience_titre'] = 'Résilience et Adaptabilité';
+$lang['valeur_resilience_texte'] = 'Dans un monde en constante évolution, nous restons flexibles et résilients pour nous adapter aux besoins changeants de notre communauté.';
+
+// ÉQUIPE
+$lang['equipe_badge'] = 'Notre Équipe';
+$lang['equipe_titre'] = 'Des talents unis par une même passion';
+$lang['equipe_sous_titre'] = 'Rencontrez les experts qui travaillent chaque jour pour vous offrir la meilleure expérience d\'apprentissage financier';
+$lang['membre1_nom'] = 'Jean Dupont';
+$lang['membre1_fonction'] = 'CEO & Fondateur';
+$lang['membre2_nom'] = 'Marie Martin';
+$lang['membre2_fonction'] = 'Directrice Pédagogique';
+$lang['membre3_nom'] = 'Pierre Dubois';
+$lang['membre3_fonction'] = 'Expert en Finance';
+$lang['membre4_nom'] = 'Sophie Laurent';
+$lang['membre4_fonction'] = 'Responsable Marketing';
+
+// CARROUSEL
+$lang['carousel_titre'] = 'Découvrez notre univers en images';
+$lang['carousel_legende_1'] = 'Sessions de formation immersives';
+$lang['carousel_legende_2'] = 'Coaching personnalisé en entreprise';
+$lang['carousel_legende_3'] = 'Ateliers pratiques et interactifs';
+
+// GALERIE
+$lang['galerie_titre'] = 'Nos moments forts en images';
+$lang['galerie_1'] = 'Équipe en action';
+$lang['galerie_2'] = 'Session de formation';
+$lang['galerie_3'] = 'Coaching individuel';
+$lang['galerie_4'] = 'Célébration des réussites';
+
+// CTA FINAL
+$lang['cta_badge'] = 'Prêt à commencer ?';
+$lang['cta_about_titre'] = 'Rejoignez la révolution de l\'éducation financière';
+$lang['cta_about_texte'] = 'Commencez dès aujourd\'hui votre parcours vers la liberté financière. Des milliers de personnes ont déjà transformé leur vie grâce à nos formations.';

@@ -2174,6 +2174,7 @@ class Pages extends REST_Controller
 
     // Accès à la page A propos
 
+    // Accès à la page À propos
     public function about_get($page="about")
 
     {
@@ -2185,6 +2186,12 @@ class Pages extends REST_Controller
         $data["footer"] = $this->footer;
 
         $data["plans"] = $this->plan_model->get_active_plans();
+
+        // Données dynamiques pour la page about
+        $data["partners"] = $this->admin_model->get_partners(0, 100);
+        $data["testis"] = $this->admin_model->get_testimonies(0, 100);
+        $data["modules"] = $this->admin_model->get_modules(0, 100);
+        $data["citation"] = $this->admin_model->get_citation_today(date("Y-m-d"));
 
         $this->load->view('templates/header', $data);
 
