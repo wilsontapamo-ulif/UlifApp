@@ -12,6 +12,8 @@ config.zip
 repomix-output.xml
 
 # Playwright - Tests E2E
+
 tests-e2e/node_modules/
 tests-e2e/playwright-report/
 tests-e2e/test-results/
+.e2e-test.yml
