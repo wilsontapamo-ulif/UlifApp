@@ -1114,7 +1114,7 @@ $lang["options"] = "Actions";
 
 
 
-$lang["category"] = "Category";
+$lang["category"] = "Services";
 
 
 

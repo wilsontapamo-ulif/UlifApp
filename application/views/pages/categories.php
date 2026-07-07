@@ -412,8 +412,8 @@
     <div class="hero_inner">
         <div class="container">
             <span class="hero_eyebrow"><?=t("discover")?></span>
-            <h1><?=t("services_hero_title")?></h1>
-            <p><?=t("services_hero_subtitle")?></p>
+            <h1><?="Nos services"?></h1>
+            <p><?=t("Decouvrez nos services")?></p>
         </div>
     </div>
 </div>

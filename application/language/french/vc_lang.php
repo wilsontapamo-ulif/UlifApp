@@ -426,7 +426,7 @@ $lang["about"] = "À propos";
 
 
 
-$lang["categories"] = "catégories";
+$lang["categories"] = "services";
 
 
 
