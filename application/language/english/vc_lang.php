@@ -128,6 +128,8 @@ $lang["testi"] = "testimonials";
 
 $lang["my_space"] = "My Space";
 
+$lang["profil"] = "Profile";
+
 
 
 $lang["login"] = "Login";
@@ -199,6 +201,49 @@ $lang["text_principal_sm"] = "financial education <br>that produces <span class=
 
 
 $lang["text_principal_md"] = "financial education that produces <span class='texte_middle_p2'>financial freedom</span>";
+
+
+
+/* suzy et ivan tache mobapp 45 — i18n keys for hero section redesign (scrolling quote, subtitle, stats, floating cards). */
+
+$lang["hero_quote_marquee"] = "Total financial independence is the result of radical financial education — Financial freedom begins when your money works for you.";
+
+$lang["hero_title_part1"] = "Financial education that produces";
+
+$lang["hero_title_accent"] = "financial freedom";
+
+$lang["hero_subtitle"] = "A platform for financial education, personal growth and entrepreneurial development to master your finances and unlock financial freedom.";
+
+$lang["hero_stat_1_value"] = "5";
+
+$lang["hero_stat_1_label"] = "Course formats";
+
+$lang["hero_stat_2_value"] = "50%";
+
+$lang["hero_stat_2_label"] = "Member discount";
+
+$lang["hero_stat_3_value"] = "5+";
+
+$lang["hero_stat_3_label"] = "Popular categories";
+
+$lang["hero_badge_1"] = "Online courses";
+
+$lang["hero_badge_2"] = "Seminars";
+
+$lang["hero_card_formats"] = "5 formats — PDF, audio, video, ePub & PPT";
+
+$lang["hero_card_skills_title"] = "Grow your skills";
+
+$lang["hero_skill_1"] = "Entrepreneurship";
+
+$lang["hero_skill_2"] = "Investment";
+
+$lang["hero_skill_3"] = "Savings";
+
+$lang["hero_card_free"] = "Free courses available";
+
+/* suzy et ivan tache mobapp 45 — Hero CTA button label (replaces « Register on ulif.app »). */
+$lang["hero_btn_start"] = "Start now";
 
 
 
@@ -658,6 +703,9 @@ $lang["become_partner"] = "To become partner";
 
 
 $lang["follow_us"] = "Follow us";
+
+/* Brief ULiF summary shown in the public footer brand block. */
+$lang["footer_summary"] = "A financial education platform that prepares you to create, manage and grow your wealth. Learn at your own pace, wherever you are.";
 
 
 
@@ -1544,6 +1592,12 @@ $lang["admin_menu_admin_info"] = "Admin info";
 $lang["admin_menu_all_users"] = "All users";
 $lang["admin_menu_settings"] = "Settings";
 $lang["admin_menu_logout"] = "Log out";
+$lang["admin_menu_more"] = "More";
+$lang["admin_menu_more_title"] = "More options";
+$lang["Faq"] = "FAQ";
+$lang["admin_menu_affiliation"] = "Affiliations";
+$lang["admin_menu_help"] = "Help";
+$lang["admin_menu_stats"] = "Statistics";
 
 // Accounting affiliation page
 $lang["affiliations_table"] = "Affiliations table";

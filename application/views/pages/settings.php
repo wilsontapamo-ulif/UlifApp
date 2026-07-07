@@ -276,6 +276,17 @@
 
         </div> <!-- end row -->
 
+        <!-- Bouton déconnexion mobile (déplacé depuis le header). -->
+        <div class="row mt-4 mb-2 d-md-none">
+            <div class="col-sm-12">
+                <a href="<?=site_url('deconnexion')?>"
+                    class="btn btn-block ulif_settings_logout_btn"
+                    aria-label="<?=t('Déconnexion')?>">
+                    <i class="fa fa-sign-out" aria-hidden="true"></i> <?=t('Déconnexion')?>
+                </a>
+            </div>
+        </div>
+
     </div> <!-- end content_userspace -->
 
 </div> <!-- end offset-md-2 -->
