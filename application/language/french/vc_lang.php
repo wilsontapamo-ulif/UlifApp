@@ -713,13 +713,12 @@ $lang["abonnement_20$"] = "En fin d'année (un an après votre souscription) vot
 
 //Category
 
-
-
 $lang["discover_cats"] = "Découvrez nos différentes formations";
-
-
-
 $lang["more_than_8"] = "Plus de 8 types de formations";
+$lang["services_hero_badge"] = "Découvrir";
+$lang["services_hero_title"] = "Nos Services";
+$lang["services_hero_subtitle"] = "Découvrez nos services d'excellence conçus pour propulser votre potentiel de développement et votre réussite.";
+$lang["services_hero_desc"] = "Explorez nos programmes de formation haut de gamme, conçus par des experts pour stimuler votre croissance personnelle et professionnelle. Nous allions rigueur académique et excellence technologique.";
 
 
 

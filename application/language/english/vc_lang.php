@@ -403,13 +403,12 @@ $lang["abonnement_20$"] = "At the end of the year (one year after your registrat
 
 //Category
 
-
-
 $lang["discover_cats"] = "Discover our different training courses";
-
-
-
 $lang["more_than_8"] = "More than 8 types of training";
+$lang["services_hero_badge"] = "Discover";
+$lang["services_hero_title"] = "Our Services";
+$lang["services_hero_subtitle"] = "Discover our premium services designed to boost your development potential and success.";
+$lang["services_hero_desc"] = "Explore our high-end training programs, designed by experts to stimulate your personal and professional growth. We combine academic rigor and technological excellence.";
 
 
 
