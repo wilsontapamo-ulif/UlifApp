@@ -20,20 +20,19 @@
 /* ---------- HERO REDESIGN ---------- */
 .page_services .hero_services_v2 {
     position: relative;
-    min-height: 480px;
+    min-height: 520px;
     display: flex;
     align-items: center;
-    justify-content: center;
     background: radial-gradient(circle at 80% 20%, rgba(224, 150, 32, 0.15) 0%, transparent 50%),
                 radial-gradient(circle at 10% 80%, rgba(138, 90, 16, 0.12) 0%, transparent 45%),
                 #121316;
     overflow: hidden;
-    padding: 100px 0;
+    padding: 90px 0;
 }
 .page_services .hero_services_v2 .services_hero_grid_bg {
     position: absolute;
     inset: 0;
-    opacity: 0.06;
+    opacity: 0.05;
     background-size: 30px 30px;
     background-image: 
         linear-gradient(to right, #ffffff 1px, transparent 1px),
@@ -66,21 +65,10 @@
     50% { transform: scale(1.2) translate(30px, -20px); opacity: 0.4; }
     100% { transform: scale(0.9) translate(-10px, 30px); opacity: 0.2; }
 }
-.page_services .hero_services_v2 .hero_inner {
+.page_services .hero_services_v2 .hero_left_text {
+    text-align: left;
     position: relative;
     z-index: 2;
-    max-width: 800px;
-    margin: 0 auto;
-    width: 100%;
-}
-.page_services .hero_services_v2 .glass_card_hero {
-    background: rgba(255, 255, 255, 0.04);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 24px;
-    padding: 50px 40px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
 }
 .page_services .hero_services_v2 .hero_eyebrow_badge {
     display: inline-block;
@@ -99,26 +87,46 @@
 .page_services .hero_services_v2 h1 {
     color: #fff;
     font-weight: 800;
-    font-size: clamp(32px, 5vw, 52px);
+    font-size: clamp(32px, 4.5vw, 48px);
     line-height: 1.15;
     margin-bottom: 20px;
     letter-spacing: -0.02em;
+    text-align: left;
 }
+
+/* Typing reveal span setup */
+.page_services .hero_services_v2 .services_hero_title_reveal span {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(12px) scale(0.9);
+    filter: blur(4px);
+    transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                filter 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.page_services .hero_services_v2 .services_hero_title_reveal span.animated {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+}
+
 .page_services .hero_services_v2 .hero_subtitle {
     color: #fff;
-    font-size: clamp(16px, 2.2vw, 21px);
+    font-size: clamp(16px, 2vw, 20px);
     font-weight: 600;
     line-height: 1.4;
     margin-bottom: 16px;
+    text-align: left;
     background: linear-gradient(90deg, #ffffff, rgba(255, 255, 255, 0.7));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 .page_services .hero_services_v2 .hero_description {
     color: rgba(255, 255, 255, 0.65);
-    font-size: 16px;
+    font-size: 15.5px;
     line-height: 1.7;
     margin-bottom: 30px;
+    text-align: left;
 }
 .page_services .hero_services_v2 .btn_hero_cta {
     background: linear-gradient(135deg, var(--primary) 0%, #c8841a 100%);
@@ -138,9 +146,88 @@
     box-shadow: 0 12px 30px rgba(224, 150, 32, 0.45);
 }
 
+/* Floating Images right column */
+.page_services .hero_services_v2 .hero_right_images {
+    position: relative;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.page_services .hero_services_v2 .floating_hero_images {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+.page_services .hero_services_v2 .floating_img_card {
+    position: absolute;
+    border-radius: var(--radius);
+    border: 2px solid rgba(224, 150, 32, 0.4);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.35), 0 0 15px rgba(224, 150, 32, 0.2);
+    overflow: hidden;
+    background: #1b1c20;
+    transition: transform 0.5s ease;
+}
+.page_services .hero_services_v2 .floating_img_card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.85;
+}
+.page_services .hero_services_v2 .floating_img_card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(125deg, transparent 30%, rgba(255, 255, 255, 0.15) 40%, rgba(255, 255, 255, 0.25) 50%, transparent 60%);
+    transform: translateX(-100%);
+    animation: shimmer-effect 4s infinite linear;
+    z-index: 1;
+}
+@keyframes shimmer-effect {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.page_services .hero_services_v2 .floating_img_card_1 {
+    width: 260px;
+    height: 170px;
+    top: 5%;
+    left: 8%;
+    z-index: 2;
+    animation: float-drift-1 6s infinite alternate ease-in-out;
+}
+.page_services .hero_services_v2 .floating_img_card_2 {
+    width: 220px;
+    height: 150px;
+    bottom: 5%;
+    right: 8%;
+    z-index: 3;
+    animation: float-drift-2 7s infinite alternate ease-in-out;
+}
+.page_services .hero_services_v2 .floating_img_card_3 {
+    width: 190px;
+    height: 130px;
+    top: 40%;
+    left: 45%;
+    z-index: 1;
+    animation: float-drift-3 8s infinite alternate ease-in-out;
+}
+@keyframes float-drift-1 {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(-15px) rotate(2deg); }
+}
+@keyframes float-drift-2 {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(12px) rotate(-3deg); }
+}
+@keyframes float-drift-3 {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(-8px) rotate(1deg); }
+}
+
 /* ---------- SHARED ---------- */
 .page_services section {
-    padding: 70px 0;
+    padding: 80px 0;
 }
 .page_services section.alt {
     background: var(--bg-alt);
@@ -257,24 +344,126 @@
     margin-bottom: 36px;
 }
 
-/* ---------- BENTO GRID ---------- */
-.bento_grid_container {
+/* ---------- BENTO GRID & FORMATIONS ---------- */
+.page_services .section_formations {
+    background-color: #fbf3ea !important;
+    position: relative;
+    overflow: hidden;
+    padding: 90px 0;
+    border-top: 3px solid rgba(224, 150, 32, 0.06);
+    border-bottom: 3px solid rgba(224, 150, 32, 0.04);
+}
+
+/* Graphic elements in background representing wealth / finance */
+.page_services .formations_bg_graphic {
+    position: absolute;
+    color: var(--primary);
+    opacity: 0.04;
+    pointer-events: none;
+    z-index: 0;
+}
+.page_services .bg_graphic_coin {
+    top: 10%;
+    left: 5%;
+    animation: spin-slow 22s infinite linear;
+}
+.page_services .bg_graphic_chart {
+    bottom: 12%;
+    right: 4%;
+    animation: bounce-slow 6s infinite alternate ease-in-out;
+}
+.page_services .bg_graphic_key {
+    top: 45%;
+    right: 8%;
+    transform: rotate(-45deg);
+    animation: drift-slow 10s infinite alternate ease-in-out;
+}
+@keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+@keyframes bounce-slow {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-16px); }
+}
+@keyframes drift-slow {
+    0% { transform: translate(0, 0) rotate(-45deg); }
+    100% { transform: translate(12px, -12px) rotate(-38deg); }
+}
+
+/* /about Page Title Replica Slogans styling */
+.page_services .slogan-badge {
+    display: inline-block;
+    background: rgba(224, 150, 32, 0.12);
+    color: var(--primary-dark);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 8px 24px;
+    border-radius: 30px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(224, 150, 32, 0.08);
+    box-shadow: 0 2px 10px rgba(224, 150, 32, 0.06);
+}
+.page_services .slogan-titre {
+    font-size: clamp(24px, 4vw, 42px);
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+.page_services .slogan-titre span {
+    background: linear-gradient(120deg, var(--primary) 0%, var(--primary-dark) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: var(--primary);
+}
+.page_services .slogan-texte {
+    font-size: 1.1rem;
+    color: var(--ink-soft);
+    max-width: 700px;
+    margin: 0 auto 30px;
+    line-height: 1.8;
+}
+.page_services .slogan-separator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+.page_services .slogan-separator span {
+    display: block;
+    width: 50px;
+    height: 1px;
+    background: rgba(224, 150, 32, 0.25);
+}
+.page_services .slogan-separator i {
+    color: var(--primary);
+    font-size: 0.9rem;
+}
+
+/* Bento Grid */
+.page_services .bento_grid_container {
     position: relative;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 24px;
     max-width: 1140px;
     margin: 40px auto 0;
+    z-index: 1;
 }
-.bento_card {
+.page_services .bento_card {
     position: relative;
-    background: rgba(255, 255, 255, 0.7);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.55);
     border-radius: 20px;
     padding: 30px;
-    box-shadow: var(--shadow);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.02);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -282,42 +471,83 @@
     z-index: 1;
     overflow: hidden;
 }
-.bento_card::before {
+.page_services .bento_card::before {
     content: "";
     position: absolute;
     inset: 0;
     border-radius: 20px;
-    background: linear-gradient(135deg, rgba(224, 150, 32, 0.06) 0%, transparent 100%);
+    background: linear-gradient(135deg, rgba(224, 150, 32, 0.08) 0%, transparent 100%);
     opacity: 0;
     transition: opacity 0.4s ease;
     z-index: 0;
 }
-.bento_card:hover {
+.page_services .bento_card:hover {
     transform: translateY(-8px);
-    box-shadow: var(--shadow-hover);
+    box-shadow: 0 20px 40px rgba(224, 150, 32, 0.08);
     border-color: rgba(224, 150, 32, 0.35);
+    background: rgba(255, 255, 255, 0.65);
 }
-.bento_card:hover::before {
+.page_services .bento_card:hover::before {
     opacity: 1;
 }
-.bento_card > * {
+.page_services .bento_card > * {
     position: relative;
     z-index: 1;
 }
-.bento_wide {
+.page_services .bento_wide {
     grid-column: span 2;
 }
-.bento_narrow {
+.page_services .bento_narrow {
     grid-column: span 1;
 }
 
-.bento_card_header {
+/* Original Entrance animations for Bento Cards (using stagger delays) */
+.page_services .bento_card {
+    opacity: 0;
+    transform: scale(0.90) translateY(45px) rotate(-1.5deg);
+    filter: blur(10px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                filter 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.4s ease,
+                background 0.4s ease,
+                box-shadow 0.4s ease;
+}
+.page_services .bento_card.is-visible {
+    opacity: 1;
+    transform: scale(1) translateY(0) rotate(0deg);
+    filter: blur(0);
+}
+.page_services .bento_card_time.is-visible { transition-delay: 0.1s; }
+.page_services .bento_card_team.is-visible { transition-delay: 0.2s; }
+.page_services .bento_card_entrepreneur.is-visible { transition-delay: 0.3s; }
+.page_services .bento_card_child.is-visible { transition-delay: 0.15s; }
+.page_services .bento_card_stress.is-visible { transition-delay: 0.25s; }
+.page_services .bento_card_leadership.is-visible { transition-delay: 0.35s; }
+
+/* Custom intersections for Desktop Center Badge surrounding radius */
+@media (min-width: 992px) {
+    .page_services .bento_card_time {
+        border-bottom-right-radius: 65px !important;
+    }
+    .page_services .bento_card_team {
+        border-bottom-left-radius: 65px !important;
+    }
+    .page_services .bento_card_stress {
+        border-top-right-radius: 65px !important;
+    }
+    .page_services .bento_card_leadership {
+        border-top-left-radius: 65px !important;
+    }
+}
+
+.page_services .bento_card_header {
     display: flex;
     align-items: center;
     gap: 16px;
     margin-bottom: 16px;
 }
-.bento_icon_wrapper {
+.page_services .bento_icon_wrapper {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -329,18 +559,18 @@
     font-size: 20px;
     transition: all 0.3s ease;
 }
-.bento_card:hover .bento_icon_wrapper {
+.page_services .bento_card:hover .bento_icon_wrapper {
     transform: scale(1.1) rotate(5deg);
     background: var(--primary);
     color: #fff;
 }
-.bento_card_title {
+.page_services .bento_card_title {
     font-size: clamp(16px, 2vw, 18px);
     font-weight: 800;
     color: var(--ink);
     margin: 0;
 }
-.bento_card_desc {
+.page_services .bento_card_desc {
     font-size: 14px;
     line-height: 1.6;
     color: var(--ink-soft);
@@ -348,16 +578,16 @@
 }
 
 /* Bento Visuals */
-.bento_visual_clock {
+.page_services .bento_visual_clock {
     display: flex;
     align-items: center;
     justify-content: space-around;
     padding: 16px;
-    background: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.45);
     border-radius: 12px;
     border: 1px solid rgba(255,255,255,0.7);
 }
-.clock_face {
+.page_services .clock_face {
     position: relative;
     width: 60px;
     height: 60px;
@@ -365,7 +595,7 @@
     border: 2px solid var(--ink-soft);
     opacity: 0.8;
 }
-.clock_center {
+.page_services .clock_center {
     position: absolute;
     width: 6px;
     height: 6px;
@@ -375,7 +605,7 @@
     left: 50%;
     transform: translate(-50%, -50%);
 }
-.clock_hand {
+.page_services .clock_hand {
     position: absolute;
     background: var(--ink);
     border-radius: 2px;
@@ -383,22 +613,22 @@
     bottom: 50%;
     left: calc(50% - 1px);
 }
-.hour_hand {
+.page_services .hour_hand {
     width: 2px;
     height: 16px;
     transform: rotate(30deg);
 }
-.minute_hand {
+.page_services .minute_hand {
     width: 2px;
     height: 22px;
     transform: rotate(120deg);
 }
-.clock_stats {
+.page_services .clock_stats {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
 }
-.badge_active {
+.page_services .badge_active {
     font-size: 11px;
     font-weight: 700;
     color: #53893d;
@@ -408,23 +638,23 @@
     margin-bottom: 4px;
     text-transform: uppercase;
 }
-.clock_time {
+.page_services .clock_time {
     font-size: 18px;
     font-weight: 800;
     color: var(--ink);
 }
 
-.bento_visual_teams {
+.page_services .bento_visual_teams {
     padding: 16px;
-    background: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.45);
     border-radius: 12px;
     border: 1px solid rgba(255,255,255,0.7);
 }
-.team_avatars {
+.page_services .team_avatars {
     display: flex;
     margin-bottom: 12px;
 }
-.team_avatar {
+.page_services .team_avatar {
     width: 30px;
     height: 30px;
     border-radius: 50%;
@@ -438,136 +668,136 @@
     margin-right: -8px;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
-.team_progress_container {
+.page_services .team_progress_container {
     display: flex;
     flex-direction: column;
     gap: 4px;
 }
-.progress_label {
+.page_services .progress_label {
     font-size: 11px;
     color: var(--ink-soft);
     font-weight: 600;
 }
-.team_progress {
+.page_services .team_progress {
     height: 6px;
     background: rgba(0,0,0,0.06);
     border-radius: 4px;
     overflow: hidden;
 }
 
-.bento_visual_growth {
+.page_services .bento_visual_growth {
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
     padding: 16px;
-    background: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.45);
     border-radius: 12px;
     border: 1px solid rgba(255,255,255,0.7);
 }
-.growth_graph {
+.page_services .growth_graph {
     display: flex;
     align-items: flex-end;
     gap: 6px;
     height: 50px;
     flex: 1;
 }
-.growth_bar {
+.page_services .growth_bar {
     width: 14px;
     background: rgba(0,0,0,0.06);
     border-radius: 3px;
 }
-.growth_bar_animate {
+.page_services .growth_bar_animate {
     background: var(--primary);
 }
-.growth_metrics {
+.page_services .growth_metrics {
     text-align: right;
 }
-.growth_pct {
+.page_services .growth_pct {
     display: block;
     font-size: 18px;
     font-weight: 800;
     color: var(--primary-dark);
 }
-.growth_lbl {
+.page_services .growth_lbl {
     font-size: 11px;
     color: var(--ink-soft);
     font-weight: 600;
 }
 
-.bento_visual_child {
+.page_services .bento_visual_child {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     padding: 16px;
-    background: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.45);
     border-radius: 12px;
     border: 1px solid rgba(255,255,255,0.7);
     gap: 8px;
 }
-.child_stars {
+.page_services .child_stars {
     display: flex;
     gap: 6px;
 }
-.star_gold {
+.page_services .star_gold {
     color: #E09620;
     font-size: 18px;
 }
-.child_talent_label {
+.page_services .child_talent_label {
     font-size: 12px;
     font-weight: 700;
     color: var(--ink);
 }
 
-.bento_visual_stress {
+.page_services .bento_visual_stress {
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 16px;
-    background: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.45);
     border-radius: 12px;
     border: 1px solid rgba(255,255,255,0.7);
 }
-.wave_container {
+.page_services .wave_container {
     display: flex;
     align-items: center;
     gap: 3px;
     height: 30px;
 }
-.stress_wave {
+.page_services .stress_wave {
     width: 4px;
     background: var(--primary);
     border-radius: 10px;
     animation: wave-bounce 1.5s infinite ease-in-out;
 }
-.stress_wave_1 { height: 15px; animation-delay: 0.2s; }
-.stress_wave_2 { height: 25px; animation-delay: 0.4s; }
+.page_services .stress_wave_1 { height: 15px; animation-delay: 0.2s; }
+.page_services .stress_wave_2 { height: 25px; animation-delay: 0.4s; }
 @keyframes wave-bounce {
     0%, 100% { transform: scaleY(1); }
     50% { transform: scaleY(0.4); }
 }
-.calm_indicator {
+.page_services .calm_indicator {
     font-size: 12px;
     font-weight: 700;
     color: var(--primary-dark);
 }
 
-.bento_visual_slides {
+.page_services .bento_visual_slides {
     display: flex;
     gap: 20px;
     align-items: center;
-    background: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.45);
     border-radius: 12px;
     border: 1px solid rgba(255,255,255,0.7);
     padding: 16px;
 }
-.slide_card_list {
+.page_services .slide_card_list {
     display: flex;
     flex-direction: column;
     gap: 8px;
     flex: 1.3;
 }
-.slide_card_item {
+.page_services .slide_card_item {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -576,27 +806,27 @@
     border-radius: 8px;
     border: 1px solid rgba(0,0,0,0.05);
 }
-.slide_card_item.active {
+.page_services .slide_card_item.active {
     border-color: var(--primary);
     background: var(--primary-soft);
 }
-.slide_num {
+.page_services .slide_num {
     font-size: 10px;
     font-weight: 800;
     color: var(--primary-dark);
 }
-.slide_title {
+.page_services .slide_title {
     font-size: 11.5px;
     font-weight: 700;
     color: var(--ink);
     white-space: nowrap;
 }
-.speaker_kpis {
+.page_services .speaker_kpis {
     display: flex;
     gap: 12px;
     flex: 1;
 }
-.kpi_item {
+.page_services .kpi_item {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -608,31 +838,40 @@
     flex: 1;
     min-width: 50px;
 }
-.kpi_val {
+.page_services .kpi_val {
     font-size: 14px;
     font-weight: 800;
     color: var(--primary-dark);
 }
-.kpi_lbl {
+.page_services .kpi_lbl {
     font-size: 9px;
     color: var(--ink-soft);
     font-weight: 600;
 }
 
-/* Central Logo Badge styling */
-.bento_center_badge {
+/* Central Logo Badge */
+.page_services .bento_center_badge {
     position: absolute;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%) scale(0) rotate(-180deg);
     width: 90px;
     height: 90px;
     z-index: 10;
     display: flex;
     align-items: center;
     justify-content: center;
+    opacity: 0;
+    transition: opacity 1s cubic-bezier(0.34, 1.56, 0.64, 1),
+                transform 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition-delay: 0.65s;
 }
-.bento_logo_wrapper {
+.page_services .bento_center_badge.is-visible {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+}
+
+.page_services .bento_logo_wrapper {
     position: relative;
     width: 68px;
     height: 68px;
@@ -646,12 +885,12 @@
     z-index: 2;
     overflow: hidden;
 }
-.bento_logo_img {
+.page_services .bento_logo_img {
     width: 72%;
     height: auto;
     object-fit: contain;
 }
-.logo_pulse_ring {
+.page_services .logo_pulse_ring {
     position: absolute;
     width: 80px;
     height: 80px;
@@ -661,7 +900,7 @@
     animation: ring-pulse-1 4s infinite linear;
     z-index: 0;
 }
-.logo_pulse_ring_2 {
+.page_services .logo_pulse_ring_2 {
     position: absolute;
     width: 80px;
     height: 80px;
@@ -683,13 +922,13 @@
     100% { transform: scale(1.55); opacity: 0; }
 }
 
-.bento_footer_text {
+.page_services .bento_footer_text {
     font-size: 16px;
     color: var(--ink-soft);
     margin-bottom: 20px;
     font-weight: 500;
 }
-.text_orange {
+.page_services .text_orange {
     color: var(--primary);
 }
 
@@ -910,6 +1149,17 @@
     .page_services .dropdown_panel {
         transition: none;
     }
+    .page_services .bento_card {
+        opacity: 1;
+        transform: none;
+        filter: none;
+        transition: none;
+    }
+    .page_services .bento_center_badge {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+        transition: none;
+    }
 }
 
 /* ---------- RESPONSIVE ---------- */
@@ -954,12 +1204,30 @@
     .page_services section {
         padding: 56px 0;
     }
-    .bento_grid_container {
+    .page_services .bento_grid_container {
         grid-template-columns: repeat(2, 1fr);
         gap: 20px;
     }
-    .bento_center_badge {
+    .page_services .bento_center_badge {
         display: none;
+    }
+    .page_services .hero_services_v2 .hero_right_images {
+        height: 320px;
+        margin-top: 40px;
+    }
+    .page_services .hero_services_v2 .floating_img_card_1 {
+        width: 200px;
+        height: 130px;
+    }
+    .page_services .hero_services_v2 .floating_img_card_2 {
+        width: 170px;
+        height: 115px;
+    }
+    .page_services .hero_services_v2 .floating_img_card_3 {
+        width: 140px;
+        height: 100px;
+        left: 48%;
+        top: 35%;
     }
 }
 @media (max-width: 767px) {
@@ -982,19 +1250,19 @@
     .page_services .card_header {
         height: 150px;
     }
-    .bento_grid_container {
+    .page_services .bento_grid_container {
         grid-template-columns: 1fr;
         gap: 18px;
     }
-    .bento_wide {
+    .page_services .bento_wide {
         grid-column: span 1;
     }
     .page_services .hero_services_v2 {
-        min-height: 380px;
+        min-height: auto;
         padding: 60px 0;
     }
-    .page_services .hero_services_v2 .glass_card_hero {
-        padding: 30px 20px;
+    .page_services .hero_services_v2 .hero_right_images {
+        display: none; /* Hide floating images on very small screens for cleanliness */
     }
 }
 </style>
@@ -1005,15 +1273,31 @@
     <div class="glowing_blob glowing_blob_2"></div>
     <div class="services_hero_grid_bg"></div>
     
-    <div class="container text-center">
-        <div class="hero_inner">
-            <div class="glass_card_hero" data-aos="zoom-in" data-aos-duration="1000">
+    <div class="container">
+        <div class="row align-items-center">
+            <!-- Left aligned text -->
+            <div class="col-sm-12 col-lg-6 hero_left_text" data-aos="fade-right" data-aos-duration="1000">
                 <span class="hero_eyebrow_badge"><?=t("services_hero_badge")?></span>
-                <h1><?=t("services_hero_title")?></h1>
+                <h1 class="services_hero_title_reveal"><?=t("services_hero_title")?></h1>
                 <p class="hero_subtitle"><?=t("services_hero_subtitle")?></p>
                 <p class="hero_description"><?=t("services_hero_desc")?></p>
                 <div class="hero_cta_actions">
                     <a href="#formations_bento" class="btn btn-lg btn_join_us btn_hero_cta"><?=t("discover")?></a>
+                </div>
+            </div>
+            
+            <!-- Floating Images (Right side) -->
+            <div class="col-sm-12 col-lg-6 hero_right_images" data-aos="fade-left" data-aos-duration="1000">
+                <div class="floating_hero_images">
+                    <div class="floating_img_card floating_img_card_1">
+                        <img src="<?=base_url().'importations/assets/img/formations.jpg'?>" alt="Formations ULiF">
+                    </div>
+                    <div class="floating_img_card floating_img_card_2">
+                        <img src="<?=base_url().'importations/assets/img/coaching_entreprises.jpg'?>" alt="Coaching ULiF">
+                    </div>
+                    <div class="floating_img_card floating_img_card_3">
+                        <img src="<?=base_url().'importations/assets/img/seminaires.jpg'?>" alt="Séminaires ULiF">
+                    </div>
                 </div>
             </div>
         </div>
@@ -1022,21 +1306,46 @@
 
 <!-- ============ FORMATIONS ============ -->
 <section class="section_formations" id="formations_bento">
+    <!-- Financial context vector assets in background -->
+    <div class="formations_bg_graphic bg_graphic_coin" aria-hidden="true">
+        <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 6v12M10 8h3a2 2 0 0 1 0 4h-3M11 12h3a2 2 0 0 1 0 4h-3" />
+        </svg>
+    </div>
+    <div class="formations_bg_graphic bg_graphic_chart" aria-hidden="true">
+        <svg width="140" height="140" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M3 3v18h18" />
+            <path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3" />
+            <path d="M15 8h3.7V11.7" />
+        </svg>
+    </div>
+    <div class="formations_bg_graphic bg_graphic_key" aria-hidden="true">
+        <svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+            <circle cx="7.5" cy="16.5" r="4.5" />
+            <path d="M11 13l7.5-7.5M16 8l1.5 1.5M19 5l1.5 1.5" />
+        </svg>
+    </div>
+
     <div class="container">
-        <!-- Section Header styled like /about -->
-        <div class="row mb-5">
-            <div class="col-sm-12 text-center text-md-left" data-aos="fade-up" data-aos-duration="800">
-                <h3 class="sous_titre_about" style="text-transform: none; display: inline-block; position: relative;">
-                    <?=t("discover_cats")?>
-                </h3>
-                <h2 class="titre_section"><span style="text-transform: none">ulif.app,</span> <?=t("more_than_8")?></h2>
+        <!-- Section Header styled EXACTLY like the /about slogan block in image -->
+        <div class="row justify-content-center text-center mb-5">
+            <div class="col-sm-12 col-md-10 col-lg-8" data-aos="fade-up" data-aos-duration="800">
+                <div class="slogan-badge"><?=t("discover_cats")?></div>
+                <h2 class="slogan-titre">ulif.app, <span><?=t("more_than_8")?></span></h2>
+                <p class="slogan-texte"><?=t("ours_trainings")?></p>
+                <div class="slogan-separator">
+                    <span></span>
+                    <i class="fa fa-star"></i>
+                    <span></span>
+                </div>
             </div>
         </div>
 
         <!-- Bento Grid Layout -->
         <div class="bento_grid_container">
             <!-- Central ULiF Logo Badge -->
-            <div class="bento_center_badge" data-aos="zoom-in" data-aos-delay="600" data-aos-duration="800">
+            <div class="bento_center_badge">
                 <div class="logo_pulse_ring"></div>
                 <div class="logo_pulse_ring_2"></div>
                 <div class="bento_logo_wrapper">
@@ -1045,7 +1354,7 @@
             </div>
 
             <!-- Card 1: Time Management (Wide) -->
-            <div class="bento_card bento_wide bento_card_time" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+            <div class="bento_card bento_wide bento_card_time">
                 <div class="bento_card_header">
                     <div class="bento_icon_wrapper"><i class="fa fa-clock-o" aria-hidden="true"></i></div>
                     <h4 class="bento_card_title"><?=t("t1")?></h4>
@@ -1068,7 +1377,7 @@
             </div>
 
             <!-- Card 2: Team Management (Narrow) -->
-            <div class="bento_card bento_narrow bento_card_team" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+            <div class="bento_card bento_narrow bento_card_team">
                 <div class="bento_card_header">
                     <div class="bento_icon_wrapper"><i class="fa fa-users" aria-hidden="true"></i></div>
                     <h4 class="bento_card_title"><?=t("t2")?></h4>
@@ -1094,7 +1403,7 @@
             </div>
 
             <!-- Card 3: Entrepreneurship (Narrow) -->
-            <div class="bento_card bento_narrow bento_card_entrepreneur" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300">
+            <div class="bento_card bento_narrow bento_card_entrepreneur">
                 <div class="bento_card_header">
                     <div class="bento_icon_wrapper"><i class="fa fa-rocket" aria-hidden="true"></i></div>
                     <h4 class="bento_card_title"><?=t("t3")?></h4>
@@ -1117,7 +1426,7 @@
             </div>
 
             <!-- Card 4: Child Talent Management (Narrow) -->
-            <div class="bento_card bento_narrow bento_card_child" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+            <div class="bento_card bento_narrow bento_card_child">
                 <div class="bento_card_header">
                     <div class="bento_icon_wrapper"><i class="fa fa-graduation-cap" aria-hidden="true"></i></div>
                     <h4 class="bento_card_title"><?=t("t4")?></h4>
@@ -1137,13 +1446,13 @@
             </div>
 
             <!-- Card 5: Stress Management (Narrow) -->
-            <div class="bento_card bento_narrow bento_card_stress" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+            <div class="bento_card bento_narrow bento_card_stress">
                 <div class="bento_card_header">
                     <div class="bento_icon_wrapper"><i class="fa fa-leaf" aria-hidden="true"></i></div>
                     <h4 class="bento_card_title"><?=t("t5")?></h4>
                 </div>
                 <div class="bento_card_body">
-                    <p class="bento_card_desc">Harmonisez vos émotions, libérez les tensions et apprenez à gérer le stress au quotidien.</p>
+                    <p class="bento_card_desc">Harmonisez vos émotions, liberez les tensions et apprenez à gérer le stress au quotidien.</p>
                     
                     <div class="bento_visual_stress">
                         <div class="wave_container">
@@ -1156,7 +1465,7 @@
             </div>
 
             <!-- Card 6: Leadership & Public Speaking (Wide) -->
-            <div class="bento_card bento_wide bento_card_leadership" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300">
+            <div class="bento_card bento_wide bento_card_leadership">
                 <div class="bento_card_header">
                     <div class="bento_icon_wrapper"><i class="fa fa-microphone" aria-hidden="true"></i></div>
                     <h4 class="bento_card_title"><?=t("t6")?> & <?=t("t7")?></h4>
@@ -1345,23 +1654,48 @@ document.addEventListener('transitionend', function(e){
     }
 });
 
-(function(){
-    var items = document.querySelectorAll('.page_services .reveal');
+document.addEventListener("DOMContentLoaded", function() {
+    // Reveal Observer for scroll-triggered elements including Bento Cards & center badge
+    var items = document.querySelectorAll('.page_services .reveal, .page_services .bento_card, .page_services .bento_center_badge');
     if(!('IntersectionObserver' in window)){
         items.forEach(function(el){ el.classList.add('is-visible'); });
-        return;
-    }
-    var observer = new IntersectionObserver(function(entries, obs){
-        entries.forEach(function(entry){
-            if(entry.isIntersecting){
-                entry.target.classList.add('is-visible');
-                obs.unobserve(entry.target);
-            }
-        });
-    }, { threshold:0.15, rootMargin:'0px 0px -60px 0px' });
+    } else {
+        var observer = new IntersectionObserver(function(entries, obs){
+            entries.forEach(function(entry){
+                if(entry.isIntersecting){
+                    entry.target.classList.add('is-visible');
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, { threshold:0.12, rootMargin:'0px 0px -40px 0px' });
 
-    items.forEach(function(el){ observer.observe(el); });
-})();
+        items.forEach(function(el){ observer.observe(el); });
+    }
+
+    // Typing / Writing animation for Hero Title
+    var titleElement = document.querySelector(".services_hero_title_reveal");
+    if (titleElement) {
+        var text = titleElement.textContent.trim();
+        titleElement.textContent = "";
+        for (var i = 0; i < text.length; i++) {
+            var span = document.createElement("span");
+            span.textContent = text[i];
+            if (text[i] === " ") {
+                span.style.marginRight = "8px"; // Maintain spacing between words
+            }
+            span.style.transitionDelay = (i * 0.04) + "s";
+            titleElement.appendChild(span);
+        }
+        
+        // Force reflow and animate
+        setTimeout(function() {
+            var spans = titleElement.querySelectorAll("span");
+            spans.forEach(function(span) {
+                span.classList.add("animated");
+            });
+        }, 150);
+    }
+});
 </script>
 
 </div>
