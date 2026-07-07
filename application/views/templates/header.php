@@ -144,4 +144,16 @@ header('Content-type: text/html; charset=UTF-8');
 
 
 
-<body>
+<?php
+$ulif_body_classes = array();
+if (isset($title) && $title === 'home') {
+    $ulif_body_classes[] = 'ulif-home-intro';
+    $ulif_body_classes[] = 'ulif-page-home';
+}
+?>
+<body<?= !empty($ulif_body_classes) ? ' class="' . implode(' ', $ulif_body_classes) . '"' : '' ?>>
+
+<?php if (isset($title) && $title === 'home'): ?>
+<!-- suzy et ivan tache mobapp 45 — Overlay gradient intro accueil (navbar + hero), animé par home_intro.js. -->
+<div id="ulif_home_intro_overlay" class="ulif_home_intro_overlay" aria-hidden="true"></div>
+<?php endif; ?>

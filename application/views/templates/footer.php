@@ -528,13 +528,23 @@
 
     <script src="<?= import_url('js/ulif.js'); ?>"></script>
 
+    <!-- suzy et ivan tache mobapp 45 — Navbar scroll style Meriaz (transparente → fond solide). -->
+    <script src="<?= import_url('js/navbar_scroll.js'); ?>"></script>
+
+    <?php if (isset($title) && $title === 'home'): ?>
+    <!-- suzy et ivan tache mobapp 45 — Animation intro accueil (navbar + hero). -->
+    <script src="<?= import_url('js/home_intro.js'); ?>"></script>
+    <?php endif; ?>
+
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 
 
 
     <script>
 
+        <?php if (!isset($title) || $title !== 'home'): ?>
         AOS.init();
+        <?php endif; ?>
 
     </script>
 

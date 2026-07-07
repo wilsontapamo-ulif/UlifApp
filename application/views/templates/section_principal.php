@@ -1,18 +1,5 @@
-<!-- suzy et ivan tache mobapp 45 — Refonte complète de la première section accueil : layout hero deux colonnes (inspiré design enlango), citation défilante, sous-titre, stats, cartes flottantes sur la vidéo. -->
+<!-- suzy et ivan tache mobapp 45 — Refonte hero accueil v2 : layout deux colonnes, sous-titre, stats, cartes flottantes sur la vidéo. -->
 <div class="bg_principal section_accueil_hero section_accueil_hero_v2">
-
-    <!-- suzy et ivan tache mobapp 45 — Bandeau citation liberté financière défilant droite → gauche, remplace l'ancien badge « ulif.app — Université de la Liberté Financière ». -->
-    <div class="hero_quote_ticker" role="marquee" aria-label="<?=htmlspecialchars(t('hero_quote_marquee'), ENT_QUOTES, 'UTF-8')?>">
-
-        <div class="hero_quote_ticker_track">
-
-            <span class="hero_quote_ticker_item"><i class="fa fa-quote-left" aria-hidden="true"></i> <?=t("hero_quote_marquee")?></span>
-
-            <span class="hero_quote_ticker_item" aria-hidden="true"><i class="fa fa-quote-left" aria-hidden="true"></i> <?=t("hero_quote_marquee")?></span>
-
-        </div>
-
-    </div>
 
     <div class="container">
 
@@ -36,6 +23,10 @@
 
             unset($_SESSION["message"]);
 
+        /* suzy et ivan tache mobapp 45 — Mots du titre hero pour animation intro mot par mot (bas → haut). */
+        $hero_words_part1 = preg_split('/\s+/u', trim(t('hero_title_part1')), -1, PREG_SPLIT_NO_EMPTY);
+        $hero_words_accent = preg_split('/\s+/u', trim(t('hero_title_accent')), -1, PREG_SPLIT_NO_EMPTY);
+
         ?>
 
         <div class="row align-items-center hero_enlango_row">
@@ -43,13 +34,17 @@
             <!-- suzy et ivan tache mobapp 45 — Colonne gauche : badge, titre, sous-titre, CTA pill et statistiques (contenu ULiF existant). -->
             <div class="col-sm-12 col-lg-5 hero_enlango_content">
 
-                <div class="zone_titre hero_enlango_zone" data-aos-duration="1000" data-aos="fade-up">
+                <div class="zone_titre hero_enlango_zone">
 
                     <h1 class="hero_enlango_title d-md-none">
 
-                        <?=t("hero_title_part1")?><br>
+                        <?php foreach ($hero_words_part1 as $word_index => $hero_word): ?>
 
-                        <span class="hero_avatar_stack" aria-hidden="true">
+                        <span class="ulif_home_intro_word"><?=htmlspecialchars($hero_word, ENT_QUOTES, 'UTF-8')?></span><?php if ($word_index === 1): ?><br><?php endif; ?>
+
+                        <?php endforeach; ?>
+
+                        <span class="hero_avatar_stack ulif_home_intro_avatars" aria-hidden="true">
 
                             <span class="hero_avatar_item hero_avatar_item_1"><i class="fa fa-user" aria-hidden="true"></i></span>
 
@@ -59,15 +54,23 @@
 
                         </span>
 
-                        <span class="hero_title_accent"><?=t("hero_title_accent")?></span>
+                        <?php foreach ($hero_words_accent as $hero_word): ?>
+
+                        <span class="ulif_home_intro_word hero_title_accent_word"><?=htmlspecialchars($hero_word, ENT_QUOTES, 'UTF-8')?></span>
+
+                        <?php endforeach; ?>
 
                     </h1>
 
                     <h1 class="hero_enlango_title d-none d-md-block">
 
-                        <?=t("hero_title_part1")?>
+                        <?php foreach ($hero_words_part1 as $hero_word): ?>
 
-                        <span class="hero_avatar_stack" aria-hidden="true">
+                        <span class="ulif_home_intro_word"><?=htmlspecialchars($hero_word, ENT_QUOTES, 'UTF-8')?></span>
+
+                        <?php endforeach; ?>
+
+                        <span class="hero_avatar_stack ulif_home_intro_avatars" aria-hidden="true">
 
                             <span class="hero_avatar_item hero_avatar_item_1"><i class="fa fa-user" aria-hidden="true"></i></span>
 
@@ -77,7 +80,11 @@
 
                         </span>
 
-                        <span class="hero_title_accent"><?=t("hero_title_accent")?></span>
+                        <?php foreach ($hero_words_accent as $hero_word): ?>
+
+                        <span class="ulif_home_intro_word hero_title_accent_word"><?=htmlspecialchars($hero_word, ENT_QUOTES, 'UTF-8')?></span>
+
+                        <?php endforeach; ?>
 
                     </h1>
 
@@ -129,7 +136,7 @@
             </div>
 
             <!-- suzy et ivan tache mobapp 45 — Colonne droite : vidéo YouTube réduite + cartes flottantes (badges formations, formats, compétences, cours gratuits). -->
-            <div class="col-sm-12 col-lg-7 hero_enlango_visual" data-aos-duration="1000" data-aos="fade-bottom">
+            <div class="col-sm-12 col-lg-7 hero_enlango_visual">
 
                 <div class="hero_visual_wrapper">
 
@@ -150,7 +157,7 @@
 
                     </div>
 
-                    <!-- suzy et ivan tache mobapp 45 — Suppression carte « Développez vos compétences » : remplacée par le bandeau citation défilant en haut de section. -->
+                    <!-- suzy et ivan tache mobapp 45 — Suppression carte « Développez vos compétences » (demande UX). -->
 
                     <div class="hero_float_card hero_float_card_accent hero_float_card_bottom">
 

@@ -31,11 +31,41 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
 .navbar-custom {
 
-    background-color: #333333;
+    background-color: transparent;
 
     padding-bottom: 40px;
 
     padding-top: 40px;
+
+    transition: background-color 0.35s ease, box-shadow 0.35s ease, padding 0.35s ease, backdrop-filter 0.35s ease;
+
+}
+
+
+
+/* suzy et ivan tache mobapp 45 — Navbar scroll style Meriaz : transparente en haut, fond solide + ombre au scroll. */
+
+.navbar-custom.ulif-navbar-scrolled {
+
+    background-color: rgba(51, 51, 51, 0.97);
+
+    backdrop-filter: blur(10px);
+
+    -webkit-backdrop-filter: blur(10px);
+
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.14);
+
+    padding-bottom: 18px;
+
+    padding-top: 18px;
+
+}
+
+
+
+body:not(.ulif-page-home) .navbar-custom.ulif-navbar-at-top {
+
+    background-color: #333333;
 
 }
 
@@ -45,10 +75,14 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
 }
 
-/* Espaceur de flux mobile : compense le header fixed sans marge blanche sous le menu. */
+/* Espaceur de flux : compense le header fixed (mobile + desktop). */
 .ulif_header_flow_spacer {
 
-    display: none; /* Masqué sur desktop : le header y reste dans le flux normal. */
+    display: block;
+
+    width: 100%;
+
+    height: 0;
 
 }
 
@@ -66,6 +100,20 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
     top: -45px;
 
     left: 150px;
+
+    transition: width 0.35s ease, top 0.35s ease;
+
+}
+
+
+
+.navbar-custom.ulif-navbar-scrolled .logo_menu
+
+{
+
+    width: 86px;
+
+    top: -38px;
 
 }
 
@@ -95,6 +143,80 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
     text-transform: uppercase;
 
+    border-bottom: 3px solid transparent;
+
+    border-radius: 8px;
+
+    transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+
+}
+
+
+
+.navbar-custom .nav-link:hover
+
+{
+
+    border-bottom-color: transparent;
+
+    background-color: rgba(255, 255, 255, 0.1);
+
+}
+
+
+
+.navbar-custom.ulif-navbar-scrolled .nav-link:hover
+
+{
+
+    background-color: rgba(255, 255, 255, 0.12);
+
+    color: #FFFFFF;
+
+}
+
+
+
+/* Accueil en haut de page : liens sombres sur hero clair, comme Meriaz sur fond clair. */
+
+body.ulif-page-home .navbar-custom.ulif-navbar-at-top .nav-link
+
+{
+
+    color: rgba(51, 51, 51, 0.88);
+
+}
+
+
+
+body.ulif-page-home .navbar-custom.ulif-navbar-at-top .nav-link:hover
+
+{
+
+    color: #333333;
+
+    background-color: rgba(51, 51, 51, 0.08);
+
+}
+
+
+
+body.ulif-page-home .navbar-custom.ulif-navbar-at-top .navbar-nav > .active > a
+
+{
+
+    color: #E09620;
+
+}
+
+
+
+body.ulif-page-home .navbar-custom.ulif-navbar-at-top .navbar-nav > .active
+
+{
+
+    border-bottom: 3px solid #E09620;
+
 }
 
 
@@ -121,11 +243,45 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
 
 
-.navbar-custom .nav-link:hover
+@media only screen and (max-width: 991.98px) {
 
-{
+    body.ulif-page-home .navbar-custom.ulif-navbar-at-top {
 
-    border-bottom: 3px solid #E09620;
+        background-color: transparent;
+
+    }
+
+    body.ulif-page-home .navbar-custom.ulif-navbar-at-top .nav-link {
+
+        background-color: rgba(51, 51, 51, 0.08);
+
+        color: rgba(51, 51, 51, 0.92);
+
+    }
+
+    body.ulif-page-home .navbar-custom.ulif-navbar-at-top .nav-link:hover,
+
+    body.ulif-page-home .navbar-custom.ulif-navbar-at-top .nav-link:focus {
+
+        background-color: rgba(51, 51, 51, 0.14);
+
+        color: #333333;
+
+    }
+
+    body.ulif-page-home .navbar-custom.ulif-navbar-at-top .navbar-nav > .active > a {
+
+        background-color: #E09620;
+
+        color: #FFFFFF;
+
+    }
+
+    .navbar-custom.ulif-navbar-scrolled {
+
+        padding-top: 10px;
+
+    }
 
 }
 
@@ -388,6 +544,254 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
 
 
+/* suzy et ivan tache mobapp 45 — Animation intro : panneau blanc monte ; menu descend du haut ; hero monte du bas (douceur). */
+
+.ulif_home_intro_overlay
+
+{
+
+    position: fixed;
+
+    top: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 0;
+
+    z-index: 1040;
+
+    pointer-events: none;
+
+    background: #FFFFFF;
+
+    opacity: 1;
+
+    transform: scaleY(0);
+
+    transform-origin: bottom center;
+
+    will-change: transform;
+
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+
+    box-shadow: 0 -4px 32px rgba(0, 0, 0, 0.04);
+
+}
+
+
+
+body.ulif-home-intro.ulif-home-intro-gradient-in .ulif_home_intro_overlay
+
+{
+
+    transform: scaleY(1);
+
+}
+
+
+
+body.ulif-home-intro.ulif-home-intro-gradient-out .ulif_home_intro_overlay
+
+{
+
+    opacity: 0;
+
+    transition: opacity 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+
+}
+
+
+
+body.ulif-home-intro .menu_principal,
+
+body.ulif-home-intro .section_accueil_hero_v2
+
+{
+
+    position: relative;
+
+    z-index: 1030;
+
+}
+
+
+
+body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item
+
+{
+
+    position: relative;
+
+    z-index: 1055;
+
+    opacity: 0;
+
+    transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1), transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+
+}
+
+
+
+body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item--nav
+
+{
+
+    transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+
+}
+
+
+
+body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item--from-top
+
+{
+
+    transform: translateY(-24px);
+
+}
+
+
+
+body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item--from-bottom
+
+{
+
+    transform: translateY(40px);
+
+}
+
+
+
+body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item--hero
+
+{
+
+    transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1), transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+
+}
+
+
+
+body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item--hero-video
+
+{
+
+    transition: opacity 0.82s cubic-bezier(0.22, 1, 0.36, 1), transform 0.82s cubic-bezier(0.22, 1, 0.36, 1);
+
+}
+
+
+
+.hero_enlango_title .ulif_home_intro_word
+
+{
+
+    display: inline-block;
+
+    margin-right: 0.26em;
+
+}
+
+
+
+.hero_enlango_title .hero_title_accent_word
+
+{
+
+    color: #E09620;
+
+    font-family: Georgia, 'Times New Roman', Times, serif;
+
+    font-style: italic;
+
+    font-weight: 700;
+
+}
+
+
+
+body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item.ulif_home_intro_item--visible
+
+{
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+}
+
+
+
+body.ulif-home-intro.ulif-home-intro-staggering .menu_principal .navbar.fixed-top
+
+{
+
+    z-index: 1050;
+
+}
+
+
+
+body.ulif-home-intro:not(.ulif-home-intro-done)
+
+{
+
+    overflow-x: hidden;
+
+}
+
+
+
+body.ulif-home-intro-done .ulif_home_intro_overlay
+
+{
+
+    display: none;
+
+}
+
+
+
+body.ulif-home-intro-done .ulif_home_intro_item
+
+{
+
+    opacity: 1;
+
+    transform: none;
+
+}
+
+
+
+@media (prefers-reduced-motion: reduce)
+
+{
+
+    .ulif_home_intro_overlay
+
+    {
+
+        display: none !important;
+
+    }
+
+    body.ulif-home-intro .ulif_home_intro_item
+
+    {
+
+        opacity: 1 !important;
+
+        transform: none !important;
+
+    }
+
+}
+
+
+
 /* suzy et ivan tache mobapp 45 — Styles hero accueil v2 : layout deux colonnes, badge confiance, titre serif accent, stats, cartes flottantes, vidéo réduite (design inspiré enlango, couleurs ULiF). */
 
 .section_accueil_hero_v2.bg_principal
@@ -398,7 +802,7 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
     background-color: #FFFFFF;
 
-    padding-top: 0;
+    padding-top: 48px;
 
     padding-bottom: 72px;
 
@@ -421,114 +825,6 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 {
 
     padding-right: 24px;
-
-}
-
-
-
-/* suzy et ivan tache mobapp 45 — Bandeau citation défilant droite → gauche (remplace hero_trust_badge). */
-
-.hero_quote_ticker
-
-{
-
-    width: 100vw;
-
-    position: relative;
-
-    left: 50%;
-
-    margin-left: -50vw;
-
-    overflow: hidden;
-
-    background: rgba(224, 150, 32, 0.08);
-
-    border-bottom: 1px solid rgba(224, 150, 32, 0.22);
-
-    padding: 12px 0;
-
-    margin-bottom: 32px;
-
-}
-
-
-
-.hero_quote_ticker_track
-
-{
-
-    display: flex;
-
-    width: max-content;
-
-    animation: hero_quote_scroll 32s linear infinite;
-
-}
-
-
-
-.hero_quote_ticker_item
-
-{
-
-    display: inline-flex;
-
-    align-items: center;
-
-    gap: 10px;
-
-    padding-right: 80px;
-
-    white-space: nowrap;
-
-    font-size: 0.92rem;
-
-    font-style: italic;
-
-    font-weight: 500;
-
-    color: #8A5A10;
-
-}
-
-
-
-.hero_quote_ticker_item .fa-quote-left
-
-{
-
-    color: #E09620;
-
-    font-size: 0.85rem;
-
-}
-
-
-
-@keyframes hero_quote_scroll
-
-{
-
-    0% { transform: translateX(0); }
-
-    100% { transform: translateX(-50%); }
-
-}
-
-
-
-@media (prefers-reduced-motion: reduce)
-
-{
-
-    .hero_quote_ticker_track
-
-    {
-
-        animation: none;
-
-    }
 
 }
 
@@ -2114,7 +2410,15 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
     .menu_principal .navbar.fixed-top {
 
-        position: static; /* Le header desktop reste dans le flux normal, non fixe. */
+        position: fixed; /* Header fixe avec effet scroll Meriaz sur desktop. */
+
+        top: 0;
+
+        left: 0;
+
+        right: 0;
+
+        z-index: 1030;
 
     }
 
@@ -2126,9 +2430,13 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
         justify-content: space-between; /* Restaure la répartition Bootstrap du header desktop. */
 
-        padding-bottom: 40px; /* Restaure le padding bas d'origine du header desktop. */
+    }
 
-        padding-top: 40px; /* Restaure le padding haut d'origine du header desktop. */
+    .navbar-custom.ulif-navbar-scrolled {
+
+        padding-bottom: 14px;
+
+        padding-top: 14px;
 
     }
 
@@ -2226,21 +2534,21 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
     .navbar-custom .nav-link {
 
-        background-color: transparent; /* Retire le rendu tag mobile sur desktop. */
+        background-color: transparent;
 
-        border-bottom: none; /* Laisse les états hover/active desktop reprendre la main. */
+        border-bottom: none;
 
-        border-radius: 0; /* Retire les pastilles arrondies mobile sur desktop. */
+        border-radius: 8px;
 
-        font-size: small; /* Restaure la taille de police d'origine du menu desktop. */
+        font-size: 14px;
 
-        margin: 0; /* Nettoie les marges forcées en mobile. */
+        margin: 0;
 
-        padding: 0.5rem 1rem; /* Restaure un padding proche du rendu Bootstrap desktop. */
+        padding: 8px 16px;
 
-        text-transform: uppercase; /* Restaure la casse d'origine des liens desktop. */
+        text-transform: none;
 
-        transition: none; /* Retire l'animation de tags mobile sur desktop. */
+        transition: color 0.3s ease, background-color 0.3s ease;
 
     }
 
@@ -2250,29 +2558,37 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
     .navbar-custom .nav-link:active {
 
-        border-bottom: 3px solid #E09620; /* Restaure le soulignement hover desktop d'origine. */
+        border-bottom: none;
 
-        outline: none; /* Conserve un focus propre sans contour parasite. */
+        outline: none;
 
-        transform: none; /* Empêche tout décalage hérité du mobile sur desktop. */
+        transform: none;
 
     }
 
     .navbar-nav > .active {
 
-        border-bottom: 3px solid #E09620; /* Restaure l'indicateur actif desktop d'origine. */
+        border-bottom: none;
 
     }
 
     .navbar-nav > .active > a {
 
-        background-color: transparent; /* Retire le fond tag actif mobile sur desktop. */
+        background-color: rgba(224, 150, 32, 0.18);
 
-        border-bottom: none; /* Laisse la bordure active porter par le conteneur desktop. */
+        border-bottom: none;
 
-        color: #E09620; /* Restaure la couleur active desktop d'origine. */
+        border-radius: 8px;
 
-        font-weight: bold; /* Conserve l'emphase du lien actif desktop. */
+        color: #E09620;
+
+        font-weight: bold;
+
+    }
+
+    body.ulif-page-home .navbar-custom.ulif-navbar-at-top .navbar-nav > .active > a {
+
+        background-color: rgba(224, 150, 32, 0.14);
 
     }
 
