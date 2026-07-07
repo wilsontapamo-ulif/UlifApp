@@ -577,15 +577,36 @@
     margin-bottom: 24px;
 }
 
-/* Bento Visuals */
+/* Bento Visuals — shared hidden state & directional reveals */
+.page_services [class^="bento_visual_"] {
+    opacity: 0;
+    filter: blur(6px);
+    transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1),
+                transform 0.7s cubic-bezier(0.16,1,0.3,1),
+                filter 0.7s cubic-bezier(0.16,1,0.3,1);
+}
+.page_services [class^="bento_visual_"].visual-revealed {
+    opacity: 1;
+    transform: translate(0,0) !important;
+    filter: blur(0);
+}
+/* Each visual slides from a different direction */
+.page_services .bento_visual_clock   { transform: translateX(-40px); }
+.page_services .bento_visual_teams   { transform: translateX(40px); }
+.page_services .bento_visual_growth  { transform: translateY(35px); }
+.page_services .bento_visual_child   { transform: translateY(-35px); }
+.page_services .bento_visual_stress  { transform: translateX(-40px); }
+.page_services .bento_visual_slides  { transform: translateX(40px); }
+
 .page_services .bento_visual_clock {
     display: flex;
     align-items: center;
     justify-content: space-around;
     padding: 16px;
-    background: rgba(255, 255, 255, 0.45);
+    background: #fff;
     border-radius: 12px;
-    border: 1px solid rgba(255,255,255,0.7);
+    border: 1px solid rgba(0,0,0,0.06);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
 }
 .page_services .clock_face {
     position: relative;
@@ -646,9 +667,10 @@
 
 .page_services .bento_visual_teams {
     padding: 16px;
-    background: rgba(255, 255, 255, 0.45);
+    background: #fff;
     border-radius: 12px;
-    border: 1px solid rgba(255,255,255,0.7);
+    border: 1px solid rgba(0,0,0,0.06);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
 }
 .page_services .team_avatars {
     display: flex;
@@ -690,9 +712,10 @@
     align-items: flex-end;
     justify-content: space-between;
     padding: 16px;
-    background: rgba(255, 255, 255, 0.45);
+    background: #fff;
     border-radius: 12px;
-    border: 1px solid rgba(255,255,255,0.7);
+    border: 1px solid rgba(0,0,0,0.06);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
 }
 .page_services .growth_graph {
     display: flex;
@@ -730,9 +753,10 @@
     align-items: center;
     justify-content: center;
     padding: 16px;
-    background: rgba(255, 255, 255, 0.45);
+    background: #fff;
     border-radius: 12px;
-    border: 1px solid rgba(255,255,255,0.7);
+    border: 1px solid rgba(0,0,0,0.06);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
     gap: 8px;
 }
 .page_services .child_stars {
@@ -754,9 +778,10 @@
     align-items: center;
     justify-content: space-between;
     padding: 16px;
-    background: rgba(255, 255, 255, 0.45);
+    background: #fff;
     border-radius: 12px;
-    border: 1px solid rgba(255,255,255,0.7);
+    border: 1px solid rgba(0,0,0,0.06);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
 }
 .page_services .wave_container {
     display: flex;
@@ -786,9 +811,10 @@
     display: flex;
     gap: 20px;
     align-items: center;
-    background: rgba(255, 255, 255, 0.45);
+    background: #fff;
     border-radius: 12px;
-    border: 1px solid rgba(255,255,255,0.7);
+    border: 1px solid rgba(0,0,0,0.06);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
     padding: 16px;
 }
 .page_services .slide_card_list {
@@ -1158,6 +1184,12 @@
     .page_services .bento_center_badge {
         opacity: 1;
         transform: translate(-50%, -50%) scale(1) rotate(0deg);
+        transition: none;
+    }
+    .page_services [class^="bento_visual_"] {
+        opacity: 1;
+        transform: none !important;
+        filter: none;
         transition: none;
     }
 }
@@ -1655,16 +1687,33 @@ document.addEventListener('transitionend', function(e){
 });
 
 document.addEventListener("DOMContentLoaded", function() {
+    // Helper: reveal inner visuals of a bento card after a delay
+    function revealVisuals(card) {
+        var visuals = card.querySelectorAll('[class^="bento_visual_"]');
+        visuals.forEach(function(v, idx) {
+            setTimeout(function() {
+                v.classList.add('visual-revealed');
+            }, 350 + idx * 120); // 350ms base delay after card appears
+        });
+    }
+
     // Reveal Observer for scroll-triggered elements including Bento Cards & center badge
     var items = document.querySelectorAll('.page_services .reveal, .page_services .bento_card, .page_services .bento_center_badge');
     if(!('IntersectionObserver' in window)){
-        items.forEach(function(el){ el.classList.add('is-visible'); });
+        items.forEach(function(el){
+            el.classList.add('is-visible');
+            if (el.classList.contains('bento_card')) revealVisuals(el);
+        });
     } else {
         var observer = new IntersectionObserver(function(entries, obs){
             entries.forEach(function(entry){
                 if(entry.isIntersecting){
                     entry.target.classList.add('is-visible');
                     obs.unobserve(entry.target);
+                    // After bento card appears, trigger its visuals with a delay
+                    if (entry.target.classList.contains('bento_card')) {
+                        revealVisuals(entry.target);
+                    }
                 }
             });
         }, { threshold:0.12, rootMargin:'0px 0px -40px 0px' });
@@ -1681,13 +1730,11 @@ document.addEventListener("DOMContentLoaded", function() {
             var span = document.createElement("span");
             span.textContent = text[i];
             if (text[i] === " ") {
-                span.style.marginRight = "8px"; // Maintain spacing between words
+                span.style.marginRight = "8px";
             }
             span.style.transitionDelay = (i * 0.04) + "s";
             titleElement.appendChild(span);
         }
-        
-        // Force reflow and animate
         setTimeout(function() {
             var spans = titleElement.querySelectorAll("span");
             spans.forEach(function(span) {
