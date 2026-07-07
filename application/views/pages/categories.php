@@ -198,10 +198,6 @@
 }
 
 /* ---------- FORMATIONS CONTENT CARD ---------- */
-/* Single, centered card holding the "Plus de 8 types de formations" block
-   (image + list + button). Alone on its line, distinct from the
-   pricing-style service_card used for coaching/seminaires below.
-   Sober shadow — professional, not flashy. */
 .page_services .formation_card{
     max-width:980px;
     margin:0 auto;
@@ -229,20 +225,17 @@
 }
 
 /* ---------- CARD GRID (coaching / seminaires) ---------- */
-/* Cards sit on the same line on desktop and wrap onto new lines as space
-   runs out, collapsing to a single column on mobile. */
 .page_services .card_grid{
-    display:flex;
-    flex-wrap:wrap;
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+    gap:26px;
     align-items:stretch;
-    gap:30px;
+    max-width:1120px;
+    margin:0 auto;
 }
 
-/* Each card: vertical stack — image on top, then title, text/list,
-   and the button pinned to the bottom of the card. Pricing-card style. */
 .page_services .service_card{
-    flex:1 1 300px;
-    max-width:380px;
+    height:100%;
     display:flex;
     flex-direction:column;
     background:#fff;
@@ -255,105 +248,185 @@
 .page_services .service_card:hover{
     transform:translateY(-6px);
     box-shadow:var(--shadow-hover);
-    border-color:rgba(224,150,32,.25);
+    border-color:rgba(224,150,32,.22);
 }
 
-.page_services .service_card .card_media{
-    line-height:0;
+/* ---- Card header: hero-style image with overlay, number + title on it ---- */
+.page_services .card_header{
+    position:relative;
+    height:172px;
+    flex-shrink:0;
+    background-size:cover;
+    background-position:center;
     overflow:hidden;
 }
-.page_services .service_card .card_media img{
-    width:100%;
-    height:210px;
-    object-fit:cover;
-    display:block;
-    transition:transform .5s ease;
+.page_services .card_header::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:1;
+    background:linear-gradient(180deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.4) 45%, rgba(0,0,0,.30) 100%);
+    transition:background .35s ease;
 }
-.page_services .service_card:hover .card_media img{
-    transform:scale(1.05);
+.page_services .card_header .card_header_bg{
+    position:absolute;
+    inset:0;
+    z-index:0;
+    background-size:cover;
+    background-position:center;
+    transition:transform .6s ease;
+}
+.page_services .service_card:hover .card_header .card_header_bg{
+    transform:scale(1.06);
+}
+.page_services .card_header_content{
+    position:relative;
+    z-index:2;
+    padding:18px 22px;
+}
+.page_services .card_number{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:32px;
+    height:32px;
+    border-radius:50%;
+    background:#fff;
+    color:var(--primary);
+    font-size:12.5px;
+    font-weight:800;
+    letter-spacing:.02em;
+    margin-bottom:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,.2);
+}
+.page_services .card_title{
+    color:#fff;
+    font-weight:800;
+    font-size:19px;
+    line-height:1.3;
+    margin:0;
+    text-shadow:0 1px 3px rgba(0,0,0,.5);
 }
 
 .page_services .service_card .card_body{
     display:flex;
     flex-direction:column;
     flex:1 1 auto;
-    padding:30px 28px 28px;
-    text-align:center;
-}
-.page_services .service_index{
-    display:block;
-    font-size:12.5px;
-    font-weight:700;
-    letter-spacing:.12em;
-    text-transform:uppercase;
-    color:var(--primary-dark);
-    margin-bottom:8px;
-}
-.page_services .service_card .card_body .titre_section{
-    font-size:20px;
-    padding-bottom:12px;
-    margin-bottom:14px;
-    align-self:center;
-}
-.page_services .service_card .card_body .titre_section::after{
-    left:50%;
-    transform:translateX(-50%);
+    padding:22px 24px 22px;
+    text-align:left;
 }
 .page_services .service_card .card_body p{
     text-align:left;
+    font-size:14.5px;
+    line-height:1.6;
 }
 .page_services .service_card .card_body .card_text{
     flex:1 1 auto;
-    margin-bottom:20px;
+    margin-bottom:16px;
 }
 .page_services .service_card .card_body .card_text ol li,
 .page_services .service_card .card_body .card_text ul li{
     border-bottom:none;
-    padding:6px 0 6px 26px;
+    padding:5px 0 5px 24px;
+    font-size:14.5px;
+    line-height:1.5;
+}
+.page_services .service_card .card_body .card_text ol li::before,
+.page_services .service_card .card_body .card_text ul li::before{
+    top:6px;
 }
 .page_services .service_card .card_body .card_cta{
     margin-top:auto;
-    text-align:center;
+    text-align:left;
+}
+.page_services .service_card .card_body .card_cta .btn_join_us{
+    padding:10px 26px;
+    font-size:14.5px;
 }
 
 .page_services .contact_block{
-    margin-top:6px;
-    margin-bottom:18px;
-    padding:16px 18px;
+    margin-top:4px;
+    margin-bottom:0;
+    padding:13px 15px;
     background:var(--primary-soft);
     border-left:3px solid var(--primary);
-    border-radius:10px;
+    border-radius:8px;
     text-align:left;
 }
 .page_services .contact_block h5{
     font-weight:800;
     color:var(--ink);
-    margin-bottom:8px;
-    font-size:14.5px;
+    margin-bottom:6px;
+    font-size:14px;
 }
 .page_services .contact_block strong{
     color:var(--primary-dark);
 }
 .page_services .contact_block p{
-    font-size:14px;
+    font-size:13.5px;
+    margin-bottom:4px;
 }
 .page_services .contact_block ul{
-    margin:6px 0;
+    margin:4px 0;
 }
 .page_services .contact_block ul li{
     border-bottom:none;
-    padding:3px 0 3px 26px;
+    padding:2px 0 2px 22px;
     font-weight:600;
     color:var(--ink);
-    font-size:14px;
+    font-size:13.5px;
+}
+
+/* ---------- "Lire plus" — unified animated dropdown ---------- */
+/* Same wording and behavior on every card that has more to show. Plain,
+   quiet trigger — no background box, just a text link with an arrow —
+   sober and consistent with a professional platform. */
+.page_services .btn_more{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    background:none;
+    border:none;
+    padding:0;
+    color:var(--primary-dark);
+    font-weight:700;
+    font-size:13.5px;
+    cursor:pointer;
+    margin-top:2px;
+}
+.page_services .btn_more:hover{
+    color:var(--primary);
+}
+.page_services .btn_more_icon{
+    flex-shrink:0;
+    transition:transform .3s ease;
+}
+.page_services .btn_more.is-open .btn_more_icon{
+    transform:rotate(180deg);
+}
+
+.page_services .dropdown_panel{
+    max-height:0;
+    overflow:hidden;
+    opacity:0;
+    transition:max-height .45s ease, opacity .35s ease;
+}
+.page_services .dropdown_panel.is-open{
+    opacity:1;
+}
+.page_services .dropdown_panel .dropdown_inner{
+    padding-top:12px;
+}
+.page_services .dropdown_panel ul li{
+    padding:5px 0 5px 24px;
+    font-size:14.5px;
+}
+.page_services .dropdown_panel p{
+    font-size:14.5px;
+    margin:6px 0 0;
 }
 
 /* ---------- SCROLL REVEAL ---------- */
-/* Formations: row_intro and formation_card each reveal as their own
-   block (image/text inside formation_card move together as one unit).
-   Coaching/Seminaires: each card is its own reveal unit — cards on the
-   same row enter together, and on mobile each card (its own row)
-   animates individually. */
 .page_services .reveal{
     opacity:0;
     transform:translateY(28px);
@@ -370,6 +443,9 @@
         transform:none;
         transition:none;
     }
+    .page_services .dropdown_panel{
+        transition:none;
+    }
 }
 
 /* ---------- RESPONSIVE ---------- */
@@ -382,6 +458,16 @@
     }
     .page_services section{
         padding:56px 0;
+    }
+}
+@media (max-width:767px){
+    .page_services .card_grid{
+        display:flex;
+        flex-direction:column;
+        align-items:stretch;
+    }
+    .page_services .service_card{
+        height:auto;
     }
 }
 @media (max-width:575px){
@@ -400,9 +486,8 @@
     .page_services .card_grid{
         gap:22px;
     }
-    .page_services .service_card{
-        flex:1 1 100%;
-        max-width:none;
+    .page_services .card_header{
+        height:150px;
     }
 }
 </style>
@@ -464,12 +549,14 @@
 
             <!-- Coaching personnel -->
             <div class="service_card reveal">
-                <div class="card_media">
-                    <img class="img-fluid" src="<?=base_url().'importations/assets/img/coaching_personnel.jpg'?>" alt="img_about">
+                <div class="card_header" style="background-image:url('<?=base_url().'importations/assets/img/coaching_personnel.jpg'?>')">
+                    <div class="card_header_bg" style="background-image:url('<?=base_url().'importations/assets/img/coaching_personnel.jpg'?>')"></div>
+                    <div class="card_header_content">
+                        <span class="card_number">01</span>
+                        <h2 class="card_title"><?=t("c1")?></h2>
+                    </div>
                 </div>
                 <div class="card_body">
-                    <span class="service_index">01</span>
-                    <h2 class="titre_section"><?=t("c1")?></h2>
                     <div class="card_text">
                         <p><?=t("cd1")?></p>
                     </div>
@@ -481,21 +568,37 @@
 
             <!-- Coaching entreprises -->
             <div class="service_card reveal">
-                <div class="card_media">
-                    <img class="img-fluid" src="<?=base_url().'importations/assets/img/coaching_entreprises.jpg'?>" alt="img_about">
+                <div class="card_header" style="background-image:url('<?=base_url().'importations/assets/img/coaching_entreprises.jpg'?>')">
+                    <div class="card_header_bg" style="background-image:url('<?=base_url().'importations/assets/img/coaching_entreprises.jpg'?>')"></div>
+                    <div class="card_header_content">
+                        <span class="card_number">02</span>
+                        <h2 class="card_title"><?=t("c2")?></h2>
+                    </div>
                 </div>
                 <div class="card_body">
-                    <span class="service_index">02</span>
-                    <h2 class="titre_section"><?=t("c2")?></h2>
                     <div class="card_text">
                         <p><?=t("cd2")?></p>
-                        <ul>
-                            <li><?=t("cd21")?></li>
-                            <li><?=t("cd22")?></li>
-                            <li><?=t("cd23")?></li>
-                            <li><?=t("cd24")?></li>
-                        </ul>
-                        <p><?=t("cd25")?></p>
+
+                        <button type="button" class="btn_more" aria-expanded="false"
+                                data-label-closed="Lire plus" data-label-open="Lire moins"
+                                onclick="toggleCardDetails(this)">
+                            <span class="btn_more_label">Lire plus</span>
+                            <svg class="btn_more_icon" width="13" height="13" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+
+                        <div class="dropdown_panel">
+                            <div class="dropdown_inner">
+                                <ul>
+                                    <li><?=t("cd21")?></li>
+                                    <li><?=t("cd22")?></li>
+                                    <li><?=t("cd23")?></li>
+                                    <li><?=t("cd24")?></li>
+                                </ul>
+                                <p><?=t("cd25")?></p>
+                            </div>
+                        </div>
                     </div>
                     <div class="card_cta">
                         <a href="<?=base_url().$lg.'/contact/'?>" class="btn btn-lg btn_join_us"><?=t("contact_us_2")?></a>
@@ -505,23 +608,39 @@
 
             <!-- Seminaires -->
             <div class="service_card reveal">
-                <div class="card_media">
-                    <img class="img-fluid" src="<?=base_url().'importations/assets/img/seminaires.jpg'?>" alt="img_about">
+                <div class="card_header" style="background-image:url('<?=base_url().'importations/assets/img/seminaires.jpg'?>')">
+                    <div class="card_header_bg" style="background-image:url('<?=base_url().'importations/assets/img/seminaires.jpg'?>')"></div>
+                    <div class="card_header_content">
+                        <span class="card_number">03</span>
+                        <h2 class="card_title"><?=t("seminars_part")?></h2>
+                    </div>
                 </div>
                 <div class="card_body">
-                    <span class="service_index">03</span>
-                    <h2 class="titre_section"><?=t("seminars_part")?></h2>
                     <div class="card_text">
                         <p><?=t("sp_1")?></p>
-                        <div class="contact_block">
-                            <h5><?=t("contact_us_2")?></h5>
-                            <p class="mb-1"><?=t("sp_2")?> <strong>contact@ulif.app</strong></p>
-                            <p class="mb-1"><?=t("call")?></p>
-                            <ul>
-                                <li>(+237) 655 662 728</li>
-                                <li>(+237) 651 648 287</li>
-                            </ul>
-                            <p class="mb-0"><?=t("call_2")?></p>
+
+                        <button type="button" class="btn_more" aria-expanded="false"
+                                data-label-closed="Lire plus" data-label-open="Lire moins"
+                                onclick="toggleCardDetails(this)">
+                            <span class="btn_more_label">Lire plus</span>
+                            <svg class="btn_more_icon" width="13" height="13" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+
+                        <div class="dropdown_panel">
+                            <div class="dropdown_inner">
+                                <div class="contact_block">
+                                    <h5><?=t("contact_us_2")?></h5>
+                                    <p class="mb-1"><?=t("sp_2")?> <strong>contact@ulif.app</strong></p>
+                                    <p class="mb-1"><?=t("call")?></p>
+                                    <ul>
+                                        <li>(+237) 655 662 728</li>
+                                        <li>(+237) 651 648 287</li>
+                                    </ul>
+                                    <p class="mb-0"><?=t("call_2")?></p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <div class="card_cta">
@@ -535,6 +654,36 @@
 </section>
 
 <script>
+function toggleCardDetails(btn){
+    var panel = btn.nextElementSibling;
+    var label = btn.querySelector('.btn_more_label');
+    var isOpen = btn.classList.toggle('is-open');
+    var labelClosed = btn.getAttribute('data-label-closed');
+    var labelOpen = btn.getAttribute('data-label-open');
+
+    if(isOpen){
+        panel.classList.add('is-open');
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+        label.textContent = labelOpen;
+    } else {
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+        requestAnimationFrame(function(){
+            panel.style.maxHeight = '0px';
+        });
+        panel.classList.remove('is-open');
+        label.textContent = labelClosed;
+    }
+    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+}
+
+// Once the open transition finishes, switch to 'none' so the content
+// can reflow naturally (e.g. on window resize) without being capped.
+document.addEventListener('transitionend', function(e){
+    if(e.target.classList && e.target.classList.contains('dropdown_panel') && e.target.classList.contains('is-open')){
+        e.target.style.maxHeight = 'none';
+    }
+});
+
 (function(){
     var items = document.querySelectorAll('.page_services .reveal');
     if(!('IntersectionObserver' in window)){
