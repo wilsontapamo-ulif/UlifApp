@@ -1811,6 +1811,8 @@ $lang['btn_contact'] = 'Nous contacter';
 $lang['slogan_badge'] = 'Notre Slogan';
 $lang['slogan_principal'] = 'L\'éducation financière qui produit la liberté financière';
 $lang['slogan_description'] = 'Chez ulif.app, nous croyons fermement que la connaissance financière est le premier pas vers une vie libre et épanouie. Notre mission est de rendre l\'éducation financière accessible à tous, partout dans le monde.';
+$lang['slogan_tag'] = 'Nous sommes la révolution de l\'éducation financière';
+
 
 // QUI SOMMES-NOUS
 $lang['badge_qui_sommes_nous'] = 'Qui sommes-nous';

@@ -1758,6 +1758,7 @@ $lang["cta_about_texte"] = "Join the ulif.app community now and start your journ
 $lang["slogan_badge"] = "Financial Freedom";
 $lang["slogan_principal"] = "Our Slogan";
 $lang["slogan_description"] = "Financial education that produces financial freedom.";
+$lang["slogan_tag"] = "We are the revolution of financial education";
 
 // Who we are cards
 $lang["qui_card1_titre"] = "Programs that transform";
