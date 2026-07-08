@@ -212,6 +212,10 @@ $lang["hero_title_part1"] = "Financial education that produces";
 
 $lang["hero_title_accent"] = "financial freedom";
 
+$lang["hero_cycle_slot"] = "freedom";
+
+$lang["hero_cycle_words"] = "freedom|independence|wealth|savings|prosperity";
+
 $lang["hero_subtitle"] = "A platform for financial education, personal growth and entrepreneurial development to master your finances and unlock financial freedom.";
 
 $lang["hero_stat_1_value"] = "5";

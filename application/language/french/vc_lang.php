@@ -524,6 +524,10 @@ $lang["hero_title_part1"] = "L'éducation financière qui produit";
 
 $lang["hero_title_accent"] = "la liberté financière";
 
+$lang["hero_cycle_slot"] = "financière";
+
+$lang["hero_cycle_words"] = "financière|durable|solide|autonome";
+
 $lang["hero_subtitle"] = "Une plateforme d'éducation financière, de croissance personnelle et de développement entrepreneurial pour maîtriser vos finances et ouvrir les portes de votre liberté financière.";
 
 $lang["hero_stat_1_value"] = "5";
