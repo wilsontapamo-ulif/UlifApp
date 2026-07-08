@@ -1672,3 +1672,27 @@ $lang["renewal_reminder_internal_body"] = "Your subscription expires in %s days.
 $lang["renewal_reminder_followup_email_subject"] = "Urgent reminder: your ULiF subscription is ending soon";
 $lang["renewal_reminder_followup_email_body"] = "We have not yet received your renewal. Your ULiF subscription expires in %d days.";
 $lang["renewal_reminder_followup_internal_body"] = "Reminder: your subscription expires in %s days. You have not renewed yet.";
+
+// ============================================================
+// Keys for the "About" page (about.php)
+// ============================================================
+$lang["slogan_about"] = "Transform your financial future today";
+$lang["hero_about_texte"] = "Discover a comprehensive financial education platform that prepares you to create, manage and perpetuate wealth. Join thousands of learners around the world.";
+$lang["btn_decouvrir"] = "Discover our courses";
+$lang["btn_contact"] = "Contact us";
+$lang["badge_qui_sommes_nous"] = "Who we are";
+$lang["qui_sommes_nous_titre"] = "The reference in financial education";
+$lang["qui_sommes_nous_texte"] = "ulif.app (University of Financial Freedom) is a revolutionary financial education platform that prepares you to create, manage and perpetuate wealth. She was born out of a burning desire to see the world become a better place. Poverty, misery, obscurantism, lack, cannot reign supreme in a world built on the very principle of abundance. Thus, ulif.app is not only a financial education, it is an economic revolution.";
+$lang["vision_titre"] = "Our vision";
+$lang["vision_texte"] = "We envision a world where every individual has access to the knowledge and tools needed to achieve financial independence. Our vision is to democratize financial education and empower everyone to decide their own economic future, regardless of their starting point.";
+$lang["valeurs_titre"] = "Our core values";
+$lang["valeur_intelligence_titre"] = "Financial Intelligence";
+$lang["valeur_intelligence_texte"] = "We believe in the power of knowledge. Our mission is to develop everyone's financial intelligence to enable informed and strategic decisions.";
+$lang["valeur_performance_titre"] = "Performance";
+$lang["valeur_performance_texte"] = "We are committed to offering high-quality training that produces concrete and measurable results in the lives of our learners.";
+$lang["valeur_resilience_titre"] = "Resilience";
+$lang["valeur_resilience_texte"] = "In a constantly evolving world, we teach the adaptability and perseverance needed to overcome economic challenges and build a solid future.";
+$lang["carousel_titre"] = "They trust us";
+$lang["partners_titre"] = "Our partners";
+$lang["cta_about_titre"] = "Ready to transform your financial life?";
+$lang["cta_about_texte"] = "Join the ulif.app community now and start your journey towards financial freedom.";

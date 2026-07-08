@@ -1,0 +1,29 @@
+{
+  "name": "ulifapp-e2e-tests",
+  "version": "1.0.0",
+  "description": "Tests E2E avec Playwright pour UlifApp - Smoke Tests post-déploiement",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:smoke": "npx playwright test --grep @smoke",
+    "test:regression": "npx playwright test --grep @regression",
+    "test:critical": "npx playwright test --grep @critical",
+    "test:headed": "npx playwright test --headed",
+    "test:debug": "npx playwright test --debug",
+    "test:ui": "npx playwright test --ui",
+    "codegen": "npx playwright codegen",
+    "show-report": "npx playwright show-report"
+  },
+  "keywords": [
+    "ulif",
+    "e2e",
+    "playwright",
+    "tests"
+  ],
+  "author": "Ulif Dev Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.61.0",
+    "@types/node": "^26.0.1"
+  },
+  "main": "index.js"
+}
