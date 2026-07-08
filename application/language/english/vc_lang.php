@@ -1840,7 +1840,7 @@ $lang['stat_pays'] = 'Countries represented';
 
 // VISION
 $lang['vision_badge'] = 'Our Vision';
-$lang['vision_titre'] = 'Building a world where financial education is a right for everyone';
+$lang['vision_titre'] = 'Contribute to the economic development of Africa by making financial education a culture integrated into it';
 $lang['vision_texte'] = 'We envision a future where every individual, regardless of their background or situation, has the keys to understand and manage their personal finances. Our vision is to create an inclusive educational ecosystem that transforms lives.';
 $lang['vision_step1_titre'] = 'Financial Inclusion';
 $lang['vision_step1_texte'] = 'Making financial education accessible to all, without geographic, economic, or social barriers.';

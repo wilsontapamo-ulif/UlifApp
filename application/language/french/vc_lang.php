@@ -1829,7 +1829,7 @@ $lang['stat_pays'] = 'Pays représentés';
 
 // VISION
 $lang['vision_badge'] = 'Notre Vision';
-$lang['vision_titre'] = 'Construire un monde où l\'éducation financière est un droit pour tous';
+$lang['vision_titre'] = 'Contribuer au développement économique de l\'Afrique en y faisant de l\'éducation financière une culture intégrée';
 $lang['vision_texte'] = 'Nous imaginons un futur où chaque individu, peu importe son origine ou sa situation, a les clés pour comprendre et maîtriser ses finances personnelles. Notre vision est de créer un écosystème éducatif inclusif qui transforme les vies.';
 $lang['vision_step1_titre'] = 'Inclusion Financière';
 $lang['vision_step1_texte'] = 'Rendre l\'éducation financière accessible à tous, sans barrières géographiques, économiques ou sociales.';

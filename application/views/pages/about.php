@@ -3,11 +3,7 @@
 <!-- =========================================================
      HERO
      ========================================================= -->
-<<<<<<< HEAD
-<div class="hero-about" style="background-image:url('<?=base_url().'importations/assets/img/ulif/hero.jpg'?>');">
-=======
-<div class="hero-about" style="background-image:url('<?=base_url().'importations/assets/img/formations.jpg'?>');">
->>>>>>> 805e9f7e532397153115a97c7004f8c6cd3a82d7
+<div class="hero-about" style="background-image:url('<?=base_url().'importations/assets/img/ulif/hero4.jpg'?>')">
     <div class="hero-about-overlay"></div>
     <div class="container hero-about-content">
         <div class="row">
@@ -25,7 +21,7 @@
 </div>
 
 <!-- =========================================================
-     SLOGAN SECTION - Bloc Style 1
+     SLOGAN SECTION 
      ========================================================= -->
 <div class="section-slogan">
     <div class="container">
@@ -52,8 +48,8 @@
         <div class="row justify-content-center">
             <div class="col-sm-12 col-lg-10" data-aos="fade-up" data-aos-duration="800">
                 <div class="qui-header">
-                    <span class="qui-sommes-nous-badge"><?=t("badge_qui_sommes_nous")?></span>
-                    <h2 class="titre_section"><?=t("qui_sommes_nous_titre")?></h2>
+                    <span class="slogan-badge"><?=t("badge_qui_sommes_nous")?></span>
+                    <h2 class="slogan-titre"><?=t("qui_sommes_nous_titre")?></h2>
                     <p class="qui-description"><?=t("qui_sommes_nous_texte")?></p>
                 </div>
             </div>
@@ -157,8 +153,8 @@
         <div class="row justify-content-center">
             <div class="col-sm-12 col-lg-10" data-aos="fade-up" data-aos-duration="800">
                 <div class="vision-header">
-                    <span class="vision-badge"><?=t("vision_badge")?></span>
-                    <h2 class="titre_section"><?=t("vision_titre")?></h2>
+                    <span class="slogan-badge"><?=t("vision_badge")?></span>
+                    <h2 class="slogan-titre"><?=t("vision_titre")?></h2>
                     <p class="vision-description"><?=t("vision_texte")?></p>
                 </div>
             </div>
@@ -206,8 +202,8 @@
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-sm-12 col-md-8 text-center" data-aos="fade-up">
-                <span class="valeurs-badge"><?=t("valeurs_badge")?></span>
-                <h2 class="titre_section"><?=t("valeurs_titre")?></h2>
+                <span class="slogan-badge"><?=t("valeurs_badge")?></span>
+                <h2 class="slogan-titre"><?=t("valeurs_titre")?></h2>
                 <p class="valeurs-sous-titre"><?=t("valeurs_sous_titre")?></p>
             </div>
         </div>
@@ -244,8 +240,8 @@
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-sm-12 col-md-8 text-center" data-aos="fade-up">
-                <span class="equipe-badge"><?=t("equipe_badge")?></span>
-                <h2 class="titre_section"><?=t("equipe_titre")?></h2>
+                <span class="slogan-badge"><?=t("equipe_badge")?></span>
+                <h2 class="slogan-titre"><?=t("equipe_titre")?></h2>
                 <p class="equipe-sous-titre"><?=t("equipe_sous_titre")?></p>
             </div>
         </div>
@@ -253,7 +249,7 @@
             <div class="col-sm-6 col-md-3 mb-4" data-aos="fade-up" data-aos-duration="600">
                 <div class="membre-card">
                     <div class="membre-image">
-                        <img src="<?=base_url().'importations/assets/img/finances.jpg'?>" alt="Membre 1">
+                        <img src="<?=base_url().'importations/assets/img/ulif/su.jpg'?>" alt="Membre 1">
                         <div class="membre-social">
                             <a href="#"><i class="fa fa-linkedin"></i></a>
                             <a href="#"><i class="fa fa-twitter"></i></a>
@@ -266,7 +262,7 @@
             <div class="col-sm-6 col-md-3 mb-4" data-aos="fade-up" data-aos-duration="600" data-aos-delay="150">
                 <div class="membre-card">
                     <div class="membre-image">
-                        <img src="<?=base_url().'importations/assets/img/team/team2.jpg'?>" alt="Membre 2">
+                        <img src="<?=base_url().'importations/assets/img/ulif/3.jpg'?>" alt="Membre 2">
                         <div class="membre-social">
                             <a href="#"><i class="fa fa-linkedin"></i></a>
                             <a href="#"><i class="fa fa-twitter"></i></a>
@@ -279,7 +275,7 @@
             <div class="col-sm-6 col-md-3 mb-4" data-aos="fade-up" data-aos-duration="600" data-aos-delay="300">
                 <div class="membre-card">
                     <div class="membre-image">
-                        <img src="<?=base_url().'importations/assets/img/team/team3.jpg'?>" alt="Membre 3">
+                        <img src="<?=base_url().'importations/assets/img/ulif/5.jpg'?>" alt="Membre 3">
                         <div class="membre-social">
                             <a href="#"><i class="fa fa-linkedin"></i></a>
                             <a href="#"><i class="fa fa-twitter"></i></a>
@@ -292,7 +288,7 @@
             <div class="col-sm-6 col-md-3 mb-4" data-aos="fade-up" data-aos-duration="600" data-aos-delay="450">
                 <div class="membre-card">
                     <div class="membre-image">
-                        <img src="<?=base_url().'importations/assets/img/team/team4.jpg'?>" alt="Membre 4">
+                        <img src="<?=base_url().'importations/assets/img/ulif/9.jpg'?>" alt="Membre 4">
                         <div class="membre-social">
                             <a href="#"><i class="fa fa-linkedin"></i></a>
                             <a href="#"><i class="fa fa-twitter"></i></a>
@@ -306,51 +302,15 @@
     </div>
 </div>
 
-<!-- =========================================================
-     CARROUSEL - Bloc Style 6
-     ========================================================= -->
-<div class="section-carousel-about">
-    <div class="container">
-        <h2 class="titre_section text-center mb-5" data-aos="fade-up"><?=t("carousel_titre")?></h2>
-        <div id="carouselUlifAbout" class="carousel slide carousel-about" data-ride="carousel" data-aos="fade-up" data-aos-duration="800">
-            <ol class="carousel-indicators">
-                <li data-target="#carouselUlifAbout" data-slide-to="0" class="active"></li>
-                <li data-target="#carouselUlifAbout" data-slide-to="1"></li>
-                <li data-target="#carouselUlifAbout" data-slide-to="2"></li>
-            </ol>
-            <div class="carousel-inner">
-                <div class="carousel-item active">
-                    <img src="<?=base_url().'importations/assets/img/formations.jpg'?>" alt="Formation ulif.app 1">
-                    <div class="carousel-about-caption"><span><?=t("carousel_legende_1")?></span></div>
-                </div>
-                <div class="carousel-item">
-                    <img src="<?=base_url().'importations/assets/img/coaching_entreprises.jpg'?>" alt="Formation ulif.app 2">
-                    <div class="carousel-about-caption"><span><?=t("carousel_legende_2")?></span></div>
-                </div>
-                <div class="carousel-item">
-                    <img src="<?=base_url().'importations/assets/img/formations.jpg'?>" alt="Formation ulif.app 3">
-                    <div class="carousel-about-caption"><span><?=t("carousel_legende_3")?></span></div>
-                </div>
-            </div>
-            <a class="carousel-control-prev" href="#carouselUlifAbout" role="button" data-slide="prev">
-                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                <span class="sr-only">Précédent</span>
-            </a>
-            <a class="carousel-control-next" href="#carouselUlifAbout" role="button" data-slide="next">
-                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                <span class="sr-only">Suivant</span>
-            </a>
-        </div>
-    </div>
-</div>
 
 <!-- =========================================================
      MOSAÏQUE - Bloc Style 7
      ========================================================= -->
 <?php
 $galerie_mosaique = [
-    'galerie/photo1.jpg', 'galerie/photo2.jpg', 'galerie/photo3.jpg',
-    'galerie/photo4.jpg', 'galerie/photo5.jpg', 'galerie/photo6.jpg',
+    'ulif/1.jpg', 'ulif/2.jpg', 'ulif/3.jpg',
+    'ulif/5.jpg', 'ulif/6.jpg', 'ulif/7.jpg',
+    'ulif/9.jpg', 'ulif/su1.jpg', 'ulif/8.jpg',
 ];
 ?>
 <div class="section-galerie-mosaique">

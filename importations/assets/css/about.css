@@ -1,5 +1,7 @@
 :root {
-    --ulif-primary: #f47c20;
+    /* --primary: #E09620; */
+    --primary-dark: #b9760f;
+    --ulif-primary: #E09620;
     --ulif-primary-dark: #cc6414;
     --ulif-primary-light: #ff9a4d;
     --ulif-dark: #1a1a1a;
@@ -12,7 +14,7 @@
 /* ---------- HERO ---------- */
 .hero-about {
     position: relative;
-    min-height: 480px;
+    min-height: 620px;
     display: flex;
     align-items: center;
     background-size: cover;
@@ -49,7 +51,7 @@
 }
 
 .hero-about-slogan {
-    font-size: 1.15rem;
+    font-size: 1.5rem;
     font-weight: 300;
     letter-spacing: 0.5px;
     color: #f2d6d7;
@@ -65,9 +67,10 @@
 }
 
 .hero-about-texte {
-    font-size: 1rem;
+    font-size: 1.2rem;
     max-width: 560px;
     color: #e6e6e6;
+    font-weight: 300;
     margin-bottom: 30px;
     animation: fadeInUp 0.8s ease both 0.3s;
 }
@@ -129,13 +132,8 @@
     display: inline-block;
     background: rgba(244,124,32,0.12);
     color: var(--ulif-primary);
-<<<<<<< HEAD
-    font-size: 1.0rem;
-    font-weight: 700;
-=======
     font-size: 0.85rem;
     font-weight: 600;
->>>>>>> 805e9f7e532397153115a97c7004f8c6cd3a82d7
     letter-spacing: 2px;
     text-transform: uppercase;
     padding: 8px 24px;
@@ -146,14 +144,8 @@
 }
 
 .slogan-titre {
-<<<<<<< HEAD
-    font-size: 2.5rem;
-
-    font-weight: 700;
-=======
-    font-size: 2.8rem;
+    font-size: 2.0rem;
     font-weight: 800;
->>>>>>> 805e9f7e532397153115a97c7004f8c6cd3a82d7
     color: var(--ulif-dark);
     line-height: 1.2;
     margin-bottom: 20px;
@@ -226,13 +218,8 @@
     display: inline-block;
     background: rgba(244,124,32,0.08);
     color: var(--ulif-primary);
-<<<<<<< HEAD
-    font-size: 1.0rem;
-    font-weight: 700;
-=======
     font-size: 0.85rem;
     font-weight: 600;
->>>>>>> 805e9f7e532397153115a97c7004f8c6cd3a82d7
     letter-spacing: 2px;
     text-transform: uppercase;
     padding: 6px 20px;
@@ -247,10 +234,6 @@
     margin-top: 16px;
 }
 
-<<<<<<< HEAD
-
-=======
->>>>>>> 805e9f7e532397153115a97c7004f8c6cd3a82d7
 /* Cartes Qui sommes-nous */
 .qui-card {
     background: #fff;
@@ -748,8 +731,6 @@
     margin-bottom: 20px;
 }
 
-<<<<<<< HEAD
-=======
 /* ============================================================
    CARROUSEL
    ============================================================ */
@@ -811,7 +792,6 @@
     letter-spacing: 0.5px;
     text-shadow: 0 2px 15px rgba(0,0,0,0.15);
 }
->>>>>>> 805e9f7e532397153115a97c7004f8c6cd3a82d7
 
 /* ============================================================
    MOSAÏQUE PHOTO
@@ -920,11 +900,7 @@
     border-radius: 30px;
     margin-bottom: 20px;
     border: 1px solid rgba(255,255,255,0.08);
-<<<<<<< HEAD
-    backdrop-filter: blur(10px);
-=======
     /* backdrop-filter: blur(10px); */
->>>>>>> 805e9f7e532397153115a97c7004f8c6cd3a82d7
 }
 
 .section-cta-about h2 {
@@ -975,11 +951,7 @@
     text-decoration: none;
     transition: all var(--ulif-transition);
     display: inline-block;
-<<<<<<< HEAD
-    backdrop-filter: blur(5px);
-=======
     /* backdrop-filter: blur(5px); */
->>>>>>> 805e9f7e532397153115a97c7004f8c6cd3a82d7
 }
 
 .btn-cta-outline:hover {
