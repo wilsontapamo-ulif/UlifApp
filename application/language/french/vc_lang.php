@@ -426,7 +426,7 @@ $lang["about"] = "À propos";
 
 
 
-$lang["categories"] = "catégories";
+$lang["categories"] = "services";
 
 
 
@@ -435,6 +435,8 @@ $lang["testi"] = "témoignages";
 
 
 $lang["my_space"] = "Mon espace";
+
+$lang["profil"] = "Profil";
 
 
 
@@ -511,6 +513,53 @@ $lang["text_principal_sm"] = "l'éducation financière <br> qui produit<span cla
 
 
 $lang["text_principal_md"] = "l'éducation financière qui produit <span class='texte_middle_p2'> la liberté financière</span>";
+
+
+
+/* suzy et ivan tache mobapp 45 — Clés i18n pour la section hero redesign (citation défilante, sous-titre, stats, cartes flottantes). */
+
+$lang["hero_quote_marquee"] = "L'indépendance financière totale est le résultat d'une éducation financière radicale — La liberté financière commence lorsque votre argent travaille pour vous.";
+
+$lang["hero_title_part1"] = "L'éducation financière qui produit";
+
+$lang["hero_title_accent"] = "la liberté financière";
+
+$lang["hero_cycle_slot"] = "financière";
+
+$lang["hero_cycle_words"] = "financière|durable|solide|autonome";
+
+$lang["hero_subtitle"] = "Une plateforme d'éducation financière, de croissance personnelle et de développement entrepreneurial pour maîtriser vos finances et ouvrir les portes de votre liberté financière.";
+
+$lang["hero_stat_1_value"] = "5";
+
+$lang["hero_stat_1_label"] = "Formats de cours";
+
+$lang["hero_stat_2_value"] = "50%";
+
+$lang["hero_stat_2_label"] = "Réduction abonnés";
+
+$lang["hero_stat_3_value"] = "5+";
+
+$lang["hero_stat_3_label"] = "Catégories populaires";
+
+$lang["hero_badge_1"] = "Formations en ligne";
+
+$lang["hero_badge_2"] = "Séminaires";
+
+$lang["hero_card_formats"] = "5 formats — PDF, audio, vidéo, ePub & PPT";
+
+$lang["hero_card_skills_title"] = "Développez vos compétences";
+
+$lang["hero_skill_1"] = "Entrepreneuriat";
+
+$lang["hero_skill_2"] = "Investissement";
+
+$lang["hero_skill_3"] = "Épargne";
+
+$lang["hero_card_free"] = "Cours gratuits accessibles";
+
+/* suzy et ivan tache mobapp 45 — Libellé du bouton CTA hero accueil (remplace « S'inscrire sur ulif.app »). */
+$lang["hero_btn_start"] = "Commencer maintenant";
 
 
 
@@ -668,13 +717,12 @@ $lang["abonnement_20$"] = "En fin d'année (un an après votre souscription) vot
 
 //Category
 
-
-
 $lang["discover_cats"] = "Découvrez nos différentes formations";
-
-
-
 $lang["more_than_8"] = "Plus de 8 types de formations";
+$lang["services_hero_badge"] = "Découvrir";
+$lang["services_hero_title"] = "Nos Services";
+$lang["services_hero_subtitle"] = "Découvrez nos services d'excellence conçus pour propulser votre potentiel de développement et votre réussite.";
+$lang["services_hero_desc"] = "Explorez nos programmes de formation haut de gamme, conçus par des experts pour stimuler votre croissance personnelle et professionnelle. Nous allions rigueur académique et excellence technologique.";
 
 
 
@@ -974,6 +1022,9 @@ $lang["become_partner"] = "Devenir partenaire";
 
 
 $lang["follow_us"] = "Suivez-nous";
+
+/* Résumé court ULiF affiché dans le footer public (bloc marque). */
+$lang["footer_summary"] = "Plateforme d'éducation financière qui vous prépare à créer, gérer et perpétuer vos richesses. Apprenez à votre rythme, où que vous soyez.";
 
 
 
@@ -1577,6 +1628,12 @@ $lang["admin_menu_admin_info"] = "Infos admin";
 $lang["admin_menu_all_users"] = "Tous les utilisateurs";
 $lang["admin_menu_settings"] = "Paramètres";
 $lang["admin_menu_logout"] = "Déconnexion";
+$lang["admin_menu_more"] = "Plus";
+$lang["admin_menu_more_title"] = "Autres options";
+$lang["Faq"] = "FAQ";
+$lang["admin_menu_affiliation"] = "Affiliations";
+$lang["admin_menu_help"] = "Aide";
+$lang["admin_menu_stats"] = "Statistiques";
 
 // Accounting affiliation page
 $lang["affiliations_table"] = "Tableau des affiliations";

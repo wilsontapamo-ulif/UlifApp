@@ -62,16 +62,42 @@ if (file_exists(FCPATH . '.env')) {
     }
 }
 
-// Set base URL from .env or fallback
-// $config['base_url'] = getenv('BASE_URL') ?: 'https://ulif.app/';
+// Set base URL from .env, known remote hosts, or current request
+if ($baseUrl = getenv('BASE_URL')) {
+    $config['base_url'] = $baseUrl;
+} elseif (!empty($_SERVER['HTTP_HOST'])) {
+    $httpHost = preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST']);
+    $isHttps = (
+        (!empty($_SERVER['HTTPS']) && strtolower($_SERVER['HTTPS']) !== 'off')
+        || (isset($_SERVER['SERVER_PORT']) && (string) $_SERVER['SERVER_PORT'] === '443')
+        || (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https')
+    );
 
-//$config['base_url'] = 'https://dev.ulif.app/';
-
-$config['base_url'] = 'http://localhost/ulifApp/';
-// $protocol = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') ? 'https' : 'http';
-// $config['base_url'] = $protocol . '://' . $_SERVER['HTTP_HOST'] . '/UlifApp/';
-
-
+    switch ($httpHost) {
+        case 'ulif.app':
+        case 'www.ulif.app':
+            $config['base_url'] = 'https://ulif.app/';
+            break;
+        case 'dev.ulif.app':
+            $config['base_url'] = 'https://dev.ulif.app/';
+            break;
+        default:
+            $config['base_url'] = ($isHttps ? 'https' : 'http') . '://' . $httpHost . '/UlifApp/';
+            break;
+    }
+} else {
+    switch (defined('ENVIRONMENT') ? ENVIRONMENT : 'development') {
+        case 'production':
+            $config['base_url'] = 'https://ulif.app/';
+            break;
+        case 'testing':
+            $config['base_url'] = 'https://dev.ulif.app/';
+            break;
+        default:
+            $config['base_url'] = 'http://localhost/UlifApp/';
+            break;
+    }
+}
 
 /*
 

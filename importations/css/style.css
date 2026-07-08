@@ -31,22 +31,94 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
 .navbar-custom {
 
-    background-color: #333333;
+    background-color: transparent;
 
     padding-bottom: 40px;
 
     padding-top: 40px;
 
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+
 }
+
+
+
+.menu_principal nav.navbar.fixed-top {
+
+    position: fixed;
+
+    top: 0;
+
+    left: 0;
+
+    right: 0;
+
+    width: 100%;
+
+    z-index: 1030;
+
+    transform: none;
+
+}
+
+
+
+/* suzy et ivan tache mobapp 45 — : une seule navbar fixe, même taille, seul le fond change au scroll. */
+
+.navbar-custom.ulif-navbar-at-top,
+
+.navbar-custom.ulif-navbar-scrolled {
+
+    transform: none;
+
+}
+
+
+
+.navbar-custom.ulif-navbar-scrolled {
+
+    background-color: rgba(51, 51, 51, 0.98);
+
+    backdrop-filter: blur(12px);
+
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+
+}
+
+
+
+.navbar-custom.ulif-navbar-at-top {
+
+    background-color: transparent;
+
+    box-shadow: none;
+
+    backdrop-filter: none;
+
+    -webkit-backdrop-filter: none;
+
+}
+
+
 
 .menu_principal {
 
-    min-height: 120px;
+    min-height: 0; /* Supprime la hauteur minimale historique qui créait une bande vide sous le header. */
 
 }
 
+/* Espaceur de flux : compense le header fixed (mobile + desktop). */
+.ulif_header_flow_spacer {
 
+    display: block;
 
+    width: 100%;
+
+    height: 0;
+
+}
 
 
 
@@ -63,7 +135,13 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
     left: 150px;
 
+    transition: none;
+
 }
+
+
+
+/* Logo : taille identique au scroll pour éviter tout mouvement visuel. */
 
 
 
@@ -85,11 +163,125 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
 {
 
-    color: white;
+    color: rgba(255, 255, 255, 0.9);
 
     font-size: small;
 
     text-transform: uppercase;
+
+    border-bottom: none;
+
+    border-radius: 8px;
+
+    transition: color 0.3s ease, background-color 0.3s ease;
+
+}
+
+
+
+.navbar-custom .nav-link:hover,
+
+.navbar-custom .nav-link:focus
+
+{
+
+    color: #FFFFFF;
+
+    background-color: rgba(255, 255, 255, 0.1);
+
+}
+
+
+
+.navbar-custom.ulif-navbar-scrolled .nav-link
+
+{
+
+    color: rgba(255, 255, 255, 0.9);
+
+}
+
+
+
+.navbar-custom.ulif-navbar-scrolled .nav-link:hover,
+
+.navbar-custom.ulif-navbar-scrolled .nav-link:focus
+
+{
+
+    color: #FFFFFF;
+
+    background-color: rgba(255, 255, 255, 0.1);
+
+}
+
+
+
+/* En haut de page (toutes pages) : fond transparent, liens sombres. */
+
+.navbar-custom.ulif-navbar-at-top .nav-link
+
+{
+
+    color: rgba(51, 51, 51, 0.88);
+
+}
+
+
+
+.navbar-custom.ulif-navbar-at-top .nav-link:hover,
+
+.navbar-custom.ulif-navbar-at-top .nav-link:focus
+
+{
+
+    color: #333333;
+
+    background-color: rgba(51, 51, 51, 0.08);
+
+}
+
+
+
+.navbar-custom.ulif-navbar-at-top .navbar-nav > .active > a
+
+{
+
+    color: #E09620;
+
+}
+
+
+
+.navbar-custom.ulif-navbar-at-top .navbar-nav > .active
+
+{
+
+    border-bottom: none;
+
+}
+
+
+
+.navbar-custom.ulif-navbar-at-top .mobile_header_icon_link,
+
+.navbar-custom.ulif-navbar-at-top .mobile_header_icon_link .fa
+
+{
+
+    color: #333333;
+
+}
+
+
+
+.navbar-custom.ulif-navbar-scrolled .mobile_header_icon_link,
+
+.navbar-custom.ulif-navbar-scrolled .mobile_header_icon_link .fa
+
+{
+
+    color: #FFFFFF;
 
 }
 
@@ -111,17 +303,230 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
 {
 
-    border-bottom: 3px solid #E09620;
+    border-bottom: none;
 
 }
 
 
 
-.navbar-custom .nav-link:hover
+.navbar-custom.ulif-navbar-scrolled .navbar-nav > .active > a
 
 {
 
-    border-bottom: 3px solid #E09620;
+    color: #E09620;
+
+    background-color: rgba(224, 150, 32, 0.18);
+
+}
+
+
+
+@media only screen and (max-width: 991.98px) {
+
+    .navbar-custom.ulif-navbar-at-top {
+
+        background-color: transparent;
+
+    }
+
+    .navbar-custom.ulif-navbar-at-top .nav-link {
+
+        background-color: transparent;
+
+        color: rgba(51, 51, 51, 0.92);
+
+    }
+
+    .navbar-custom.ulif-navbar-at-top .nav-link:hover,
+
+    .navbar-custom.ulif-navbar-at-top .nav-link:focus {
+
+        background-color: rgba(51, 51, 51, 0.08);
+
+        color: #333333;
+
+    }
+
+    .navbar-custom.ulif-navbar-at-top .navbar-nav > .active > a {
+
+        background-color: rgba(224, 150, 32, 0.16);
+
+        color: #E09620;
+
+    }
+
+    .navbar-custom.ulif-navbar-scrolled .nav-link {
+
+        background-color: rgba(255, 255, 255, 0.12);
+
+        color: rgba(255, 255, 255, 0.92);
+
+    }
+
+    .navbar-custom.ulif-navbar-scrolled .nav-link:hover,
+
+    .navbar-custom.ulif-navbar-scrolled .nav-link:focus {
+
+        background-color: rgba(255, 255, 255, 0.2);
+
+        color: #FFFFFF;
+
+    }
+
+    .navbar-custom.ulif-navbar-scrolled .navbar-nav > .active > a {
+
+        background-color: #E09620;
+
+        color: #FFFFFF;
+
+    }
+
+}
+
+.mobile_header_actions
+
+{
+
+    display: none;
+
+}
+
+.mobile_header_icon_link
+
+{
+
+    align-items: center;
+
+    display: inline-flex;
+
+    justify-content: center;
+
+}
+
+.desktop_only_nav_item
+
+{
+
+    display: list-item;
+
+}
+
+.mobile_only_nav_item
+
+{
+
+    display: none;
+
+}
+
+/* Interrupteur pill FR/EN partagé entre header mobile et desktop. */
+.ulif_lang_toggle {
+
+    display: inline-flex; /* Centre le switch pill dans son emplacement du header. */
+
+    padding: 0; /* Retire le padding des liens classiques pour le switch personnalisé. */
+
+    text-decoration: none; /* Supprime le soulignement par défaut du lien. */
+
+}
+
+.ulif_lang_toggle:hover,
+
+.ulif_lang_toggle:focus {
+
+    border-bottom: none; /* Empêche le soulignement standard du menu sur le switch langue. */
+
+    opacity: 0.96; /* Donne un retour visuel léger au survol sans décaler le composant. */
+
+    outline: none; /* Retire le contour navigateur tout en gardant le lien cliquable. */
+
+    text-decoration: none; /* Conserve l'absence de soulignement au survol. */
+
+}
+
+.ulif_lang_toggle_track {
+
+    align-items: center; /* Centre verticalement les libellés FR et EN dans le pill. */
+
+    background-color: #FFFFFF; /* Reprend le fond blanc du switch de référence. */
+
+    border-radius: 999px; /* Donne la forme pill complète au conteneur du switch. */
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); /* Ajoute une légère profondeur comme sur la maquette. */
+
+    display: grid; /* Place FR et EN côte à côte de façon symétrique. */
+
+    grid-template-columns: 1fr 1fr; /* Répartit équitablement l'espace entre FR et EN. */
+
+    height: 34px; /* Fixe une hauteur compacte adaptée au header. */
+
+    min-width: 92px; /* Garantit une largeur confortable pour les deux libellés. */
+
+    padding: 3px; /* Laisse une marge interne autour du curseur orange. */
+
+    position: relative; /* Permet de positionner le curseur orange en absolu. */
+
+}
+
+.ulif_lang_toggle_thumb {
+
+    background-color: #E09620; /* Utilise l'orange de la charte ULiF pour la langue active. */
+
+    border-radius: 999px; /* Garde le curseur actif en forme de pill. */
+
+    box-shadow: 0 1px 4px rgba(224, 150, 32, 0.35); /* Accentue légèrement le curseur actif. */
+
+    height: calc(100% - 6px); /* Aligne la hauteur du curseur avec la piste interne. */
+
+    left: 3px; /* Positionne le curseur sur le côté gauche par défaut (FR actif). */
+
+    position: absolute; /* Permet le glissement du curseur entre FR et EN. */
+
+    top: 3px; /* Centre le curseur verticalement dans la piste. */
+
+    transition: transform 0.25s ease; /* Anime le glissement du curseur sans modifier les marges. */
+
+    width: calc(50% - 3px); /* Occupe exactement la moitié gauche ou droite du switch. */
+
+    z-index: 1; /* Place le curseur orange sous les libellés mais au-dessus du fond blanc. */
+
+}
+
+.ulif_lang_toggle.is-en .ulif_lang_toggle_thumb {
+
+    transform: translateX(100%); /* Déplace le curseur vers EN quand l'anglais est actif. */
+
+}
+
+.ulif_lang_toggle_label {
+
+    color: #333333; /* Utilise le gris foncé ULiF pour la langue inactive. */
+
+    font-family: Candara, sans-serif; /* Aligne la typo du switch avec le menu principal. */
+
+    font-size: 12px; /* Garde un libellé compact dans le header. */
+
+    font-weight: bold; /* Reproduit le texte gras de la maquette. */
+
+    letter-spacing: 0.05em; /* Améliore la lisibilité des codes FR et EN. */
+
+    line-height: 1; /* Évite tout décalage vertical des libellés dans le pill. */
+
+    position: relative; /* Place les libellés au-dessus du curseur orange. */
+
+    text-align: center; /* Centre chaque code langue dans sa moitié du switch. */
+
+    transition: color 0.25s ease; /* Anime la couleur du libellé actif sans décaler la mise en page. */
+
+    z-index: 2; /* Garde les libellés visibles au-dessus du curseur orange. */
+
+}
+
+.ulif_lang_toggle.is-fr .ulif_lang_toggle_label-fr,
+
+.ulif_lang_toggle.is-en .ulif_lang_toggle_label-en {
+
+    color: #FFFFFF; /* Affiche en blanc la langue actuellement sélectionnée sur le curseur orange. */
 
 }
 
@@ -232,6 +637,1052 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
     border-radius: 10px;
 
     border: 5px solid #E09620;
+
+}
+
+
+
+/* suzy et ivan tache mobapp 45 — Intro accueil : panneau blanc monte doucement, recouvre navbar + hero, puis éléments réapparaissent dessus. */
+
+.ulif_home_intro_overlay
+
+{
+
+    position: fixed;
+
+    top: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 0;
+
+    z-index: 1040;
+
+    pointer-events: none;
+
+    background: #FFFFFF;
+
+    opacity: 1;
+
+    transform: scaleY(0);
+
+    transform-origin: bottom center;
+
+    will-change: transform;
+
+    transition: transform 2.8s cubic-bezier(0.12, 1, 0.24, 1);
+
+    box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.06);
+
+}
+
+
+
+body.ulif-home-intro.ulif-home-intro-gradient-in .ulif_home_intro_overlay
+
+{
+
+    transform: scaleY(1);
+
+}
+
+
+
+body.ulif-home-intro.ulif-home-intro-gradient-out .ulif_home_intro_overlay
+
+{
+
+    opacity: 0;
+
+    transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+
+}
+
+
+
+body.ulif-home-intro.ulif-home-intro-blocks-dropping .menu_principal,
+
+body.ulif-home-intro.ulif-home-intro-blocks-dropping .section_accueil_hero_v2
+
+{
+
+    z-index: 1050;
+
+}
+
+
+
+body.ulif-home-intro.ulif-home-intro-blocks-dropping .menu_principal .navbar.fixed-top
+
+{
+
+    z-index: 1050;
+
+}
+
+
+
+body.ulif-home-intro-blocks-dropping .ulif_home_intro_block
+
+{
+
+    transform: translateY(calc(-1 * var(--ulif-intro-drop-offset, 100vh)));
+
+    transition: transform 2.8s cubic-bezier(0.12, 1, 0.24, 1);
+
+    will-change: transform;
+
+}
+
+
+
+body.ulif-home-intro-blocks-dropping .ulif_home_intro_block--settled
+
+{
+
+    transform: translateY(0);
+
+}
+
+
+
+body.ulif-home-intro .menu_principal,
+
+body.ulif-home-intro .section_accueil_hero_v2
+
+{
+
+    position: relative;
+
+    z-index: 1030;
+
+}
+
+
+
+body.ulif-home-intro.ulif-home-intro-staggering .menu_principal,
+
+body.ulif-home-intro.ulif-home-intro-staggering .section_accueil_hero_v2
+
+{
+
+    z-index: 1050;
+
+}
+
+
+
+body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item
+
+{
+
+    position: relative;
+
+    z-index: 1055;
+
+    opacity: 0;
+
+    transition: opacity 2.8s cubic-bezier(0.12, 1, 0.24, 1), transform 2.8s cubic-bezier(0.12, 1, 0.24, 1);
+
+}
+
+
+
+body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item--nav
+
+{
+
+    transition: opacity 2.8s cubic-bezier(0.12, 1, 0.24, 1), transform 2.8s cubic-bezier(0.12, 1, 0.24, 1);
+
+}
+
+
+
+body.ulif-home-intro.ulif-home-intro-staggering .menu_principal nav.navbar.ulif_home_intro_item--from-top
+
+{
+
+    transform: translateY(-52px);
+
+}
+
+
+
+body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item--hero.ulif_home_intro_item--from-top
+
+{
+
+    transform: translateY(-42px);
+
+}
+
+
+
+body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item--hero
+
+{
+
+    transition: opacity 2.8s cubic-bezier(0.12, 1, 0.24, 1), transform 2.8s cubic-bezier(0.12, 1, 0.24, 1);
+
+}
+
+
+
+body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item--hero-video
+
+{
+
+    transition: opacity 2.8s cubic-bezier(0.12, 1, 0.24, 1), transform 2.8s cubic-bezier(0.12, 1, 0.24, 1);
+
+}
+
+
+
+.hero_enlango_title .ulif_home_intro_word
+
+{
+
+    display: inline-block;
+
+    margin-right: 0.26em;
+
+}
+
+
+
+.hero_enlango_title .hero_title_accent_word
+
+{
+
+    color: #E09620;
+
+    font-family: Georgia, 'Times New Roman', Times, serif;
+
+    font-style: italic;
+
+    font-weight: 700;
+
+}
+
+
+
+.hero_typewriter_word
+
+{
+
+    min-width: 0.5em;
+
+}
+
+
+
+.hero_typewriter_cycle
+
+{
+
+    background: linear-gradient(120deg, #1A1A1A 0%, #333333 42%, #E09620 100%);
+
+    -webkit-background-clip: text;
+
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+    color: transparent;
+
+}
+
+
+
+.hero_typewriter_word.hero_typewriter_active::after
+
+{
+
+    content: '|';
+
+    display: inline-block;
+
+    margin-left: 1px;
+
+    color: #E09620;
+
+    animation: hero_typewriter_cursor 0.85s step-end infinite;
+
+}
+
+
+
+@keyframes hero_typewriter_cursor
+
+{
+
+    0%, 100% { opacity: 1; }
+
+    50% { opacity: 0; }
+
+}
+
+
+
+body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item.ulif_home_intro_item--visible
+
+{
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+}
+
+
+
+body.ulif-home-intro.ulif-home-intro-staggering .menu_principal .navbar.fixed-top
+
+{
+
+    z-index: 1050;
+
+}
+
+
+
+body.ulif-home-intro.ulif-home-intro-staggering .menu_principal .navbar.fixed-top.ulif_home_intro_item--visible
+
+{
+
+    transform: translateY(0);
+
+}
+
+
+
+body.ulif-home-intro:not(.ulif-home-intro-done)
+
+{
+
+    overflow-x: hidden;
+
+}
+
+
+
+body.ulif-home-intro-done .ulif_home_intro_overlay
+
+{
+
+    display: none;
+
+}
+
+
+
+body.ulif-home-intro-done .ulif_home_intro_item
+
+{
+
+    opacity: 1;
+
+    transform: none;
+
+}
+
+
+
+@media (prefers-reduced-motion: reduce)
+
+{
+
+    .ulif_home_intro_overlay
+
+    {
+
+        display: none !important;
+
+    }
+
+    body.ulif-home-intro .ulif_home_intro_item
+
+    {
+
+        opacity: 1 !important;
+
+        transform: none !important;
+
+    }
+
+
+
+    body.ulif-home-intro .ulif_home_intro_block
+
+    {
+
+        transform: none !important;
+
+        transition: none !important;
+
+    }
+
+}
+
+
+
+/* suzy et ivan tache mobapp 45 — Styles hero accueil v2 : layout deux colonnes, badge confiance, titre serif accent, stats, cartes flottantes, vidéo réduite (design inspiré enlango, couleurs ULiF). */
+
+.section_accueil_hero_v2.bg_principal
+
+{
+
+    background-image: none;
+
+    background-color: #FFFFFF;
+
+    padding-top: 48px;
+
+    padding-bottom: 72px;
+
+}
+
+
+
+.hero_enlango_row
+
+{
+
+    min-height: 520px;
+
+}
+
+
+
+.hero_enlango_content
+
+{
+
+    padding-right: 24px;
+
+}
+
+
+
+.hero_enlango_title
+
+{
+
+    margin-top: 0;
+
+    margin-bottom: 20px;
+
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+    font-size: clamp(1.75rem, 3.2vw, 2.65rem);
+
+    font-weight: 800;
+
+    line-height: 1.2;
+
+    text-transform: none;
+
+    color: #1A1A1A;
+
+    letter-spacing: -0.02em;
+
+}
+
+
+
+.hero_title_accent
+
+{
+
+    color: #E09620;
+
+    font-family: Georgia, 'Times New Roman', Times, serif;
+
+    font-style: italic;
+
+    font-weight: 700;
+
+}
+
+
+
+.hero_avatar_stack
+
+{
+
+    display: inline-flex;
+
+    align-items: center;
+
+    vertical-align: middle;
+
+    margin: 0 6px;
+
+}
+
+
+
+.hero_avatar_item
+
+{
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 34px;
+
+    height: 34px;
+
+    margin-left: -10px;
+
+    border: 2px solid #FFFFFF;
+
+    border-radius: 50%;
+
+    background: linear-gradient(135deg, #F5C067 0%, #E09620 100%);
+
+    color: #FFFFFF;
+
+    font-size: 0.75rem;
+
+    box-shadow: 0 2px 8px rgba(224, 150, 32, 0.35);
+
+}
+
+
+
+.hero_avatar_item:first-child
+
+{
+
+    margin-left: 0;
+
+}
+
+
+
+.hero_enlango_subtitle
+
+{
+
+    max-width: 480px;
+
+    margin-bottom: 28px;
+
+    font-size: 1.05rem;
+
+    line-height: 1.65;
+
+    color: #666666;
+
+}
+
+
+
+.hero_cta_wrap
+
+{
+
+    margin-bottom: 36px;
+
+}
+
+
+
+.hero_btn_cta
+
+{
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    min-width: 240px;
+
+    padding: 14px 32px;
+
+    background-color: #E09620;
+
+    border: 2px solid rgba(255, 220, 160, 0.45);
+
+    border-radius: 999px;
+
+    color: #FFFFFF;
+
+    font-size: 1rem;
+
+    font-weight: 600;
+
+    text-transform: none;
+
+    letter-spacing: 0;
+
+    position: relative;
+
+    z-index: 0;
+
+    overflow: visible;
+
+    animation: hero_cta_zoom_glow 2.6s ease-in-out infinite;
+
+}
+
+
+
+.hero_btn_cta::before
+
+{
+
+    content: '';
+
+    position: absolute;
+
+    inset: -4px;
+
+    border-radius: 999px;
+
+    background: linear-gradient(135deg, rgba(255, 230, 170, 0.55), rgba(224, 150, 32, 0.15), rgba(255, 210, 120, 0.45));
+
+    opacity: 0.55;
+
+    z-index: -1;
+
+    filter: blur(6px);
+
+    animation: hero_cta_border_glow 2.6s ease-in-out infinite;
+
+}
+
+
+
+.hero_btn_cta_arrow
+
+{
+
+    display: inline-flex;
+
+    align-items: center;
+
+    font-size: 0.95rem;
+
+    transition: transform 0.25s ease;
+
+    animation: hero_cta_arrow_nudge 2.6s ease-in-out infinite;
+
+}
+
+
+
+@keyframes hero_cta_arrow_nudge
+
+{
+
+    0%, 100% { transform: translateX(0); }
+
+    50% { transform: translateX(5px); }
+
+}
+
+
+
+@keyframes hero_cta_zoom_glow
+
+{
+
+    0%, 100% {
+
+        transform: scale(1);
+
+        box-shadow: 0 8px 24px rgba(224, 150, 32, 0.35), 0 0 14px rgba(255, 200, 100, 0.25);
+
+    }
+
+    50% {
+
+        transform: scale(1.06);
+
+        box-shadow: 0 14px 34px rgba(224, 150, 32, 0.52), 0 0 28px rgba(255, 215, 120, 0.55), 0 0 44px rgba(224, 150, 32, 0.22);
+
+    }
+
+}
+
+
+
+@keyframes hero_cta_border_glow
+
+{
+
+    0%, 100% {
+
+        opacity: 0.35;
+
+        transform: scale(1);
+
+    }
+
+    50% {
+
+        opacity: 0.95;
+
+        transform: scale(1.08);
+
+    }
+
+}
+
+
+
+.hero_btn_cta:hover,
+
+.hero_btn_cta:focus
+
+{
+
+    background-color: #C8841A;
+
+    color: #FFFFFF;
+
+    animation: none;
+
+    transform: scale(1.04);
+
+    border-color: rgba(255, 230, 170, 0.75);
+
+    box-shadow: 0 12px 28px rgba(224, 150, 32, 0.48), 0 0 24px rgba(255, 210, 110, 0.45);
+
+}
+
+
+
+.hero_btn_cta:hover .hero_btn_cta_arrow,
+
+.hero_btn_cta:focus .hero_btn_cta_arrow
+
+{
+
+    animation: none;
+
+    transform: translateX(6px);
+
+}
+
+
+
+.hero_stats_row
+
+{
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 28px 36px;
+
+}
+
+
+
+.hero_stat_item
+
+{
+
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 90px;
+
+}
+
+
+
+.hero_stat_value
+
+{
+
+    font-size: 1.75rem;
+
+    font-weight: 800;
+
+    line-height: 1.1;
+
+    color: #1A1A1A;
+
+}
+
+
+
+.hero_stat_label
+
+{
+
+    margin-top: 4px;
+
+    font-size: 0.85rem;
+
+    color: #888888;
+
+    line-height: 1.3;
+
+}
+
+
+
+.hero_enlango_visual
+
+{
+
+    position: relative;
+
+    padding-left: 12px;
+
+    overflow: visible;
+
+}
+
+
+
+.hero_visual_wrapper
+
+{
+
+    position: relative;
+
+    max-width: 92%;
+
+    margin: 0 auto;
+
+    padding: 24px 0 40px;
+
+    overflow: visible;
+
+}
+
+
+
+.hero_video_frame.image_accueil
+
+{
+
+    position: relative;
+
+    z-index: 1;
+
+    width: 100%;
+
+    height: auto;
+
+    margin-top: 0;
+
+    margin-left: 0;
+
+    border-radius: 24px;
+
+    overflow: hidden;
+
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+
+}
+
+
+
+.hero_cadre_video.cadre_video
+
+{
+
+    border: none;
+
+    border-radius: 24px;
+
+}
+
+
+
+.hero_float_badges_top
+
+{
+
+    position: absolute;
+
+    top: 0;
+
+    right: -8px;
+
+    z-index: 3;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-end;
+
+    gap: 8px;
+
+}
+
+
+
+.hero_float_pill
+
+{
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 8px 14px;
+
+    background: #FFFFFF;
+
+    border-radius: 999px;
+
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+
+    font-size: 0.78rem;
+
+    font-weight: 600;
+
+    color: #333333;
+
+    white-space: nowrap;
+
+    animation: hero_float_continuous 3.6s ease-in-out infinite;
+
+}
+
+
+
+.hero_float_badges_top .hero_float_pill:nth-child(2)
+
+{
+
+    animation-delay: 0.9s;
+
+}
+
+
+
+.hero_float_pill .fa-check-circle
+
+{
+
+    color: #E09620;
+
+}
+
+
+
+.hero_float_card
+
+{
+
+    position: absolute;
+
+    z-index: 3;
+
+    border-radius: 12px;
+
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+}
+
+
+
+.hero_float_card_accent
+
+{
+
+    padding: 12px 16px;
+
+    background: #E09620;
+
+    color: #FFFFFF;
+
+    font-size: 0.8rem;
+
+    font-weight: 600;
+
+    line-height: 1.35;
+
+    max-width: 180px;
+
+}
+
+
+
+.hero_float_card_bottom
+
+{
+
+    bottom: 12px;
+
+    right: -12px;
+
+    max-width: 200px;
+
+    animation: hero_float_continuous 4.2s ease-in-out infinite;
+
+    animation-delay: 1.4s;
+
+}
+
+
+
+@keyframes hero_float_continuous
+
+{
+
+    0%, 100% { transform: translateY(0); }
+
+    50% { transform: translateY(-12px); }
+
+}
+
+
+
+@media (prefers-reduced-motion: reduce)
+
+{
+
+    .hero_float_pill,
+
+    .hero_float_card_bottom,
+
+    .hero_typewriter_word.hero_typewriter_active::after,
+
+    .hero_btn_cta,
+
+    .hero_btn_cta::before,
+
+    .hero_btn_cta_arrow
+
+    {
+
+        animation: none;
+
+    }
+
+}
+
+
+
+.section_accueil_hero_v2 .titre_section_principal
+
+{
+
+    margin-top: 0;
 
 }
 
@@ -609,13 +2060,23 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
 {
 
-    background-color: #F9F9F9;
+    background-color: #F9F9F9; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Fond section cours conserve */
 
-    padding-bottom: 60px;
+    padding-bottom: 60px; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Padding bas conserve pour autres pages */
 
-    background-image: url("../assets/img/bg_cours.png");
+    background-image: url("../assets/img/bg_cours.png"); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Background existant conserve */
 
-    background-size: cover;
+    background-size: cover; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Couverture fond conservee */
+
+}
+
+
+
+.section_cours.ulif-section-fit
+
+{
+
+    padding-bottom: 0; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Padding bas home gere par ulif-section-fit uniquement */
 
 }
 
@@ -787,23 +2248,25 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
 {
 
-    background-color: #E09620;
+    background-color: #E09620; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Orange charte CTA */
 
-    border-radius: 50px;
+    border-radius: 50px; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Forme pilule */
 
-    color: white;
+    color: white; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Texte blanc CTA */
 
-    font-weight: 500;
+    font-weight: 500; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Poids CTA */
 
-    width: auto;
+    width: auto; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Largeur auto */
 
-    margin-top: 50px;
+    margin-top: clamp(0.5rem, 1.5vh, 1.25rem); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Marge haute adaptee viewport */
 
-    text-transform: uppercase;
+    text-transform: uppercase; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Casse CTA */
 
-    font-size: medium;
+    font-size: clamp(0.75rem, 2vw, 1rem); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Taille CTA fluide */
 
-    transition: transform 500ms ease-in-out, box-shadow 500ms linear;
+    transition: transform 500ms ease-in-out, box-shadow 500ms linear; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Transition CTA */
+
+    padding: 0.55rem 1.25rem; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Padding CTA compact viewport */
 
 }
 
@@ -1175,15 +2638,46 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
 {
 
+    color: #E09620; /* Orange ULiF pour distinguer les titres des liens blancs du footer. */
+
+    font-family: Candara, sans-serif; /* Aligne la typo des titres footer avec le reste du site. */
+
+    font-size: medium;
+
+    font-weight: bold; /* Renforce légèrement la hiérarchie sans alourdir le bloc. */
+
+    letter-spacing: 0.05em; /* Améliore la lisibilité des titres en capitales. */
+
+    margin-bottom: 22px; /* Laisse la place au filet décoratif sous le titre. */
+
     margin-top: 50px;
 
-    margin-bottom: 30px;
+    padding-bottom: 0;
 
-    color: white;
+    position: relative;
 
     text-transform: uppercase;
 
-    font-size: medium;
+}
+
+/* Filet discret sous chaque titre de colonne du footer. */
+.titre_footer::after {
+
+    background-color: #E09620; /* Reprend l'accent orange de la charte ULiF. */
+
+    border-radius: 1px; /* Adoucit légèrement les extrémités du filet. */
+
+    content: '';
+
+    display: block;
+
+    height: 2px;
+
+    margin-top: 8px;
+
+    opacity: 0.85; /* Atténue le contraste pour un rendu moins agressif. */
+
+    width: 32px;
 
 }
 
@@ -1232,6 +2726,31 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
     padding: 5px;
 
     margin-bottom: 50px;
+
+}
+
+/* Icône WhatsApp footer : orange charte ULiF, alignée sur les autres réseaux sociaux. */
+.ulif_rs_icon_whatsapp
+
+{
+
+    color: #E09620;
+
+    display: inline-block;
+
+    font-size: 30px;
+
+    height: 35px;
+
+    line-height: 35px;
+
+    margin-bottom: 50px;
+
+    padding: 5px;
+
+    vertical-align: middle;
+
+    width: 35px;
 
 }
 
@@ -1309,27 +2828,419 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
 
 
-/**************   MEDIAS QUERIES MOBILES    ********************/
+/**************   DESKTOP : restaure le menu d'origine au-dessus de 992px    ********************/
 
-@media only screen and (max-width: 1199px) {
+@media only screen and (min-width: 992px) {
 
     .menu_principal {
 
-        min-height: 0;
+        min-height: 0; /* Évite toute réserve de hauteur inutile sous le header desktop. */
+
+        margin-bottom: 0; /* Supprime l'espace blanc entre le header et la première section. */
+
+        padding-top: 0; /* Retire la compensation mobile du header fixe sur desktop. */
 
     }
 
     .menu_principal .navbar.fixed-top {
 
-        position: sticky;
+        position: fixed; /* Header fixe avec effet scroll Meriaz sur desktop. */
 
         top: 0;
+
+        left: 0;
+
+        right: 0;
+
+        z-index: 1030;
 
     }
 
     .navbar-custom {
 
-        padding-bottom: 14px;
+        align-content: normal; /* Annule l'empilement forcé du header mobile. */
+
+        flex-wrap: wrap; /* Conserve le flux Bootstrap d'origine sur desktop. */
+
+        justify-content: space-between; /* Restaure la répartition Bootstrap du header desktop. */
+
+    }
+
+    .navbar-custom .navbar-brand {
+
+        flex: none; /* Laisse le logo reprendre son comportement desktop d'origine. */
+
+        margin-right: 1rem; /* Restaure la marge Bootstrap du logo sur desktop. */
+
+        order: unset; /* Supprime l'ordre forcé utilisé uniquement en mobile. */
+
+        width: auto !important; /* Laisse la classe w-100 gérer la largeur desktop comme avant. */
+
+    }
+
+    .menu_principal .navbar > .w-100:last-child {
+
+        display: block; /* Réaffiche l'espaceur desktop masqué en mobile. */
+
+    }
+
+    .navbar-custom .navbar-collapse {
+
+        background-color: transparent;
+
+        display: flex !important;
+
+        flex-basis: auto;
+
+        flex-grow: 1;
+
+        justify-content: flex-end;
+
+        margin-top: 0;
+
+        order: unset;
+
+        overflow: visible;
+
+        padding: 0;
+
+        padding-right: max(15px, calc((100vw - 960px) / 2 + 15px));
+
+        position: static;
+
+        width: auto !important;
+
+    }
+
+    @media only screen and (min-width: 1200px) {
+
+        .navbar-custom .navbar-collapse {
+
+            padding-right: max(15px, calc((100vw - 1140px) / 2 + 15px));
+
+        }
+
+    }
+
+    .navbar-custom .navbar-nav {
+
+        align-items: center !important;
+
+        flex-direction: row;
+
+        flex-wrap: nowrap;
+
+        gap: normal;
+
+        justify-content: flex-end;
+
+        margin-left: auto !important;
+
+        margin-right: 0 !important;
+
+        min-width: auto;
+
+        overflow-x: visible;
+
+        padding: 0;
+
+        white-space: normal;
+
+    }
+
+    .mobile_header_actions {
+
+        display: none !important; /* Garde les actions icônes strictement hors du desktop. */
+
+    }
+
+    .desktop_only_nav_item {
+
+        display: list-item !important; /* Réaffiche connexion, langue et plus desktop. */
+
+    }
+
+    .mobile_only_nav_item {
+
+        display: none !important; /* Cache les tags mobiles supplémentaires sur desktop. */
+
+    }
+
+    .desktop_lang_item {
+
+        display: list-item !important; /* Garde l'interrupteur langue aligné avec le menu desktop. */
+
+        margin-left: 6px; /* Sépare légèrement le switch langue des autres liens du header. */
+
+    }
+
+    .navbar-custom .nav-link {
+
+        background-color: transparent;
+
+        border-bottom: none;
+
+        border-radius: 8px;
+
+        font-size: 14px;
+
+        margin: 0;
+
+        padding: 8px 16px;
+
+        text-transform: none;
+
+        transition: color 0.3s ease, background-color 0.3s ease;
+
+    }
+
+    .navbar-custom .nav-link:hover,
+
+    .navbar-custom .nav-link:focus,
+
+    .navbar-custom .nav-link:active {
+
+        border-bottom: none;
+
+        outline: none;
+
+        transform: none;
+
+        background-color: rgba(255, 255, 255, 0.1);
+
+    }
+
+    .navbar-custom.ulif-navbar-at-top .nav-link:hover,
+
+    .navbar-custom.ulif-navbar-at-top .nav-link:focus {
+
+        background-color: rgba(51, 51, 51, 0.08);
+
+    }
+
+    .navbar-nav > .active {
+
+        border-bottom: none;
+
+    }
+
+    .navbar-nav > .active > a {
+
+        background-color: rgba(224, 150, 32, 0.18);
+
+        border-bottom: none;
+
+        border-radius: 8px;
+
+        color: #E09620;
+
+        font-weight: bold;
+
+    }
+
+    .navbar-custom.ulif-navbar-at-top .navbar-nav > .active > a {
+
+        background-color: rgba(224, 150, 32, 0.14);
+
+    }
+
+    .logo_menu {
+
+        left: 150px; /* Restaure le positionnement absolu d'origine du logo desktop. */
+
+        position: absolute; /* Replace le logo dans sa position historique sur desktop. */
+
+        top: -45px; /* Restaure le décalage vertical d'origine du logo desktop. */
+
+        width: 100px; /* Restaure la taille d'origine du logo desktop. */
+
+    }
+
+    /* Bandeau copyright desktop : texte centré dans le footer orange. */
+    .footer {
+
+        height: auto; /* Laisse le bandeau s'adapter au texte centré sur desktop. */
+
+        text-align: center;
+
+    }
+
+    .footer .copyright {
+
+        margin-bottom: 0; /* Supprime la marge basse par défaut du paragraphe. */
+
+        margin-left: 0; /* Annule le décalage gauche historique sur desktop. */
+
+        text-align: center;
+
+    }
+
+    /* Garde le filet d'accent aligné à gauche sous les titres footer en colonnes desktop. */
+    .app_footer .titre_footer::after {
+
+        margin-left: 0;
+
+        margin-right: auto;
+
+    }
+
+    /* WhatsApp flottant masqué : le contact est désormais dans les icônes sociales du footer. */
+    .ulif_whatsapp_float {
+
+        display: none !important;
+
+    }
+
+}
+
+/**************   MEDIAS QUERIES MOBILES    ********************/
+
+@media only screen and (max-width: 991.98px) {
+
+    .menu_principal {
+
+        margin-bottom: 0; /* Supprime la bande blanche vide entre le header et le contenu mobile. */
+
+        min-height: 0;
+
+        padding-top: 0; /* Le header fixed n'occupe plus d'espace dans ce wrapper. */
+
+    }
+
+    .ulif_header_flow_spacer {
+
+        display: block; /* Occupe la hauteur du header fixe dans le flux de la page. */
+
+        height: 118px; /* Aligné sur la hauteur header mobile + rangée de tags. */
+
+        margin: 0;
+
+        padding: 0;
+
+        pointer-events: none; /* N'intercepte pas les clics destinés au contenu. */
+
+    }
+
+    /* Page d'accueil : dégage le titre masqué sous le header fixe mobile. */
+    .section_accueil_hero {
+
+        padding-top: 50px; /* Marge interne légère pour afficher le début du texte d'accueil. */
+
+    }
+
+    /* suzy et ivan tache mobapp 45 — Hero v2 tablette/mobile : cartes flottantes repositionnées, vidéo pleine largeur. */
+    .section_accueil_hero_v2.bg_principal {
+
+        padding-top: 32px;
+
+        padding-bottom: 48px;
+
+    }
+
+    .hero_enlango_content {
+
+        padding-right: 15px;
+
+        margin-bottom: 32px;
+
+    }
+
+    .hero_enlango_title {
+
+        text-align: center;
+
+    }
+
+    .hero_enlango_subtitle {
+
+        max-width: 100%;
+
+        text-align: center;
+
+        margin-left: auto;
+
+        margin-right: auto;
+
+    }
+
+    .hero_cta_wrap {
+
+        text-align: center;
+
+    }
+
+    .hero_stats_row {
+
+        justify-content: center;
+
+    }
+
+    .hero_visual_wrapper {
+
+        max-width: 100%;
+
+        padding-top: 56px;
+
+    }
+
+    .hero_float_card_bottom {
+
+        right: 0;
+
+        bottom: 0;
+
+    }
+
+    .hero_float_badges_top {
+
+        right: 0;
+
+        top: 0;
+
+    }
+
+    .section_accueil_hero .titre_section_principal {
+
+        margin-top: 12px; /* Réduit la marge haute du titre sur mobile pour un cadrage plus naturel. */
+
+    }
+
+    /* Mobile : le contact WhatsApp flottant est déplacé dans le footer. */
+    .ulif_whatsapp_float {
+
+        display: none !important;
+
+    }
+
+    .menu_principal .navbar.fixed-top {
+
+        position: fixed; /* Garde le header et ses tags fixés en haut sur mobile. */
+
+        top: 0;
+
+        left: 0;
+
+        right: 0;
+
+        z-index: 1030; /* Maintient le header mobile au-dessus du contenu de la page. */
+
+        overflow: visible; /* Laisse la rangée de tags visible sous la première ligne du header. */
+
+    }
+
+    .navbar-custom {
+
+        display: flex; /* Active une structure flexible pour répartir le header mobile sur deux lignes. */
+
+        align-content: flex-start; /* Empile les deux lignes du header mobile depuis le haut. */
+
+        align-items: center; /* Aligne verticalement le logo et les actions mobiles. */
+
+        flex-wrap: wrap; /* Autorise le retour à la ligne pour placer les onglets sous le header. */
+
+        justify-content: space-between; /* Place le logo à gauche et les actions mobiles à droite. */
+
+        padding-bottom: 0; /* Supprime l'espace bas pour coller la ligne d'onglets au header. */
 
         padding-top: 14px;
 
@@ -1337,23 +3248,69 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
     .navbar-custom .navbar-brand {
 
-        margin-right: auto;
+        margin-right: 0; /* Supprime l'auto-marge qui recentrait le bloc du logo. */
 
-        width: auto !important;
+        flex: 0 1 auto; /* Empêche le bloc du logo d'occuper toute la largeur en mobile. */
+
+        order: 1; /* Garde le logo en première position à gauche. */
+
+        width: auto !important; /* Laisse la largeur du bloc suivre uniquement celle du logo. */
+
+    }
+
+    .menu_principal .navbar > .w-100:last-child {
+
+        display: none; /* Masque l'espaceur mobile qui poussait le logo vers le centre. */
 
     }
 
     .navbar-custom .navbar-collapse {
 
-        margin-top: 10px;
+        background-color: transparent; /* Supprime la bande séparée pour fondre les tags dans le header. */
 
-        width: 100% !important;
+        display: block; /* Affiche en permanence les tags mobiles sous le header. */
+
+        flex-basis: 100%; /* Force la ligne des tags à passer sous le logo et les actions. */
+
+        order: 3; /* Force les tags à venir après le logo et les boutons d'action. */
+
+        margin-top: 8px; /* Garde un petit espace respirant sous la première ligne du header. */
+
+        overflow-x: auto; /* Permet le défilement horizontal si l'écran est trop étroit pour tous les tags. */
+
+        overflow-y: visible; /* Laisse les tags visibles sans couper la rangée mobile. */
+
+        padding: 0; /* Évite l'effet de sous-barre et colle les tags au header. */
+
+        position: static; /* Laisse la zone des tags intégrée au flux du header. */
+
+        width: 100% !important; /* Étire la zone des tags sur toute la largeur mobile. */
+
+        z-index: auto; /* Revient au flux normal puisque la zone n'est plus superposée. */
 
     }
 
     .navbar-custom .navbar-nav {
 
-        align-items: flex-start !important;
+        align-items: center !important; /* Aligne verticalement les tags pour une rangée plus propre. */
+
+        flex-direction: row; /* Garde les tags sur une lecture horizontale naturelle. */
+
+        flex-wrap: nowrap; /* Empêche les tags de passer en vertical sur les petits écrans. */
+
+        gap: 8px; /* Crée l'espacement visuel entre les tags mobiles. */
+
+        justify-content: center; /* Centre les tags lorsqu'ils tiennent sur la largeur disponible. */
+
+        margin-left: 0 !important; /* Annule les marges auto Bootstrap sur le groupe de tags. */
+
+        margin-right: 0 !important; /* Annule les marges auto Bootstrap sur le groupe de tags. */
+
+        min-width: max-content; /* Garde tous les tags sur une seule ligne quand le scroll horizontal devient nécessaire. */
+
+        padding: 6px 0 12px 0; /* Donne un espacement doux au groupe de tags dans le header. */
+
+        white-space: nowrap; /* Empêche le texte et les tags de se casser sur plusieurs lignes. */
 
         width: 100%;
 
@@ -1371,13 +3328,229 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
     }
 
-    .box_btn_menu {
+    .mobile_header_actions {
+
+        align-items: center; /* Aligne proprement les actions mobiles sur la droite. */
+
+        display: flex; /* Affiche les actions mobiles dans le header. */
+
+        flex: 0 0 auto; /* Empêche le bloc d'actions de passer sur la ligne des tags. */
+
+        gap: 10px; /* Sépare légèrement le bouton langue et le bouton connexion. */
+
+        order: 2; /* Place les actions mobiles à droite du logo. */
+
+    }
+
+    .mobile_header_action {
+
+        margin-bottom: 0; /* Évite un décalage vertical parasite sur l'icône langue. */
+
+    }
+
+    .mobile_lang_action {
+
+        align-items: center; /* Aligne le switch langue avec le bouton connexion mobile. */
+
+        display: flex; /* Centre le switch pill dans la zone d'actions mobiles. */
+
+    }
+
+    .mobile_header_actions .ulif_lang_toggle_track {
+
+        height: 32px; /* Adapte légèrement la hauteur du switch au header mobile. */
+
+        min-width: 86px; /* Réduit un peu la largeur du switch sur petit écran. */
+
+    }
+
+    .mobile_header_icon_link {
+
+        border-radius: 50%; /* Donne un rendu bouton arrondi aux actions mobiles. */
+
+        height: 38px; /* Fixe une hauteur tactile confortable pour les icônes mobiles. */
+
+        padding: 0 12px; /* Garde une zone cliquable suffisante autour des icônes. */
+
+    }
+
+    .mobile_login_link {
+
+        width: 38px; /* Réduit le bouton connexion à une simple pastille d'icône sur mobile. */
+
+    }
+
+    .desktop_only_nav_item {
+
+        display: none; /* Masque sur mobile les anciens boutons desktop du header. */
+
+    }
+
+    .mobile_only_nav_item {
+
+        display: list-item; /* Affiche les anciens liens du menu Plus comme tags mobiles. */
+
+    }
+
+    .navbar-custom .nav-link {
+
+        background-color: transparent;
+
+        border-bottom: none;
+
+        border-radius: 999px;
+
+        box-shadow: none;
+
+        font-size: 12px;
+
+        margin: 0;
+
+        padding: 7px 12px;
+
+        transition: background-color 0.3s ease, color 0.3s ease;
+
+    }
+
+    .navbar-custom.ulif-navbar-scrolled .nav-link {
+
+        background-color: rgba(255, 255, 255, 0.12);
+
+    }
+
+    .navbar-custom .nav-link:hover,
+
+    .navbar-custom .nav-link:focus {
+
+        background-color: rgba(255, 255, 255, 0.2); /* Éclaircit légèrement le tag au survol sans changer sa taille. */
+
+        border-bottom: none; /* Empêche le soulignement Bootstrap d'apparaître au survol mobile. */
+
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1); /* Ajoute un léger relief interne sans modifier les marges. */
+
+        margin: 0; /* Conserve les marges stables pendant l'animation de survol. */
+
+        outline: none; /* Nettoie le contour visuel parasite sur l'interaction tactile. */
+
+        transform: none; /* Empêche tout effet de mouvement au survol des tags mobiles. */
+
+    }
+
+    .navbar-custom .nav-link:active {
+
+        background-color: rgba(255, 255, 255, 0.16); /* Adoucit légèrement le tag au clic sans décaler la rangée. */
+
+        border-bottom: none; /* Empêche le soulignement Bootstrap d'apparaître au clic sur mobile. */
+
+        margin: 0; /* Conserve les marges stables pendant l'animation de clic. */
+
+        opacity: 0.9; /* Donne un retour visuel léger au toucher sans changer la mise en page. */
+
+        outline: none; /* Nettoie le contour visuel parasite sur l'interaction tactile. */
+
+        transform: none; /* Empêche tout effet de mouvement au clic sur les tags mobiles. */
+
+    }
+
+    .navbar-nav > .active {
+
+        border-bottom: none; /* Supprime l'ancienne bordure portée par le conteneur en mobile. */
+
+    }
+
+    .navbar-nav > .active > a {
+
+        background-color: #E09620; /* Met en avant le tag actif avec la couleur d'accent du header. */
+
+        border-bottom: none; /* Supprime tout soulignement pour garder un vrai rendu de tag. */
+
+        box-shadow: 0 2px 8px rgba(224, 150, 32, 0.28); /* Ajoute une légère profondeur au tag actif sans décaler la rangée. */
+
+        color: #FFFFFF; /* Assure un bon contraste du libellé actif sur le tag accentué. */
+
+        font-weight: bold; /* Renforce visuellement le tag actif mobile. */
+
+    }
+
+    /* Footer mobile : réduit légèrement les espacements entre les textes pour compacter le bloc. */
+    .app_footer .titre_footer {
+
+        margin-bottom: 12px; /* Ajusté au filet d'accent pour garder un espacement compact. */
+
+        margin-top: 24px; /* Réduit l'espace au-dessus des titres de colonnes sur mobile. */
+
+    }
+
+    /* Centre le filet d'accent sous les titres footer lorsque le texte est centré sur mobile. */
+    .app_footer .titre_footer::after {
 
         margin-left: auto;
 
-        position: static;
+        margin-right: auto;
 
     }
+
+    .app_footer .row > .col-sm-12:first-child .titre_footer {
+
+        margin-top: 18px; /* Moins d'espace avant la première colonne du footer mobile. */
+
+    }
+
+    .app_footer .box_lien_footer {
+
+        margin-bottom: 6px; /* Resserre l'espace vertical entre les liens du footer mobile. */
+
+        margin-top: 0; /* Supprime toute marge haute parasite entre les lignes de liens. */
+
+    }
+
+    .app_footer .suivez_nous {
+
+        margin-bottom: 8px; /* Réduit l'espace sous le libellé « Suivez-nous » sur mobile. */
+
+        margin-top: 18px; /* Resserre l'espace avant la zone réseaux sociaux sur mobile. */
+
+    }
+
+    .app_footer .img_rs {
+
+        margin-bottom: 24px; /* Réduit l'espace sous les icônes sociales sur mobile. */
+
+        padding: 3px; /* Compacte légèrement l'espacement interne des icônes sans les rétrécir. */
+
+    }
+
+    .app_footer .ulif_rs_icon_whatsapp {
+
+        margin-bottom: 24px; /* Aligne l'espacement de l'icône WhatsApp sur les autres réseaux mobile. */
+
+        padding: 3px;
+
+    }
+
+    .footer {
+
+        height: auto; /* Laisse le bandeau copyright s'adapter au texte sur mobile. */
+
+        min-height: 0; /* Retire la hauteur minimale qui créait un vide sous le texte. */
+
+        padding-bottom: 8px; /* Garde un espace raisonnable sous le texte copyright mobile. */
+
+        padding-top: 10px; /* Réduit le padding interne supérieur du bandeau orange mobile. */
+
+    }
+
+    .footer .copyright {
+
+        margin-bottom: 0; /* Supprime la grande marge basse par défaut du paragraphe mobile. */
+
+        margin-top: 0;
+
+        text-align: center;
+
+    }
+
+    
 
 }
 
@@ -1387,21 +3560,57 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
     .menu_principal {
 
+        margin-bottom: 0; /* Supprime la bande blanche vide entre le header et le contenu mobile. */
+
         min-height: 0;
+
+        padding-top: 0; /* Le header fixed n'occupe plus d'espace dans ce wrapper. */
+
+    }
+
+    .ulif_header_flow_spacer {
+
+        display: block; /* Occupe la hauteur du header fixe dans le flux de la page. */
+
+        height: 118px; /* Aligné sur la hauteur header mobile + rangée de tags. */
+
+        margin: 0;
+
+        padding: 0;
+
+        pointer-events: none; /* N'intercepte pas les clics destinés au contenu. */
 
     }
 
     .menu_principal .navbar.fixed-top {
 
-        position: sticky;
+        position: fixed; /* Garde le header et ses tags fixés en haut sur mobile. */
 
         top: 0;
+
+        left: 0;
+
+        right: 0;
+
+        z-index: 1030; /* Maintient le header mobile au-dessus du contenu de la page. */
+
+        overflow: visible; /* Laisse la rangée de tags visible sous la première ligne du header. */
 
     }
 
     .navbar-custom {
 
-        padding-bottom: 14px;
+        display: flex; /* Active une structure flexible pour répartir le header mobile sur deux lignes. */
+
+        align-content: flex-start; /* Empile les deux lignes du header mobile depuis le haut. */
+
+        align-items: center; /* Aligne verticalement le logo et les actions mobiles. */
+
+        flex-wrap: wrap; /* Autorise le retour à la ligne pour placer les onglets sous le header. */
+
+        justify-content: space-between; /* Place le logo à gauche et les actions mobiles à droite. */
+
+        padding-bottom: 0; /* Supprime l'espace bas pour coller la ligne d'onglets au header. */
 
         padding-top: 14px;
 
@@ -1409,23 +3618,69 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
     .navbar-custom .navbar-brand {
 
-        margin-right: auto;
+        margin-right: 0; /* Supprime l'auto-marge qui recentrait le bloc du logo. */
 
-        width: auto !important;
+        flex: 0 1 auto; /* Empêche le bloc du logo d'occuper toute la largeur en mobile. */
+
+        order: 1; /* Garde le logo en première position à gauche. */
+
+        width: auto !important; /* Laisse la largeur du bloc suivre uniquement celle du logo. */
+
+    }
+
+    .menu_principal .navbar > .w-100:last-child {
+
+        display: none; /* Masque l'espaceur mobile qui poussait le logo vers le centre. */
 
     }
 
     .navbar-custom .navbar-collapse {
 
-        margin-top: 10px;
+        background-color: transparent; /* Supprime la bande séparée pour fondre les tags dans le header. */
 
-        width: 100% !important;
+        display: block; /* Affiche en permanence les tags mobiles sous le header. */
+
+        flex-basis: 100%; /* Force la ligne des tags à passer sous le logo et les actions. */
+
+        order: 3; /* Force les tags à venir après le logo et les boutons d'action. */
+
+        margin-top: 8px; /* Garde un petit espace respirant sous la première ligne du header. */
+
+        overflow-x: auto; /* Permet le défilement horizontal si l'écran est trop étroit pour tous les tags. */
+
+        overflow-y: visible; /* Laisse les tags visibles sans couper la rangée mobile. */
+
+        padding: 0; /* Évite l'effet de sous-barre et colle les tags au header. */
+
+        position: static; /* Laisse la zone des tags intégrée au flux du header. */
+
+        width: 100% !important; /* Étire la zone des tags sur toute la largeur mobile. */
+
+        z-index: auto; /* Revient au flux normal puisque la zone n'est plus superposée. */
 
     }
 
     .navbar-custom .navbar-nav {
 
-        align-items: flex-start !important;
+        align-items: center !important; /* Aligne verticalement les tags pour une rangée plus propre. */
+
+        flex-direction: row; /* Garde les tags sur une lecture horizontale naturelle. */
+
+        flex-wrap: nowrap; /* Empêche les tags de passer en vertical sur les petits écrans. */
+
+        gap: 8px; /* Crée l'espacement visuel entre les tags mobiles. */
+
+        justify-content: center; /* Centre les tags lorsqu'ils tiennent sur la largeur disponible. */
+
+        margin-left: 0 !important; /* Annule les marges auto Bootstrap sur le groupe de tags. */
+
+        margin-right: 0 !important; /* Annule les marges auto Bootstrap sur le groupe de tags. */
+
+        min-width: max-content; /* Garde tous les tags sur une seule ligne quand le scroll horizontal devient nécessaire. */
+
+        padding: 6px 0 12px 0; /* Donne un espacement doux au groupe de tags dans le header. */
+
+        white-space: nowrap; /* Empêche le texte et les tags de se casser sur plusieurs lignes. */
 
         width: 100%;
 
@@ -1445,17 +3700,151 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
     }
 
-    .box_btn_menu
+    .mobile_header_actions {
 
-    {
+        align-items: center; /* Aligne proprement les actions mobiles sur la droite. */
 
-        margin-left: auto;
+        display: flex; /* Affiche les actions mobiles dans le header. */
 
-        position: static;
+        flex: 0 0 auto; /* Empêche le bloc d'actions de passer sur la ligne des tags. */
 
-        /*background-color: red;*/
+        gap: 10px; /* Sépare légèrement le bouton langue et le bouton connexion. */
+
+        order: 2; /* Place les actions mobiles à droite du logo. */
 
     }
+
+    .mobile_header_action {
+
+        margin-bottom: 0; /* Évite un décalage vertical parasite sur l'icône langue. */
+
+    }
+
+    .mobile_lang_action {
+
+        align-items: center; /* Aligne le switch langue avec le bouton connexion mobile. */
+
+        display: flex; /* Centre le switch pill dans la zone d'actions mobiles. */
+
+    }
+
+    .mobile_header_actions .ulif_lang_toggle_track {
+
+        height: 32px; /* Adapte légèrement la hauteur du switch au header mobile. */
+
+        min-width: 86px; /* Réduit un peu la largeur du switch sur petit écran. */
+
+    }
+
+    .mobile_header_icon_link {
+
+        border-radius: 50%; /* Donne un rendu bouton arrondi aux actions mobiles. */
+
+        height: 38px; /* Fixe une hauteur tactile confortable pour les icônes mobiles. */
+
+        padding: 0 12px; /* Garde une zone cliquable suffisante autour des icônes. */
+
+    }
+
+    .mobile_login_link {
+
+        width: 38px; /* Réduit le bouton connexion à une simple pastille d'icône sur mobile. */
+
+    }
+
+    .desktop_only_nav_item {
+
+        display: none; /* Masque sur mobile les anciens boutons desktop du header. */
+
+    }
+
+    .mobile_only_nav_item {
+
+        display: list-item; /* Affiche les anciens liens du menu Plus comme tags mobiles. */
+
+    }
+
+    .navbar-custom .nav-link {
+
+        background-color: transparent;
+
+        border-bottom: none;
+
+        border-radius: 999px;
+
+        box-shadow: none;
+
+        font-size: 12px;
+
+        margin: 0;
+
+        padding: 7px 12px;
+
+        transition: background-color 0.3s ease, color 0.3s ease;
+
+    }
+
+    .navbar-custom.ulif-navbar-scrolled .nav-link {
+
+        background-color: rgba(255, 255, 255, 0.12);
+
+    }
+
+    .navbar-custom .nav-link:hover,
+
+    .navbar-custom .nav-link:focus {
+
+        background-color: rgba(255, 255, 255, 0.2); /* Éclaircit légèrement le tag au survol sans changer sa taille. */
+
+        border-bottom: none; /* Empêche le soulignement Bootstrap d'apparaître au survol mobile. */
+
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1); /* Ajoute un léger relief interne sans modifier les marges. */
+
+        margin: 0; /* Conserve les marges stables pendant l'animation de survol. */
+
+        outline: none; /* Nettoie le contour visuel parasite sur l'interaction tactile. */
+
+        transform: none; /* Empêche tout effet de mouvement au survol des tags mobiles. */
+
+    }
+
+    .navbar-custom .nav-link:active {
+
+        background-color: rgba(255, 255, 255, 0.16); /* Adoucit légèrement le tag au clic sans décaler la rangée. */
+
+        border-bottom: none; /* Empêche le soulignement Bootstrap d'apparaître au clic sur mobile. */
+
+        margin: 0; /* Conserve les marges stables pendant l'animation de clic. */
+
+        opacity: 0.9; /* Donne un retour visuel léger au toucher sans changer la mise en page. */
+
+        outline: none; /* Nettoie le contour visuel parasite sur l'interaction tactile. */
+
+        transform: none; /* Empêche tout effet de mouvement au clic sur les tags mobiles. */
+
+    }
+
+    .navbar-nav > .active {
+
+        border-bottom: none; /* Supprime l'ancienne bordure portée par le conteneur en mobile. */
+
+    }
+
+    .navbar-nav > .active > a {
+
+        background-color: #E09620; /* Met en avant le tag actif avec la couleur d'accent du header. */
+
+        border-bottom: none; /* Supprime tout soulignement pour garder un vrai rendu de tag. */
+
+        box-shadow: 0 2px 8px rgba(224, 150, 32, 0.28); /* Ajoute une légère profondeur au tag actif sans décaler la rangée. */
+
+        color: #FFFFFF; /* Assure un bon contraste du libellé actif sur le tag accentué. */
+
+        font-weight: bold; /* Renforce visuellement le tag actif mobile. */
+
+    }
+
+    
 
 
 
@@ -1466,6 +3855,51 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
         text-align: center;
 
         margin-top: 20px;
+
+    }
+
+    /* suzy et ivan tache mobapp 45 — Hero v2 petit écran : stats empilées, cartes flottantes masquées pour lisibilité. */
+    .hero_enlango_title {
+
+        font-size: 1.55rem;
+
+    }
+
+    .hero_stats_row {
+
+        gap: 20px 24px;
+
+    }
+
+    .hero_stat_value {
+
+        font-size: 1.45rem;
+
+    }
+
+    .hero_float_card_bottom {
+
+        max-width: 160px;
+
+        font-size: 0.72rem;
+
+        padding: 10px 12px;
+
+    }
+
+    .hero_float_pill {
+
+        font-size: 0.68rem;
+
+        padding: 6px 10px;
+
+    }
+
+    .hero_btn_cta {
+
+        min-width: 100%;
+
+        max-width: 320px;
 
     }
 
@@ -1587,7 +4021,19 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
     {
 
+        margin-bottom: 12px; /* Ajusté au filet d'accent sur petit écran. */
+
+        margin-top: 24px; /* Aligné avec le resserrement des espacements footer mobile. */
+
         text-align: center;
+
+    }
+
+    .app_footer .titre_footer::after {
+
+        margin-left: auto; /* Centre le filet d'accent sous le titre sur petit écran. */
+
+        margin-right: auto;
 
     }
 
@@ -1596,6 +4042,10 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
     .box_lien_footer
 
     {
+
+        margin-bottom: 6px; /* Resserre l'espace vertical entre les liens du footer sur petit écran. */
+
+        margin-top: 0;
 
         text-align: center;
 
@@ -1607,11 +4057,15 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
     {
 
+        font-size: small;
+
+        margin-bottom: 0; /* Supprime l'espace vide sous le texte copyright sur petit écran. */
+
         margin-left: 0px;
 
-        text-align: center;
+        margin-top: 0;
 
-        font-size: small;
+        text-align: center;
 
     }
 
@@ -1637,15 +4091,17 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
         background-color: #E09620;
 
-        height: 120px;
-
-        padding-top: 20px;
-
-        text-align: center;
-
         float: none;
 
-        padding-bottom: 10px;
+        height: auto; /* Remplace l'ancienne hauteur fixe trop grande sur petit écran. */
+
+        min-height: 0; /* Retire la réserve de hauteur inutile sous le copyright mobile. */
+
+        padding-bottom: 8px;
+
+        padding-top: 10px;
+
+        text-align: center;
 
     }
 
@@ -2440,6 +4896,676 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
 }
 
+/* Menu bottom mobile modulaire (espace user, réutilisable admin). */
+@media only screen and (max-width: 767.98px) {
+
+    .user_space {
+
+        padding-top: 80px; /* Réserve la place pour le header mobile fixe (hauteur réduite). */
+
+        padding-bottom: 92px; /* Réserve la place pour le bottom menu fixe sur mobile. */
+
+    }
+
+    /* Header mobile espace utilisateur (arc + logo + titre + actions). */
+    .ulif_mobile_header {
+
+        background-color: #FFFFFF; /* Fond blanc sur la partie droite du header. */
+
+        height: 80px; /* Hauteur réduite pour un header plus compact. */
+
+        left: 0;
+
+        overflow: hidden; /* Masque le débordement de l'arc décoratif. */
+
+        position: fixed;
+
+        right: 0;
+
+        top: 0;
+
+        z-index: 5002; /* Au-dessus de la sidebar (5000) et du bottom menu (5001). */
+
+    }
+
+    /* Arc demi-cercle orange clair (dérivé de la charte #E09620). */
+    .ulif_mobile_header_arc {
+
+        background-color: #F4C97A; /* Orange clair ULiF pour la forme courbe gauche. */
+
+        border-bottom-right-radius: 80% 100%; /* Arc légèrement plus compact. */
+
+        height: 100%;
+
+        left: 0;
+
+        position: absolute;
+
+        top: 0;
+
+        width: 60%; /* Arc réduit pour laisser plus de place aux icônes. */
+
+        z-index: 0;
+
+    }
+
+    /* Barre interne : logo/titre à gauche, actions à droite. */
+    .ulif_mobile_header_bar {
+
+        align-items: flex-start;
+
+        display: flex;
+
+        height: 100%;
+
+        justify-content: space-between;
+
+        padding: 5px 10px 4px 10px; /* Padding réduit pour header compact. */
+
+        position: relative;
+
+        z-index: 1;
+
+    }
+
+    /* Bloc logo + titre de page. */
+    .ulif_mobile_header_brand {
+
+        display: flex;
+
+        flex: 1 1 auto;
+
+        flex-direction: column;
+
+        justify-content: flex-start;
+
+        min-width: 0;
+
+        padding-right: 6px;
+
+        position: relative; /* Assure que le titre reste au-dessus de l'arc. */
+
+        z-index: 2;
+
+    }
+
+    .ulif_mobile_header_logo_link {
+
+        display: inline-block;
+
+        flex-shrink: 0; /* Empêche le logo d'écraser le titre en dessous. */
+
+        line-height: 0;
+
+        text-decoration: none;
+
+    }
+
+    .ulif_mobile_header_logo {
+
+        display: block; /* Évite le débordement vertical de l'image sur le titre. */
+
+        height: auto;
+
+        max-height: 38px; /* Limite la hauteur du logo pour libérer le sous-titre. */
+
+        max-width: 58px; /* Logo plus petit, adapté au header compact. */
+
+        object-fit: contain; /* Conserve les proportions sans déborder. */
+
+        width: auto;
+
+    }
+
+    /* Titre sous le logo : 1er mot blanc, suite noire, trait blanc sur toute la phrase. */
+    .ulif_mobile_header_title {
+
+        flex-shrink: 0; /* Garantit l'affichage du sous-titre sous le logo. */
+
+        line-height: 1;
+
+        margin: 3px 0 0 1px; /* Petit espace sous le logo réduit. */
+
+        padding: 0;
+
+        position: relative;
+
+        z-index: 2;
+
+    }
+
+    .ulif_mobile_header_title_line {
+
+        border-bottom: 1px solid #FFFFFF; /* Trait blanc fin sous toute la phrase. */
+
+        display: inline-block;
+
+        font-family: Candara, sans-serif;
+
+        font-size: 14px; /* Sous-titre plus petit, lisible sous le logo. */
+
+        font-weight: bold;
+
+        line-height: 1.15;
+
+        padding-bottom: 1px;
+
+    }
+
+    .ulif_mobile_header_title_part1 {
+
+        color: #FFFFFF; /* Premier mot en blanc sur l'arc jaune. */
+
+    }
+
+    .ulif_mobile_header_title_part2 {
+
+        color: #000000; /* Seconde partie en noir comme sur la maquette. */
+
+    }
+
+    /* Actions droite : cloche notifications + profil (icônes seules). */
+    .ulif_mobile_header_actions {
+
+        align-items: center;
+
+        display: flex;
+
+        flex: 0 0 auto;
+
+        flex-shrink: 0;
+
+        gap: 4px; /* Espacement entre la cloche et le bouton profil. */
+
+        padding-top: 4px;
+
+    }
+
+    .ulif_mobile_header_action {
+
+        align-items: center;
+
+        display: inline-flex;
+
+        justify-content: center;
+
+    }
+
+    .ulif_mobile_header_icon_link {
+
+        border-radius: 50%;
+
+        color: #333333;
+
+        height: 34px;
+
+        padding: 0 6px;
+
+        position: relative;
+
+        text-decoration: none;
+
+        transition: color 0.2s ease;
+
+        width: 34px;
+
+    }
+
+    .ulif_mobile_header_icon_link:hover,
+
+    .ulif_mobile_header_icon_link:focus {
+
+        color: #E09620; /* Accent orange ULiF au survol. */
+
+        outline: none;
+
+        text-decoration: none;
+
+    }
+
+    /* Icône active (page courante, ex. profil sur u/settings). */
+    .ulif_mobile_header_icon_link.is-active {
+
+        color: #E09620; /* Accent orange ULiF comme le bottom menu actif. */
+
+    }
+
+    .ulif_mobile_header_icon_link .fa {
+
+        font-size: 18px;
+
+        line-height: 34px;
+
+    }
+
+    .ulif_mobile_header_icon_wrap {
+
+        display: inline-block;
+
+        line-height: 1;
+
+        position: relative;
+
+    }
+
+    /* Badge rouge sur la cloche (messages non lus). */
+    .ulif_mobile_header_badge {
+
+        background-color: #E74C3C; /* Rouge notification comme sur la maquette. */
+
+        border-radius: 999px;
+
+        color: #FFFFFF;
+
+        font-family: Candara, sans-serif;
+
+        font-size: 9px;
+
+        font-weight: bold;
+
+        line-height: 1;
+
+        min-width: 14px;
+
+        padding: 2px 4px;
+
+        position: absolute;
+
+        right: -6px;
+
+        text-align: center;
+
+        top: -4px;
+
+    }
+
+    /* Variante header admin mobile : compact, sans logo ni arc orange. */
+    .ulif_mobile_header--admin {
+
+        height: 64px; /* Hauteur réduite pour le header admin. */
+
+        overflow: visible; /* Pas d'arc à masquer : débordement inutile. */
+
+    }
+
+    /* Réserve l'espace sous le header admin compact (uniquement espace admin). */
+    .user_space:has(.ulif_mobile_header--admin) {
+
+        padding-top: 64px; /* Aligné sur la hauteur du header admin. */
+
+    }
+
+    /* Barre interne admin : padding vertical réduit. */
+    .ulif_mobile_header--admin .ulif_mobile_header_bar {
+
+        align-items: center; /* Centre verticalement titre et actions sans logo. */
+
+        padding: 6px 10px 6px 12px; /* Padding compact pour header admin. */
+
+    }
+
+    /* Bloc titre seul (sans logo) : occupe la zone gauche. */
+    .ulif_mobile_header--admin .ulif_mobile_header_brand {
+
+        justify-content: center; /* Centre le titre verticalement dans la barre. */
+
+        padding-right: 8px; /* Espace avant les icônes à droite. */
+
+    }
+
+    /* Titre admin sans arc : pas de marge liée au logo. */
+    .ulif_mobile_header--admin .ulif_mobile_header_title {
+
+        margin: 0; /* Supprime l'espace réservé sous le logo. */
+
+    }
+
+    /* Soulignement admin : accent orange ULiF au lieu du trait blanc sur l'arc. */
+    .ulif_mobile_header--admin .ulif_mobile_header_title_line {
+
+        border-bottom-color: #E09620; /* Trait orange charte ULiF. */
+
+        font-size: 15px; /* Titre légèrement plus grand sans logo. */
+
+    }
+
+    /* Premier mot du titre admin : orange charte (remplace le blanc sur arc). */
+    .ulif_mobile_header--admin .ulif_mobile_header_title_part1 {
+
+        color: #E09620; /* Accent orange ULiF. */
+
+    }
+
+    /* Actions header admin : alignement centré verticalement. */
+    .ulif_mobile_header--admin .ulif_mobile_header_actions {
+
+        padding-top: 0; /* Pas de décalage lié au logo. */
+
+    }
+
+    /* Bouton déconnexion sur la page Profil / Paramètres (mobile). */
+    .ulif_settings_logout_btn {
+
+        background-color: #FFFFFF;
+
+        border: 1px solid #333333;
+
+        border-radius: 999px;
+
+        color: #333333;
+
+        font-family: Candara, sans-serif;
+
+        font-weight: bold;
+
+        padding: 10px 16px;
+
+        transition: background-color 0.2s ease, color 0.2s ease;
+
+    }
+
+    .ulif_settings_logout_btn:hover,
+
+    .ulif_settings_logout_btn:focus {
+
+        background-color: #E09620; /* Accent orange ULiF au survol. */
+
+        border-color: #E09620;
+
+        color: #FFFFFF;
+
+        outline: none;
+
+        text-decoration: none;
+
+    }
+
+    .ulif_bottom_nav {
+
+        bottom: 10px;
+
+        left: 8px;
+
+        position: fixed;
+
+        right: 8px;
+
+        z-index: 5001;
+
+    }
+
+    .ulif_bottom_nav_track {
+
+        align-items: stretch;
+
+        background-color: #FFFFFF;
+
+        border-radius: 999px;
+
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.16);
+
+        display: flex;
+
+        justify-content: space-between;
+
+        padding: 6px 4px;
+
+    }
+
+    .ulif_bottom_nav_item {
+
+        align-items: center;
+
+        color: #333333;
+
+        display: flex;
+
+        flex: 1 1 0;
+
+        flex-direction: column;
+
+        font-family: Candara, sans-serif;
+
+        justify-content: center;
+
+        min-width: 0;
+
+        padding: 4px 2px;
+
+        text-align: center;
+
+        text-decoration: none;
+
+        transition: color 0.2s ease;
+
+    }
+
+    .ulif_bottom_nav_item:hover,
+
+    .ulif_bottom_nav_item:focus {
+
+        color: #E09620;
+
+        outline: none;
+
+        text-decoration: none;
+
+    }
+
+    .ulif_bottom_nav_item.is-active {
+
+        color: #E09620;
+
+        font-weight: bold;
+
+    }
+
+    .ulif_bottom_nav_icon_wrap {
+
+        display: block;
+
+        font-size: 17px;
+
+        line-height: 1.1;
+
+        position: relative;
+
+    }
+
+    .ulif_bottom_nav_label {
+
+        display: block;
+
+        font-size: 9px;
+
+        letter-spacing: 0.02em;
+
+        line-height: 1.15;
+
+        margin-top: 3px;
+
+        max-width: 100%;
+
+        overflow: hidden;
+
+        text-overflow: ellipsis;
+
+        white-space: nowrap;
+
+    }
+
+    .ulif_bottom_nav_badge {
+
+        background-color: #E09620;
+
+        border-radius: 999px;
+
+        color: #FFFFFF;
+
+        font-size: 9px;
+
+        font-weight: bold;
+
+        line-height: 1;
+
+        min-width: 14px;
+
+        padding: 2px 4px;
+
+        position: absolute;
+
+        right: -8px;
+
+        top: -6px;
+
+    }
+
+    /* Bouton central « + » du bottom nav admin (type hub). */
+    .ulif_bottom_nav_item--hub {
+
+        flex: 0 0 auto; /* Largeur fixe pour le bouton surélevé. */
+
+        margin-top: -18px; /* Remonte le bouton au-dessus de la barre. */
+
+        padding: 0 4px; /* Espacement latéral minimal. */
+
+    }
+
+    .ulif_bottom_nav_hub_btn {
+
+        align-items: center; /* Centre l'icône verticalement. */
+
+        background-color: #E09620; /* Orange accent ULiF. */
+
+        border-radius: 50%; /* Forme circulaire. */
+
+        box-shadow: 0 4px 12px rgba(224, 150, 32, 0.45); /* Ombre portée orange. */
+
+        color: #FFFFFF; /* Icône blanche. */
+
+        display: flex; /* Flexbox pour centrer l'icône. */
+
+        height: 44px; /* Diamètre du bouton. */
+
+        justify-content: center; /* Centre l'icône horizontalement. */
+
+        width: 44px; /* Diamètre du bouton. */
+
+    }
+
+    .ulif_bottom_nav_item--hub.is-active .ulif_bottom_nav_hub_btn {
+
+        background-color: #C8841A; /* Orange plus foncé quand actif. */
+
+    }
+
+    .ulif_bottom_nav_item--hub .fa {
+
+        font-size: 18px; /* Taille de l'icône « + ». */
+
+        line-height: 1; /* Pas d'espace vertical superflu. */
+
+    }
+
+    /* Grille du menu hub « + » admin (page amore). */
+    .ulif_admin_more_grid {
+
+        display: grid; /* Grille responsive. */
+
+        gap: 12px; /* Espacement entre les tuiles. */
+
+        grid-template-columns: repeat(3, 1fr); /* 3 colonnes sur mobile. */
+
+        padding: 8px 4px 16px; /* Marges intérieures. */
+
+    }
+
+    .ulif_admin_more_item {
+
+        align-items: center; /* Centre le contenu verticalement. */
+
+        background-color: #FFFFFF; /* Fond blanc comme les cartes existantes. */
+
+        border-radius: 12px; /* Coins arrondis cohérents avec le projet. */
+
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); /* Ombre légère. */
+
+        color: #333333; /* Texte sombre. */
+
+        display: flex; /* Flexbox colonne. */
+
+        flex-direction: column; /* Icône au-dessus du libellé. */
+
+        font-family: Candara, sans-serif; /* Police du projet. */
+
+        justify-content: center; /* Centre le contenu. */
+
+        min-height: 88px; /* Hauteur minimale des tuiles. */
+
+        padding: 12px 8px; /* Espacement intérieur. */
+
+        text-align: center; /* Texte centré. */
+
+        text-decoration: none; /* Pas de soulignement. */
+
+        transition: color 0.2s ease, box-shadow 0.2s ease; /* Transition douce. */
+
+    }
+
+    .ulif_admin_more_item:hover,
+    .ulif_admin_more_item:focus {
+
+        box-shadow: 0 4px 14px rgba(224, 150, 32, 0.2); /* Survol : ombre orange. */
+
+        color: #E09620; /* Survol : accent orange ULiF. */
+
+        outline: none; /* Pas de contour navigateur. */
+
+        text-decoration: none; /* Pas de soulignement au survol. */
+
+    }
+
+    .ulif_admin_more_icon_wrap {
+
+        color: #E09620; /* Icônes en orange ULiF. */
+
+        display: block; /* Bloc pour l'icône. */
+
+        font-size: 22px; /* Taille des icônes. */
+
+        line-height: 1; /* Pas d'espace vertical superflu. */
+
+        margin-bottom: 8px; /* Espace sous l'icône. */
+
+    }
+
+    .ulif_admin_more_label {
+
+        display: block; /* Bloc pour le libellé. */
+
+        font-size: 11px; /* Taille du texte. */
+
+        line-height: 1.2; /* Interligne compact. */
+
+        word-break: break-word; /* Coupe les mots longs si besoin. */
+
+    }
+
+    .ulif_admin_more_item--logout .ulif_admin_more_icon_wrap {
+
+        color: #E74C3C; /* Rouge pour la déconnexion. */
+
+    }
+
+    .ulif_admin_more_item--logout:hover,
+    .ulif_admin_more_item--logout:focus {
+
+        color: #E74C3C; /* Rouge conservé au survol déconnexion. */
+
+    }
+
+}
+
 
 
 .content_userspace
@@ -2681,3 +5807,430 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
     background-color:#e09620 ; 
     border: 1px solid #e09620;
 }
+
+/* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Footer public modulaire : alignement bloc marque, colonnes et réseaux. */
+
+.ulif_whatsapp_float { display: none !important; } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Masque le bouton WhatsApp flottant (déjà dans le footer). */
+
+.app_footer .container { /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Respiration interne du footer public. */
+    padding-top: 40px; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Espace haut cohérent avec la grille. */
+    padding-bottom: 28px; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Espace bas avant la bande copyright. */
+}
+
+.ulif_footer_main_row { /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Ligne principale logo + colonnes de liens. */
+    align-items: flex-start; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Aligne le haut des colonnes sur desktop. */
+}
+
+.ulif_footer_brand_col { /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Colonne marque ULiF. */
+    margin-bottom: 20px; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Espace sous la marque sur mobile. */
+}
+
+.ulif_footer_brand { /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Bloc logo + résumé. */
+    display: flex; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Empile logo et texte. */
+    flex-direction: column; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Disposition verticale. */
+    align-items: flex-start; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Alignement à gauche desktop. */
+}
+
+.ulif_footer_brand_logo_link { /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Lien autour du logo footer. */
+    display: inline-block; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Évite l'espace inline sous l'image. */
+    margin-bottom: 14px; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Espace avant le résumé. */
+}
+
+.ulif_footer_brand_logo { /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Taille du logo footer. */
+    width: 96px; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Largeur adaptée à la colonne marque. */
+    height: auto; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Conserve les proportions. */
+}
+
+.ulif_footer_brand_summary { /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Texte descriptif sous le logo. */
+    color: #FFFFFF; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Texte blanc sur fond #333. */
+    font-size: 0.9rem; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Taille lisible. */
+    line-height: 1.6; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Interligne confortable. */
+    margin: 0; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Retire la marge Bootstrap par défaut. */
+    max-width: 300px; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Largeur de lecture optimale. */
+}
+
+.ulif_footer_links_row { /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Grille des 4 colonnes de liens. */
+    width: 100%; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Occupe toute la colonne droite. */
+}
+
+.app_footer .ulif_footer_links_row .titre_footer { /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Corrige le décalage vertical des titres de colonnes. */
+    margin-top: 0; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Annule le margin-top: 50px global qui cassait l'alignement. */
+    margin-bottom: 14px; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Espace réduit sous le titre. */
+}
+
+.app_footer .ulif_footer_links_row .box_lien_footer { /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Resserre les liens dans la nouvelle grille. */
+    margin-bottom: 6px; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Espacement vertical compact. */
+    margin-top: 0; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Supprime les marges hautes parasites. */
+}
+
+.ulif_footer_social_row { /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Ligne réseaux sociaux sous les colonnes. */
+    margin-top: 28px; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Sépare la zone sociale du bloc principal. */
+    padding-top: 20px; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Respiration au-dessus de la barre sociale. */
+    border-top: 1px solid rgba(255, 255, 255, 0.12); /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Séparateur discret. */
+}
+
+.ulif_footer_social_bar { /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Barre horizontale label + icônes. */
+    display: flex; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Aligne label et boutons sur une ligne. */
+    flex-wrap: wrap; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Retour à la ligne si besoin. */
+    align-items: center; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Centrage vertical des éléments. */
+    justify-content: flex-start; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Alignement gauche desktop. */
+    gap: 14px; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Espace entre label et icônes. */
+}
+
+.app_footer .ulif_footer_social_label.suivez_nous { /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Libellé « Suivez-nous » dans la barre sociale. */
+    margin-top: 0; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Annule le margin-top: 30px global. */
+    margin-bottom: 0; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Aligne proprement avec les icônes. */
+    display: inline-block; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Comportement inline dans le flex. */
+}
+
+.ulif_social_links { /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Groupe des boutons réseaux sociaux. */
+    display: flex; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Icônes alignées horizontalement. */
+    flex-wrap: wrap; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Autorise le retour à la ligne mobile. */
+    align-items: center; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Centrage vertical des icônes. */
+    gap: 12px; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Espace entre chaque bouton social. */
+}
+
+/* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Animation rebond en chaîne des icônes sociales footer. */
+@keyframes ulif_social_chain_bounce {
+
+    0%, 20%, 100% { transform: translateY(0); } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Position repos. */
+
+    10% { transform: translateY(-12px); } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Pic du rebond. */
+
+}
+
+.ulif_social_btn { /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Bouton icône réseau social rond. */
+    display: inline-flex; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Centre l'icône Font Awesome. */
+    align-items: center; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Centrage vertical. */
+    justify-content: center; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Centrage horizontal. */
+    flex-shrink: 0; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Conserve le cercle parfait en flex. */
+    width: 40px; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Cercle de diamètre fixe. */
+    height: 40px; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Cercle de diamètre fixe. */
+    border-radius: 50%; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Icônes entièrement rondes. */
+    overflow: hidden; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Force le rendu circulaire. */
+    color: #FFFFFF; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Icône blanche. */
+    font-size: 18px; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Taille d'icône lisible. */
+    line-height: 1; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Évite toute déformation verticale. */
+    text-decoration: none; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Pas de soulignement lien. */
+    animation: ulif_social_chain_bounce 2.5s ease-in-out infinite; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Rebond continu en chaîne. */
+    transition: box-shadow 0.2s ease; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Transition ombre au survol. */
+}
+
+/* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Décalage temporel pour l'effet de vague entre les icônes. */
+.ulif_social_btn:nth-child(1) { animation-delay: 0s; } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Facebook en premier. */
+.ulif_social_btn:nth-child(2) { animation-delay: 0.5s; } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Instagram en second. */
+.ulif_social_btn:nth-child(3) { animation-delay: 1s; } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — YouTube en troisième. */
+.ulif_social_btn:nth-child(4) { animation-delay: 1.5s; } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Twitter en quatrième. */
+.ulif_social_btn:nth-child(5) { animation-delay: 2s; } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — WhatsApp en cinquième. */
+
+.ulif_social_btn:hover { /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Survol bouton social. */
+    color: #FFFFFF; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Conserve l'icône blanche. */
+    text-decoration: none; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Pas de soulignement. */
+    animation-play-state: paused; /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Pause le rebond au survol. */
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22); /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Ombre au survol. */
+}
+
+.ulif_social_btn--facebook { background-color: #1877F2; } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Couleur officielle Facebook. */
+.ulif_social_btn--instagram { background-color: #E4405F; } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Couleur officielle Instagram. */
+.ulif_social_btn--youtube { background-color: #FF0000; } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Couleur officielle YouTube. */
+.ulif_social_btn--twitter { background-color: #1DA1F2; } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Couleur officielle Twitter/X. */
+.ulif_social_btn--whatsapp { background-color: #25D366; } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Couleur officielle WhatsApp. */
+
+@media only screen and (min-width: 992px) {
+    .ulif_footer_brand_col { margin-bottom: 0; padding-right: 20px; } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Colonne marque desktop sans marge basse. */
+    .ulif_footer_links_row > [class*="col-"]:nth-child(-n+2) .titre_footer { margin-top: 0; } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Première rangée de titres alignée en haut. */
+}
+
+@media only screen and (max-width: 991.98px) {
+    .ulif_footer_brand { align-items: center; text-align: center; } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Marque centrée sur mobile. */
+    .ulif_footer_brand_summary { max-width: 100%; } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Résumé pleine largeur mobile. */
+    .app_footer .ulif_footer_links_row .titre_footer { margin-top: 22px; text-align: center; } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Titres colonnes centrés mobile. */
+    .app_footer .ulif_footer_links_row .titre_footer::after { margin-left: auto; margin-right: auto; } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Filet centré sous les titres mobile. */
+    .app_footer .ulif_footer_links_row .box_lien_footer { text-align: center; } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Liens centrés mobile. */
+    .ulif_footer_social_bar { justify-content: center; } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Barre sociale centrée mobile. */
+    .ulif_social_links { justify-content: center; } /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Icônes sociales centrées mobile. */
+}
+
+/* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Fin styles footer public modulaire. */
+
+/* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Debut styles cover-flow modulaire categories + cours */
+.ulif-section-fit
+{
+    box-sizing: border-box; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Box model predictible */
+    min-height: 100vh; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Fallback hauteur viewport */
+    min-height: 100dvh; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Hauteur viewport mobile dynamique */
+    display: flex; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Layout flex section */
+    align-items: stretch; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Etire le contenu verticalement */
+    overflow: hidden; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Evite le scroll interne de section */
+    padding-top: clamp(0.75rem, 2vh, 1.5rem); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Padding haut adaptatif */
+    padding-bottom: clamp(0.75rem, 2vh, 1.5rem); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Padding bas adaptatif */
+}
+
+.ulif-section-fit__inner
+{
+    width: 100%; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Largeur full */
+    display: flex; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Flex interne */
+    flex-direction: column; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Empile header body footer */
+    justify-content: center; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Centre verticalement le bloc */
+    gap: clamp(0.5rem, 1.5vh, 1.25rem); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Espacement fluide entre zones */
+}
+
+.ulif-section-fit__header
+{
+    margin: 0; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Reset marge row */
+    flex: 0 0 auto; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Hauteur naturelle fixe */
+}
+
+.ulif-section-fit .titre_section
+{
+    margin-top: 0; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Retire marge haute pour tenir le viewport */
+    margin-bottom: 0.35rem; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Petite marge basse */
+    font-size: clamp(1.05rem, 2.4vw, 1.75rem); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Titre fluide mobile-first */
+    line-height: 1.15; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Interligne serre */
+}
+
+.ulif-section-fit .trait_long
+{
+    width: clamp(3.5rem, 10vw, 6rem); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Largeur trait fluide */
+    margin-left: 0; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Alignement gauche du trait */
+}
+
+.ulif-section-fit__body
+{
+    margin: 0; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Reset marge row */
+    flex: 1 1 auto; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Occupe l'espace restant */
+    min-height: 0; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Autorise shrink flex */
+    display: flex; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Centre le carousel */
+    align-items: center; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Alignement vertical carousel */
+}
+
+.ulif-section-fit__footer
+{
+    margin: 0; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Reset marge row */
+    flex: 0 0 auto; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Hauteur naturelle CTA */
+}
+
+.ulif-coverflow
+{
+    position: relative; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Position pour fleches */
+    width: 100%; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Largeur complete */
+    max-width: 100%; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Evite overflow horizontal */
+}
+
+.ulif-coverflow .slick-list
+{
+    overflow: visible; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Laisse voir les slides laterales */
+    padding: 0.35rem 0; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Respirations mini */
+}
+
+.ulif-section-fit__body > .col-12
+{
+    overflow: hidden; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Clip lateral mobile/desktop */
+    padding-left: 0.5rem; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Petit padding lateral */
+    padding-right: 0.5rem; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Petit padding lateral */
+}
+
+.ulif-coverflow .slick-slide
+{
+    transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1), opacity 450ms ease, filter 450ms ease; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Transition cover-flow */
+    transform: scale(0.78); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Scale lateraux */
+    opacity: 0.55; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Opacite lateraux */
+    filter: brightness(0.9); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Assombrit lateraux */
+}
+
+.ulif-coverflow .slick-center,
+.ulif-coverflow .slick-current
+{
+    transform: scale(1); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Scale centre */
+    opacity: 1; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Opacite centre */
+    filter: brightness(1); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Luminosite centre */
+    z-index: 3; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Au-dessus des lateraux */
+}
+
+.ulif-coverflow__slide
+{
+    padding: 0.35rem 0.45rem; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Espace entre cartes */
+}
+
+.ulif-coverflow__card
+{
+    position: relative; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Base overlay titre */
+    display: block; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Remplit la largeur slide */
+    overflow: hidden; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Clip image/title */
+    border-radius: 0; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Coins droits comme le modele */
+    background: #ffffff; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Fond carte */
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Ombre profondeur */
+    transition: box-shadow 450ms ease, transform 450ms cubic-bezier(0.22, 1, 0.36, 1); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Hover fluide */
+}
+
+.ulif-coverflow .slick-center .ulif-coverflow__card:hover,
+.ulif-coverflow .slick-current .ulif-coverflow__card:hover
+{
+    box-shadow: 0 16px 36px rgba(224, 150, 32, 0.28); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Glow orange charte */
+}
+
+.ulif-coverflow__img
+{
+    width: 100%; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Image full width */
+    height: clamp(10.5rem, 42vh, 20rem); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Hauteur fluide categories */
+    object-fit: cover; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Recadrage propre */
+    display: block; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Retire espace inline */
+    border-radius: 0; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Coins droits */
+}
+
+.ulif-coverflow__overlay-title
+{
+    position: absolute; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Flotte sur l'image */
+    left: 0; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Ancre gauche */
+    right: 0; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Ancre droite */
+    bottom: 0; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Bas de carte */
+    padding: 0.85rem 0.9rem; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Padding titre */
+    margin: 0; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Reset marge */
+    color: #ffffff; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Texte blanc lisible */
+    text-transform: uppercase; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Casse categorielle */
+    font-weight: 700; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Poids lisible */
+    font-size: clamp(0.78rem, 2.2vw, 1.05rem); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Taille fluide */
+    letter-spacing: 0.02em; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Legere ouverture */
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(51, 51, 51, 0.78) 100%); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Gradient lisibilite */
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Ombre texte */
+}
+
+.ulif-coverflow--courses .ulif-coverflow__img--book
+{
+    height: clamp(14rem, 52vh, 26rem); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Hauteur portrait livre */
+    aspect-ratio: 2 / 3; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Ratio couverture livre */
+    width: 100%; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Largeur carte */
+    margin: 0 auto; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Centre image livre */
+}
+
+.ulif-coverflow__card--book
+{
+    max-width: 18rem; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Largeur max couverture */
+    margin: 0 auto; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Centre carte livre */
+    background: transparent; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Transparent pour coller au livre */
+}
+
+.ulif-coverflow__arrow
+{
+    position: absolute; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Position flottante */
+    top: 50%; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Centre vertical */
+    transform: translateY(-50%); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Correction centre */
+    z-index: 5; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Au-dessus des slides */
+    width: 2.6rem; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Taille bouton */
+    height: 2.6rem; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Taille bouton */
+    border: 0; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Sans bordure */
+    border-radius: 50%; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Cercle */
+    background-color: #E09620; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Orange charte ULiF */
+    color: #ffffff; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Fleche blanche */
+    display: flex; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Centre icone */
+    align-items: center; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Centre vertical icone */
+    justify-content: center; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Centre horizontal icone */
+    box-shadow: 0 6px 16px rgba(224, 150, 32, 0.35); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Ombre bouton */
+    cursor: pointer; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Curseur clicable */
+    transition: transform 250ms ease, box-shadow 250ms ease, background-color 250ms ease; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Interaction fluide */
+}
+
+.ulif-coverflow__arrow:hover
+{
+    background-color: #dc8d00; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Orange plus soutenu */
+    transform: translateY(-50%) scale(1.06); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Micro zoom */
+    box-shadow: 0 8px 20px rgba(220, 141, 0, 0.4); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Ombre plus forte */
+}
+
+.ulif-coverflow__arrow--prev
+{
+    left: 0.35rem; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Decalage gauche */
+}
+
+.ulif-coverflow__arrow--next
+{
+    right: 0.35rem; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Decalage droit */
+}
+
+.ulif-coverflow .slick-prev,
+.ulif-coverflow .slick-next
+{
+    display: none !important; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | On utilise les boutons custom */
+}
+
+.ulif-coverflow .slick-dots
+{
+    bottom: -1.4rem; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Position sous le track */
+}
+
+.ulif-coverflow .slick-dots li.slick-active button:before
+{
+    color: #E09620; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Dot orange */
+    opacity: 1; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Opacite pleine */
+}
+
+@media (min-width: 768px)
+{
+    .ulif-coverflow__arrow
+    {
+        width: 3rem; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Boutons plus grands tablette */
+        height: 3rem; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Boutons plus grands tablette */
+    }
+
+    .ulif-coverflow__arrow--prev
+    {
+        left: calc(50% - min(42vw, 17rem)); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Fleche proche bord carte centre */
+    }
+
+    .ulif-coverflow__arrow--next
+    {
+        right: calc(50% - min(42vw, 17rem)); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Fleche proche bord carte centre */
+    }
+
+    .ulif-coverflow__img
+    {
+        height: clamp(12rem, 38vh, 22rem); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Categories tablette */
+    }
+
+    .ulif-coverflow--courses .ulif-coverflow__img--book
+    {
+        height: clamp(16rem, 48vh, 28rem); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Livres tablette */
+    }
+}
+
+@media (min-width: 1200px)
+{
+    .ulif-coverflow__arrow--prev
+    {
+        left: calc(50% - 16rem); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Fleche desktop alignee carte */
+    }
+
+    .ulif-coverflow__arrow--next
+    {
+        right: calc(50% - 16rem); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Fleche desktop alignee carte */
+    }
+}
+
+@media (max-width: 575.98px)
+{
+    .ulif-coverflow .slick-slide
+    {
+        transform: scale(0.86); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Scale lateraux mobile */
+        opacity: 0.4; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Lateraux plus discrets */
+    }
+
+    .ulif-coverflow .slick-center,
+    .ulif-coverflow .slick-current
+    {
+        transform: scale(1); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Centre plein mobile */
+        opacity: 1; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Centre opaque */
+    }
+
+    .ulif-coverflow__card--book
+    {
+        max-width: 13.5rem; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Livre plus etroit mobile */
+    }
+
+    .ulif-section-fit
+    {
+        min-height: 100vh; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Fallback mobile */
+        min-height: 100svh; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Viewport stable mobile */
+    }
+}
+/* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Fin styles cover-flow modulaire categories + cours */
+

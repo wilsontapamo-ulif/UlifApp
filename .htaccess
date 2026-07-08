@@ -1,8 +1,9 @@
 RewriteEngine On
 
-# 1. Forcer le HTTPS sur dev.ulif.app (évite les boucles avec l'équilibreur de charge/proxy)
+# 1. Forcer le HTTPS en prod/dev uniquement (pas sur localhost)
 RewriteCond %{HTTPS} off
 RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteCond %{HTTP_HOST} ^(ulif\.app|www\.ulif\.app|dev\.ulif\.app)$ [NC]
 RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 # 2. Règle standard CodeIgniter (Masquage du index.php)

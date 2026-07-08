@@ -128,6 +128,8 @@ $lang["testi"] = "testimonials";
 
 $lang["my_space"] = "My Space";
 
+$lang["profil"] = "Profile";
+
 
 
 $lang["login"] = "Login";
@@ -199,6 +201,53 @@ $lang["text_principal_sm"] = "financial education <br>that produces <span class=
 
 
 $lang["text_principal_md"] = "financial education that produces <span class='texte_middle_p2'>financial freedom</span>";
+
+
+
+/* suzy et ivan tache mobapp 45 — i18n keys for hero section redesign (scrolling quote, subtitle, stats, floating cards). */
+
+$lang["hero_quote_marquee"] = "Total financial independence is the result of radical financial education — Financial freedom begins when your money works for you.";
+
+$lang["hero_title_part1"] = "Financial education that produces";
+
+$lang["hero_title_accent"] = "financial freedom";
+
+$lang["hero_cycle_slot"] = "freedom";
+
+$lang["hero_cycle_words"] = "freedom|independence|wealth|savings|prosperity";
+
+$lang["hero_subtitle"] = "A platform for financial education, personal growth and entrepreneurial development to master your finances and unlock financial freedom.";
+
+$lang["hero_stat_1_value"] = "5";
+
+$lang["hero_stat_1_label"] = "Course formats";
+
+$lang["hero_stat_2_value"] = "50%";
+
+$lang["hero_stat_2_label"] = "Member discount";
+
+$lang["hero_stat_3_value"] = "5+";
+
+$lang["hero_stat_3_label"] = "Popular categories";
+
+$lang["hero_badge_1"] = "Online courses";
+
+$lang["hero_badge_2"] = "Seminars";
+
+$lang["hero_card_formats"] = "5 formats — PDF, audio, video, ePub & PPT";
+
+$lang["hero_card_skills_title"] = "Grow your skills";
+
+$lang["hero_skill_1"] = "Entrepreneurship";
+
+$lang["hero_skill_2"] = "Investment";
+
+$lang["hero_skill_3"] = "Savings";
+
+$lang["hero_card_free"] = "Free courses available";
+
+/* suzy et ivan tache mobapp 45 — Hero CTA button label (replaces « Register on ulif.app »). */
+$lang["hero_btn_start"] = "Start now";
 
 
 
@@ -358,13 +407,12 @@ $lang["abonnement_20$"] = "At the end of the year (one year after your registrat
 
 //Category
 
-
-
 $lang["discover_cats"] = "Discover our different training courses";
-
-
-
 $lang["more_than_8"] = "More than 8 types of training";
+$lang["services_hero_badge"] = "Discover";
+$lang["services_hero_title"] = "Our Services";
+$lang["services_hero_subtitle"] = "Discover our premium services designed to boost your development potential and success.";
+$lang["services_hero_desc"] = "Explore our high-end training programs, designed by experts to stimulate your personal and professional growth. We combine academic rigor and technological excellence.";
 
 
 
@@ -658,6 +706,9 @@ $lang["become_partner"] = "To become partner";
 
 
 $lang["follow_us"] = "Follow us";
+
+/* Brief ULiF summary shown in the public footer brand block. */
+$lang["footer_summary"] = "A financial education platform that prepares you to create, manage and grow your wealth. Learn at your own pace, wherever you are.";
 
 
 
@@ -1066,7 +1117,7 @@ $lang["options"] = "Actions";
 
 
 
-$lang["category"] = "Category";
+$lang["category"] = "Services";
 
 
 
@@ -1544,6 +1595,12 @@ $lang["admin_menu_admin_info"] = "Admin info";
 $lang["admin_menu_all_users"] = "All users";
 $lang["admin_menu_settings"] = "Settings";
 $lang["admin_menu_logout"] = "Log out";
+$lang["admin_menu_more"] = "More";
+$lang["admin_menu_more_title"] = "More options";
+$lang["Faq"] = "FAQ";
+$lang["admin_menu_affiliation"] = "Affiliations";
+$lang["admin_menu_help"] = "Help";
+$lang["admin_menu_stats"] = "Statistics";
 
 // Accounting affiliation page
 $lang["affiliations_table"] = "Affiliations table";
@@ -1696,3 +1753,141 @@ $lang["carousel_titre"] = "They trust us";
 $lang["partners_titre"] = "Our partners";
 $lang["cta_about_titre"] = "Ready to transform your financial life?";
 $lang["cta_about_texte"] = "Join the ulif.app community now and start your journey towards financial freedom.";
+
+// Slogan section (About page)
+$lang["slogan_badge"] = "Financial Freedom";
+$lang["slogan_principal"] = "Our Slogan";
+$lang["slogan_description"] = "Financial education that produces financial freedom.";
+
+// Who we are cards
+$lang["qui_card1_titre"] = "Programs that transform";
+$lang["qui_card1_texte"] = "Training designed to guide you step by step toward financial independence.";
+$lang["qui_card2_titre"] = "Strong support";
+$lang["qui_card2_texte"] = "Resources and follow-up to help you make the right decisions at the right time.";
+$lang["qui_card3_titre"] = "Execution first";
+$lang["qui_card3_texte"] = "Learn, apply, grow: financial education must deliver real results.";
+
+// Who we are stats
+$lang["stat_annee"] = "Years";
+$lang["stat_utilisateurs"] = "Users";
+$lang["stat_formations"] = "Trainings";
+$lang["stat_pays"] = "Countries";
+
+// Vision timeline
+$lang["vision_badge"] = "Our direction";
+$lang["vision_step1_titre"] = "Learn";
+$lang["vision_step1_texte"] = "Make financial knowledge accessible and easy to understand for everyone.";
+$lang["vision_step2_titre"] = "Apply";
+$lang["vision_step2_texte"] = "Turn every lesson into action: budgeting, investing, discipline.";
+$lang["vision_step3_titre"] = "Thrive";
+$lang["vision_step3_texte"] = "Help each person build a solid and lasting future.";
+
+// Values
+$lang["valeurs_badge"] = "Our values";
+$lang["valeurs_titre"] = "Values that guide our choices";
+$lang["valeurs_sous_titre"] = "We nurture demanding, human, results-oriented financial education.";
+
+// Team
+$lang["equipe_badge"] = "Our team";
+$lang["equipe_titre"] = "Experts dedicated to your freedom";
+$lang["equipe_sous_titre"] = "Complementary profiles to support you with clarity and rigor.";
+$lang["membre1_nom"] = "ULiF Team";
+$lang["membre1_fonction"] = "Strategy & content";
+$lang["membre2_nom"] = "ULiF Team";
+$lang["membre2_fonction"] = "Coaching & support";
+$lang["membre3_nom"] = "ULiF Team";
+$lang["membre3_fonction"] = "Learning design";
+$lang["membre4_nom"] = "ULiF Team";
+$lang["membre4_fonction"] = "Community & growth";
+
+// Carousel (About)
+$lang["carousel_legende_1"] = "Practical training to move faster";
+$lang["carousel_legende_2"] = "Coaching and guidance";
+$lang["carousel_legende_3"] = "Lasting learning";
+
+// Gallery mosaic
+$lang["galerie_titre"] = "Our world";
+
+// Final CTA
+$lang["cta_badge"] = "Get started now";
+
+// HERO
+$lang['slogan_about'] = 'Discover who we are';
+$lang['sub_titre_about'] = 'Financial education that produces financial freedom';
+$lang['hero_about_texte'] = 'We believe that financial education is the key to autonomy and freedom. Since 2019, we have trained thousands of people around the world.';
+$lang['btn_decouvrir'] = 'Discover our courses';
+$lang['btn_contact'] = 'Contact us';
+
+// SLOGAN SECTION
+$lang['slogan_badge'] = 'Our Slogan';
+$lang['slogan_principal'] = 'Financial education that produces financial freedom';
+$lang['slogan_description'] = 'At ulif.app, we strongly believe that financial knowledge is the first step toward a free and fulfilling life. Our mission is to make financial education accessible to everyone, everywhere in the world.';
+
+// QUI SOMMES-NOUS
+$lang['badge_qui_sommes_nous'] = 'Who We Are';
+$lang['qui_sommes_nous_titre'] = 'A passionate team dedicated to your financial success';
+$lang['qui_sommes_nous_texte'] = 'ulif.app is an innovative financial education platform that combines pedagogical expertise and cutting-edge technology. Our team of finance, education, and digital development experts works every day to create accessible, practical, and adapted training for everyone.';
+$lang['qui_card1_titre'] = 'Pedagogical Innovation';
+$lang['qui_card1_texte'] = 'We push the boundaries of financial education using modern and interactive learning methods for better understanding.';
+$lang['qui_card2_titre'] = 'Engaged Community';
+$lang['qui_card2_texte'] = 'A growing community of learners who share their experiences and support each other to achieve their financial goals.';
+$lang['qui_card3_titre'] = 'Academic Excellence';
+$lang['qui_card3_texte'] = 'High-quality courses designed by recognized experts, with updated content and recognized certifications.';
+$lang['stat_annee'] = 'Year of creation';
+$lang['stat_utilisateurs'] = 'Users worldwide';
+$lang['stat_formations'] = 'Available courses';
+$lang['stat_pays'] = 'Countries represented';
+
+// VISION
+$lang['vision_badge'] = 'Our Vision';
+$lang['vision_titre'] = 'Building a world where financial education is a right for everyone';
+$lang['vision_texte'] = 'We envision a future where every individual, regardless of their background or situation, has the keys to understand and manage their personal finances. Our vision is to create an inclusive educational ecosystem that transforms lives.';
+$lang['vision_step1_titre'] = 'Financial Inclusion';
+$lang['vision_step1_texte'] = 'Making financial education accessible to all, without geographic, economic, or social barriers.';
+$lang['vision_step2_titre'] = 'Empowerment';
+$lang['vision_step2_texte'] = 'Providing the tools and knowledge for everyone to confidently master their financial future.';
+$lang['vision_step3_titre'] = 'Digital Transformation';
+$lang['vision_step3_texte'] = 'Using innovative technologies to simplify learning and make financial education more engaging.';
+
+// VALEURS
+$lang['valeurs_badge'] = 'Our Values';
+$lang['valeurs_titre'] = 'Values that guide us every day';
+$lang['valeurs_sous_titre'] = 'The fundamental principles that animate our team and shape the way we work';
+$lang['valeur_intelligence_titre'] = 'Collective Intelligence';
+$lang['valeur_intelligence_texte'] = 'We believe in the power of collective intelligence. Every idea counts and every voice is heard to build better solutions together.';
+$lang['valeur_performance_titre'] = 'Performance & Results';
+$lang['valeur_performance_texte'] = 'We are committed to providing quality training that produces concrete and measurable results in our learners\' lives.';
+$lang['valeur_resilience_titre'] = 'Resilience & Adaptability';
+$lang['valeur_resilience_texte'] = 'In a constantly evolving world, we remain flexible and resilient to adapt to the changing needs of our community.';
+
+// ÉQUIPE
+$lang['equipe_badge'] = 'Our Team';
+$lang['equipe_titre'] = 'Talents united by the same passion';
+$lang['equipe_sous_titre'] = 'Meet the experts who work every day to provide you with the best financial learning experience';
+$lang['membre1_nom'] = 'John Smith';
+$lang['membre1_fonction'] = 'CEO & Founder';
+$lang['membre2_nom'] = 'Mary Johnson';
+$lang['membre2_fonction'] = 'Director of Education';
+$lang['membre3_nom'] = 'Peter Brown';
+$lang['membre3_fonction'] = 'Finance Expert';
+$lang['membre4_nom'] = 'Sophie Wilson';
+$lang['membre4_fonction'] = 'Marketing Manager';
+
+// CARROUSEL
+$lang['carousel_titre'] = 'Discover our universe in pictures';
+$lang['carousel_legende_1'] = 'Immersive training sessions';
+$lang['carousel_legende_2'] = 'Personalized corporate coaching';
+$lang['carousel_legende_3'] = 'Practical and interactive workshops';
+
+// GALERIE
+$lang['galerie_titre'] = 'Our highlights in pictures';
+$lang['galerie_1'] = 'Team in action';
+$lang['galerie_2'] = 'Training session';
+$lang['galerie_3'] = 'Individual coaching';
+$lang['galerie_4'] = 'Celebrating success';
+
+// CTA FINAL
+$lang['cta_badge'] = 'Ready to start?';
+$lang['cta_about_titre'] = 'Join the financial education revolution';
+$lang['cta_about_texte'] = 'Start your journey toward financial freedom today. Thousands of people have already transformed their lives through our courses.';
+
