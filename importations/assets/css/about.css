@@ -1,11 +1,6 @@
 :root {
-<<<<<<< HEAD
-    --ulif-primary: #cc6414;
-    --ulif-primary-dark:#f47c20;
-=======
     --ulif-primary: #f47c20;
     --ulif-primary-dark: #cc6414;
->>>>>>> 805e9f7e532397153115a97c7004f8c6cd3a82d7
     --ulif-primary-light: #ff9a4d;
     --ulif-dark: #1a1a1a;
     --ulif-text-muted: #6c6c6c;
