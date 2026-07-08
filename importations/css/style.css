@@ -37,71 +37,37 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
     padding-top: 40px;
 
-    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    transition: background-color 0.35s ease, box-shadow 0.35s ease, padding 0.35s ease, backdrop-filter 0.35s ease;
 
 }
 
 
 
-.menu_principal nav.navbar.fixed-top {
-
-    position: fixed;
-
-    top: 0;
-
-    left: 0;
-
-    right: 0;
-
-    width: 100%;
-
-    z-index: 1030;
-
-    transform: none;
-
-}
-
-
-
-/* suzy et ivan tache mobapp 45 — : une seule navbar fixe, même taille, seul le fond change au scroll. */
-
-.navbar-custom.ulif-navbar-at-top,
+/* suzy et ivan tache mobapp 45 — Navbar scroll style Meriaz : transparente en haut, fond solide + ombre au scroll. */
 
 .navbar-custom.ulif-navbar-scrolled {
 
-    transform: none;
+    background-color: rgba(51, 51, 51, 0.97);
+
+    backdrop-filter: blur(10px);
+
+    -webkit-backdrop-filter: blur(10px);
+
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.14);
+
+    padding-bottom: 18px;
+
+    padding-top: 18px;
 
 }
 
 
 
-.navbar-custom.ulif-navbar-scrolled {
+body:not(.ulif-page-home) .navbar-custom.ulif-navbar-at-top {
 
-    background-color: rgba(51, 51, 51, 0.98);
-
-    backdrop-filter: blur(12px);
-
-    -webkit-backdrop-filter: blur(12px);
-
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+    background-color: #333333;
 
 }
-
-
-
-.navbar-custom.ulif-navbar-at-top {
-
-    background-color: transparent;
-
-    box-shadow: none;
-
-    backdrop-filter: none;
-
-    -webkit-backdrop-filter: none;
-
-}
-
-
 
 .menu_principal {
 
@@ -135,13 +101,21 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
     left: 150px;
 
-    transition: none;
+    transition: width 0.35s ease, top 0.35s ease;
 
 }
 
 
 
-/* Logo : taille identique au scroll pour éviter tout mouvement visuel. */
+.navbar-custom.ulif-navbar-scrolled .logo_menu
+
+{
+
+    width: 86px;
+
+    top: -38px;
+
+}
 
 
 
@@ -163,29 +137,27 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
 {
 
-    color: rgba(255, 255, 255, 0.9);
+    color: white;
 
     font-size: small;
 
     text-transform: uppercase;
 
-    border-bottom: none;
+    border-bottom: 3px solid transparent;
 
     border-radius: 8px;
 
-    transition: color 0.3s ease, background-color 0.3s ease;
+    transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
 
 }
 
 
 
-.navbar-custom .nav-link:hover,
-
-.navbar-custom .nav-link:focus
+.navbar-custom .nav-link:hover
 
 {
 
-    color: #FFFFFF;
+    border-bottom-color: transparent;
 
     background-color: rgba(255, 255, 255, 0.1);
 
@@ -193,33 +165,21 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
 
 
-.navbar-custom.ulif-navbar-scrolled .nav-link
+.navbar-custom.ulif-navbar-scrolled .nav-link:hover
 
 {
 
-    color: rgba(255, 255, 255, 0.9);
-
-}
-
-
-
-.navbar-custom.ulif-navbar-scrolled .nav-link:hover,
-
-.navbar-custom.ulif-navbar-scrolled .nav-link:focus
-
-{
+    background-color: rgba(255, 255, 255, 0.12);
 
     color: #FFFFFF;
 
-    background-color: rgba(255, 255, 255, 0.1);
-
 }
 
 
 
-/* En haut de page (toutes pages) : fond transparent, liens sombres. */
+/* Accueil en haut de page : liens sombres sur hero clair, comme Meriaz sur fond clair. */
 
-.navbar-custom.ulif-navbar-at-top .nav-link
+body.ulif-page-home .navbar-custom.ulif-navbar-at-top .nav-link
 
 {
 
@@ -229,9 +189,7 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
 
 
-.navbar-custom.ulif-navbar-at-top .nav-link:hover,
-
-.navbar-custom.ulif-navbar-at-top .nav-link:focus
+body.ulif-page-home .navbar-custom.ulif-navbar-at-top .nav-link:hover
 
 {
 
@@ -243,7 +201,7 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
 
 
-.navbar-custom.ulif-navbar-at-top .navbar-nav > .active > a
+body.ulif-page-home .navbar-custom.ulif-navbar-at-top .navbar-nav > .active > a
 
 {
 
@@ -253,35 +211,11 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
 
 
-.navbar-custom.ulif-navbar-at-top .navbar-nav > .active
+body.ulif-page-home .navbar-custom.ulif-navbar-at-top .navbar-nav > .active
 
 {
 
-    border-bottom: none;
-
-}
-
-
-
-.navbar-custom.ulif-navbar-at-top .mobile_header_icon_link,
-
-.navbar-custom.ulif-navbar-at-top .mobile_header_icon_link .fa
-
-{
-
-    color: #333333;
-
-}
-
-
-
-.navbar-custom.ulif-navbar-scrolled .mobile_header_icon_link,
-
-.navbar-custom.ulif-navbar-scrolled .mobile_header_icon_link .fa
-
-{
-
-    color: #FFFFFF;
+    border-bottom: 3px solid #E09620;
 
 }
 
@@ -303,19 +237,7 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
 {
 
-    border-bottom: none;
-
-}
-
-
-
-.navbar-custom.ulif-navbar-scrolled .navbar-nav > .active > a
-
-{
-
-    color: #E09620;
-
-    background-color: rgba(224, 150, 32, 0.18);
+    border-bottom: 3px solid #E09620;
 
 }
 
@@ -323,61 +245,41 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
 @media only screen and (max-width: 991.98px) {
 
-    .navbar-custom.ulif-navbar-at-top {
+    body.ulif-page-home .navbar-custom.ulif-navbar-at-top {
 
         background-color: transparent;
 
     }
 
-    .navbar-custom.ulif-navbar-at-top .nav-link {
+    body.ulif-page-home .navbar-custom.ulif-navbar-at-top .nav-link {
 
-        background-color: transparent;
+        background-color: rgba(51, 51, 51, 0.08);
 
         color: rgba(51, 51, 51, 0.92);
 
     }
 
-    .navbar-custom.ulif-navbar-at-top .nav-link:hover,
+    body.ulif-page-home .navbar-custom.ulif-navbar-at-top .nav-link:hover,
 
-    .navbar-custom.ulif-navbar-at-top .nav-link:focus {
+    body.ulif-page-home .navbar-custom.ulif-navbar-at-top .nav-link:focus {
 
-        background-color: rgba(51, 51, 51, 0.08);
+        background-color: rgba(51, 51, 51, 0.14);
 
         color: #333333;
 
     }
 
-    .navbar-custom.ulif-navbar-at-top .navbar-nav > .active > a {
-
-        background-color: rgba(224, 150, 32, 0.16);
-
-        color: #E09620;
-
-    }
-
-    .navbar-custom.ulif-navbar-scrolled .nav-link {
-
-        background-color: rgba(255, 255, 255, 0.12);
-
-        color: rgba(255, 255, 255, 0.92);
-
-    }
-
-    .navbar-custom.ulif-navbar-scrolled .nav-link:hover,
-
-    .navbar-custom.ulif-navbar-scrolled .nav-link:focus {
-
-        background-color: rgba(255, 255, 255, 0.2);
-
-        color: #FFFFFF;
-
-    }
-
-    .navbar-custom.ulif-navbar-scrolled .navbar-nav > .active > a {
+    body.ulif-page-home .navbar-custom.ulif-navbar-at-top .navbar-nav > .active > a {
 
         background-color: #E09620;
 
         color: #FFFFFF;
+
+    }
+
+    .navbar-custom.ulif-navbar-scrolled {
+
+        padding-top: 10px;
 
     }
 
@@ -642,7 +544,7 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
 
 
-/* suzy et ivan tache mobapp 45 — Intro accueil : panneau blanc monte doucement, recouvre navbar + hero, puis éléments réapparaissent dessus. */
+/* suzy et ivan tache mobapp 45 — Animation intro : panneau blanc monte ; menu descend du haut ; hero monte du bas (douceur). */
 
 .ulif_home_intro_overlay
 
@@ -672,9 +574,9 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
     will-change: transform;
 
-    transition: transform 2.8s cubic-bezier(0.12, 1, 0.24, 1);
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 
-    box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 -4px 32px rgba(0, 0, 0, 0.04);
 
 }
 
@@ -696,53 +598,7 @@ body.ulif-home-intro.ulif-home-intro-gradient-out .ulif_home_intro_overlay
 
     opacity: 0;
 
-    transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1);
-
-}
-
-
-
-body.ulif-home-intro.ulif-home-intro-blocks-dropping .menu_principal,
-
-body.ulif-home-intro.ulif-home-intro-blocks-dropping .section_accueil_hero_v2
-
-{
-
-    z-index: 1050;
-
-}
-
-
-
-body.ulif-home-intro.ulif-home-intro-blocks-dropping .menu_principal .navbar.fixed-top
-
-{
-
-    z-index: 1050;
-
-}
-
-
-
-body.ulif-home-intro-blocks-dropping .ulif_home_intro_block
-
-{
-
-    transform: translateY(calc(-1 * var(--ulif-intro-drop-offset, 100vh)));
-
-    transition: transform 2.8s cubic-bezier(0.12, 1, 0.24, 1);
-
-    will-change: transform;
-
-}
-
-
-
-body.ulif-home-intro-blocks-dropping .ulif_home_intro_block--settled
-
-{
-
-    transform: translateY(0);
+    transition: opacity 0.85s cubic-bezier(0.4, 0, 0.2, 1);
 
 }
 
@@ -762,18 +618,6 @@ body.ulif-home-intro .section_accueil_hero_v2
 
 
 
-body.ulif-home-intro.ulif-home-intro-staggering .menu_principal,
-
-body.ulif-home-intro.ulif-home-intro-staggering .section_accueil_hero_v2
-
-{
-
-    z-index: 1050;
-
-}
-
-
-
 body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item
 
 {
@@ -784,7 +628,7 @@ body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item
 
     opacity: 0;
 
-    transition: opacity 2.8s cubic-bezier(0.12, 1, 0.24, 1), transform 2.8s cubic-bezier(0.12, 1, 0.24, 1);
+    transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1), transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
 
 }
 
@@ -794,27 +638,27 @@ body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item--nav
 
 {
 
-    transition: opacity 2.8s cubic-bezier(0.12, 1, 0.24, 1), transform 2.8s cubic-bezier(0.12, 1, 0.24, 1);
+    transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 
 }
 
 
 
-body.ulif-home-intro.ulif-home-intro-staggering .menu_principal nav.navbar.ulif_home_intro_item--from-top
+body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item--from-top
 
 {
 
-    transform: translateY(-52px);
+    transform: translateY(-24px);
 
 }
 
 
 
-body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item--hero.ulif_home_intro_item--from-top
+body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item--from-bottom
 
 {
 
-    transform: translateY(-42px);
+    transform: translateY(40px);
 
 }
 
@@ -824,7 +668,7 @@ body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item--hero
 
 {
 
-    transition: opacity 2.8s cubic-bezier(0.12, 1, 0.24, 1), transform 2.8s cubic-bezier(0.12, 1, 0.24, 1);
+    transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1), transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
 
 }
 
@@ -834,7 +678,7 @@ body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item--hero-vide
 
 {
 
-    transition: opacity 2.8s cubic-bezier(0.12, 1, 0.24, 1), transform 2.8s cubic-bezier(0.12, 1, 0.24, 1);
+    transition: opacity 0.82s cubic-bezier(0.22, 1, 0.36, 1), transform 0.82s cubic-bezier(0.22, 1, 0.36, 1);
 
 }
 
@@ -868,64 +712,6 @@ body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item--hero-vide
 
 
 
-.hero_typewriter_word
-
-{
-
-    min-width: 0.5em;
-
-}
-
-
-
-.hero_typewriter_cycle
-
-{
-
-    background: linear-gradient(120deg, #1A1A1A 0%, #333333 42%, #E09620 100%);
-
-    -webkit-background-clip: text;
-
-    background-clip: text;
-
-    -webkit-text-fill-color: transparent;
-
-    color: transparent;
-
-}
-
-
-
-.hero_typewriter_word.hero_typewriter_active::after
-
-{
-
-    content: '|';
-
-    display: inline-block;
-
-    margin-left: 1px;
-
-    color: #E09620;
-
-    animation: hero_typewriter_cursor 0.85s step-end infinite;
-
-}
-
-
-
-@keyframes hero_typewriter_cursor
-
-{
-
-    0%, 100% { opacity: 1; }
-
-    50% { opacity: 0; }
-
-}
-
-
-
 body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item.ulif_home_intro_item--visible
 
 {
@@ -943,16 +729,6 @@ body.ulif-home-intro.ulif-home-intro-staggering .menu_principal .navbar.fixed-to
 {
 
     z-index: 1050;
-
-}
-
-
-
-body.ulif-home-intro.ulif-home-intro-staggering .menu_principal .navbar.fixed-top.ulif_home_intro_item--visible
-
-{
-
-    transform: translateY(0);
 
 }
 
@@ -1009,18 +785,6 @@ body.ulif-home-intro-done .ulif_home_intro_item
         opacity: 1 !important;
 
         transform: none !important;
-
-    }
-
-
-
-    body.ulif-home-intro .ulif_home_intro_block
-
-    {
-
-        transform: none !important;
-
-        transition: none !important;
 
     }
 
@@ -1198,13 +962,7 @@ body.ulif-home-intro-done .ulif_home_intro_item
 
 {
 
-    display: inline-flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    gap: 10px;
+    display: inline-block;
 
     min-width: 240px;
 
@@ -1212,7 +970,7 @@ body.ulif-home-intro-done .ulif_home_intro_item
 
     background-color: #E09620;
 
-    border: 2px solid rgba(255, 220, 160, 0.45);
+    border: none;
 
     border-radius: 999px;
 
@@ -1226,117 +984,9 @@ body.ulif-home-intro-done .ulif_home_intro_item
 
     letter-spacing: 0;
 
-    position: relative;
+    box-shadow: 0 8px 24px rgba(224, 150, 32, 0.35);
 
-    z-index: 0;
-
-    overflow: visible;
-
-    animation: hero_cta_zoom_glow 2.6s ease-in-out infinite;
-
-}
-
-
-
-.hero_btn_cta::before
-
-{
-
-    content: '';
-
-    position: absolute;
-
-    inset: -4px;
-
-    border-radius: 999px;
-
-    background: linear-gradient(135deg, rgba(255, 230, 170, 0.55), rgba(224, 150, 32, 0.15), rgba(255, 210, 120, 0.45));
-
-    opacity: 0.55;
-
-    z-index: -1;
-
-    filter: blur(6px);
-
-    animation: hero_cta_border_glow 2.6s ease-in-out infinite;
-
-}
-
-
-
-.hero_btn_cta_arrow
-
-{
-
-    display: inline-flex;
-
-    align-items: center;
-
-    font-size: 0.95rem;
-
-    transition: transform 0.25s ease;
-
-    animation: hero_cta_arrow_nudge 2.6s ease-in-out infinite;
-
-}
-
-
-
-@keyframes hero_cta_arrow_nudge
-
-{
-
-    0%, 100% { transform: translateX(0); }
-
-    50% { transform: translateX(5px); }
-
-}
-
-
-
-@keyframes hero_cta_zoom_glow
-
-{
-
-    0%, 100% {
-
-        transform: scale(1);
-
-        box-shadow: 0 8px 24px rgba(224, 150, 32, 0.35), 0 0 14px rgba(255, 200, 100, 0.25);
-
-    }
-
-    50% {
-
-        transform: scale(1.06);
-
-        box-shadow: 0 14px 34px rgba(224, 150, 32, 0.52), 0 0 28px rgba(255, 215, 120, 0.55), 0 0 44px rgba(224, 150, 32, 0.22);
-
-    }
-
-}
-
-
-
-@keyframes hero_cta_border_glow
-
-{
-
-    0%, 100% {
-
-        opacity: 0.35;
-
-        transform: scale(1);
-
-    }
-
-    50% {
-
-        opacity: 0.95;
-
-        transform: scale(1.08);
-
-    }
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 
 }
 
@@ -1352,27 +1002,9 @@ body.ulif-home-intro-done .ulif_home_intro_item
 
     color: #FFFFFF;
 
-    animation: none;
+    transform: translateY(-2px);
 
-    transform: scale(1.04);
-
-    border-color: rgba(255, 230, 170, 0.75);
-
-    box-shadow: 0 12px 28px rgba(224, 150, 32, 0.48), 0 0 24px rgba(255, 210, 110, 0.45);
-
-}
-
-
-
-.hero_btn_cta:hover .hero_btn_cta_arrow,
-
-.hero_btn_cta:focus .hero_btn_cta_arrow
-
-{
-
-    animation: none;
-
-    transform: translateX(6px);
+    box-shadow: 0 12px 28px rgba(224, 150, 32, 0.42);
 
 }
 
@@ -1558,18 +1190,6 @@ body.ulif-home-intro-done .ulif_home_intro_item
 
     white-space: nowrap;
 
-    animation: hero_float_continuous 3.6s ease-in-out infinite;
-
-}
-
-
-
-.hero_float_badges_top .hero_float_pill:nth-child(2)
-
-{
-
-    animation-delay: 0.9s;
-
 }
 
 
@@ -1631,48 +1251,6 @@ body.ulif-home-intro-done .ulif_home_intro_item
     right: -12px;
 
     max-width: 200px;
-
-    animation: hero_float_continuous 4.2s ease-in-out infinite;
-
-    animation-delay: 1.4s;
-
-}
-
-
-
-@keyframes hero_float_continuous
-
-{
-
-    0%, 100% { transform: translateY(0); }
-
-    50% { transform: translateY(-12px); }
-
-}
-
-
-
-@media (prefers-reduced-motion: reduce)
-
-{
-
-    .hero_float_pill,
-
-    .hero_float_card_bottom,
-
-    .hero_typewriter_word.hero_typewriter_active::after,
-
-    .hero_btn_cta,
-
-    .hero_btn_cta::before,
-
-    .hero_btn_cta_arrow
-
-    {
-
-        animation: none;
-
-    }
 
 }
 
@@ -2060,23 +1638,13 @@ body.ulif-home-intro-done .ulif_home_intro_item
 
 {
 
-    background-color: #F9F9F9; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Fond section cours conserve */
+    background-color: #F9F9F9;
 
-    padding-bottom: 60px; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Padding bas conserve pour autres pages */
+    padding-bottom: 60px;
 
-    background-image: url("../assets/img/bg_cours.png"); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Background existant conserve */
+    background-image: url("../assets/img/bg_cours.png");
 
-    background-size: cover; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Couverture fond conservee */
-
-}
-
-
-
-.section_cours.ulif-section-fit
-
-{
-
-    padding-bottom: 0; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Padding bas home gere par ulif-section-fit uniquement */
+    background-size: cover;
 
 }
 
@@ -2248,25 +1816,23 @@ body.ulif-home-intro-done .ulif_home_intro_item
 
 {
 
-    background-color: #E09620; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Orange charte CTA */
+    background-color: #E09620;
 
-    border-radius: 50px; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Forme pilule */
+    border-radius: 50px;
 
-    color: white; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Texte blanc CTA */
+    color: white;
 
-    font-weight: 500; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Poids CTA */
+    font-weight: 500;
 
-    width: auto; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Largeur auto */
+    width: auto;
 
-    margin-top: clamp(0.5rem, 1.5vh, 1.25rem); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Marge haute adaptee viewport */
+    margin-top: 50px;
 
-    text-transform: uppercase; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Casse CTA */
+    text-transform: uppercase;
 
-    font-size: clamp(0.75rem, 2vw, 1rem); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Taille CTA fluide */
+    font-size: medium;
 
-    transition: transform 500ms ease-in-out, box-shadow 500ms linear; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Transition CTA */
-
-    padding: 0.55rem 1.25rem; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Padding CTA compact viewport */
+    transition: transform 500ms ease-in-out, box-shadow 500ms linear;
 
 }
 
@@ -2866,6 +2432,14 @@ body.ulif-home-intro-done .ulif_home_intro_item
 
     }
 
+    .navbar-custom.ulif-navbar-scrolled {
+
+        padding-bottom: 14px;
+
+        padding-top: 14px;
+
+    }
+
     .navbar-custom .navbar-brand {
 
         flex: none; /* Laisse le logo reprendre son comportement desktop d'origine. */
@@ -2886,65 +2460,49 @@ body.ulif-home-intro-done .ulif_home_intro_item
 
     .navbar-custom .navbar-collapse {
 
-        background-color: transparent;
+        background-color: transparent; /* Retire tout fond de tags mobile sur desktop. */
 
-        display: flex !important;
+        display: flex !important; /* Force le menu horizontal Bootstrap sur desktop. */
 
-        flex-basis: auto;
+        flex-basis: auto; /* Annule le passage forcé des tags sur une seconde ligne mobile. */
 
-        flex-grow: 1;
+        margin-top: 0; /* Supprime l'espacement mobile sous le logo. */
 
-        justify-content: flex-end;
+        order: unset; /* Supprime l'ordre forcé utilisé uniquement en mobile. */
 
-        margin-top: 0;
+        overflow: visible; /* Laisse les dropdowns desktop s'afficher normalement. */
 
-        order: unset;
+        padding: 0; /* Retire le padding des tags mobile sur desktop. */
 
-        overflow: visible;
+        position: static; /* Conserve le positionnement Bootstrap d'origine. */
 
-        padding: 0;
-
-        padding-right: max(15px, calc((100vw - 960px) / 2 + 15px));
-
-        position: static;
-
-        width: auto !important;
-
-    }
-
-    @media only screen and (min-width: 1200px) {
-
-        .navbar-custom .navbar-collapse {
-
-            padding-right: max(15px, calc((100vw - 1140px) / 2 + 15px));
-
-        }
+        width: 150% !important; /* Restaure la largeur inline historique du menu desktop. */
 
     }
 
     .navbar-custom .navbar-nav {
 
-        align-items: center !important;
+        align-items: center !important; /* Restaure l'alignement horizontal du menu desktop. */
 
-        flex-direction: row;
+        flex-direction: row; /* Garde les liens sur une seule ligne horizontale desktop. */
 
-        flex-wrap: nowrap;
+        flex-wrap: nowrap; /* Empêche le retour à la ligne des liens desktop. */
 
-        gap: normal;
+        gap: normal; /* Retire l'espacement type tags mobile sur desktop. */
 
-        justify-content: flex-end;
+        justify-content: center; /* Recentre le menu desktop comme avant. */
 
-        margin-left: auto !important;
+        margin-left: auto !important; /* Restaure le centrage Bootstrap du menu desktop. */
 
-        margin-right: 0 !important;
+        margin-right: auto !important; /* Restaure le centrage Bootstrap du menu desktop. */
 
-        min-width: auto;
+        min-width: auto; /* Retire la largeur forcée des tags mobile sur desktop. */
 
-        overflow-x: visible;
+        overflow-x: visible; /* Désactive le scroll horizontal mobile sur desktop. */
 
-        padding: 0;
+        padding: 0; /* Retire le padding des tags mobile sur desktop. */
 
-        white-space: normal;
+        white-space: normal; /* Laisse les libellés desktop se comporter normalement. */
 
     }
 
@@ -3006,16 +2564,6 @@ body.ulif-home-intro-done .ulif_home_intro_item
 
         transform: none;
 
-        background-color: rgba(255, 255, 255, 0.1);
-
-    }
-
-    .navbar-custom.ulif-navbar-at-top .nav-link:hover,
-
-    .navbar-custom.ulif-navbar-at-top .nav-link:focus {
-
-        background-color: rgba(51, 51, 51, 0.08);
-
     }
 
     .navbar-nav > .active {
@@ -3038,7 +2586,7 @@ body.ulif-home-intro-done .ulif_home_intro_item
 
     }
 
-    .navbar-custom.ulif-navbar-at-top .navbar-nav > .active > a {
+    body.ulif-page-home .navbar-custom.ulif-navbar-at-top .navbar-nav > .active > a {
 
         background-color: rgba(224, 150, 32, 0.14);
 
@@ -3394,27 +2942,21 @@ body.ulif-home-intro-done .ulif_home_intro_item
 
     .navbar-custom .nav-link {
 
-        background-color: transparent;
+        background-color: rgba(255, 255, 255, 0.12); /* Donne aux liens mobiles un rendu de tag intégré au header. */
 
-        border-bottom: none;
+        border-bottom: none; /* Retire l'ancien style d'onglet souligné sur mobile. */
 
-        border-radius: 999px;
+        border-radius: 999px; /* Transforme chaque lien mobile en pastille arrondie. */
 
-        box-shadow: none;
+        box-shadow: none; /* Évite toute ombre qui pourrait décaler visuellement les tags au repos. */
 
-        font-size: 12px;
+        font-size: 12px; /* Conserve une taille compacte adaptée aux tags mobiles. */
 
-        margin: 0;
+        margin: 0; /* Retire tout décalage parasite visible au clic sur les tags mobiles. */
 
-        padding: 7px 12px;
+        padding: 7px 12px; /* Ajuste le rembourrage pour un rendu de tag plus compact. */
 
-        transition: background-color 0.3s ease, color 0.3s ease;
-
-    }
-
-    .navbar-custom.ulif-navbar-scrolled .nav-link {
-
-        background-color: rgba(255, 255, 255, 0.12);
+        transition: background-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease, opacity 0.22s ease; /* Anime uniquement des propriétés sans impact sur les marges. */
 
     }
 
@@ -3766,27 +3308,21 @@ body.ulif-home-intro-done .ulif_home_intro_item
 
     .navbar-custom .nav-link {
 
-        background-color: transparent;
+        background-color: rgba(255, 255, 255, 0.12); /* Donne aux liens mobiles un rendu de tag intégré au header. */
 
-        border-bottom: none;
+        border-bottom: none; /* Retire l'ancien style d'onglet souligné sur mobile. */
 
-        border-radius: 999px;
+        border-radius: 999px; /* Transforme chaque lien mobile en pastille arrondie. */
 
-        box-shadow: none;
+        box-shadow: none; /* Évite toute ombre qui pourrait décaler visuellement les tags au repos. */
 
-        font-size: 12px;
+        font-size: 12px; /* Conserve une taille compacte adaptée aux tags mobiles. */
 
-        margin: 0;
+        margin: 0; /* Retire tout décalage parasite visible au clic sur les tags mobiles. */
 
-        padding: 7px 12px;
+        padding: 7px 12px; /* Ajuste le rembourrage pour un rendu de tag plus compact. */
 
-        transition: background-color 0.3s ease, color 0.3s ease;
-
-    }
-
-    .navbar-custom.ulif-navbar-scrolled .nav-link {
-
-        background-color: rgba(255, 255, 255, 0.12);
+        transition: background-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease, opacity 0.22s ease; /* Anime uniquement des propriétés sans impact sur les marges. */
 
     }
 
@@ -5952,285 +5488,3 @@ body.ulif-home-intro-done .ulif_home_intro_item
 }
 
 /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Fin styles footer public modulaire. */
-
-/* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Debut styles cover-flow modulaire categories + cours */
-.ulif-section-fit
-{
-    box-sizing: border-box; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Box model predictible */
-    min-height: 100vh; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Fallback hauteur viewport */
-    min-height: 100dvh; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Hauteur viewport mobile dynamique */
-    display: flex; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Layout flex section */
-    align-items: stretch; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Etire le contenu verticalement */
-    overflow: hidden; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Evite le scroll interne de section */
-    padding-top: clamp(0.75rem, 2vh, 1.5rem); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Padding haut adaptatif */
-    padding-bottom: clamp(0.75rem, 2vh, 1.5rem); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Padding bas adaptatif */
-}
-
-.ulif-section-fit__inner
-{
-    width: 100%; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Largeur full */
-    display: flex; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Flex interne */
-    flex-direction: column; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Empile header body footer */
-    justify-content: center; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Centre verticalement le bloc */
-    gap: clamp(0.5rem, 1.5vh, 1.25rem); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Espacement fluide entre zones */
-}
-
-.ulif-section-fit__header
-{
-    margin: 0; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Reset marge row */
-    flex: 0 0 auto; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Hauteur naturelle fixe */
-}
-
-.ulif-section-fit .titre_section
-{
-    margin-top: 0; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Retire marge haute pour tenir le viewport */
-    margin-bottom: 0.35rem; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Petite marge basse */
-    font-size: clamp(1.05rem, 2.4vw, 1.75rem); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Titre fluide mobile-first */
-    line-height: 1.15; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Interligne serre */
-}
-
-.ulif-section-fit .trait_long
-{
-    width: clamp(3.5rem, 10vw, 6rem); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Largeur trait fluide */
-    margin-left: 0; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Alignement gauche du trait */
-}
-
-.ulif-section-fit__body
-{
-    margin: 0; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Reset marge row */
-    flex: 1 1 auto; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Occupe l'espace restant */
-    min-height: 0; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Autorise shrink flex */
-    display: flex; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Centre le carousel */
-    align-items: center; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Alignement vertical carousel */
-}
-
-.ulif-section-fit__footer
-{
-    margin: 0; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Reset marge row */
-    flex: 0 0 auto; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Hauteur naturelle CTA */
-}
-
-.ulif-coverflow
-{
-    position: relative; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Position pour fleches */
-    width: 100%; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Largeur complete */
-    max-width: 100%; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Evite overflow horizontal */
-}
-
-.ulif-coverflow .slick-list
-{
-    overflow: visible; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Laisse voir les slides laterales */
-    padding: 0.35rem 0; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Respirations mini */
-}
-
-.ulif-section-fit__body > .col-12
-{
-    overflow: hidden; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Clip lateral mobile/desktop */
-    padding-left: 0.5rem; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Petit padding lateral */
-    padding-right: 0.5rem; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Petit padding lateral */
-}
-
-.ulif-coverflow .slick-slide
-{
-    transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1), opacity 450ms ease, filter 450ms ease; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Transition cover-flow */
-    transform: scale(0.78); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Scale lateraux */
-    opacity: 0.55; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Opacite lateraux */
-    filter: brightness(0.9); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Assombrit lateraux */
-}
-
-.ulif-coverflow .slick-center,
-.ulif-coverflow .slick-current
-{
-    transform: scale(1); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Scale centre */
-    opacity: 1; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Opacite centre */
-    filter: brightness(1); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Luminosite centre */
-    z-index: 3; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Au-dessus des lateraux */
-}
-
-.ulif-coverflow__slide
-{
-    padding: 0.35rem 0.45rem; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Espace entre cartes */
-}
-
-.ulif-coverflow__card
-{
-    position: relative; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Base overlay titre */
-    display: block; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Remplit la largeur slide */
-    overflow: hidden; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Clip image/title */
-    border-radius: 0; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Coins droits comme le modele */
-    background: #ffffff; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Fond carte */
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Ombre profondeur */
-    transition: box-shadow 450ms ease, transform 450ms cubic-bezier(0.22, 1, 0.36, 1); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Hover fluide */
-}
-
-.ulif-coverflow .slick-center .ulif-coverflow__card:hover,
-.ulif-coverflow .slick-current .ulif-coverflow__card:hover
-{
-    box-shadow: 0 16px 36px rgba(224, 150, 32, 0.28); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Glow orange charte */
-}
-
-.ulif-coverflow__img
-{
-    width: 100%; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Image full width */
-    height: clamp(10.5rem, 42vh, 20rem); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Hauteur fluide categories */
-    object-fit: cover; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Recadrage propre */
-    display: block; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Retire espace inline */
-    border-radius: 0; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Coins droits */
-}
-
-.ulif-coverflow__overlay-title
-{
-    position: absolute; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Flotte sur l'image */
-    left: 0; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Ancre gauche */
-    right: 0; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Ancre droite */
-    bottom: 0; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Bas de carte */
-    padding: 0.85rem 0.9rem; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Padding titre */
-    margin: 0; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Reset marge */
-    color: #ffffff; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Texte blanc lisible */
-    text-transform: uppercase; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Casse categorielle */
-    font-weight: 700; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Poids lisible */
-    font-size: clamp(0.78rem, 2.2vw, 1.05rem); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Taille fluide */
-    letter-spacing: 0.02em; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Legere ouverture */
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(51, 51, 51, 0.78) 100%); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Gradient lisibilite */
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Ombre texte */
-}
-
-.ulif-coverflow--courses .ulif-coverflow__img--book
-{
-    height: clamp(14rem, 52vh, 26rem); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Hauteur portrait livre */
-    aspect-ratio: 2 / 3; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Ratio couverture livre */
-    width: 100%; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Largeur carte */
-    margin: 0 auto; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Centre image livre */
-}
-
-.ulif-coverflow__card--book
-{
-    max-width: 18rem; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Largeur max couverture */
-    margin: 0 auto; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Centre carte livre */
-    background: transparent; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Transparent pour coller au livre */
-}
-
-.ulif-coverflow__arrow
-{
-    position: absolute; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Position flottante */
-    top: 50%; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Centre vertical */
-    transform: translateY(-50%); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Correction centre */
-    z-index: 5; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Au-dessus des slides */
-    width: 2.6rem; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Taille bouton */
-    height: 2.6rem; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Taille bouton */
-    border: 0; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Sans bordure */
-    border-radius: 50%; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Cercle */
-    background-color: #E09620; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Orange charte ULiF */
-    color: #ffffff; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Fleche blanche */
-    display: flex; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Centre icone */
-    align-items: center; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Centre vertical icone */
-    justify-content: center; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Centre horizontal icone */
-    box-shadow: 0 6px 16px rgba(224, 150, 32, 0.35); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Ombre bouton */
-    cursor: pointer; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Curseur clicable */
-    transition: transform 250ms ease, box-shadow 250ms ease, background-color 250ms ease; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Interaction fluide */
-}
-
-.ulif-coverflow__arrow:hover
-{
-    background-color: #dc8d00; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Orange plus soutenu */
-    transform: translateY(-50%) scale(1.06); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Micro zoom */
-    box-shadow: 0 8px 20px rgba(220, 141, 0, 0.4); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Ombre plus forte */
-}
-
-.ulif-coverflow__arrow--prev
-{
-    left: 0.35rem; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Decalage gauche */
-}
-
-.ulif-coverflow__arrow--next
-{
-    right: 0.35rem; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Decalage droit */
-}
-
-.ulif-coverflow .slick-prev,
-.ulif-coverflow .slick-next
-{
-    display: none !important; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | On utilise les boutons custom */
-}
-
-.ulif-coverflow .slick-dots
-{
-    bottom: -1.4rem; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Position sous le track */
-}
-
-.ulif-coverflow .slick-dots li.slick-active button:before
-{
-    color: #E09620; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Dot orange */
-    opacity: 1; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Opacite pleine */
-}
-
-@media (min-width: 768px)
-{
-    .ulif-coverflow__arrow
-    {
-        width: 3rem; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Boutons plus grands tablette */
-        height: 3rem; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Boutons plus grands tablette */
-    }
-
-    .ulif-coverflow__arrow--prev
-    {
-        left: calc(50% - min(42vw, 17rem)); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Fleche proche bord carte centre */
-    }
-
-    .ulif-coverflow__arrow--next
-    {
-        right: calc(50% - min(42vw, 17rem)); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Fleche proche bord carte centre */
-    }
-
-    .ulif-coverflow__img
-    {
-        height: clamp(12rem, 38vh, 22rem); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Categories tablette */
-    }
-
-    .ulif-coverflow--courses .ulif-coverflow__img--book
-    {
-        height: clamp(16rem, 48vh, 28rem); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Livres tablette */
-    }
-}
-
-@media (min-width: 1200px)
-{
-    .ulif-coverflow__arrow--prev
-    {
-        left: calc(50% - 16rem); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Fleche desktop alignee carte */
-    }
-
-    .ulif-coverflow__arrow--next
-    {
-        right: calc(50% - 16rem); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Fleche desktop alignee carte */
-    }
-}
-
-@media (max-width: 575.98px)
-{
-    .ulif-coverflow .slick-slide
-    {
-        transform: scale(0.86); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Scale lateraux mobile */
-        opacity: 0.4; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Lateraux plus discrets */
-    }
-
-    .ulif-coverflow .slick-center,
-    .ulif-coverflow .slick-current
-    {
-        transform: scale(1); /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Centre plein mobile */
-        opacity: 1; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Centre opaque */
-    }
-
-    .ulif-coverflow__card--book
-    {
-        max-width: 13.5rem; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Livre plus etroit mobile */
-    }
-
-    .ulif-section-fit
-    {
-        min-height: 100vh; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Fallback mobile */
-        min-height: 100svh; /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Viewport stable mobile */
-    }
-}
-/* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Fin styles cover-flow modulaire categories + cours */
-

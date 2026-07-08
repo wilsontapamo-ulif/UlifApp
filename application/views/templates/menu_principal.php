@@ -48,9 +48,9 @@ $ulif_target_lang = ($lg === 'en') ? 'fr' : 'en';
             <?php endif;?>
         </div>
 
-        <div class="navbar-collapse collapse justify-content-end" id="navbar5">
+        <div class="navbar-collapse collapse justify-content-center" id="navbar5" style="width: 150%;">
 
-            <ul class="navbar-nav align-items-center ml-auto" id="liste_item">
+            <ul class="navbar-nav mx-auto align-items-center mr-auto" id="liste_item">
 
                 <li class="nav-item <?=($title == 'home')?'active':''?>">
 
@@ -83,32 +83,6 @@ $ulif_target_lang = ($lg === 'en') ? 'fr' : 'en';
 
 
 
-                <li class="nav-item <?=($title == 'events')?'active':''?>">
-
-                    <a class="nav-link" href="<?=base_url().$lg.'/events/'?>"><?=t("seminars")?></a>
-
-                </li>
-
-                <li class="nav-item <?=($title == 'contact')?'active':''?>">
-
-                    <a class="nav-link" href="<?=base_url().$lg.'/contact/'?>"><?=t("contact_us")?></a>
-
-                </li>
-
-                <li class="nav-item <?=($title == 'faq')?'active':''?>">
-
-                    <a class="nav-link" href="<?=base_url().$lg.'/faq/'?>">FAQs</a>
-
-                </li>
-
-                <li class="nav-item">
-
-                    <a class="nav-link" href="<?= $footer->lien_f?>"><?=t("nos_programmes")?></a>
-
-                </li>
-
-
-
                 <?php if(isset($_SESSION["id_user"])):?>
 
                 <li class="nav-item desktop_only_nav_item">
@@ -130,6 +104,58 @@ $ulif_target_lang = ($lg === 'en') ? 'fr' : 'en';
                 </li>
 
                 <?php endif;?>
+
+
+
+                <!-- Affiche les anciens liens du menu Plus comme tags visibles uniquement en mobile. -->
+                <li class="nav-item mobile_only_nav_item <?=($title == 'events')?'active':''?>">
+
+                    <a class="nav-link" href="<?=base_url().$lg.'/events/'?>"><?=t("seminars")?></a>
+
+                </li>
+
+                <li class="nav-item mobile_only_nav_item <?=($title == 'contact')?'active':''?>">
+
+                    <a class="nav-link" href="<?=base_url().$lg.'/contact/'?>"><?=t("contact_us")?></a>
+
+                </li>
+
+                <li class="nav-item mobile_only_nav_item <?=($title == 'faq')?'active':''?>">
+
+                    <a class="nav-link" href="<?=base_url().$lg.'/faq/'?>">FAQs</a>
+
+                </li>
+
+                <li class="nav-item mobile_only_nav_item">
+
+                    <a class="nav-link" href="<?= $footer->lien_f?>"><?=t("nos_programmes")?></a>
+
+                </li>
+
+
+
+                <li class="nav-item dropdown desktop_only_nav_item">
+
+                    <a class="text-nowrap nav-link dropdown-toggle" href="#" id="options" role="button"
+                        data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+
+                        <?=t("more")?>
+
+                    </a>
+
+                    <div class="dropdown-menu" aria-labelledby="options">
+
+                        <a href="<?=base_url().$lg.'/events/'?>" class="dropdown-item"><?=t("seminars")?></a>
+
+                        <a href="<?=base_url().$lg.'/contact/'?>" class="dropdown-item"><?=t("contact_us")?></a>
+
+                        <a href="<?=base_url().$lg.'/faq/'?>" class="dropdown-item">FAQs</a>
+
+                        <a href="<?= $footer->lien_f?>" class="dropdown-item"><?=t("nos_programmes")?></a>
+
+                    </div>
+
+                </li>
 
 
 

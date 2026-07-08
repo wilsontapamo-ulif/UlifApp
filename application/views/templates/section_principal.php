@@ -26,8 +26,6 @@
         /* suzy et ivan tache mobapp 45 — Mots du titre hero pour animation intro mot par mot (bas → haut). */
         $hero_words_part1 = preg_split('/\s+/u', trim(t('hero_title_part1')), -1, PREG_SPLIT_NO_EMPTY);
         $hero_words_accent = preg_split('/\s+/u', trim(t('hero_title_accent')), -1, PREG_SPLIT_NO_EMPTY);
-        $hero_cycle_slot = t('hero_cycle_slot');
-        $hero_cycle_words_list = array_values(array_filter(array_map('trim', explode('|', t('hero_cycle_words')))));
 
         ?>
 
@@ -58,15 +56,7 @@
 
                         <?php foreach ($hero_words_accent as $hero_word): ?>
 
-                        <?php if ($hero_word === $hero_cycle_slot && !empty($hero_cycle_words_list)): ?>
-
-                        <span class="ulif_home_intro_word hero_title_accent_word hero_typewriter_word hero_typewriter_cycle" data-typewriter-words="<?=htmlspecialchars(json_encode($hero_cycle_words_list, JSON_UNESCAPED_UNICODE), ENT_QUOTES, 'UTF-8')?>"><?=htmlspecialchars($hero_cycle_words_list[0], ENT_QUOTES, 'UTF-8')?></span>
-
-                        <?php else: ?>
-
                         <span class="ulif_home_intro_word hero_title_accent_word"><?=htmlspecialchars($hero_word, ENT_QUOTES, 'UTF-8')?></span>
-
-                        <?php endif; ?>
 
                         <?php endforeach; ?>
 
@@ -92,15 +82,7 @@
 
                         <?php foreach ($hero_words_accent as $hero_word): ?>
 
-                        <?php if ($hero_word === $hero_cycle_slot && !empty($hero_cycle_words_list)): ?>
-
-                        <span class="ulif_home_intro_word hero_title_accent_word hero_typewriter_word hero_typewriter_cycle" data-typewriter-words="<?=htmlspecialchars(json_encode($hero_cycle_words_list, JSON_UNESCAPED_UNICODE), ENT_QUOTES, 'UTF-8')?>"><?=htmlspecialchars($hero_cycle_words_list[0], ENT_QUOTES, 'UTF-8')?></span>
-
-                        <?php else: ?>
-
                         <span class="ulif_home_intro_word hero_title_accent_word"><?=htmlspecialchars($hero_word, ENT_QUOTES, 'UTF-8')?></span>
-
-                        <?php endif; ?>
 
                         <?php endforeach; ?>
 
@@ -112,10 +94,7 @@
 
                     <div class="hero_cta_wrap">
 
-                        <a href="<?=base_url().$lg.'/inscription/'?>" class="btn btn-lg hero_btn_cta">
-                            <?=t("hero_btn_start")?>
-                            <span class="hero_btn_cta_arrow" aria-hidden="true"><i class="fa fa-arrow-right"></i></span>
-                        </a>
+                        <a href="<?=base_url().$lg.'/inscription/'?>" class="btn btn-lg hero_btn_cta"><?=t("hero_btn_start")?></a>
 
                     </div>
 
@@ -126,7 +105,7 @@
 
                         <div class="hero_stat_item">
 
-                            <span class="hero_stat_value" data-count-target="<?=htmlspecialchars(preg_replace('/[^0-9.]/', '', t('hero_stat_1_value')), ENT_QUOTES, 'UTF-8')?>" data-count-suffix="<?=htmlspecialchars(preg_replace('/[0-9.]/', '', t('hero_stat_1_value')), ENT_QUOTES, 'UTF-8')?>">0</span>
+                            <span class="hero_stat_value"><?=t("hero_stat_1_value")?></span>
 
                             <span class="hero_stat_label"><?=t("hero_stat_1_label")?></span>
 
@@ -134,7 +113,7 @@
 
                         <div class="hero_stat_item">
 
-                            <span class="hero_stat_value" data-count-target="<?=htmlspecialchars(preg_replace('/[^0-9.]/', '', t('hero_stat_2_value')), ENT_QUOTES, 'UTF-8')?>" data-count-suffix="<?=htmlspecialchars(preg_replace('/[0-9.]/', '', t('hero_stat_2_value')), ENT_QUOTES, 'UTF-8')?>">0</span>
+                            <span class="hero_stat_value"><?=t("hero_stat_2_value")?></span>
 
                             <span class="hero_stat_label"><?=t("hero_stat_2_label")?></span>
 
@@ -142,7 +121,7 @@
 
                         <div class="hero_stat_item">
 
-                            <span class="hero_stat_value" data-count-target="<?=htmlspecialchars(preg_replace('/[^0-9.]/', '', t('hero_stat_3_value')), ENT_QUOTES, 'UTF-8')?>" data-count-suffix="<?=htmlspecialchars(preg_replace('/[0-9.]/', '', t('hero_stat_3_value')), ENT_QUOTES, 'UTF-8')?>">0</span>
+                            <span class="hero_stat_value"><?=t("hero_stat_3_value")?></span>
 
                             <span class="hero_stat_label"><?=t("hero_stat_3_label")?></span>
 
@@ -174,7 +153,7 @@
                     <!-- suzy et ivan tache mobapp 45 — Vidéo YouTube hero avec cartes flottantes (badges + cours gratuits). -->
                     <div class="embed-responsive embed-responsive-16by9 image_accueil hero_video_frame">
 
-                        <iframe class="embed-responsive-item cadre_video hero_cadre_video" src="https://www.youtube.com/embed/rbR_hhP7QX4?autoplay=1&mute=1&playsinline=1&rel=0&enablejsapi=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                        <iframe class="embed-responsive-item cadre_video hero_cadre_video" src="https://www.youtube.com/embed/rbR_hhP7QX4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
                     </div>
 
