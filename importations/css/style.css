@@ -2231,23 +2231,31 @@ background-color: #F9F9F9; /* suzy tache mobapp 45 — Fond section cours conser
 
     background-color: #E09620; /* Orange charte CTA */
 
-    border-radius: 8px; /* Leger radius (plus de pilule) */
+    border-radius: 8px; /* Leger radius conserve */
 
     color: white; /* Texte blanc CTA */
 
-    font-weight: 500; /* Poids CTA */
+    display: inline-block; /* Meme comportement que le hero */
+
+    min-width: 240px; /* Base CTA hero */
+
+    font-weight: 600; /* Poids CTA hero */
 
     width: auto; /* Largeur auto */
 
-    margin-top: clamp(0.2rem, 0.7vh, 0.55rem); /* Marge haute reduite */
+    margin-top: clamp(0.35rem, 0.8vh, 0.7rem); /* Redonne de la respiration sous les livres */
 
-    text-transform: uppercase; /* Casse CTA */
+    text-transform: none; /* Meme style texte que le hero */
 
-    font-size: clamp(0.75rem, 2vw, 1rem); /* Taille CTA fluide */
+    letter-spacing: 0; /* Hero CTA */
 
-    transition: transform 500ms ease-in-out, box-shadow 500ms linear; /* Transition CTA */
+    font-size: 1rem; /* Meme taille que le hero */
 
-    padding: 0.55rem 1.25rem; /* Padding CTA compact viewport */
+    box-shadow: 0 8px 24px rgba(224, 150, 32, 0.35); /* Ombre hero */
+
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease; /* Transition hero */
+
+    padding: 0.8rem 1.6rem; /* Padding hero adapte */
 
 background-color: #E09620; /* suzy tache mobapp 45 — Orange charte CTA */
 
@@ -2277,17 +2285,19 @@ background-color: #E09620; /* suzy tache mobapp 45 — Orange charte CTA */
 
 {
 
+    background-color: #C8841A; /* Hover hero */
+
     color: white;
 
-    transform: scale(1.05);
+    transform: translateY(-2px);
 
-    -moz-transform: scale(1.05);
+    -moz-transform: translateY(-2px);
 
-    -webkit-transform: scale(1.05);
+    -webkit-transform: translateY(-2px);
 
-    -ms-transform: scale(1.05);
+    -ms-transform: translateY(-2px);
 
-    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
+    box-shadow: 0 12px 28px rgba(224, 150, 32, 0.42);
 
 }
 
@@ -6613,8 +6623,6 @@ background-color: #E09620; /* suzy tache mobapp 45 — Orange charte CTA */
 
     width: 50px;
 
-    display: inline-block;
-
     background-color: #E09620;
 
     color: #fff;
@@ -6808,8 +6816,6 @@ background-color: #E09620; /* suzy tache mobapp 45 — Orange charte CTA */
     height: 20px;
 
     width: 20px;
-
-    display: inline-block;
 
     background-color: #E09620;
 
@@ -8159,657 +8165,629 @@ background-color: #E09620; /* suzy tache mobapp 45 — Orange charte CTA */
 /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi
  * Styles coverflow 3D catégories + cours (viewport-fit, mobile-first)
  */
-.ulif-section-fit /* Section viewport-fit mobile-first */
+.ulif-section-fit
 {
-    box-sizing: border-box; /* Box model predictible */
-    min-height: 100vh; /* Fallback hauteur viewport */
-    min-height: 100dvh; /* Hauteur viewport mobile dynamique */
-    height: 100vh; /* Force une hauteur ecran pour un scroll = section suivante */
-    height: 100dvh; /* Hauteur dynamique barre mobile */
-    max-height: 100vh; /* Empeche la section de deborder du viewport */
-    max-height: 100dvh; /* Max-height dynamique mobile */
-    display: flex; /* Layout flex section */
-    align-items: stretch; /* Etire le contenu verticalement */
-    overflow: hidden; /* Evite le scroll interne de section */
-    padding-top: clamp(0.2rem, 0.8vh, 0.55rem); /* Marges verticales reduites */
-    padding-bottom: clamp(0.2rem, 0.8vh, 0.55rem); /* Marges verticales reduites */
-    position: relative; /* Base overlays atmospheriques */
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100vh;
+    max-height: 100dvh;
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+    padding-top: 1.4rem;
+    padding-bottom: 0.6rem;
+    position: relative;
 }
 
-.section_categories.ulif-section-fit /* Fond vivant categories (charte ULiF) */
+.section_categories.ulif-section-fit
 {
-    background-color: #fffaf3; /* Base creme chaude */
+    background-color: #fffaf3;
     background-image:
         radial-gradient(ellipse 70% 55% at 12% 18%, rgba(224, 150, 32, 0.22) 0%, rgba(224, 150, 32, 0) 62%),
         radial-gradient(ellipse 55% 45% at 88% 78%, rgba(83, 137, 61, 0.14) 0%, rgba(83, 137, 61, 0) 65%),
         radial-gradient(ellipse 50% 40% at 70% 12%, rgba(220, 141, 0, 0.12) 0%, rgba(220, 141, 0, 0) 60%),
-        linear-gradient(165deg, #ffffff 0%, #fff8ee 48%, #fff3e3 100%); /* Gradient orange/vert doux */
-
-width: 100%; /* suzy tache mobapp 45 — Largeur full */
-    display: flex; /* suzy tache mobapp 45 — Flex interne */
-    flex-direction: column; /* suzy tache mobapp 45 — Empile header body footer */
-    justify-content: center; /* suzy tache mobapp 45 — Centre verticalement le bloc */
-    gap: clamp(0.5rem, 1.5vh, 1.25rem); /* suzy tache mobapp 45 — Espacement fluide entre zones */
+        linear-gradient(165deg, #ffffff 0%, #fff8ee 48%, #fff3e3 100%);
 }
 
-.section_cours.ulif-section-fit /* Fond vivant cours (charte ULiF) */
+.section_cours.ulif-section-fit
 {
-    background-color: #f7faf4; /* Base verte tres claire */
+    background-color: #f7faf4;
     background-image:
         radial-gradient(ellipse 65% 50% at 85% 20%, rgba(224, 150, 32, 0.2) 0%, rgba(224, 150, 32, 0) 60%),
         radial-gradient(ellipse 55% 45% at 10% 85%, rgba(83, 137, 61, 0.16) 0%, rgba(83, 137, 61, 0) 65%),
         linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(249, 249, 249, 0.55) 100%),
-        url("../assets/img/bg_cours.png"); /* Texture existante conservee */
-    background-size: auto, auto, auto, cover; /* Layers + cover texture */
-    background-position: center; /* Centrage texture */
-    padding-bottom: clamp(0.2rem, 0.8vh, 0.55rem); /* Marges reduites */
-
-margin: 0; /* suzy tache mobapp 45 — Reset marge row */
-    flex: 0 0 auto; /* suzy tache mobapp 45 — Hauteur naturelle fixe */
+        url("../assets/img/bg_cours.png");
+    background-size: auto, auto, auto, cover;
+    background-position: center;
+    padding-bottom: 0.6rem;
 }
 
-.ulif-section-fit__inner /* Conteneur interne flex colonne */
+.ulif-section-fit__inner
 {
-    width: 100%; /* Largeur full */
-    height: 100%; /* Remplit la hauteur section */
-    display: flex; /* Flex interne */
-    flex-direction: column; /* Empile header body footer */
-    justify-content: center; /* Centre verticalement le bloc */
-    gap: clamp(0.15rem, 0.6vh, 0.45rem); /* Espacement interne reduit */
-
-margin-top: 0; /* suzy tache mobapp 45 — Retire marge haute pour tenir le viewport */
-    margin-bottom: 0.35rem; /* suzy tache mobapp 45 — Petite marge basse */
-    font-size: clamp(1.05rem, 2.4vw, 1.75rem); /* suzy tache mobapp 45 — Titre fluide mobile-first */
-    line-height: 1.15; /* suzy tache mobapp 45 — Interligne serre */
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.3rem;
 }
 
-.ulif-section-fit__body /* Zone carousel expansible */
+.ulif-section-fit__body
 {
-    margin: 0; /* Reset marge */
-    flex: 1 1 auto; /* Occupe lespace restant */
-    min-height: 0; /* Autorise shrink flex */
-    display: flex; /* Centre le carousel */
-    align-items: center; /* Alignement vertical carousel */
-    width: 100%; /* Largeur full */
-
-width: clamp(3.5rem, 10vw, 6rem); /* suzy tache mobapp 45 — Largeur trait fluide */
-    margin-left: 0; /* suzy tache mobapp 45 — Alignement gauche du trait */
+    margin: 0;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    width: 100%;
 }
 
-.ulif-section-fit__footer /* Zone CTA bas */
+.ulif-section-fit__footer
 {
-    margin: 0; /* Reset marge */
-    flex: 0 0 auto; /* Hauteur naturelle CTA */
-    display: flex; /* Centre CTA */
-    justify-content: center; /* CTA centre */
-    width: 100%; /* Largeur full */
-
-margin: 0; /* suzy tache mobapp 45 — Reset marge row */
-    flex: 1 1 auto; /* suzy tache mobapp 45 — Occupe l'espace restant */
-    min-height: 0; /* suzy tache mobapp 45 — Autorise shrink flex */
-    display: flex; /* suzy tache mobapp 45 — Centre le carousel */
-    align-items: center; /* suzy tache mobapp 45 — Alignement vertical carousel */
+    margin: 0;
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding: 0.3rem 0.75rem 0.35rem;
 }
 
-.ulif-coverflow-header /* En-tete style page apropos reusable */
+.ulif-coverflow-header
 {
-    flex: 0 0 auto; /* Hauteur naturelle */
-    text-align: center; /* Contenu centre */
-    max-width: 46rem; /* Largeur texte confortable */
-    margin: 0 auto; /* Centre horizontal */
-    padding: 0 0.75rem; /* Padding lateral mobile */
-
-margin: 0; /* suzy tache mobapp 45 — Reset marge row */
-    flex: 0 0 auto; /* suzy tache mobapp 45 — Hauteur naturelle CTA */
+    flex: 0 0 auto;
+    text-align: center;
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 0.9rem 0.75rem 0;
 }
 
-.ulif-coverflow-header__badge /* Badge style slogan-badge */
+.ulif-coverflow-header__badge
 {
-    display: inline-block; /* Puce inline */
-    background: rgba(224, 150, 32, 0.12); /* Fond orange doux #E09620 */
-    color: #E09620; /* Texte orange charte */
-    font-size: clamp(0.65rem, 1.6vw, 0.8rem); /* Taille fluide */
-    font-weight: 600; /* Poids badge */
-    letter-spacing: 0.12em; /* Tracking uppercase */
-    text-transform: uppercase; /* Casse badge */
-    padding: 0.35rem 1rem; /* Padding compact viewport */
-    border-radius: 30px; /* Pilule */
-    margin-bottom: clamp(0.2rem, 0.6vh, 0.4rem); /* Marge basse reduite */
-    border: 1px solid rgba(224, 150, 32, 0.12); /* Bordure douce */
-
-position: relative; /* suzy tache mobapp 45 — Position pour fleches */
-    width: 100%; /* suzy tache mobapp 45 — Largeur complete */
-    max-width: 100%; /* suzy tache mobapp 45 — Evite overflow horizontal */
+    display: inline-block;
+    background: rgba(224, 150, 32, 0.12);
+    color: #E09620;
+    font-size: clamp(0.65rem, 1.6vw, 0.8rem);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.35rem 1rem;
+    border-radius: 30px;
+    margin-bottom: 0.24rem;
+    border: 1px solid rgba(224, 150, 32, 0.12);
 }
 
-.ulif-coverflow-header__title /* Titre style slogan-titre */
+.ulif-coverflow-header__title
 {
-    font-family: Candara, sans-serif; /* Police titres charte */
-    font-size: clamp(1.15rem, 2.8vw + 0.3rem, 2rem); /* Titre fluide viewport-fit */
-    font-weight: 800; /* Poids fort */
-    color: #333333; /* Gris charte */
-    line-height: 1.15; /* Interligne serre */
-    margin: 0 0 clamp(0.15rem, 0.5vh, 0.35rem); /* Marge basse reduite */
-    text-transform: uppercase; /* Casse titres section */
-
-overflow: visible; /* suzy tache mobapp 45 — Laisse voir les slides laterales */
-    padding: 0.35rem 0; /* suzy tache mobapp 45 — Respirations mini */
+    font-family: Candara, sans-serif;
+    font-size: clamp(1.15rem, 2.8vw + 0.3rem, 2rem);
+    font-weight: 800;
+    color: #333333;
+    line-height: 1.15;
+    margin: 0 0 0.24rem;
+    text-transform: uppercase;
 }
 
-.ulif-coverflow-header__text /* Description style slogan-texte */
+.ulif-coverflow-header__text
 {
-    font-size: clamp(0.78rem, 1.5vw, 0.98rem); /* Texte fluide */
-    color: #666666; /* Gris texte charte */
-    max-width: 38rem; /* Largeur lecture */
-    margin: 0 auto clamp(0.15rem, 0.5vh, 0.35rem); /* Centre + marge */
-    line-height: 1.45; /* Interligne confort */
-
-overflow: hidden; /* suzy tache mobapp 45 — Clip lateral mobile/desktop */
-    padding-left: 0.5rem; /* suzy tache mobapp 45 — Petit padding lateral */
-    padding-right: 0.5rem; /* suzy tache mobapp 45 — Petit padding lateral */
+    font-size: clamp(0.78rem, 1.5vw, 0.98rem);
+    color: #666666;
+    max-width: 38rem;
+    margin: 0 auto 0.24rem;
+    line-height: 1.45;
 }
 
-.ulif-coverflow-header__separator /* Separateur apropos reusable */
+.ulif-coverflow-header__separator
 {
-    display: flex; /* Flex ligne */
-    align-items: center; /* Centre vertical */
-    justify-content: center; /* Centre horizontal */
-    gap: 0.65rem; /* Ecart traits/etoile */
-
-transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1), opacity 450ms ease, filter 450ms ease; /* suzy tache mobapp 45 — Transition cover-flow */
-    transform: scale(0.78); /* suzy tache mobapp 45 — Scale lateraux */
-    opacity: 0.55; /* suzy tache mobapp 45 — Opacite lateraux */
-    filter: brightness(0.9); /* suzy tache mobapp 45 — Assombrit lateraux */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
 }
 
-.ulif-coverflow-header__separator span /* Traits orange */
+.ulif-coverflow-header__separator span
 {
-    width: clamp(2rem, 6vw, 3.5rem); /* Largeur trait fluide */
-    height: 2px; /* Epaisseur trait */
-    background: #E09620; /* Orange charte */
-    opacity: 0.35; /* Soft */
-
-transform: scale(1); /* suzy tache mobapp 45 — Scale centre */
-    opacity: 1; /* suzy tache mobapp 45 — Opacite centre */
-    filter: brightness(1); /* suzy tache mobapp 45 — Luminosite centre */
-    z-index: 3; /* suzy tache mobapp 45 — Au-dessus des lateraux */
+    width: clamp(2rem, 6vw, 3.5rem);
+    height: 2px;
+    background: #E09620;
+    opacity: 0.35;
 }
 
-.ulif-coverflow-header__separator i /* Etoile centrale */
+.ulif-coverflow-header__separator i
 {
-    color: #E09620; /* Orange charte */
-    font-size: 0.7rem; /* Taille etoile */
-
-padding: 0.35rem 0.45rem; /* suzy tache mobapp 45 — Espace entre cartes */
+    color: #E09620;
+    font-size: 0.7rem;
+    animation: ulif_home_separator_spin 6s linear infinite;
 }
 
-.ulif-coverflow /* Carousel 3D reusable */
+@keyframes ulif_home_separator_spin
 {
-    position: relative; /* Base fleches */
-    width: 100%; /* Largeur complete */
-    height: 100%; /* Remplit body */
-    min-height: clamp(14rem, 56vh, 32rem); /* Scene agrandie comme le modele */
-    display: flex; /* Centre scene */
-    align-items: center; /* Centre vertical */
-    justify-content: center; /* Centre horizontal */
-    overflow: visible; /* Laisse peeker lateraux */
-
-position: relative; /* suzy tache mobapp 45 — Base overlay titre */
-    display: block; /* suzy tache mobapp 45 — Remplit la largeur slide */
-    overflow: hidden; /* suzy tache mobapp 45 — Clip image/title */
-    border-radius: 0; /* suzy tache mobapp 45 — Coins droits comme le modele */
-    background: #ffffff; /* suzy tache mobapp 45 — Fond carte */
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16); /* suzy tache mobapp 45 — Ombre profondeur */
-    transition: box-shadow 450ms ease, transform 450ms cubic-bezier(0.22, 1, 0.36, 1); /* suzy tache mobapp 45 — Hover fluide */
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
 }
 
-.ulif-coverflow__stage /* Scene perspective 3D */
+.ulif-coverflow
 {
-    position: relative; /* Conteneur stage */
-    width: 100%; /* Largeur stage */
-    height: 100%; /* Hauteur stage */
-    min-height: inherit; /* Herite min-height */
-    perspective: 1400px; /* Perspective coverflow */
-    perspective-origin: 50% 50%; /* Origine perspective */
-    transform-style: preserve-3d; /* Preserve 3D enfants */
-
-box-shadow: 0 16px 36px rgba(224, 150, 32, 0.28); /* suzy tache mobapp 45 — Glow orange charte */
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: clamp(14rem, 56vh, 32rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
 }
 
-.ulif-coverflow__track /* Piste absolue des slides */
+.ulif-coverflow__stage
 {
-    position: absolute; /* Remplit stage */
-    inset: 0; /* Plein cadre */
-    transform-style: preserve-3d; /* Preserve 3D */
-
-width: 100%; /* suzy tache mobapp 45 — Image full width */
-    height: clamp(10.5rem, 42vh, 20rem); /* suzy tache mobapp 45 — Hauteur fluide categories */
-    object-fit: cover; /* suzy tache mobapp 45 — Recadrage propre */
-    display: block; /* suzy tache mobapp 45 — Retire espace inline */
-    border-radius: 0; /* suzy tache mobapp 45 — Coins droits */
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: inherit;
+    perspective: 1400px;
+    perspective-origin: 50% 50%;
+    transform-style: preserve-3d;
 }
 
-.ulif-coverflow__slide /* Slide 3D positionnee au centre */
+.ulif-coverflow__track
 {
-    position: absolute; /* Superpose au centre */
-    top: 50%; /* Centre vertical */
-    left: 50%; /* Centre horizontal */
-    width: min(68vw, 20rem); /* Cote du carre categories mobile */
-    transform: translate(-50%, -50%); /* Ancre centre avant JS */
-    transform-style: preserve-3d; /* Preserve 3D */
-    transition: transform 780ms cubic-bezier(0.22, 1, 0.36, 1), opacity 780ms ease, filter 780ms ease; /* Animation fluide 3D */
-    will-change: transform, opacity; /* Prep GPU */
-    backface-visibility: hidden; /* Evite flash arriere */
-
-position: absolute; /* suzy tache mobapp 45 — Flotte sur l'image */
-    left: 0; /* suzy tache mobapp 45 — Ancre gauche */
-    right: 0; /* suzy tache mobapp 45 — Ancre droite */
-    bottom: 0; /* suzy tache mobapp 45 — Bas de carte */
-    padding: 0.85rem 0.9rem; /* suzy tache mobapp 45 — Padding titre */
-    margin: 0; /* suzy tache mobapp 45 — Reset marge */
-    color: #ffffff; /* suzy tache mobapp 45 — Texte blanc lisible */
-    text-transform: uppercase; /* suzy tache mobapp 45 — Casse categorielle */
-    font-weight: 700; /* suzy tache mobapp 45 — Poids lisible */
-    font-size: clamp(0.78rem, 2.2vw, 1.05rem); /* suzy tache mobapp 45 — Taille fluide */
-    letter-spacing: 0.02em; /* suzy tache mobapp 45 — Legere ouverture */
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(51, 51, 51, 0.78) 100%); /* suzy tache mobapp 45 — Gradient lisibilite */
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); /* suzy tache mobapp 45 — Ombre texte */
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
 }
 
-.ulif-coverflow--courses .ulif-coverflow__slide /* Slide livre portrait 2/3 sur tous ecrans */
+.ulif-coverflow__slide
 {
-    width: min(46vw, 15.5rem); /* Largeur couverture legerement agrandie */
-    height: min(69vw, 23.25rem); /* Hauteur = largeur * 1.5 (aspect vertical 2/3) */
-    aspect-ratio: unset; /* Height explicite pour position absolute */
-
-height: clamp(14rem, 52vh, 26rem); /* suzy tache mobapp 45 — Hauteur portrait livre */
-    aspect-ratio: 2 / 3; /* suzy tache mobapp 45 — Ratio couverture livre */
-    width: 100%; /* suzy tache mobapp 45 — Largeur carte */
-    margin: 0 auto; /* suzy tache mobapp 45 — Centre image livre */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(68vw, 20rem);
+    transform: translate(-50%, -50%);
+    transform-style: preserve-3d;
+    transition: transform 780ms cubic-bezier(0.22, 1, 0.36, 1), opacity 780ms ease, filter 780ms ease;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
 }
 
-.ulif-coverflow__card /* Carte image reusable */
+.ulif-coverflow--courses .ulif-coverflow__slide
 {
-    position: relative; /* Base overlay */
-    display: block; /* Block full */
-    overflow: hidden; /* Clip coins */
-    border-radius: 12px; /* Coins arrondis modele */
-    background: #ffffff; /* Fond carte */
-    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.2); /* Ombre profondeur */
-    transition: box-shadow 450ms ease; /* Transition ombre */
-
-max-width: 18rem; /* suzy tache mobapp 45 — Largeur max couverture */
-    margin: 0 auto; /* suzy tache mobapp 45 — Centre carte livre */
-    background: transparent; /* suzy tache mobapp 45 — Transparent pour coller au livre */
+    width: min(46vw, 15.5rem);
+    height: min(69vw, 23.25rem);
+    aspect-ratio: unset;
 }
 
-.ulif-coverflow--categories .ulif-coverflow__slide /* Slide carree categories (absolute = height explicite) */
+.ulif-coverflow__card
 {
-    width: min(68vw, 20rem); /* Cote du carre */
-    height: min(68vw, 20rem); /* Meme cote = vraiment carre */
-    aspect-ratio: unset; /* Pas besoin, height = width */
-
-position: absolute; /* suzy tache mobapp 45 — Position flottante */
-    top: 50%; /* suzy tache mobapp 45 — Centre vertical */
-    transform: translateY(-50%); /* suzy tache mobapp 45 — Correction centre */
-    z-index: 5; /* suzy tache mobapp 45 — Au-dessus des slides */
-    width: 2.6rem; /* suzy tache mobapp 45 — Taille bouton */
-    height: 2.6rem; /* suzy tache mobapp 45 — Taille bouton */
-    border: 0; /* suzy tache mobapp 45 — Sans bordure */
-    border-radius: 50%; /* suzy tache mobapp 45 — Cercle */
-    background-color: #E09620; /* suzy tache mobapp 45 — Orange charte ULiF */
-    color: #ffffff; /* suzy tache mobapp 45 — Fleche blanche */
-    display: flex; /* suzy tache mobapp 45 — Centre icone */
-    align-items: center; /* suzy tache mobapp 45 — Centre vertical icone */
-    justify-content: center; /* suzy tache mobapp 45 — Centre horizontal icone */
-    box-shadow: 0 6px 16px rgba(224, 150, 32, 0.35); /* suzy tache mobapp 45 — Ombre bouton */
-    cursor: pointer; /* suzy tache mobapp 45 — Curseur clicable */
-    transition: transform 250ms ease, box-shadow 250ms ease, background-color 250ms ease; /* suzy tache mobapp 45 — Interaction fluide */
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.2);
+    transition: box-shadow 450ms ease;
 }
 
-.ulif-coverflow--categories .ulif-coverflow__card /* Carte remplit le carre */
+.ulif-coverflow--categories .ulif-coverflow__slide
 {
-    width: 100%; /* Remplit la slide */
-    height: 100%; /* Remplit la hauteur carree */
-
-background-color: #dc8d00; /* suzy tache mobapp 45 — Orange plus soutenu */
-    transform: translateY(-50%) scale(1.06); /* suzy tache mobapp 45 — Micro zoom */
-    box-shadow: 0 8px 20px rgba(220, 141, 0, 0.4); /* suzy tache mobapp 45 — Ombre plus forte */
+    width: min(68vw, 20rem);
+    height: min(68vw, 20rem);
+    aspect-ratio: unset;
 }
 
-.ulif-coverflow__slide.is-active .ulif-coverflow__card /* Ombre centre plus forte */
+.ulif-coverflow--categories .ulif-coverflow__card
 {
-    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.28); /* Pop centre */
-
-left: 0.35rem; /* suzy tache mobapp 45 — Decalage gauche */
+    width: 100%;
+    height: 100%;
 }
 
-.ulif-coverflow__slide.is-side .ulif-coverflow__card /* Lateraux legerement assombri */
+.ulif-coverflow__slide.is-active .ulif-coverflow__card
 {
-    filter: brightness(0.92); /* Soft darken */
-
-right: 0.35rem; /* suzy tache mobapp 45 — Decalage droit */
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.28);
 }
 
-.ulif-coverflow__slide.is-active .ulif-coverflow__card:hover /* Glow hover orange */
+.ulif-coverflow__slide.is-side .ulif-coverflow__card
 {
-    box-shadow: 0 22px 50px rgba(224, 150, 32, 0.34); /* Glow #E09620 */
-
-display: none !important; /* suzy tache mobapp 45 — On utilise les boutons custom */
+    filter: brightness(0.92);
 }
 
-.ulif-coverflow__img /* Image categories remplit le carre */
+.ulif-coverflow__slide.is-active .ulif-coverflow__card:hover
 {
-    width: 100%; /* Full width */
-    height: 100%; /* Remplit la carte carree */
-    object-fit: cover; /* Recadrage sans deformer le carre */
-    display: block; /* Retire gap inline */
-    border-radius: 12px; /* Coins image */
-    position: absolute; /* Remplit le conteneur aspect-ratio */
-    inset: 0; /* Ancre sur toute la carte */
-
-bottom: -1.4rem; /* suzy tache mobapp 45 — Position sous le track */
+    box-shadow: 0 22px 50px rgba(224, 150, 32, 0.34);
 }
 
-.ulif-coverflow__overlay-title /* Titre flottant categories */
+.ulif-coverflow__img
 {
-    position: absolute; /* Flotte sur image */
-    left: 0; /* Gauche */
-    right: 0; /* Droite */
-    bottom: 0; /* Bas */
-    padding: clamp(0.65rem, 1.8vh, 0.95rem) clamp(0.7rem, 2vw, 1rem); /* Padding fluide */
-    margin: 0; /* Reset */
-    color: #ffffff; /* Blanc lisible */
-    text-transform: uppercase; /* Casse categorie */
-    font-family: Candara, sans-serif; /* Police charte */
-    font-weight: 700; /* Poids */
-    font-size: clamp(0.7rem, 2vw, 1rem); /* Taille fluide */
-    letter-spacing: 0.03em; /* Tracking */
-    line-height: 1.2; /* Interligne */
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(51, 51, 51, 0.84) 100%); /* Gradient #333 */
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4); /* Ombre texte */
-    pointer-events: none; /* Clic vers lien */
-
-color: #E09620; /* suzy tache mobapp 45 — Dot orange */
-    opacity: 1; /* suzy tache mobapp 45 — Opacite pleine */
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    position: absolute;
+    inset: 0;
 }
 
-.ulif-coverflow__card--book /* Carte livre remplit le portrait */
+.ulif-coverflow__overlay-title
 {
-    background: transparent; /* Transparent livre */
-    border-radius: 10px; /* Coins livre */
-    width: 100%; /* Remplit la slide portrait */
-    height: 100%; /* Remplit la hauteur verticale */
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: clamp(0.65rem, 1.8vh, 0.95rem) clamp(0.7rem, 2vw, 1rem);
+    margin: 0;
+    color: #ffffff;
+    text-transform: uppercase;
+    font-family: Candara, sans-serif;
+    font-weight: 700;
+    font-size: clamp(0.7rem, 2vw, 1rem);
+    letter-spacing: 0.03em;
+    line-height: 1.2;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(51, 51, 51, 0.84) 100%);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    pointer-events: none;
 }
 
-.ulif-coverflow__img--book /* Couverture livre verticale */
+.ulif-coverflow__card--book
 {
-    position: absolute; /* Remplit la carte portrait */
-    inset: 0; /* Ancre full */
-    width: 100%; /* Largeur livre */
-    height: 100%; /* Hauteur livre vertical */
-    aspect-ratio: unset; /* Ratio gere par la slide 2/3 */
-    object-fit: cover; /* Recadrage couverture */
-    border-radius: 10px; /* Coins livre */
+    background: transparent;
+    border-radius: 10px;
+    width: 100%;
+    height: 100%;
 }
 
-.ulif-coverflow__arrow /* Bouton navigation glassmorphism discreet reusable */
+.ulif-coverflow__img--book
 {
-    position: absolute; /* Aux extremites de section */
-    top: 50%; /* Centre vertical */
-    transform: translateY(-50%); /* Correction centre */
-    z-index: 20; /* Au-dessus slides */
-    width: 1.9rem; /* Plus petite et discrete */
-    height: 1.9rem; /* Plus petite et discrete */
-    border: 1px solid rgba(224, 150, 32, 0.35); /* Bordure orange soft */
-    border-radius: 10px; /* Radius reduit */
-    background: rgba(224, 150, 32, 0.22); /* Glass orange charte #E09620 */
-    color: #E09620; /* Chevron orange charte */
-    backdrop-filter: blur(12px); /* Glassmorphism */
-    -webkit-backdrop-filter: blur(12px); /* Safari */
-    box-shadow: 0 4px 14px rgba(224, 150, 32, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.35); /* Soft glass shadow */
-    display: flex; /* Centre icone */
-    align-items: center; /* Centre vertical */
-    justify-content: center; /* Centre horizontal */
-    cursor: pointer; /* Curseur */
-    outline: none; /* Reset outline */
-    padding: 0; /* Reset padding */
-    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease, background 280ms ease, border-color 280ms ease, color 280ms ease; /* Interaction fluide */
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: unset;
+    object-fit: cover;
+    border-radius: 10px;
 }
 
-.ulif-coverflow__arrow .fa /* Chevron */
+.ulif-coverflow__arrow
 {
-    font-size: 0.72rem; /* Icone discrete */
-    line-height: 1; /* Alignement */
-    position: relative; /* Base */
-    z-index: 1; /* Au-dessus du point */
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 20;
+    width: 1.9rem;
+    height: 1.9rem;
+    border: 1px solid rgba(224, 150, 32, 0.35);
+    border-radius: 10px;
+    background: rgba(224, 150, 32, 0.22);
+    color: #E09620;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 4px 14px rgba(224, 150, 32, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    outline: none;
+    padding: 0;
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease, background 280ms ease, border-color 280ms ease, color 280ms ease;
 }
 
-.ulif-coverflow__arrow-dot /* Point indicateur discret */
+.ulif-coverflow__arrow .fa
 {
-    position: absolute; /* Centre bouton */
-    width: 0.22rem; /* Point mini */
-    height: 0.22rem; /* Point mini */
-    border-radius: 50%; /* Cercle */
-    background: rgba(224, 150, 32, 0.55); /* Point orange soft */
-    opacity: 0.45; /* Discret */
-    pointer-events: none; /* Non interactif */
+    font-size: 0.72rem;
+    line-height: 1;
+    position: relative;
+    z-index: 1;
 }
 
-.ulif-coverflow__arrow:hover, /* Hover fleche glass */
-.ulif-coverflow__arrow:focus /* Focus fleche glass */
+.ulif-coverflow__arrow-dot
 {
-    background: rgba(224, 150, 32, 0.42); /* Glass orange plus visible */
-    border-color: rgba(220, 141, 0, 0.55); /* Bordure hover #dc8d00 */
-    color: #dc8d00; /* Chevron hover */
-    transform: translateY(-50%) scale(1.06); /* Micro zoom doux */
-    box-shadow: 0 6px 18px rgba(224, 150, 32, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.4); /* Ombre glass hover */
+    position: absolute;
+    width: 0.22rem;
+    height: 0.22rem;
+    border-radius: 50%;
+    background: rgba(224, 150, 32, 0.55);
+    opacity: 0.45;
+    pointer-events: none;
 }
 
-.ulif-coverflow__arrow:active /* Press feedback */
+.ulif-coverflow__arrow:hover,
+.ulif-coverflow__arrow:focus
 {
-    transform: translateY(-50%) scale(0.94); /* Press */
+    background: rgba(224, 150, 32, 0.42);
+    border-color: rgba(220, 141, 0, 0.55);
+    color: #dc8d00;
+    transform: translateY(-50%) scale(1.06);
+    box-shadow: 0 6px 18px rgba(224, 150, 32, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
-.ulif-coverflow__arrow--prev /* Fleche gauche extremite section */
+.ulif-coverflow__arrow:active
 {
-    left: 0.35rem; /* Extremite gauche section */
+    transform: translateY(-50%) scale(0.94);
 }
 
-.ulif-coverflow__arrow--next /* Fleche droite extremite section */
+.ulif-coverflow__arrow--prev
 {
-    right: 0.35rem; /* Extremite droite section */
+    left: 0.35rem;
 }
 
-.ulif-section-fit .btn_consult_courses /* CTA compact viewport-fit */
+.ulif-coverflow__arrow--next
 {
-    margin-top: 0; /* Sans marge superflue */
-    border-radius: 8px; /* Confirm leger radius dans section fit */
+    right: 0.35rem;
 }
 
-@media (min-width: 576px) /* Grand mobile / sm */
+.ulif-section-fit .btn_consult_courses
 {
-    .ulif-coverflow__slide /* Largeur categories sm */
+    margin-top: 0.3rem;
+    border-radius: 8px;
+}
+
+.section_cours.ulif-section-fit .ulif-coverflow
+{
+    margin-top: 1.6rem;
+    margin-bottom: 1.4rem;
+}
+
+.section_cours.ulif-section-fit .ulif-coverflow--courses .ulif-coverflow__slide
+{
+    top: 59%;
+}
+
+.section_categories.ulif-section-fit .ulif-coverflow
+{
+    margin-top: 1.6rem;
+    margin-bottom: 1.4rem;
+}
+
+@media (min-width: 576px)
+{
+    .ulif-coverflow__slide
     {
-        width: min(58vw, 24rem); /* Largeur sm carree confortable */
-
-width: 3rem; /* suzy tache mobapp 45 — Boutons plus grands tablette */
-        height: 3rem; /* suzy tache mobapp 45 — Boutons plus grands tablette */
+        width: min(58vw, 24rem);
     }
 
-    .ulif-coverflow--courses .ulif-coverflow__slide /* Livre sm portrait 2/3 */
+    .ulif-coverflow--courses .ulif-coverflow__slide
     {
-        width: min(40vw, 16.5rem); /* Largeur sm legerement agrandie */
-        height: min(60vw, 24.75rem); /* Hauteur sm = *1.5 */
+        width: min(40vw, 16.5rem);
+        height: min(60vw, 24.75rem);
     }
 
-    .ulif-coverflow--categories .ulif-coverflow__slide /* Slide sm carree agrandie */
+    .ulif-coverflow--categories .ulif-coverflow__slide
     {
-        width: min(64vw, 26rem); /* Cote sm plus grand, carre conserve */
-        height: min(64vw, 26rem); /* Carre sm = meme cote */
-    }
-
-    /* Hauteur livre sm geree par slide portrait */
-}
-
-@media (min-width: 768px) /* Tablette */
-{
-    .ulif-coverflow__arrow /* Boutons md discret */
-    {
-        width: 2.15rem; /* Toujours petite */
-        height: 2.15rem; /* Toujours petite */
-        border-radius: 10px; /* Radius reduit */
-    }
-
-    .ulif-coverflow__arrow .fa /* Chevron md */
-    {
-        font-size: 0.78rem; /* Icone discrete md */
-    }
-
-    .ulif-coverflow__slide /* Categories md */
-    {
-        width: min(48vw, 28rem); /* Largeur md carree confortable */
-    }
-
-    .ulif-coverflow--courses .ulif-coverflow__slide /* Livres md portrait 2/3 */
-    {
-        width: min(30vw, 18.5rem); /* Largeur md legerement agrandie */
-        height: min(45vw, 27.75rem); /* Hauteur md = *1.5 */
-    }
-
-    .ulif-coverflow--categories .ulif-coverflow__slide /* Slide md carree agrandie */
-    {
-        width: min(52vw, 32rem); /* Cote md plus grand, carre conserve */
-        height: min(52vw, 32rem); /* Carre md = meme cote */
-    }
-
-    .ulif-coverflow--categories .ulif-coverflow__card, /* Rayon md carte */
-    .ulif-coverflow--categories .ulif-coverflow__img /* Rayon md image */
-    {
-        border-radius: 14px; /* Rayon md */
-    }
-
-    .ulif-coverflow__card /* Carte md */
-    {
-        border-radius: 14px; /* Rayon md */
-    }
-
-    /* Hauteur livre md geree par slide portrait */
-}
-
-@media (min-width: 1200px) /* Desktop large */
-{
-    .ulif-coverflow__slide /* Categories lg */
-    {
-        width: min(38vw, 30rem); /* Largeur lg carree confortable */
-    }
-
-    .ulif-coverflow--courses .ulif-coverflow__slide /* Livres lg portrait 2/3 */
-    {
-        width: min(24vw, 19.5rem); /* Largeur lg legerement agrandie */
-        height: min(36vw, 29.25rem); /* Hauteur lg = *1.5 */
-    }
-
-    .ulif-coverflow--categories .ulif-coverflow__slide /* Slide lg carree agrandie */
-    {
-        width: min(42vw, 36rem); /* Cote lg plus grand, carre conserve */
-        height: min(42vw, 36rem); /* Carre lg = meme cote */
-    }
-
-    /* Hauteur livre lg geree par slide portrait */
-}
-
-@media (max-width: 575.98px) /* Petit mobile */
-{
-    .ulif-section-fit /* Viewport stable mobile */
-    {
-        min-height: 100svh; /* Viewport stable */
-        height: 100svh; /* Hauteur stable */
-        max-height: 100svh; /* Lock hauteur */
-    }
-
-    .ulif-coverflow-header__text /* Texte compact mobile */
-    {
-        display: -webkit-box; /* Clamp webkit */
-        -webkit-line-clamp: 2; /* 2 lignes max */
-        -webkit-box-orient: vertical; /* Orientation */
-        overflow: hidden; /* Coupe overflow */
-    }
-
-    .ulif-coverflow--courses .ulif-coverflow__slide /* Livre mobile portrait CTA-safe */
-    {
-        width: min(44vw, 13.75rem); /* Largeur mobile legerement agrandie */
-        height: min(66vw, 20.625rem); /* Hauteur mobile = *1.5 */
-    }
-
-    .ulif-section-fit .btn_consult_courses /* CTA compact */
-    {
-        padding: 0.45rem 1.1rem; /* Padding compact */
-        font-size: 0.78rem; /* Taille CTA */
+        width: min(64vw, 26rem);
+        height: min(64vw, 26rem);
     }
 }
 
-@media (max-height: 700px) and (orientation: landscape), /* Landscape bas */
-       (max-height: 640px) /* Petits viewports verticaux */
+@media (min-width: 768px)
 {
-    .ulif-coverflow-header__badge /* Badge plus compact */
+    .section_categories.ulif-section-fit,
+    .section_cours.ulif-section-fit
     {
-        margin-bottom: 0.25rem; /* Marge reduite */
-        padding: 0.25rem 0.75rem; /* Padding reduit */
+        height: auto;
+        max-height: none;
+        overflow: visible;
+        padding-bottom: 2rem;
     }
 
-    .ulif-coverflow-header__title /* Titre compact */
+    .section_categories.ulif-section-fit .ulif-coverflow
     {
-        font-size: clamp(0.95rem, 2vw, 1.35rem); /* Titre ramasse */
+        min-height: 18rem;
+        margin-top: 1.55rem;
+        margin-bottom: 1.5rem;
     }
 
-    .ulif-coverflow-header__text /* Texte masque si trop bas */
+    .section_categories.ulif-section-fit .ulif-coverflow--categories .ulif-coverflow__slide
     {
-        display: none; /* Libere de la place verticale */
+        top: 59%;
     }
 
-    .ulif-coverflow--categories .ulif-coverflow__slide /* Slide carree ecrans bas */
+    .section_cours.ulif-section-fit .ulif-coverflow
     {
-        width: min(42vw, 16rem); /* Cote reduit */
-        height: min(42vw, 16rem); /* Carre reduit */
+        min-height: clamp(18rem, 64vh, 36rem);
+        margin-top: 1.55rem;
+        margin-bottom: 1.5rem;
     }
 
-    .ulif-coverflow--courses .ulif-coverflow__slide /* Livre portrait ecrans bas */
+    .section_cours.ulif-section-fit .ulif-coverflow--courses .ulif-coverflow__slide
     {
-        width: min(30vw, 12rem); /* Largeur legerement agrandie */
-        height: min(45vw, 18rem); /* Hauteur = *1.5 verticale */
+        top: 59%;
     }
 
-    .ulif-coverflow /* Min-height scene basse */
+    .section_cours.ulif-section-fit .ulif-section-fit__footer
     {
-        min-height: clamp(9rem, 42vh, 16rem); /* Scene compacte */
+        position: static;
+        margin-top: 2rem;
+        padding-top: 0;
+        padding-bottom: 1.25rem;
+    }
+
+    .ulif-coverflow__arrow
+    {
+        width: 2.15rem;
+        height: 2.15rem;
+        border-radius: 10px;
+    }
+
+    .ulif-coverflow__arrow .fa
+    {
+        font-size: 0.78rem;
+    }
+
+    .ulif-coverflow__slide
+    {
+        width: min(58vw, 35rem);
+    }
+
+    .ulif-coverflow--courses .ulif-coverflow__slide
+    {
+        width: min(35vw, 21rem);
+        height: min(52.5vw, 31.5rem);
+    }
+
+    .ulif-coverflow--categories .ulif-coverflow__slide
+    {
+        width: min(58vw, 35rem);
+        height: min(58vw, 35rem);
+    }
+
+    .ulif-coverflow--categories .ulif-coverflow__card,
+    .ulif-coverflow--categories .ulif-coverflow__img
+    {
+        border-radius: 14px;
+    }
+
+    .ulif-coverflow__card
+    {
+        border-radius: 14px;
     }
 }
 
-@media (min-width: 768px) /* Fleches aux extremites section md+ */
+@media (min-width: 1200px)
+{
+    .ulif-coverflow__slide
+    {
+        width: min(50vw, 40rem);
+    }
+
+    .ulif-coverflow--courses .ulif-coverflow__slide
+    {
+        width: min(28vw, 23rem);
+        height: min(42vw, 34.5rem);
+    }
+
+    .ulif-coverflow--categories .ulif-coverflow__slide
+    {
+        width: min(50vw, 40rem);
+        height: min(50vw, 40rem);
+    }
+}
+
+@media (max-width: 575.98px)
+{
+    .ulif-coverflow
+    {
+        min-height: 16.75rem;
+    }
+
+    .section_cours.ulif-section-fit .ulif-coverflow
+    {
+        margin-top: 1.45rem;
+        margin-bottom: 1.35rem;
+    }
+
+    .section_cours.ulif-section-fit .ulif-coverflow--courses .ulif-coverflow__slide
+    {
+        top: 58.5%;
+    }
+
+    .ulif-section-fit
+    {
+        min-height: auto;
+        height: auto;
+        max-height: none;
+        overflow: visible;
+    }
+
+    .ulif-section-fit__inner
+    {
+        height: auto;
+        justify-content: flex-start;
+    }
+
+    .ulif-section-fit__body
+    {
+        flex: 0 0 auto;
+    }
+
+    .ulif-coverflow-header__text
+    {
+        display: -webkit-box;
+        line-clamp: 2;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .ulif-coverflow--courses .ulif-coverflow__slide
+    {
+        width: min(44vw, 13.75rem);
+        height: min(66vw, 20.625rem);
+    }
+
+    .ulif-section-fit .btn_consult_courses
+    {
+        min-width: 210px;
+        padding: 0.72rem 1.2rem;
+        font-size: 0.9rem;
+    }
+}
+
+@media (min-width: 576px) and (max-width: 767.98px)
+{
+    .ulif-coverflow
+    {
+        min-height: 17.5rem;
+    }
+
+    .section_cours.ulif-section-fit .ulif-coverflow
+    {
+        margin-top: 1.5rem;
+        margin-bottom: 1.4rem;
+    }
+
+    .section_cours.ulif-section-fit .ulif-coverflow--courses .ulif-coverflow__slide
+    {
+        top: 58.75%;
+    }
+}
+
+@media (max-height: 700px) and (orientation: landscape),
+       (max-height: 640px)
+{
+    .ulif-coverflow-header__badge
+    {
+        margin-bottom: 0.25rem;
+        padding: 0.25rem 0.75rem;
+    }
+
+    .ulif-coverflow-header__title
+    {
+        font-size: clamp(0.95rem, 2vw, 1.35rem);
+    }
+
+    .ulif-coverflow-header__text
+    {
+        display: none;
+    }
+
+    .ulif-coverflow--categories .ulif-coverflow__slide
+    {
+        width: min(42vw, 16rem);
+        height: min(42vw, 16rem);
+    }
+
+    .ulif-coverflow--courses .ulif-coverflow__slide
+    {
+        width: min(30vw, 12rem);
+        height: min(45vw, 18rem);
+    }
+
+    .ulif-coverflow
+    {
+        min-height: clamp(9rem, 42vh, 16rem);
+    }
+}
+
+@media (min-width: 768px)
 {
     .ulif-coverflow__arrow--prev
     {
-        left: 0.6rem; /* Extremite gauche section */
-
-left: calc(50% - min(42vw, 17rem)); /* suzy tache mobapp 45 — Fleche proche bord carte centre */
+        left: 0.6rem;
     }
 
     .ulif-coverflow__arrow--next
     {
-        right: 0.6rem; /* Extremite droite section */
-
-right: calc(50% - min(42vw, 17rem)); /* suzy tache mobapp 45 — Fleche proche bord carte centre */
-    }
-
-    .ulif-coverflow__img
-    {
-        height: clamp(12rem, 38vh, 22rem); /* suzy tache mobapp 45 — Categories tablette */
-    }
-
-    .ulif-coverflow--courses .ulif-coverflow__img--book
-    {
-        height: clamp(16rem, 48vh, 28rem); /* suzy tache mobapp 45 — Livres tablette */
+        right: 0.6rem;
     }
 }
 
