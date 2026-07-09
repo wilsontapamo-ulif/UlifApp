@@ -1634,17 +1634,30 @@ body.ulif-home-intro-done .ulif_home_intro_item
 
 /********************** CSS DE LA SECTION DES COURS POPULAIRES ****************/
 
+/* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi — ajustements section cours / CTA home */
+
+
 .section_cours
 
 {
 
-    background-color: #F9F9F9;
+    background-color: #F9F9F9; /* Fond section cours conserve */
 
-    padding-bottom: 60px;
+    padding-bottom: 60px; /* Padding bas conserve pour autres pages */
 
-    background-image: url("../assets/img/bg_cours.png");
+    background-image: url("../assets/img/bg_cours.png"); /* Background existant conserve */
 
-    background-size: cover;
+    background-size: cover; /* Couverture fond conservee */
+
+}
+
+
+
+.section_cours.ulif-section-fit
+
+{
+
+    padding-bottom: 0; /* Padding bas home gere par ulif-section-fit uniquement */
 
 }
 
@@ -1816,23 +1829,25 @@ body.ulif-home-intro-done .ulif_home_intro_item
 
 {
 
-    background-color: #E09620;
+    background-color: #E09620; /* Orange charte CTA */
 
-    border-radius: 50px;
+    border-radius: 8px; /* Leger radius (plus de pilule) */
 
-    color: white;
+    color: white; /* Texte blanc CTA */
 
-    font-weight: 500;
+    font-weight: 500; /* Poids CTA */
 
-    width: auto;
+    width: auto; /* Largeur auto */
 
-    margin-top: 50px;
+    margin-top: clamp(0.2rem, 0.7vh, 0.55rem); /* Marge haute reduite */
 
-    text-transform: uppercase;
+    text-transform: uppercase; /* Casse CTA */
 
-    font-size: medium;
+    font-size: clamp(0.75rem, 2vw, 1rem); /* Taille CTA fluide */
 
-    transition: transform 500ms ease-in-out, box-shadow 500ms linear;
+    transition: transform 500ms ease-in-out, box-shadow 500ms linear; /* Transition CTA */
+
+    padding: 0.55rem 1.25rem; /* Padding CTA compact viewport */
 
 }
 
@@ -5488,3 +5503,605 @@ body.ulif-home-intro-done .ulif_home_intro_item
 }
 
 /* MOBAPP-45 | Ivan Asegning & Suzy Noumbissi — Fin styles footer public modulaire. */
+
+/* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi
+ * Styles coverflow 3D catégories + cours (viewport-fit, mobile-first)
+ */
+.ulif-section-fit /* Section viewport-fit mobile-first */
+{
+    box-sizing: border-box; /* Box model predictible */
+    min-height: 100vh; /* Fallback hauteur viewport */
+    min-height: 100dvh; /* Hauteur viewport mobile dynamique */
+    height: 100vh; /* Force une hauteur ecran pour un scroll = section suivante */
+    height: 100dvh; /* Hauteur dynamique barre mobile */
+    max-height: 100vh; /* Empeche la section de deborder du viewport */
+    max-height: 100dvh; /* Max-height dynamique mobile */
+    display: flex; /* Layout flex section */
+    align-items: stretch; /* Etire le contenu verticalement */
+    overflow: hidden; /* Evite le scroll interne de section */
+    padding-top: clamp(0.2rem, 0.8vh, 0.55rem); /* Marges verticales reduites */
+    padding-bottom: clamp(0.2rem, 0.8vh, 0.55rem); /* Marges verticales reduites */
+    position: relative; /* Base overlays atmospheriques */
+}
+
+.section_categories.ulif-section-fit /* Fond vivant categories (charte ULiF) */
+{
+    background-color: #fffaf3; /* Base creme chaude */
+    background-image:
+        radial-gradient(ellipse 70% 55% at 12% 18%, rgba(224, 150, 32, 0.22) 0%, rgba(224, 150, 32, 0) 62%),
+        radial-gradient(ellipse 55% 45% at 88% 78%, rgba(83, 137, 61, 0.14) 0%, rgba(83, 137, 61, 0) 65%),
+        radial-gradient(ellipse 50% 40% at 70% 12%, rgba(220, 141, 0, 0.12) 0%, rgba(220, 141, 0, 0) 60%),
+        linear-gradient(165deg, #ffffff 0%, #fff8ee 48%, #fff3e3 100%); /* Gradient orange/vert doux */
+}
+
+.section_cours.ulif-section-fit /* Fond vivant cours (charte ULiF) */
+{
+    background-color: #f7faf4; /* Base verte tres claire */
+    background-image:
+        radial-gradient(ellipse 65% 50% at 85% 20%, rgba(224, 150, 32, 0.2) 0%, rgba(224, 150, 32, 0) 60%),
+        radial-gradient(ellipse 55% 45% at 10% 85%, rgba(83, 137, 61, 0.16) 0%, rgba(83, 137, 61, 0) 65%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(249, 249, 249, 0.55) 100%),
+        url("../assets/img/bg_cours.png"); /* Texture existante conservee */
+    background-size: auto, auto, auto, cover; /* Layers + cover texture */
+    background-position: center; /* Centrage texture */
+    padding-bottom: clamp(0.2rem, 0.8vh, 0.55rem); /* Marges reduites */
+}
+
+.ulif-section-fit__inner /* Conteneur interne flex colonne */
+{
+    width: 100%; /* Largeur full */
+    height: 100%; /* Remplit la hauteur section */
+    display: flex; /* Flex interne */
+    flex-direction: column; /* Empile header body footer */
+    justify-content: center; /* Centre verticalement le bloc */
+    gap: clamp(0.15rem, 0.6vh, 0.45rem); /* Espacement interne reduit */
+}
+
+.ulif-section-fit__body /* Zone carousel expansible */
+{
+    margin: 0; /* Reset marge */
+    flex: 1 1 auto; /* Occupe lespace restant */
+    min-height: 0; /* Autorise shrink flex */
+    display: flex; /* Centre le carousel */
+    align-items: center; /* Alignement vertical carousel */
+    width: 100%; /* Largeur full */
+}
+
+.ulif-section-fit__footer /* Zone CTA bas */
+{
+    margin: 0; /* Reset marge */
+    flex: 0 0 auto; /* Hauteur naturelle CTA */
+    display: flex; /* Centre CTA */
+    justify-content: center; /* CTA centre */
+    width: 100%; /* Largeur full */
+}
+
+.ulif-coverflow-header /* En-tete style page apropos reusable */
+{
+    flex: 0 0 auto; /* Hauteur naturelle */
+    text-align: center; /* Contenu centre */
+    max-width: 46rem; /* Largeur texte confortable */
+    margin: 0 auto; /* Centre horizontal */
+    padding: 0 0.75rem; /* Padding lateral mobile */
+}
+
+.ulif-coverflow-header__badge /* Badge style slogan-badge */
+{
+    display: inline-block; /* Puce inline */
+    background: rgba(224, 150, 32, 0.12); /* Fond orange doux #E09620 */
+    color: #E09620; /* Texte orange charte */
+    font-size: clamp(0.65rem, 1.6vw, 0.8rem); /* Taille fluide */
+    font-weight: 600; /* Poids badge */
+    letter-spacing: 0.12em; /* Tracking uppercase */
+    text-transform: uppercase; /* Casse badge */
+    padding: 0.35rem 1rem; /* Padding compact viewport */
+    border-radius: 30px; /* Pilule */
+    margin-bottom: clamp(0.2rem, 0.6vh, 0.4rem); /* Marge basse reduite */
+    border: 1px solid rgba(224, 150, 32, 0.12); /* Bordure douce */
+}
+
+.ulif-coverflow-header__title /* Titre style slogan-titre */
+{
+    font-family: Candara, sans-serif; /* Police titres charte */
+    font-size: clamp(1.15rem, 2.8vw + 0.3rem, 2rem); /* Titre fluide viewport-fit */
+    font-weight: 800; /* Poids fort */
+    color: #333333; /* Gris charte */
+    line-height: 1.15; /* Interligne serre */
+    margin: 0 0 clamp(0.15rem, 0.5vh, 0.35rem); /* Marge basse reduite */
+    text-transform: uppercase; /* Casse titres section */
+}
+
+.ulif-coverflow-header__text /* Description style slogan-texte */
+{
+    font-size: clamp(0.78rem, 1.5vw, 0.98rem); /* Texte fluide */
+    color: #666666; /* Gris texte charte */
+    max-width: 38rem; /* Largeur lecture */
+    margin: 0 auto clamp(0.15rem, 0.5vh, 0.35rem); /* Centre + marge */
+    line-height: 1.45; /* Interligne confort */
+}
+
+.ulif-coverflow-header__separator /* Separateur apropos reusable */
+{
+    display: flex; /* Flex ligne */
+    align-items: center; /* Centre vertical */
+    justify-content: center; /* Centre horizontal */
+    gap: 0.65rem; /* Ecart traits/etoile */
+}
+
+.ulif-coverflow-header__separator span /* Traits orange */
+{
+    width: clamp(2rem, 6vw, 3.5rem); /* Largeur trait fluide */
+    height: 2px; /* Epaisseur trait */
+    background: #E09620; /* Orange charte */
+    opacity: 0.35; /* Soft */
+}
+
+.ulif-coverflow-header__separator i /* Etoile centrale */
+{
+    color: #E09620; /* Orange charte */
+    font-size: 0.7rem; /* Taille etoile */
+}
+
+.ulif-coverflow /* Carousel 3D reusable */
+{
+    position: relative; /* Base fleches */
+    width: 100%; /* Largeur complete */
+    height: 100%; /* Remplit body */
+    min-height: clamp(14rem, 56vh, 32rem); /* Scene agrandie comme le modele */
+    display: flex; /* Centre scene */
+    align-items: center; /* Centre vertical */
+    justify-content: center; /* Centre horizontal */
+    overflow: visible; /* Laisse peeker lateraux */
+}
+
+.ulif-coverflow__stage /* Scene perspective 3D */
+{
+    position: relative; /* Conteneur stage */
+    width: 100%; /* Largeur stage */
+    height: 100%; /* Hauteur stage */
+    min-height: inherit; /* Herite min-height */
+    perspective: 1400px; /* Perspective coverflow */
+    perspective-origin: 50% 50%; /* Origine perspective */
+    transform-style: preserve-3d; /* Preserve 3D enfants */
+}
+
+.ulif-coverflow__track /* Piste absolue des slides */
+{
+    position: absolute; /* Remplit stage */
+    inset: 0; /* Plein cadre */
+    transform-style: preserve-3d; /* Preserve 3D */
+}
+
+.ulif-coverflow__slide /* Slide 3D positionnee au centre */
+{
+    position: absolute; /* Superpose au centre */
+    top: 50%; /* Centre vertical */
+    left: 50%; /* Centre horizontal */
+    width: min(68vw, 20rem); /* Cote du carre categories mobile */
+    transform: translate(-50%, -50%); /* Ancre centre avant JS */
+    transform-style: preserve-3d; /* Preserve 3D */
+    transition: transform 780ms cubic-bezier(0.22, 1, 0.36, 1), opacity 780ms ease, filter 780ms ease; /* Animation fluide 3D */
+    will-change: transform, opacity; /* Prep GPU */
+    backface-visibility: hidden; /* Evite flash arriere */
+}
+
+.ulif-coverflow--courses .ulif-coverflow__slide /* Slide livre portrait 2/3 sur tous ecrans */
+{
+    width: min(46vw, 15.5rem); /* Largeur couverture legerement agrandie */
+    height: min(69vw, 23.25rem); /* Hauteur = largeur * 1.5 (aspect vertical 2/3) */
+    aspect-ratio: unset; /* Height explicite pour position absolute */
+}
+
+.ulif-coverflow__card /* Carte image reusable */
+{
+    position: relative; /* Base overlay */
+    display: block; /* Block full */
+    overflow: hidden; /* Clip coins */
+    border-radius: 12px; /* Coins arrondis modele */
+    background: #ffffff; /* Fond carte */
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.2); /* Ombre profondeur */
+    transition: box-shadow 450ms ease; /* Transition ombre */
+}
+
+.ulif-coverflow--categories .ulif-coverflow__slide /* Slide carree categories (absolute = height explicite) */
+{
+    width: min(68vw, 20rem); /* Cote du carre */
+    height: min(68vw, 20rem); /* Meme cote = vraiment carre */
+    aspect-ratio: unset; /* Pas besoin, height = width */
+}
+
+.ulif-coverflow--categories .ulif-coverflow__card /* Carte remplit le carre */
+{
+    width: 100%; /* Remplit la slide */
+    height: 100%; /* Remplit la hauteur carree */
+}
+
+.ulif-coverflow__slide.is-active .ulif-coverflow__card /* Ombre centre plus forte */
+{
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.28); /* Pop centre */
+}
+
+.ulif-coverflow__slide.is-side .ulif-coverflow__card /* Lateraux legerement assombri */
+{
+    filter: brightness(0.92); /* Soft darken */
+}
+
+.ulif-coverflow__slide.is-active .ulif-coverflow__card:hover /* Glow hover orange */
+{
+    box-shadow: 0 22px 50px rgba(224, 150, 32, 0.34); /* Glow #E09620 */
+}
+
+.ulif-coverflow__img /* Image categories remplit le carre */
+{
+    width: 100%; /* Full width */
+    height: 100%; /* Remplit la carte carree */
+    object-fit: cover; /* Recadrage sans deformer le carre */
+    display: block; /* Retire gap inline */
+    border-radius: 12px; /* Coins image */
+    position: absolute; /* Remplit le conteneur aspect-ratio */
+    inset: 0; /* Ancre sur toute la carte */
+}
+
+.ulif-coverflow__overlay-title /* Titre flottant categories */
+{
+    position: absolute; /* Flotte sur image */
+    left: 0; /* Gauche */
+    right: 0; /* Droite */
+    bottom: 0; /* Bas */
+    padding: clamp(0.65rem, 1.8vh, 0.95rem) clamp(0.7rem, 2vw, 1rem); /* Padding fluide */
+    margin: 0; /* Reset */
+    color: #ffffff; /* Blanc lisible */
+    text-transform: uppercase; /* Casse categorie */
+    font-family: Candara, sans-serif; /* Police charte */
+    font-weight: 700; /* Poids */
+    font-size: clamp(0.7rem, 2vw, 1rem); /* Taille fluide */
+    letter-spacing: 0.03em; /* Tracking */
+    line-height: 1.2; /* Interligne */
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(51, 51, 51, 0.84) 100%); /* Gradient #333 */
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4); /* Ombre texte */
+    pointer-events: none; /* Clic vers lien */
+}
+
+.ulif-coverflow__card--book /* Carte livre remplit le portrait */
+{
+    background: transparent; /* Transparent livre */
+    border-radius: 10px; /* Coins livre */
+    width: 100%; /* Remplit la slide portrait */
+    height: 100%; /* Remplit la hauteur verticale */
+}
+
+.ulif-coverflow__img--book /* Couverture livre verticale */
+{
+    position: absolute; /* Remplit la carte portrait */
+    inset: 0; /* Ancre full */
+    width: 100%; /* Largeur livre */
+    height: 100%; /* Hauteur livre vertical */
+    aspect-ratio: unset; /* Ratio gere par la slide 2/3 */
+    object-fit: cover; /* Recadrage couverture */
+    border-radius: 10px; /* Coins livre */
+}
+
+.ulif-coverflow__arrow /* Bouton navigation glassmorphism discreet reusable */
+{
+    position: absolute; /* Aux extremites de section */
+    top: 50%; /* Centre vertical */
+    transform: translateY(-50%); /* Correction centre */
+    z-index: 20; /* Au-dessus slides */
+    width: 1.9rem; /* Plus petite et discrete */
+    height: 1.9rem; /* Plus petite et discrete */
+    border: 1px solid rgba(224, 150, 32, 0.35); /* Bordure orange soft */
+    border-radius: 10px; /* Radius reduit */
+    background: rgba(224, 150, 32, 0.22); /* Glass orange charte #E09620 */
+    color: #E09620; /* Chevron orange charte */
+    backdrop-filter: blur(12px); /* Glassmorphism */
+    -webkit-backdrop-filter: blur(12px); /* Safari */
+    box-shadow: 0 4px 14px rgba(224, 150, 32, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.35); /* Soft glass shadow */
+    display: flex; /* Centre icone */
+    align-items: center; /* Centre vertical */
+    justify-content: center; /* Centre horizontal */
+    cursor: pointer; /* Curseur */
+    outline: none; /* Reset outline */
+    padding: 0; /* Reset padding */
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease, background 280ms ease, border-color 280ms ease, color 280ms ease; /* Interaction fluide */
+}
+
+.ulif-coverflow__arrow .fa /* Chevron */
+{
+    font-size: 0.72rem; /* Icone discrete */
+    line-height: 1; /* Alignement */
+    position: relative; /* Base */
+    z-index: 1; /* Au-dessus du point */
+}
+
+.ulif-coverflow__arrow-dot /* Point indicateur discret */
+{
+    position: absolute; /* Centre bouton */
+    width: 0.22rem; /* Point mini */
+    height: 0.22rem; /* Point mini */
+    border-radius: 50%; /* Cercle */
+    background: rgba(224, 150, 32, 0.55); /* Point orange soft */
+    opacity: 0.45; /* Discret */
+    pointer-events: none; /* Non interactif */
+}
+
+.ulif-coverflow__arrow:hover, /* Hover fleche glass */
+.ulif-coverflow__arrow:focus /* Focus fleche glass */
+{
+    background: rgba(224, 150, 32, 0.42); /* Glass orange plus visible */
+    border-color: rgba(220, 141, 0, 0.55); /* Bordure hover #dc8d00 */
+    color: #dc8d00; /* Chevron hover */
+    transform: translateY(-50%) scale(1.06); /* Micro zoom doux */
+    box-shadow: 0 6px 18px rgba(224, 150, 32, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.4); /* Ombre glass hover */
+}
+
+.ulif-coverflow__arrow:active /* Press feedback */
+{
+    transform: translateY(-50%) scale(0.94); /* Press */
+}
+
+.ulif-coverflow__arrow--prev /* Fleche gauche extremite section */
+{
+    left: 0.35rem; /* Extremite gauche section */
+}
+
+.ulif-coverflow__arrow--next /* Fleche droite extremite section */
+{
+    right: 0.35rem; /* Extremite droite section */
+}
+
+.ulif-section-fit .btn_consult_courses /* CTA compact viewport-fit */
+{
+    margin-top: 0; /* Sans marge superflue */
+    border-radius: 8px; /* Confirm leger radius dans section fit */
+}
+
+@media (min-width: 576px) /* Grand mobile / sm */
+{
+    .ulif-coverflow__slide /* Largeur categories sm */
+    {
+        width: min(58vw, 24rem); /* Largeur sm carree confortable */
+    }
+
+    .ulif-coverflow--courses .ulif-coverflow__slide /* Livre sm portrait 2/3 */
+    {
+        width: min(40vw, 16.5rem); /* Largeur sm legerement agrandie */
+        height: min(60vw, 24.75rem); /* Hauteur sm = *1.5 */
+    }
+
+    .ulif-coverflow--categories .ulif-coverflow__slide /* Slide sm carree agrandie */
+    {
+        width: min(64vw, 26rem); /* Cote sm plus grand, carre conserve */
+        height: min(64vw, 26rem); /* Carre sm = meme cote */
+    }
+
+    /* Hauteur livre sm geree par slide portrait */
+}
+
+@media (min-width: 768px) /* Tablette */
+{
+    .ulif-coverflow__arrow /* Boutons md discret */
+    {
+        width: 2.15rem; /* Toujours petite */
+        height: 2.15rem; /* Toujours petite */
+        border-radius: 10px; /* Radius reduit */
+    }
+
+    .ulif-coverflow__arrow .fa /* Chevron md */
+    {
+        font-size: 0.78rem; /* Icone discrete md */
+    }
+
+    .ulif-coverflow__slide /* Categories md */
+    {
+        width: min(48vw, 28rem); /* Largeur md carree confortable */
+    }
+
+    .ulif-coverflow--courses .ulif-coverflow__slide /* Livres md portrait 2/3 */
+    {
+        width: min(30vw, 18.5rem); /* Largeur md legerement agrandie */
+        height: min(45vw, 27.75rem); /* Hauteur md = *1.5 */
+    }
+
+    .ulif-coverflow--categories .ulif-coverflow__slide /* Slide md carree agrandie */
+    {
+        width: min(52vw, 32rem); /* Cote md plus grand, carre conserve */
+        height: min(52vw, 32rem); /* Carre md = meme cote */
+    }
+
+    .ulif-coverflow--categories .ulif-coverflow__card, /* Rayon md carte */
+    .ulif-coverflow--categories .ulif-coverflow__img /* Rayon md image */
+    {
+        border-radius: 14px; /* Rayon md */
+    }
+
+    .ulif-coverflow__card /* Carte md */
+    {
+        border-radius: 14px; /* Rayon md */
+    }
+
+    /* Hauteur livre md geree par slide portrait */
+}
+
+@media (min-width: 1200px) /* Desktop large */
+{
+    .ulif-coverflow__slide /* Categories lg */
+    {
+        width: min(38vw, 30rem); /* Largeur lg carree confortable */
+    }
+
+    .ulif-coverflow--courses .ulif-coverflow__slide /* Livres lg portrait 2/3 */
+    {
+        width: min(24vw, 19.5rem); /* Largeur lg legerement agrandie */
+        height: min(36vw, 29.25rem); /* Hauteur lg = *1.5 */
+    }
+
+    .ulif-coverflow--categories .ulif-coverflow__slide /* Slide lg carree agrandie */
+    {
+        width: min(42vw, 36rem); /* Cote lg plus grand, carre conserve */
+        height: min(42vw, 36rem); /* Carre lg = meme cote */
+    }
+
+    /* Hauteur livre lg geree par slide portrait */
+}
+
+@media (max-width: 575.98px) /* Petit mobile */
+{
+    .ulif-section-fit /* Viewport stable mobile */
+    {
+        min-height: 100svh; /* Viewport stable */
+        height: 100svh; /* Hauteur stable */
+        max-height: 100svh; /* Lock hauteur */
+    }
+
+    .ulif-coverflow-header__text /* Texte compact mobile */
+    {
+        display: -webkit-box; /* Clamp webkit */
+        -webkit-line-clamp: 2; /* 2 lignes max */
+        -webkit-box-orient: vertical; /* Orientation */
+        overflow: hidden; /* Coupe overflow */
+    }
+
+    .ulif-coverflow--courses .ulif-coverflow__slide /* Livre mobile portrait CTA-safe */
+    {
+        width: min(44vw, 13.75rem); /* Largeur mobile legerement agrandie */
+        height: min(66vw, 20.625rem); /* Hauteur mobile = *1.5 */
+    }
+
+    .ulif-section-fit .btn_consult_courses /* CTA compact */
+    {
+        padding: 0.45rem 1.1rem; /* Padding compact */
+        font-size: 0.78rem; /* Taille CTA */
+    }
+}
+
+@media (max-height: 700px) and (orientation: landscape), /* Landscape bas */
+       (max-height: 640px) /* Petits viewports verticaux */
+{
+    .ulif-coverflow-header__badge /* Badge plus compact */
+    {
+        margin-bottom: 0.25rem; /* Marge reduite */
+        padding: 0.25rem 0.75rem; /* Padding reduit */
+    }
+
+    .ulif-coverflow-header__title /* Titre compact */
+    {
+        font-size: clamp(0.95rem, 2vw, 1.35rem); /* Titre ramasse */
+    }
+
+    .ulif-coverflow-header__text /* Texte masque si trop bas */
+    {
+        display: none; /* Libere de la place verticale */
+    }
+
+    .ulif-coverflow--categories .ulif-coverflow__slide /* Slide carree ecrans bas */
+    {
+        width: min(42vw, 16rem); /* Cote reduit */
+        height: min(42vw, 16rem); /* Carre reduit */
+    }
+
+    .ulif-coverflow--courses .ulif-coverflow__slide /* Livre portrait ecrans bas */
+    {
+        width: min(30vw, 12rem); /* Largeur legerement agrandie */
+        height: min(45vw, 18rem); /* Hauteur = *1.5 verticale */
+    }
+
+    .ulif-coverflow /* Min-height scene basse */
+    {
+        min-height: clamp(9rem, 42vh, 16rem); /* Scene compacte */
+    }
+}
+
+@media (min-width: 768px) /* Fleches aux extremites section md+ */
+{
+    .ulif-coverflow__arrow--prev
+    {
+        left: 0.6rem; /* Extremite gauche section */
+    }
+
+    .ulif-coverflow__arrow--next
+    {
+        right: 0.6rem; /* Extremite droite section */
+    }
+}
+
+/* Fin styles coverflow 3D */
+
+/* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi
+ * Animations d'apparition rejouees a chaque entree dans le viewport
+ */
+[data-ulif-section-reveal] .ulif-coverflow-header, /* Header cache hors viewport */
+[data-ulif-section-reveal] .ulif-section-fit__body, /* Carousel cache hors viewport */
+[data-ulif-section-reveal] .ulif-section-fit__footer /* CTA cache hors viewport */
+{
+    opacity: 0; /* Invisible avant reveal */
+    transform: translateY(1.75rem); /* Decale vers le bas */
+    transition:
+        opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 700ms cubic-bezier(0.22, 1, 0.36, 1); /* Entree fluide */
+    will-change: opacity, transform; /* Prep GPU */
+}
+
+[data-ulif-section-reveal] .ulif-section-fit__body /* Pop leger du carrousel */
+{
+    transform: translateY(2.25rem) scale(0.94); /* Remonte + scale */
+}
+
+[data-ulif-section-reveal].is-revealed .ulif-coverflow-header /* Header visible */
+{
+    opacity: 1; /* Apparait */
+    transform: translateY(0); /* Position finale */
+    transition-delay: 40ms; /* Delai court */
+}
+
+[data-ulif-section-reveal].is-revealed .ulif-section-fit__body /* Carousel visible */
+{
+    opacity: 1; /* Apparait */
+    transform: translateY(0) scale(1); /* Position + echelle finales */
+    transition-delay: 180ms; /* Apres le header */
+}
+
+[data-ulif-section-reveal].is-revealed .ulif-section-fit__footer /* CTA visible */
+{
+    opacity: 1; /* Apparait */
+    transform: translateY(0); /* Position finale */
+    transition-delay: 320ms; /* Apres le carousel */
+}
+
+[data-ulif-section-reveal] .ulif-coverflow__arrow /* Fleches masquees hors reveal */
+{
+    opacity: 0; /* Invisible */
+    transition: opacity 500ms ease, transform 450ms ease, background 300ms ease, border-color 300ms ease, box-shadow 300ms ease, color 300ms ease; /* Conserve hover */
+}
+
+[data-ulif-section-reveal].is-revealed .ulif-coverflow__arrow /* Fleches apres reveal */
+{
+    opacity: 1; /* Visibles */
+    transition-delay: 360ms; /* Apres le body */
+}
+
+[data-ulif-section-reveal].is-reveal-reset .ulif-coverflow-header,
+[data-ulif-section-reveal].is-reveal-reset .ulif-section-fit__body,
+[data-ulif-section-reveal].is-reveal-reset .ulif-section-fit__footer,
+[data-ulif-section-reveal].is-reveal-reset .ulif-coverflow__arrow /* Coupe transitions pendant reset */
+{
+    transition: none !important; /* Remise etat cache sans anim inverse */
+}
+
+@media (prefers-reduced-motion: reduce) /* Accessibilite motion */
+{
+    [data-ulif-section-reveal] .ulif-coverflow-header,
+    [data-ulif-section-reveal] .ulif-section-fit__body,
+    [data-ulif-section-reveal] .ulif-section-fit__footer,
+    [data-ulif-section-reveal] .ulif-coverflow__arrow
+    {
+        opacity: 1; /* Toujours visible */
+        transform: none; /* Sans translation */
+        transition: none; /* Sans animation */
+    }
+
+    [data-ulif-section-reveal] .ulif-coverflow__arrow /* Garde le centrage flèche */
+    {
+        transform: translateY(-50%); /* Centre vertical conserve */
+    }
+}
+

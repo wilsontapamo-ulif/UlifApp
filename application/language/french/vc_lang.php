@@ -569,9 +569,14 @@ $lang["btn_inscription"] = "S'inscrire sur ul<span class='i_ulif'>i</span>f.app"
 
 $lang["popular_cats"] = "catégories populaires";
 
+/* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi — clés i18n coverflow */
+$lang["popular_cats_desc"] = "Explorez nos univers de formation et trouvez rapidement le parcours qui correspond à vos objectifs financiers.";
+
 
 
 $lang["popular_courses"] = "cours populaires";
+
+$lang["popular_courses_desc"] = "Parcourez nos ouvrages et formations les plus suivis, présentés comme une bibliothèque immersive.";
 
 
 

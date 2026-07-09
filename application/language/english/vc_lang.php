@@ -255,11 +255,14 @@ $lang["btn_inscription"] = "Register on ul<span class='i_ulif'>i</span>f.app";
 
 
 
-$lang["popular_cats"] = "popular categories";
+/* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi — clés i18n coverflow */
+$lang["popular_cats"] = "popular categories"; /* Categories section title */
 
+$lang["popular_cats_desc"] = "Browse our flagship categories and quickly find the training that matches your financial goals."; /* Categories description about-style */
 
+$lang["popular_courses"] = "popular courses"; /* Courses section title */
 
-$lang["popular_courses"] = "popular courses";
+$lang["popular_courses_desc"] = "Explore our most followed books and courses in an immersive library-style coverflow."; /* Courses description about-style */
 
 
 
