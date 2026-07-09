@@ -95,7 +95,11 @@ $('.temoignages').slick({
         var isCourses = variant === 'courses'; /* Variante livres */
         if (width < 480) { /* Tres petit mobile */
             return { /* Layout mobile */
+<<<<<<< Updated upstream
                 spacing: isCourses ? 58 : 44, /* Plus d'ecart horizontal entre les livres */
+=======
+                spacing: isCourses ? 48 : 44, /* Livres desserres */
+>>>>>>> Stashed changes
                 rotate: isCourses ? 32 : 38, /* Angle rotateY */
                 depth: isCourses ? 60 : 80, /* Profondeur translateZ */
                 scaleStep: 0.12, /* Decroissance scale douce */
@@ -104,7 +108,11 @@ $('.temoignages').slick({
         }
         if (width < 768) { /* Mobile / tablette */
             return { /* Layout intermediaire */
+<<<<<<< Updated upstream
                 spacing: isCourses ? 64 : 48, /* Plus d'ecart horizontal entre les livres */
+=======
+                spacing: isCourses ? 52 : 48, /* Livres desserres */
+>>>>>>> Stashed changes
                 rotate: isCourses ? 34 : 40, /* Angle */
                 depth: isCourses ? 80 : 100, /* Profondeur */
                 scaleStep: 0.11, /* Scale step */
@@ -113,7 +121,11 @@ $('.temoignages').slick({
         }
         if (width < 1200) { /* Tablette / petit desktop */
             return { /* Layout desktop moyen */
+<<<<<<< Updated upstream
                 spacing: isCourses ? 74 : 52, /* Plus d'ecart horizontal entre les livres */
+=======
+                spacing: isCourses ? 58 : 52, /* Livres desserres */
+>>>>>>> Stashed changes
                 rotate: isCourses ? 36 : 42, /* Angle */
                 depth: isCourses ? 100 : 120, /* Profondeur */
                 scaleStep: 0.1, /* Scale step */
@@ -121,7 +133,11 @@ $('.temoignages').slick({
             };
         }
         return { /* Layout grand desktop */
+<<<<<<< Updated upstream
             spacing: isCourses ? 82 : 82, /* Plus d'ecart horizontal entre les livres */
+=======
+            spacing: isCourses ? 62 : 54, /* Livres desserres */
+>>>>>>> Stashed changes
             rotate: isCourses ? 38 : 44, /* Angle coverflow */
             depth: isCourses ? 120 : 140, /* Profondeur 3D */
             scaleStep: 0.09, /* Scale step douce */
@@ -165,10 +181,16 @@ $('.temoignages').slick({
             e.preventDefault(); /* Empêche navigation link */
             self.goTo(idx); /* Recentree la slide */
         });
+<<<<<<< Updated upstream
         this.$root.on('mouseenter.ulifCoverflow3d', '[data-ulif-coverflow-slide], [data-ulif-coverflow-prev], [data-ulif-coverflow-next]', function () { /* Pause seulement sur elements interactifs */
             self.pause(); /* Stop autoplay */
         });
         this.$root.on('mouseleave.ulifCoverflow3d', '[data-ulif-coverflow-slide], [data-ulif-coverflow-prev], [data-ulif-coverflow-next]', function () { /* Reprise quand on quitte l'element survole */
+=======
+        this.$root.on('mouseenter.ulifCoverflow3d', function () { /* Pause survol */
+            self.pause(); /* Stop autoplay */
+        }).on('mouseleave.ulifCoverflow3d', function () { /* Reprise sortie */
+>>>>>>> Stashed changes
             self.play(); /* Relance autoplay */
         });
         this.$root.on('touchstart.ulifCoverflow3d', function (e) { /* Debut swipe */
@@ -266,7 +288,11 @@ $('.temoignages').slick({
         }
         this.timer = setInterval(function () { /* Intervalle auto */
             self.next(); /* Avance */
+<<<<<<< Updated upstream
         }, 1500); /* Tempo 1.5s */
+=======
+        }, 4500); /* Tempo 4.5s */
+>>>>>>> Stashed changes
     };
 
     UlifCoverflow.prototype.pause = function () { /* Stoppe autoplay */

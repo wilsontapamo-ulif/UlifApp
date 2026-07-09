@@ -1761,7 +1761,8 @@ $lang["cta_about_texte"] = "Join the ulif.app community now and start your journ
 // Slogan section (About page)
 $lang["slogan_badge"] = "Financial Freedom";
 $lang["slogan_principal"] = "Our Slogan";
-$lang["slogan_description"] = "Financial education that produces financial freedom.";
+$lang["slogan_principal_debut"] = "Financial education that produces";
+$lang["slogan_principal_fin"] = "financial freedom.";
 $lang["slogan_tag"] = "We are the revolution of financial education";
 
 // Who we are cards
@@ -1825,7 +1826,8 @@ $lang['btn_contact'] = 'Contact us';
 
 // SLOGAN SECTION
 $lang['slogan_badge'] = 'Our Slogan';
-$lang['slogan_principal'] = 'Financial education that produces financial freedom';
+$lang['slogan_principal_debut'] = 'Financial education that produces';
+$lang['slogan_principal_fin'] = 'financial freedom';
 $lang['slogan_description'] = 'At ulif.app, we strongly believe that financial knowledge is the first step toward a free and fulfilling life. Our mission is to make financial education accessible to everyone, everywhere in the world.';
 
 // QUI SOMMES-NOUS
@@ -1875,6 +1877,10 @@ $lang['membre2_nom'] = 'Mary Johnson';
 $lang['membre2_fonction'] = 'Director of Education';
 $lang['membre3_nom'] = 'Peter Brown';
 $lang['membre3_fonction'] = 'Finance Expert';
+$lang['membre5_nom'] = 'David Kamga';
+$lang['membre5_fonction'] = 'Full Stack Developer';
+$lang['membre6_nom'] = 'Estelle Ngo';
+$lang['membre6_fonction'] = 'Community Manager';
 $lang['membre4_nom'] = 'Sophie Wilson';
 $lang['membre4_fonction'] = 'Marketing Manager';
 
