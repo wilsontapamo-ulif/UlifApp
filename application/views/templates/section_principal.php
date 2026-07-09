@@ -23,15 +23,16 @@
 
             unset($_SESSION["message"]);
 
-        /* suzy tache mobapp 45 — Mots du titre hero pour animation intro mot par mot (bas → haut). */
+        /* suzy tache mobapp 45 — Mots du titre hero pour animation intro et typewriter accent. */
         $hero_words_part1 = preg_split('/\s+/u', trim(t('hero_title_part1')), -1, PREG_SPLIT_NO_EMPTY);
         $hero_words_accent = preg_split('/\s+/u', trim(t('hero_title_accent')), -1, PREG_SPLIT_NO_EMPTY);
+        $hero_cycle_slot = t('hero_cycle_slot');
+        $hero_cycle_words_list = array_values(array_filter(array_map('trim', explode('|', t('hero_cycle_words')))));
 
         ?>
 
         <div class="row align-items-center hero_enlango_row">
 
-            <!-- suzy tache mobapp 45 — Colonne gauche : badge, titre, sous-titre, CTA pill et statistiques (contenu ULiF existant). -->
             <div class="col-sm-12 col-lg-5 hero_enlango_content">
 
                 <div class="zone_titre hero_enlango_zone">
@@ -56,7 +57,15 @@
 
                         <?php foreach ($hero_words_accent as $hero_word): ?>
 
+                        <?php if ($hero_word === $hero_cycle_slot && !empty($hero_cycle_words_list)): ?>
+
+                        <span class="ulif_home_intro_word hero_title_accent_word hero_typewriter_word hero_typewriter_cycle" data-typewriter-words="<?=htmlspecialchars(json_encode($hero_cycle_words_list, JSON_UNESCAPED_UNICODE), ENT_QUOTES, 'UTF-8')?>"><?=htmlspecialchars($hero_cycle_words_list[0], ENT_QUOTES, 'UTF-8')?></span>
+
+                        <?php else: ?>
+
                         <span class="ulif_home_intro_word hero_title_accent_word"><?=htmlspecialchars($hero_word, ENT_QUOTES, 'UTF-8')?></span>
+
+                        <?php endif; ?>
 
                         <?php endforeach; ?>
 
@@ -82,7 +91,15 @@
 
                         <?php foreach ($hero_words_accent as $hero_word): ?>
 
+                        <?php if ($hero_word === $hero_cycle_slot && !empty($hero_cycle_words_list)): ?>
+
+                        <span class="ulif_home_intro_word hero_title_accent_word hero_typewriter_word hero_typewriter_cycle" data-typewriter-words="<?=htmlspecialchars(json_encode($hero_cycle_words_list, JSON_UNESCAPED_UNICODE), ENT_QUOTES, 'UTF-8')?>"><?=htmlspecialchars($hero_cycle_words_list[0], ENT_QUOTES, 'UTF-8')?></span>
+
+                        <?php else: ?>
+
                         <span class="ulif_home_intro_word hero_title_accent_word"><?=htmlspecialchars($hero_word, ENT_QUOTES, 'UTF-8')?></span>
+
+                        <?php endif; ?>
 
                         <?php endforeach; ?>
 
@@ -94,18 +111,20 @@
 
                     <div class="hero_cta_wrap">
 
-                        <a href="<?=base_url().$lg.'/inscription/'?>" class="btn btn-lg hero_btn_cta"><?=t("hero_btn_start")?></a>
+                        <a href="<?=base_url().$lg.'/inscription/'?>" class="btn btn-lg hero_btn_cta">
+                            <?=t("hero_btn_start")?>
+                            <span class="hero_btn_cta_arrow" aria-hidden="true"><i class="fa fa-arrow-right"></i></span>
+                        </a>
 
                     </div>
 
                     <?php endif; ?>
 
-                    <!-- suzy tache mobapp 45 — Ajout d'une rangée de statistiques pour reproduire la section metrics du design de référence. -->
                     <div class="hero_stats_row">
 
                         <div class="hero_stat_item">
 
-                            <span class="hero_stat_value"><?=t("hero_stat_1_value")?></span>
+                            <span class="hero_stat_value" data-count-target="<?=htmlspecialchars(preg_replace('/[^0-9.]/', '', t('hero_stat_1_value')), ENT_QUOTES, 'UTF-8')?>" data-count-suffix="<?=htmlspecialchars(preg_replace('/[0-9.]/', '', t('hero_stat_1_value')), ENT_QUOTES, 'UTF-8')?>">0</span>
 
                             <span class="hero_stat_label"><?=t("hero_stat_1_label")?></span>
 
@@ -113,7 +132,7 @@
 
                         <div class="hero_stat_item">
 
-                            <span class="hero_stat_value"><?=t("hero_stat_2_value")?></span>
+                            <span class="hero_stat_value" data-count-target="<?=htmlspecialchars(preg_replace('/[^0-9.]/', '', t('hero_stat_2_value')), ENT_QUOTES, 'UTF-8')?>" data-count-suffix="<?=htmlspecialchars(preg_replace('/[0-9.]/', '', t('hero_stat_2_value')), ENT_QUOTES, 'UTF-8')?>">0</span>
 
                             <span class="hero_stat_label"><?=t("hero_stat_2_label")?></span>
 
@@ -121,7 +140,7 @@
 
                         <div class="hero_stat_item">
 
-                            <span class="hero_stat_value"><?=t("hero_stat_3_value")?></span>
+                            <span class="hero_stat_value" data-count-target="<?=htmlspecialchars(preg_replace('/[^0-9.]/', '', t('hero_stat_3_value')), ENT_QUOTES, 'UTF-8')?>" data-count-suffix="<?=htmlspecialchars(preg_replace('/[0-9.]/', '', t('hero_stat_3_value')), ENT_QUOTES, 'UTF-8')?>">0</span>
 
                             <span class="hero_stat_label"><?=t("hero_stat_3_label")?></span>
 
@@ -129,13 +148,10 @@
 
                     </div>
 
-                    <!-- suzy tache mobapp 45 — Suppression de la flèche décorative img_fleche : absente du nouveau design hero. -->
-
                 </div>
 
             </div>
 
-            <!-- suzy tache mobapp 45 — Colonne droite : vidéo YouTube réduite + cartes flottantes (badges formations, formats, compétences, cours gratuits). -->
             <div class="col-sm-12 col-lg-7 hero_enlango_visual">
 
                 <div class="hero_visual_wrapper">
@@ -148,16 +164,11 @@
 
                     </div>
 
-                    <!-- suzy tache mobapp 45 — Suppression carte flottante gauche « 5 formats — PDF, audio, vidéo, ePub & PPT » (hero_float_card_left) : demande UX. -->
-
-                    <!-- suzy tache mobapp 45 — Vidéo YouTube hero avec cartes flottantes (badges + cours gratuits). -->
                     <div class="embed-responsive embed-responsive-16by9 image_accueil hero_video_frame">
 
-                        <iframe class="embed-responsive-item cadre_video hero_cadre_video" src="https://www.youtube.com/embed/rbR_hhP7QX4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                        <iframe class="embed-responsive-item cadre_video hero_cadre_video" src="about:blank" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
                     </div>
-
-                    <!-- suzy tache mobapp 45 — Suppression carte « Développez vos compétences » (demande UX). -->
 
                     <div class="hero_float_card hero_float_card_accent hero_float_card_bottom">
 

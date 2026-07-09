@@ -63,19 +63,51 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
 
 
-/* suzy tache mobapp 45 — : une seule navbar fixe, même taille, seul le fond change au scroll. */
+/* suzy tache mobapp 45 — Navbar fixe : fond blanc en haut, foncé au scroll. */
 
 .navbar-custom.ulif-navbar-at-top,
 
 .navbar-custom.ulif-navbar-scrolled {
 
-    background-color: rgba(51, 51, 51, 0.97);
+    transform: none;
 
-    backdrop-filter: blur(10px);
+}
 
-    -webkit-backdrop-filter: blur(10px);
 
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.14);
+
+.navbar-custom.ulif-navbar-at-top {
+
+    background-color: #FFFFFF;
+
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+
+    backdrop-filter: none;
+
+    -webkit-backdrop-filter: none;
+
+}
+
+
+
+body.ulif-page-home .navbar-custom.ulif-navbar-at-top {
+
+    background-color: transparent;
+
+    box-shadow: none;
+
+}
+
+
+
+.navbar-custom.ulif-navbar-scrolled {
+
+    background-color: rgba(51, 51, 51, 0.98);
+
+    backdrop-filter: blur(12px);
+
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
 
     padding-bottom: 18px;
 
@@ -85,9 +117,21 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
 
 
-body:not(.ulif-page-home) .navbar-custom.ulif-navbar-at-top {
+body:not(.ulif-page-home) .navbar-custom.ulif-navbar-at-top .nav-link {
 
-    background-color: #333333;
+    color: rgba(51, 51, 51, 0.88);
+
+}
+
+
+
+body:not(.ulif-page-home) .navbar-custom.ulif-navbar-at-top .nav-link:hover,
+
+body:not(.ulif-page-home) .navbar-custom.ulif-navbar-at-top .nav-link:focus {
+
+    color: #333333;
+
+    background-color: rgba(51, 51, 51, 0.08);
 
 }
 
@@ -598,9 +642,9 @@ body.ulif-page-home .navbar-custom.ulif-navbar-at-top .navbar-nav > .active
 
     will-change: transform;
 
-    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 2.8s cubic-bezier(0.12, 1, 0.24, 1);
 
-    box-shadow: 0 -4px 32px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.06);
 
 }
 
@@ -622,7 +666,53 @@ body.ulif-home-intro.ulif-home-intro-gradient-out .ulif_home_intro_overlay
 
     opacity: 0;
 
-    transition: opacity 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+
+}
+
+
+
+body.ulif-home-intro.ulif-home-intro-blocks-dropping .menu_principal,
+
+body.ulif-home-intro.ulif-home-intro-blocks-dropping .section_accueil_hero_v2
+
+{
+
+    z-index: 1050;
+
+}
+
+
+
+body.ulif-home-intro.ulif-home-intro-blocks-dropping .menu_principal .navbar.fixed-top
+
+{
+
+    z-index: 1050;
+
+}
+
+
+
+body.ulif-home-intro-blocks-dropping .ulif_home_intro_block
+
+{
+
+    transform: translateY(calc(-1 * var(--ulif-intro-drop-offset, 100vh)));
+
+    transition: transform 2.8s cubic-bezier(0.12, 1, 0.24, 1);
+
+    will-change: transform;
+
+}
+
+
+
+body.ulif-home-intro-blocks-dropping .ulif_home_intro_block--settled
+
+{
+
+    transform: translateY(0);
 
 }
 
@@ -642,6 +732,18 @@ body.ulif-home-intro .section_accueil_hero_v2
 
 
 
+body.ulif-home-intro.ulif-home-intro-staggering .menu_principal,
+
+body.ulif-home-intro.ulif-home-intro-staggering .section_accueil_hero_v2
+
+{
+
+    z-index: 1050;
+
+}
+
+
+
 body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item
 
 {
@@ -652,7 +754,7 @@ body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item
 
     opacity: 0;
 
-    transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1), transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 2.8s cubic-bezier(0.12, 1, 0.24, 1), transform 2.8s cubic-bezier(0.12, 1, 0.24, 1);
 
 }
 
@@ -662,27 +764,27 @@ body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item--nav
 
 {
 
-    transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 2.8s cubic-bezier(0.12, 1, 0.24, 1), transform 2.8s cubic-bezier(0.12, 1, 0.24, 1);
 
 }
 
 
 
-body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item--from-top
+body.ulif-home-intro.ulif-home-intro-staggering .menu_principal nav.navbar.ulif_home_intro_item--from-top
 
 {
 
-    transform: translateY(-24px);
+    transform: translateY(-52px);
 
 }
 
 
 
-body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item--from-bottom
+body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item--hero.ulif_home_intro_item--from-top
 
 {
 
-    transform: translateY(40px);
+    transform: translateY(-42px);
 
 }
 
@@ -692,7 +794,7 @@ body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item--hero
 
 {
 
-    transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1), transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 2.8s cubic-bezier(0.12, 1, 0.24, 1), transform 2.8s cubic-bezier(0.12, 1, 0.24, 1);
 
 }
 
@@ -702,7 +804,7 @@ body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item--hero-vide
 
 {
 
-    transition: opacity 0.82s cubic-bezier(0.22, 1, 0.36, 1), transform 0.82s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 2.8s cubic-bezier(0.12, 1, 0.24, 1), transform 2.8s cubic-bezier(0.12, 1, 0.24, 1);
 
 }
 
@@ -736,6 +838,64 @@ body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item--hero-vide
 
 
 
+.hero_typewriter_word
+
+{
+
+    min-width: 0.5em;
+
+}
+
+
+
+.hero_typewriter_cycle
+
+{
+
+    background: linear-gradient(120deg, #1A1A1A 0%, #333333 42%, #E09620 100%);
+
+    -webkit-background-clip: text;
+
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+    color: transparent;
+
+}
+
+
+
+.hero_typewriter_word.hero_typewriter_active::after
+
+{
+
+    content: '|';
+
+    display: inline-block;
+
+    margin-left: 1px;
+
+    color: #E09620;
+
+    animation: hero_typewriter_cursor 0.85s step-end infinite;
+
+}
+
+
+
+@keyframes hero_typewriter_cursor
+
+{
+
+    0%, 100% { opacity: 1; }
+
+    50% { opacity: 0; }
+
+}
+
+
+
 body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item.ulif_home_intro_item--visible
 
 {
@@ -753,6 +913,16 @@ body.ulif-home-intro.ulif-home-intro-staggering .menu_principal .navbar.fixed-to
 {
 
     z-index: 1050;
+
+}
+
+
+
+body.ulif-home-intro.ulif-home-intro-staggering .menu_principal .navbar.fixed-top.ulif_home_intro_item--visible
+
+{
+
+    transform: translateY(0);
 
 }
 
@@ -812,11 +982,23 @@ body.ulif-home-intro-done .ulif_home_intro_item
 
     }
 
+
+
+    body.ulif-home-intro .ulif_home_intro_block
+
+    {
+
+        transform: none !important;
+
+        transition: none !important;
+
+    }
+
 }
 
 
 
-/* suzy tache mobapp 45 — Styles hero accueil v2 : layout deux colonnes, badge confiance, titre serif accent, stats, cartes flottantes, vidéo réduite (design inspiré enlango, couleurs ULiF). */
+/* suzy et ivan tache mobapp 45 — Styles hero accueil v2 : layout deux colonnes, badge confiance, titre serif accent, stats, cartes flottantes, vidéo réduite (design inspiré enlango, couleurs ULiF). */
 
 .section_accueil_hero_v2.bg_principal
 
@@ -986,7 +1168,13 @@ body.ulif-home-intro-done .ulif_home_intro_item
 
 {
 
-    display: inline-block;
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
 
     min-width: 240px;
 
@@ -994,7 +1182,7 @@ body.ulif-home-intro-done .ulif_home_intro_item
 
     background-color: #E09620;
 
-    border: none;
+    border: 2px solid rgba(255, 220, 160, 0.45);
 
     border-radius: 999px;
 
@@ -1008,9 +1196,117 @@ body.ulif-home-intro-done .ulif_home_intro_item
 
     letter-spacing: 0;
 
-    box-shadow: 0 8px 24px rgba(224, 150, 32, 0.35);
+    position: relative;
 
-    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    z-index: 0;
+
+    overflow: visible;
+
+    animation: hero_cta_zoom_glow 2.6s ease-in-out infinite;
+
+}
+
+
+
+.hero_btn_cta::before
+
+{
+
+    content: '';
+
+    position: absolute;
+
+    inset: -4px;
+
+    border-radius: 999px;
+
+    background: linear-gradient(135deg, rgba(255, 230, 170, 0.55), rgba(224, 150, 32, 0.15), rgba(255, 210, 120, 0.45));
+
+    opacity: 0.55;
+
+    z-index: -1;
+
+    filter: blur(6px);
+
+    animation: hero_cta_border_glow 2.6s ease-in-out infinite;
+
+}
+
+
+
+.hero_btn_cta_arrow
+
+{
+
+    display: inline-flex;
+
+    align-items: center;
+
+    font-size: 0.95rem;
+
+    transition: transform 0.25s ease;
+
+    animation: hero_cta_arrow_nudge 2.6s ease-in-out infinite;
+
+}
+
+
+
+@keyframes hero_cta_arrow_nudge
+
+{
+
+    0%, 100% { transform: translateX(0); }
+
+    50% { transform: translateX(5px); }
+
+}
+
+
+
+@keyframes hero_cta_zoom_glow
+
+{
+
+    0%, 100% {
+
+        transform: scale(1);
+
+        box-shadow: 0 8px 24px rgba(224, 150, 32, 0.35), 0 0 14px rgba(255, 200, 100, 0.25);
+
+    }
+
+    50% {
+
+        transform: scale(1.06);
+
+        box-shadow: 0 14px 34px rgba(224, 150, 32, 0.52), 0 0 28px rgba(255, 215, 120, 0.55), 0 0 44px rgba(224, 150, 32, 0.22);
+
+    }
+
+}
+
+
+
+@keyframes hero_cta_border_glow
+
+{
+
+    0%, 100% {
+
+        opacity: 0.35;
+
+        transform: scale(1);
+
+    }
+
+    50% {
+
+        opacity: 0.95;
+
+        transform: scale(1.08);
+
+    }
 
 }
 
@@ -1026,9 +1322,27 @@ body.ulif-home-intro-done .ulif_home_intro_item
 
     color: #FFFFFF;
 
-    transform: translateY(-2px);
+    animation: none;
 
-    box-shadow: 0 12px 28px rgba(224, 150, 32, 0.42);
+    transform: scale(1.04);
+
+    border-color: rgba(255, 230, 170, 0.75);
+
+    box-shadow: 0 12px 28px rgba(224, 150, 32, 0.48), 0 0 24px rgba(255, 210, 110, 0.45);
+
+}
+
+
+
+.hero_btn_cta:hover .hero_btn_cta_arrow,
+
+.hero_btn_cta:focus .hero_btn_cta_arrow
+
+{
+
+    animation: none;
+
+    transform: translateX(6px);
 
 }
 
@@ -1214,6 +1528,18 @@ body.ulif-home-intro-done .ulif_home_intro_item
 
     white-space: nowrap;
 
+    animation: hero_float_continuous 3.6s ease-in-out infinite;
+
+}
+
+
+
+.hero_float_badges_top .hero_float_pill:nth-child(2)
+
+{
+
+    animation-delay: 0.9s;
+
 }
 
 
@@ -1275,6 +1601,48 @@ body.ulif-home-intro-done .ulif_home_intro_item
     right: -12px;
 
     max-width: 200px;
+
+    animation: hero_float_continuous 4.2s ease-in-out infinite;
+
+    animation-delay: 1.4s;
+
+}
+
+
+
+@keyframes hero_float_continuous
+
+{
+
+    0%, 100% { transform: translateY(0); }
+
+    50% { transform: translateY(-12px); }
+
+}
+
+
+
+@media (prefers-reduced-motion: reduce)
+
+{
+
+    .hero_float_pill,
+
+    .hero_float_card_bottom,
+
+    .hero_typewriter_word.hero_typewriter_active::after,
+
+    .hero_btn_cta,
+
+    .hero_btn_cta::before,
+
+    .hero_btn_cta_arrow
+
+    {
+
+        animation: none;
+
+    }
 
 }
 
@@ -4743,49 +5111,65 @@ background-color: #E09620; /* suzy tache mobapp 45 — Orange charte CTA */
 
     .navbar-custom .navbar-collapse {
 
-        background-color: transparent; /* Retire tout fond de tags mobile sur desktop. */
+        background-color: transparent;
 
-        display: flex !important; /* Force le menu horizontal Bootstrap sur desktop. */
+        display: flex !important;
 
-        flex-basis: auto; /* Annule le passage forcé des tags sur une seconde ligne mobile. */
+        flex-basis: auto;
 
-        margin-top: 0; /* Supprime l'espacement mobile sous le logo. */
+        flex-grow: 1;
 
-        order: unset; /* Supprime l'ordre forcé utilisé uniquement en mobile. */
+        justify-content: flex-end;
 
-        overflow: visible; /* Laisse les dropdowns desktop s'afficher normalement. */
+        margin-top: 0;
 
-        padding: 0; /* Retire le padding des tags mobile sur desktop. */
+        order: unset;
 
-        position: static; /* Conserve le positionnement Bootstrap d'origine. */
+        overflow: visible;
 
-        width: 150% !important; /* Restaure la largeur inline historique du menu desktop. */
+        padding: 0;
+
+        padding-right: max(15px, calc((100vw - 960px) / 2 + 15px));
+
+        position: static;
+
+        width: auto !important;
+
+    }
+
+    @media only screen and (min-width: 1200px) {
+
+        .navbar-custom .navbar-collapse {
+
+            padding-right: max(15px, calc((100vw - 1140px) / 2 + 15px));
+
+        }
 
     }
 
     .navbar-custom .navbar-nav {
 
-        align-items: center !important; /* Restaure l'alignement horizontal du menu desktop. */
+        align-items: center !important;
 
-        flex-direction: row; /* Garde les liens sur une seule ligne horizontale desktop. */
+        flex-direction: row;
 
-        flex-wrap: nowrap; /* Empêche le retour à la ligne des liens desktop. */
+        flex-wrap: nowrap;
 
-        gap: normal; /* Retire l'espacement type tags mobile sur desktop. */
+        gap: normal;
 
-        justify-content: center; /* Recentre le menu desktop comme avant. */
+        justify-content: flex-end;
 
-        margin-left: auto !important; /* Restaure le centrage Bootstrap du menu desktop. */
+        margin-left: auto !important;
 
-        margin-right: auto !important; /* Restaure le centrage Bootstrap du menu desktop. */
+        margin-right: 0 !important;
 
-        min-width: auto; /* Retire la largeur forcée des tags mobile sur desktop. */
+        min-width: auto;
 
-        overflow-x: visible; /* Désactive le scroll horizontal mobile sur desktop. */
+        overflow-x: visible;
 
-        padding: 0; /* Retire le padding des tags mobile sur desktop. */
+        padding: 0;
 
-        white-space: normal; /* Laisse les libellés desktop se comporter normalement. */
+        white-space: normal;
 
     }
 
