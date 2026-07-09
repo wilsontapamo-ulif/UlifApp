@@ -1,32 +1,56 @@
-<?php /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Debut section cours populaires cover-flow */ ?>
-<div class="section_cours ulif-section-fit" style="overflow: hidden"> <?php /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Conteneur section adapte au viewport */ ?>
-    <div class="container ulif-section-fit__inner"> <?php /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Conteneur bootstrap interne */ ?>
-        <div class="row ulif-section-fit__header"> <?php /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Zone titre compacte */ ?>
-            <h2 class="titre_section w-100"><?=t("popular_courses")?></h2> <?php /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Titre reutilise classe existante */ ?>
-            <div class="trait_long"></div> <?php /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Trait orange charte */ ?>
-        </div> <?php /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Fin zone titre */ ?>
+<?php
+/* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi
+ * Section cours populaires — coverflow 3D livres portrait viewport-fit
+ */
+?>
+<div class="section_cours ulif-section-fit" data-ulif-section-reveal> <?php /* Section pleine hauteur + reveal scroll */ ?>
+    <div class="container ulif-section-fit__inner"> <?php /* Conteneur interne flex */ ?>
 
-        <div class="row ulif-section-fit__body"> <?php /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Zone carousel full-height */ ?>
-            <div class="col-12"> <?php /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Colonne pleine largeur mobile-first */ ?>
-                <div class="ulif-coverflow ulif-coverflow--courses" data-ulif-coverflow="courses"> <?php /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Carousel reusable cours portrait */ ?>
-                    <?php foreach ($modules as $module): ?> <?php /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Boucle modules/cours */ ?>
-                        <div class="ulif-coverflow__slide"> <?php /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Slide slick atomique */ ?>
-                            <a href="<?=base_url().$lg.'/product/'.$module->data_id?>" class="lien_categorie ulif-coverflow__card ulif-coverflow__card--book" aria-label="<?=htmlspecialchars($module->titre_module, ENT_QUOTES, 'UTF-8')?>"> <?php /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Lien couverture livre sans titre UI */ ?>
-                                <img
-                                    src="<?=$module->img_module?>"
-                                    alt="<?=htmlspecialchars($module->titre_module, ENT_QUOTES, 'UTF-8')?>"
-                                    class="ulif-coverflow__img ulif-coverflow__img--book"
-                                    loading="lazy"
-                                > <?php /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Image couverture livre unique contenu visible */ ?>
-                            </a> <?php /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Fin lien couverture */ ?>
-                        </div> <?php /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Fin slide */ ?>
-                    <?php endforeach; ?> <?php /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Fin boucle modules */ ?>
-                </div> <?php /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Fin carousel cours */ ?>
-            </div> <?php /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Fin colonne */ ?>
-        </div> <?php /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Fin zone carousel */ ?>
+        <div class="ulif-coverflow-header"> <?php /* En-tête style page à propos */ ?>
+            <div class="ulif-coverflow-header__badge"><?=t("check_courses")?></div> <?php /* Badge */ ?>
+            <h2 class="ulif-coverflow-header__title"><?=t("popular_courses")?></h2> <?php /* Titre */ ?>
+            <p class="ulif-coverflow-header__text"><?=t("popular_courses_desc")?></p> <?php /* Description */ ?>
+            <div class="ulif-coverflow-header__separator" aria-hidden="true"> <?php /* Séparateur décoratif */ ?>
+                <span></span>
+                <i class="fa fa-star"></i>
+                <span></span>
+            </div>
+        </div>
 
-        <div class="row ulif-section-fit__footer" data-aos="fade-up" data-aos-duration="1000"> <?php /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Zone CTA compacte */ ?>
-            <a href="<?=base_url().$lg.'/shop/'?>" class="mx-auto btn btn-lg btn_consult_courses"><?=t("check_courses")?></a> <?php /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Bouton existant reutilise */ ?>
-        </div> <?php /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Fin zone CTA */ ?>
-    </div> <?php /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Fin container */ ?>
-</div> <?php /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi | Fin section cours populaires */ ?>
+        <div class="ulif-section-fit__body"> <?php /* Zone carrousel */ ?>
+            <div class="ulif-coverflow ulif-coverflow--courses" data-ulif-coverflow="courses" data-ulif-coverflow-visible="5"> <?php /* Carousel 3D livres */ ?>
+                <button type="button" class="ulif-coverflow__arrow ulif-coverflow__arrow--prev" aria-label="Precedent" data-ulif-coverflow-prev> <?php /* Flèche précédente */ ?>
+                    <i class="fa fa-chevron-left" aria-hidden="true"></i>
+                    <span class="ulif-coverflow__arrow-dot" aria-hidden="true"></span>
+                </button>
+
+                <div class="ulif-coverflow__stage"> <?php /* Scène perspective 3D */ ?>
+                    <div class="ulif-coverflow__track"> <?php /* Piste des slides */ ?>
+                        <?php $ulif_coverflow_i = 0; foreach ($modules as $module): ?>
+                            <div class="ulif-coverflow__slide" data-ulif-coverflow-slide="<?=$ulif_coverflow_i?>">
+                                <a href="<?=base_url().$lg.'/product/'.$module->data_id?>" class="lien_categorie ulif-coverflow__card ulif-coverflow__card--book" aria-label="<?=htmlspecialchars($module->titre_module, ENT_QUOTES, 'UTF-8')?>"> <?php /* Couverture sans titre UI */ ?>
+                                    <img
+                                        src="<?=$module->img_module?>"
+                                        alt="<?=htmlspecialchars($module->titre_module, ENT_QUOTES, 'UTF-8')?>"
+                                        class="ulif-coverflow__img ulif-coverflow__img--book"
+                                        loading="lazy"
+                                    >
+                                </a>
+                            </div>
+                        <?php $ulif_coverflow_i++; endforeach; ?>
+                    </div>
+                </div>
+
+                <button type="button" class="ulif-coverflow__arrow ulif-coverflow__arrow--next" aria-label="Suivant" data-ulif-coverflow-next> <?php /* Flèche suivante */ ?>
+                    <i class="fa fa-chevron-right" aria-hidden="true"></i>
+                    <span class="ulif-coverflow__arrow-dot" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+
+        <div class="ulif-section-fit__footer"> <?php /* Zone CTA */ ?>
+            <a href="<?=base_url().$lg.'/shop/'?>" class="mx-auto btn btn-lg btn_consult_courses"><?=t("check_courses")?></a>
+        </div>
+
+    </div>
+</div>

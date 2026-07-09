@@ -1,6 +1,6 @@
-/**
- * suzy et ivan tache mobapp 45 — Animations hero accueil :
- * typewriter, compteurs rapides, autoplay vidéo YouTube.
+﻿/**
+ * suzy tache mobapp 45 — Animations hero accueil :
+ * typewriter, compteurs rapides, autoplay vidéo YouTube et Google Drive (section works).
  */
 (function () {
     'use strict';
@@ -257,6 +257,10 @@
         return 'https://www.youtube.com/embed/' + YOUTUBE_VIDEO_ID + '?' + params.join('&');
     }
 
+    function buildDriveAutoplaySrc(fileId) {
+        return 'https://drive.google.com/file/d/' + fileId + '/preview?autoplay=1';
+    }
+
     function initYouTubeAutoplay() {
         var iframe = document.querySelector('.hero_cadre_video');
 
@@ -267,6 +271,40 @@
         iframe.src = buildYouTubeAutoplaySrc();
     }
 
+    function initWorksVideoAutoplay() {
+        var iframe = document.querySelector('.ulif_works_video[data-ulif-works-video]');
+
+        if (!iframe) {
+            return;
+        }
+
+        var fileId = iframe.getAttribute('data-ulif-works-video');
+
+        if (!fileId) {
+            return;
+        }
+
+        function applyAutoplay() {
+            iframe.src = buildDriveAutoplaySrc(fileId);
+        }
+
+        applyAutoplay();
+
+        if (document.body.classList.contains('ulif-home-intro')) {
+            var introObserver = new MutationObserver(function () {
+                if (document.body.classList.contains('ulif-home-intro-done')) {
+                    applyAutoplay();
+                    introObserver.disconnect();
+                }
+            });
+
+            introObserver.observe(document.body, {
+                attributes: true,
+                attributeFilter: ['class']
+            });
+        }
+    }
+
     function initAfterIntro() {
         initTypewriter();
         initCounters();
@@ -274,6 +312,7 @@
 
     function boot() {
         initYouTubeAutoplay();
+        initWorksVideoAutoplay();
         whenHeroReady(initAfterIntro);
     }
 

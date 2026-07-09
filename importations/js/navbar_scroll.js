@@ -1,5 +1,5 @@
-/**
- * suzy et ivan tache mobapp 45 — Navbar style Meriaz (toutes les pages) :
+﻿/**
+ * suzy tache mobapp 45 — Navbar style Meriaz (toutes les pages) :
  * une seule barre fixe ; transparente en haut → fond foncé au scroll.
  */
 (function () {
