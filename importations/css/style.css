@@ -4857,6 +4857,8 @@ background-color: #E09620; /* suzy tache mobapp 45 — Orange charte CTA */
 
     background-color: #333333;
 
+    margin-bottom: 0;
+
 }
 
 
@@ -5011,9 +5013,13 @@ background-color: #E09620; /* suzy tache mobapp 45 — Orange charte CTA */
 
     color: white;
 
-    padding: 20px;
+    padding: 12px 20px;
 
-    height: 60px;
+    height: auto;
+
+    min-height: 0;
+
+    margin-bottom: 0;
 
 }
 
@@ -5034,6 +5040,8 @@ background-color: #E09620; /* suzy tache mobapp 45 — Orange charte CTA */
 {
 
     margin-left: -50px;
+
+    margin-bottom: 0;
 
     text-align: left;
 
@@ -8162,6 +8170,12 @@ background-color: #E09620; /* suzy tache mobapp 45 — Orange charte CTA */
 
 /* suzy tache mobapp 45 — Fin styles footer public modulaire. */
 
+html,
+body
+{
+    margin-bottom: 0;
+}
+
 /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi
  * Styles coverflow 3D catégories + cours (viewport-fit, mobile-first)
  */
@@ -8364,9 +8378,15 @@ background-color: #E09620; /* suzy tache mobapp 45 — Orange charte CTA */
     display: block;
     overflow: hidden;
     border-radius: 12px;
-    background: #ffffff;
-    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.2);
-    transition: box-shadow 450ms ease;
+    background: transparent;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.2));
+    transition: filter 450ms ease;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform: translateZ(0);
 }
 
 .ulif-coverflow--categories .ulif-coverflow__slide
@@ -8384,17 +8404,17 @@ background-color: #E09620; /* suzy tache mobapp 45 — Orange charte CTA */
 
 .ulif-coverflow__slide.is-active .ulif-coverflow__card
 {
-    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.28);
+    filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.26));
 }
 
 .ulif-coverflow__slide.is-side .ulif-coverflow__card
 {
-    filter: brightness(0.92);
+    filter: brightness(0.92) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.14));
 }
 
 .ulif-coverflow__slide.is-active .ulif-coverflow__card:hover
 {
-    box-shadow: 0 22px 50px rgba(224, 150, 32, 0.34);
+    filter: drop-shadow(0 18px 42px rgba(224, 150, 32, 0.34));
 }
 
 .ulif-coverflow__img
@@ -8403,9 +8423,11 @@ background-color: #E09620; /* suzy tache mobapp 45 — Orange charte CTA */
     height: 100%;
     object-fit: cover;
     display: block;
-    border-radius: 12px;
+    border-radius: inherit;
     position: absolute;
-    inset: 0;
+    inset: -1px;
+    width: calc(100% + 2px);
+    height: calc(100% + 2px);
 }
 
 .ulif-coverflow__overlay-title
@@ -8439,12 +8461,12 @@ background-color: #E09620; /* suzy tache mobapp 45 — Orange charte CTA */
 .ulif-coverflow__img--book
 {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    inset: -1px;
+    width: calc(100% + 2px);
+    height: calc(100% + 2px);
     aspect-ratio: unset;
     object-fit: cover;
-    border-radius: 10px;
+    border-radius: inherit;
 }
 
 .ulif-coverflow__arrow
@@ -8870,5 +8892,17 @@ background-color: #E09620; /* suzy tache mobapp 45 — Orange charte CTA */
     {
         transform: translateY(-50%); /* Centre vertical conserve */
     }
+}
+
+/* Accueil : masque le debordement horizontal des slides coverflow catégories/cours */
+body.ulif-page-home
+{
+    overflow-x: hidden;
+}
+
+body.ulif-page-home .section_categories.ulif-section-fit,
+body.ulif-page-home .section_cours.ulif-section-fit
+{
+    overflow-x: hidden;
 }
 
