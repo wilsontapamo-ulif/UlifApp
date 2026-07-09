@@ -8444,16 +8444,6 @@ right: calc(50% - min(42vw, 17rem)); /* suzy tache mobapp 45 — Fleche proche b
         opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
         transform 700ms cubic-bezier(0.22, 1, 0.36, 1); /* Entree fluide */
     will-change: opacity, transform; /* Prep GPU */
-
-.ulif-coverflow__arrow--prev
-    {
-        left: calc(50% - 16rem); /* suzy tache mobapp 45 — Fleche desktop alignee carte */
-    }
-
-    .ulif-coverflow__arrow--next
-    {
-        right: calc(50% - 16rem); /* suzy tache mobapp 45 — Fleche desktop alignee carte */
-    }
 }
 
 [data-ulif-section-reveal] .ulif-section-fit__body /* Pop leger du carrousel */
@@ -8512,31 +8502,11 @@ right: calc(50% - min(42vw, 17rem)); /* suzy tache mobapp 45 — Fleche proche b
         opacity: 1; /* Toujours visible */
         transform: none; /* Sans translation */
         transition: none; /* Sans animation */
-
-transform: scale(0.86); /* suzy tache mobapp 45 — Scale lateraux mobile */
-        opacity: 0.4; /* suzy tache mobapp 45 — Lateraux plus discrets */
     }
 
-    [data-ulif-section-reveal] .ulif-coverflow__arrow /* Garde le centrage flèche */
+    [data-ulif-section-reveal] .ulif-coverflow__arrow /* Garde le centrage fleche */
     {
         transform: translateY(-50%); /* Centre vertical conserve */
     }
 }
-
-transform: scale(1); /* suzy tache mobapp 45 — Centre plein mobile */
-        opacity: 1; /* suzy tache mobapp 45 — Centre opaque */
-    }
-
-    .ulif-coverflow__card--book
-    {
-        max-width: 13.5rem; /* suzy tache mobapp 45 — Livre plus etroit mobile */
-    }
-
-    .ulif-section-fit
-    {
-        min-height: 100vh; /* suzy tache mobapp 45 — Fallback mobile */
-        min-height: 100svh; /* suzy tache mobapp 45 — Viewport stable mobile */
-    }
-}
-/* suzy tache mobapp 45 — Fin styles cover-flow modulaire categories + cours */
 
