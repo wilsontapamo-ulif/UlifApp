@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 
 
 
@@ -204,7 +204,7 @@ $lang["text_principal_md"] = "financial education that produces <span class='tex
 
 
 
-/* suzy et ivan tache mobapp 45 — i18n keys for hero section redesign (scrolling quote, subtitle, stats, floating cards). */
+/* suzy tache mobapp 45 — i18n keys for hero section redesign (scrolling quote, subtitle, stats, floating cards). */
 
 $lang["hero_quote_marquee"] = "Total financial independence is the result of radical financial education — Financial freedom begins when your money works for you.";
 
@@ -246,7 +246,7 @@ $lang["hero_skill_3"] = "Savings";
 
 $lang["hero_card_free"] = "Free courses available";
 
-/* suzy et ivan tache mobapp 45 — Hero CTA button label (replaces « Register on ulif.app »). */
+/* suzy tache mobapp 45 — Hero CTA button label (replaces « Register on ulif.app »). */
 $lang["hero_btn_start"] = "Start now";
 
 
@@ -271,9 +271,6 @@ $lang["check_courses"] = "View all courses";
 
 
 $lang["titre_testi"] = "testimonials about ul<span class='i_ulif'>i</span>f.app";
-
-
-
 $lang["close"] = "Close";
 
 
@@ -303,6 +300,8 @@ $lang["w_4"] = "Become financially free.";
 
 
 $lang["w_notice"] = "Do not have an account yet ?";
+
+$lang["works_see_more"] = "See more";
 
 
 
@@ -645,6 +644,8 @@ $lang["faq"] = "ulif.app FAQs";
 
 
 $lang["freqaq"] = "Frequently asked questions about ul<span class='i_ulif'>i</span>f.app";
+
+$lang["home_faq_see_all"] = "View all FAQs";
 
 
 

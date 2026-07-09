@@ -749,6 +749,10 @@ class Pages extends REST_Controller
 
         $data["partners"] = $this->admin_model->get_partners(0, 10);
 
+        $data["faqs"] = $this->admin_model->get_faqs(0, 5);
+
+        $data["lg"] = $this->lg;
+
         $data["modules"] = $this->admin_model->get_modules(0, 100);
 
         $data["citation"] = $this->admin_model->get_citation_today(date("Y-m-d"));
@@ -767,13 +771,15 @@ class Pages extends REST_Controller
 
         $this->load->view('templates/section_cours');
 
-        $this->load->view('templates/section_temoignages');
-
         $this->load->view('templates/section_works');
 
         $this->load->view('templates/section_citation');
 
         $this->load->view('templates/section_partner');
+
+        $this->load->view('templates/section_temoignages');
+
+        $this->load->view('templates/section_faq');
 
         $this->load->view('templates/app_footer');
 

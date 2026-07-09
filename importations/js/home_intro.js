@@ -1,5 +1,5 @@
-/**
- * suzy et ivan tache mobapp 45 — Intro accueil :
+﻿/**
+ * suzy tache mobapp 45 — Intro accueil :
  * panneau blanc monte → navbar + hero redescendent en un seul bloc (même vitesse que le panneau).
  */
 (function () {

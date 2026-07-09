@@ -1,6 +1,21 @@
+<!-- suzy tache mobapp 45 — Témoignages : fils décoratifs orange en haut à gauche et en bas à droite. -->
 <div class="section_temoignages">
-    <div class="container">
-        <div class="row">
+    <div class="ulif_testi_threads" aria-hidden="true">
+        <span class="ulif_testi_thread ulif_testi_thread--1"></span>
+        <span class="ulif_testi_thread ulif_testi_thread--2"></span>
+        <span class="ulif_testi_thread ulif_testi_thread--3"></span>
+        <span class="ulif_testi_thread ulif_testi_thread--4"></span>
+        <span class="ulif_testi_thread ulif_testi_thread--5"></span>
+        <span class="ulif_testi_thread ulif_testi_thread--6"></span>
+        <span class="ulif_testi_thread ulif_testi_thread--7"></span>
+        <span class="ulif_testi_thread ulif_testi_thread--8"></span>
+        <span class="ulif_testi_thread ulif_testi_thread--9"></span>
+        <span class="ulif_testi_thread ulif_testi_thread--10"></span>
+        <span class="ulif_testi_orb ulif_testi_orb--1"></span>
+        <span class="ulif_testi_orb ulif_testi_orb--2"></span>
+    </div>
+    <div class="container section_temoignages__inner">
+        <div class="row ulif_testi_header_row text-center">
             <h2 class="titre_section_colore w-100"><?=t("titre_testi")?></h2>
             <div class="trait_long"></div>
         </div>

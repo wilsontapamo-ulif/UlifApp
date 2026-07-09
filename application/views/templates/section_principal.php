@@ -1,4 +1,4 @@
-<!-- suzy et ivan tache mobapp 45 — Refonte hero accueil v2 : layout deux colonnes, sous-titre, stats, cartes flottantes sur la vidéo. -->
+﻿<!-- suzy tache mobapp 45 — Refonte hero accueil v2 : layout deux colonnes, sous-titre, stats, cartes flottantes sur la vidéo. -->
 <div class="bg_principal section_accueil_hero section_accueil_hero_v2">
 
     <div class="container">
@@ -23,7 +23,7 @@
 
             unset($_SESSION["message"]);
 
-        /* suzy et ivan tache mobapp 45 — Mots du titre hero pour animation intro mot par mot (bas → haut). */
+        /* suzy tache mobapp 45 — Mots du titre hero pour animation intro mot par mot (bas → haut). */
         $hero_words_part1 = preg_split('/\s+/u', trim(t('hero_title_part1')), -1, PREG_SPLIT_NO_EMPTY);
         $hero_words_accent = preg_split('/\s+/u', trim(t('hero_title_accent')), -1, PREG_SPLIT_NO_EMPTY);
 
@@ -31,7 +31,7 @@
 
         <div class="row align-items-center hero_enlango_row">
 
-            <!-- suzy et ivan tache mobapp 45 — Colonne gauche : badge, titre, sous-titre, CTA pill et statistiques (contenu ULiF existant). -->
+            <!-- suzy tache mobapp 45 — Colonne gauche : badge, titre, sous-titre, CTA pill et statistiques (contenu ULiF existant). -->
             <div class="col-sm-12 col-lg-5 hero_enlango_content">
 
                 <div class="zone_titre hero_enlango_zone">
@@ -100,7 +100,7 @@
 
                     <?php endif; ?>
 
-                    <!-- suzy et ivan tache mobapp 45 — Ajout d'une rangée de statistiques pour reproduire la section metrics du design de référence. -->
+                    <!-- suzy tache mobapp 45 — Ajout d'une rangée de statistiques pour reproduire la section metrics du design de référence. -->
                     <div class="hero_stats_row">
 
                         <div class="hero_stat_item">
@@ -129,13 +129,13 @@
 
                     </div>
 
-                    <!-- suzy et ivan tache mobapp 45 — Suppression de la flèche décorative img_fleche : absente du nouveau design hero. -->
+                    <!-- suzy tache mobapp 45 — Suppression de la flèche décorative img_fleche : absente du nouveau design hero. -->
 
                 </div>
 
             </div>
 
-            <!-- suzy et ivan tache mobapp 45 — Colonne droite : vidéo YouTube réduite + cartes flottantes (badges formations, formats, compétences, cours gratuits). -->
+            <!-- suzy tache mobapp 45 — Colonne droite : vidéo YouTube réduite + cartes flottantes (badges formations, formats, compétences, cours gratuits). -->
             <div class="col-sm-12 col-lg-7 hero_enlango_visual">
 
                 <div class="hero_visual_wrapper">
@@ -148,16 +148,16 @@
 
                     </div>
 
-                    <!-- suzy et ivan tache mobapp 45 — Suppression carte flottante gauche « 5 formats — PDF, audio, vidéo, ePub & PPT » (hero_float_card_left) : demande UX. -->
+                    <!-- suzy tache mobapp 45 — Suppression carte flottante gauche « 5 formats — PDF, audio, vidéo, ePub & PPT » (hero_float_card_left) : demande UX. -->
 
-                    <!-- suzy et ivan tache mobapp 45 — Vidéo YouTube hero avec cartes flottantes (badges + cours gratuits). -->
+                    <!-- suzy tache mobapp 45 — Vidéo YouTube hero avec cartes flottantes (badges + cours gratuits). -->
                     <div class="embed-responsive embed-responsive-16by9 image_accueil hero_video_frame">
 
                         <iframe class="embed-responsive-item cadre_video hero_cadre_video" src="https://www.youtube.com/embed/rbR_hhP7QX4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
                     </div>
 
-                    <!-- suzy et ivan tache mobapp 45 — Suppression carte « Développez vos compétences » (demande UX). -->
+                    <!-- suzy tache mobapp 45 — Suppression carte « Développez vos compétences » (demande UX). -->
 
                     <div class="hero_float_card hero_float_card_accent hero_float_card_bottom">
 

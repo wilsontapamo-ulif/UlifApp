@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 
 <?php
 
@@ -154,6 +154,6 @@ if (isset($title) && $title === 'home') {
 <body<?= !empty($ulif_body_classes) ? ' class="' . implode(' ', $ulif_body_classes) . '"' : '' ?>>
 
 <?php if (isset($title) && $title === 'home'): ?>
-<!-- suzy et ivan tache mobapp 45 — Overlay gradient intro accueil (navbar + hero), animé par home_intro.js. -->
+<!-- suzy tache mobapp 45 — Overlay gradient intro accueil (navbar + hero), animé par home_intro.js. -->
 <div id="ulif_home_intro_overlay" class="ulif_home_intro_overlay" aria-hidden="true"></div>
 <?php endif; ?>

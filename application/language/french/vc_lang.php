@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 
 
 
@@ -516,7 +516,7 @@ $lang["text_principal_md"] = "l'éducation financière qui produit <span class='
 
 
 
-/* suzy et ivan tache mobapp 45 — Clés i18n pour la section hero redesign (citation défilante, sous-titre, stats, cartes flottantes). */
+/* suzy tache mobapp 45 — Clés i18n pour la section hero redesign (citation défilante, sous-titre, stats, cartes flottantes). */
 
 $lang["hero_quote_marquee"] = "L'indépendance financière totale est le résultat d'une éducation financière radicale — La liberté financière commence lorsque votre argent travaille pour vous.";
 
@@ -558,7 +558,7 @@ $lang["hero_skill_3"] = "Épargne";
 
 $lang["hero_card_free"] = "Cours gratuits accessibles";
 
-/* suzy et ivan tache mobapp 45 — Libellé du bouton CTA hero accueil (remplace « S'inscrire sur ulif.app »). */
+/* suzy tache mobapp 45 — Libellé du bouton CTA hero accueil (remplace « S'inscrire sur ulif.app »). */
 $lang["hero_btn_start"] = "Commencer maintenant";
 
 
@@ -586,9 +586,6 @@ $lang["check_courses"] = "Consulter tous les cours";
 
 
 $lang["titre_testi"] = "témoignages à propos de ul<span class='i_ulif'>i</span>f.app";
-
-
-
 $lang["close"] = "Fermer";
 
 
@@ -618,6 +615,8 @@ $lang["w_4"] = "Devenez financièrement libre.";
 
 
 $lang["w_notice"] = "Vous n'avez pas encore de compte ?";
+
+$lang["works_see_more"] = "Voir plus";
 
 
 
@@ -960,6 +959,8 @@ $lang["faq"] = "FAQs sur ulif.app ";
 
 
 $lang["freqaq"] = "Questions fréquemment posées sur ul<span class='i_ulif'>i</span>f.app";
+
+$lang["home_faq_see_all"] = "Voir toutes les FAQs";
 
 
 
