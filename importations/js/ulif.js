@@ -1,84 +1,357 @@
-$('#myModal').on('shown.bs.modal', function () {
-    $('#myInput').trigger('focus')
-})
+/* Carrousel citation quotidienne v3 */
+(function initUlifCitationCarousel() {
+    var section = document.querySelector('[data-ulif-citation-carousel]');
+    if (!section) {
+        return;
+    }
 
-$('#citation').carousel();
+    var slides = section.querySelectorAll('.ulif_citation_slide');
+    var dots = section.querySelectorAll('[data-ulif-citation-dot]');
+    var prevBtn = section.querySelector('[data-ulif-citation-prev]');
+    var nextBtn = section.querySelector('[data-ulif-citation-next]');
+    var currentIndex = 0;
+    var isAnimating = false;
+    var autoplayDelay = 8000;
+    var autoplayTimer = null;
+    var hasEntered = false;
+    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-$('.partners').slick({
-    autoplay: true,
-    dots: true,
-    arrows: false,
-    centerMode: true,
-    centerPadding: '60px',
-    slidesToShow: 5,
-    responsive: [
-        {
-            breakpoint: 768,
-            settings: {
-                dots: true,
-                arrows: true,
-                centerMode: true,
-                centerPadding: '40px',
-                slidesToShow: 1
-            }
-        },
-        {
-            breakpoint: 480,
-            settings: {
-                arrows: true,
-                dots: true,
-                centerPadding: '40px',
-                slidesToShow: 1
-            }
-        },
-        {
-            breakpoint: 360,
-            settings: {
-                arrows: false,
-                dots: true,
-                centerPadding: '40px',
-                slidesToShow: 1
+    function getActiveSlide() {
+        return slides[currentIndex] || null;
+    }
+
+    function splitWords(element) {
+        if (!element || element.dataset.ulifWordsSplit === '1') {
+            return element ? element.querySelectorAll('.ulif_citation_word') : [];
+        }
+
+        var text = element.textContent.trim();
+        var words = text.split(/\s+/);
+        element.textContent = '';
+        element.dataset.ulifWordsSplit = '1';
+
+        for (var i = 0; i < words.length; i++) {
+            var span = document.createElement('span');
+            span.className = 'ulif_citation_word';
+            span.textContent = words[i];
+            span.style.animationDelay = (i * 0.045) + 's';
+            element.appendChild(span);
+            if (i < words.length - 1) {
+                element.appendChild(document.createTextNode(' '));
             }
         }
-    ]
-});
 
-$('.temoignages').slick({
-    autoplay: true,
-    dots: true,
-    arrows: false,
-    // centerMode: true,
-    centerPadding: '60px',
-    slidesToShow: 3,
-    responsive: [
-        {
-            breakpoint: 768,
-            settings: {
-                dots: true,
-                arrows: true,
-                centerMode: true,
-                centerPadding: '40px',
-                slidesToShow: 1
-            }
-        },
-        {
-            breakpoint: 480,
-            settings: {
-                arrows: true,
-                dots: true,
-                centerMode: true,
-                centerPadding: '40px',
-                slidesToShow: 1
+        return element.querySelectorAll('.ulif_citation_word');
+    }
+
+    function revealSlideText(slide) {
+        if (!slide) {
+            return;
+        }
+
+        var title = slide.querySelector('[data-ulif-citation-title]');
+        var body = slide.querySelector('[data-ulif-citation-body]');
+        var titleWords = splitWords(title);
+        var bodyWords = splitWords(body);
+        var allWords = [];
+
+        for (var i = 0; i < titleWords.length; i++) {
+            allWords.push(titleWords[i]);
+        }
+        for (var j = 0; j < bodyWords.length; j++) {
+            allWords.push(bodyWords[j]);
+        }
+
+        for (var k = 0; k < allWords.length; k++) {
+            allWords[k].classList.remove('is-visible');
+            void allWords[k].offsetWidth;
+            if (!reducedMotion) {
+                allWords[k].classList.add('is-visible');
+            } else {
+                allWords[k].style.opacity = '1';
+                allWords[k].style.transform = 'none';
+                allWords[k].style.filter = 'none';
             }
         }
-    ]
-});
+    }
+
+    function setTheme(theme) {
+        if (theme) {
+            section.setAttribute('data-theme', theme);
+        }
+    }
+
+    function updateDots(index) {
+        for (var i = 0; i < dots.length; i++) {
+            var isActive = i === index;
+            dots[i].classList.toggle('is-active', isActive);
+            dots[i].setAttribute('aria-selected', isActive ? 'true' : 'false');
+        }
+    }
+
+    function getMask(slide) {
+        return slide ? slide.querySelector('[data-ulif-citation-mask]') : null;
+    }
+
+    function resetMaskClasses(mask) {
+        if (!mask) {
+            return;
+        }
+        mask.classList.remove('is-crumpling', 'is-exploding', 'is-active-mask');
+    }
+
+    function playEntrance() {
+        if (hasEntered) {
+            return;
+        }
+        hasEntered = true;
+        section.classList.remove('is-entrance-pending');
+        section.classList.add('is-entrance-ready');
+
+        var activeSlide = getActiveSlide();
+        var mask = getMask(activeSlide);
+        if (mask) {
+            mask.classList.add('is-active-mask');
+        }
+        revealSlideText(activeSlide);
+        startAutoplay();
+    }
+
+    function goToSlide(nextIndex) {
+        if (isAnimating || nextIndex === currentIndex || !slides.length) {
+            return;
+        }
+
+        var outgoing = slides[currentIndex];
+        var incoming = slides[nextIndex];
+        if (!outgoing || !incoming) {
+            return;
+        }
+
+        isAnimating = true;
+        stopAutoplay();
+
+        var outgoingMask = getMask(outgoing);
+        var incomingMask = getMask(incoming);
+        var theme = incoming.getAttribute('data-theme');
+
+        setTheme(theme);
+        updateDots(nextIndex);
+
+        if (reducedMotion) {
+            outgoing.classList.remove('is-active');
+            outgoing.setAttribute('aria-hidden', 'true');
+            incoming.classList.add('is-active');
+            incoming.setAttribute('aria-hidden', 'false');
+            revealSlideText(incoming);
+            currentIndex = nextIndex;
+            isAnimating = false;
+            startAutoplay();
+            return;
+        }
+
+        outgoing.classList.add('is-leaving');
+        if (outgoingMask) {
+            outgoingMask.classList.add('is-crumpling');
+        }
+
+        window.setTimeout(function () {
+            outgoing.classList.remove('is-active', 'is-leaving');
+            outgoing.setAttribute('aria-hidden', 'true');
+            resetMaskClasses(outgoingMask);
+
+            incoming.classList.add('is-active');
+            incoming.setAttribute('aria-hidden', 'false');
+
+            if (incomingMask) {
+                resetMaskClasses(incomingMask);
+                incomingMask.classList.add('is-exploding');
+            }
+
+            revealSlideText(incoming);
+            currentIndex = nextIndex;
+
+            window.setTimeout(function () {
+                if (incomingMask) {
+                    incomingMask.classList.remove('is-exploding');
+                }
+                isAnimating = false;
+                startAutoplay();
+            }, 980);
+        }, 680);
+    }
+
+    function goNext() {
+        goToSlide((currentIndex + 1) % slides.length);
+    }
+
+    function goPrev() {
+        goToSlide((currentIndex - 1 + slides.length) % slides.length);
+    }
+
+    function startAutoplay() {
+        stopAutoplay();
+        if (slides.length < 2) {
+            return;
+        }
+        autoplayTimer = window.setInterval(goNext, autoplayDelay);
+    }
+
+    function stopAutoplay() {
+        if (autoplayTimer) {
+            window.clearInterval(autoplayTimer);
+            autoplayTimer = null;
+        }
+    }
+
+    section.classList.add('is-entrance-pending');
+
+    var firstSlide = getActiveSlide();
+    if (firstSlide && !reducedMotion) {
+        splitWords(firstSlide.querySelector('[data-ulif-citation-title]'));
+        splitWords(firstSlide.querySelector('[data-ulif-citation-body]'));
+    }
+
+    if (prevBtn) {
+        prevBtn.addEventListener('click', goPrev);
+    }
+
+    if (nextBtn) {
+        nextBtn.addEventListener('click', goNext);
+    }
+
+    for (var d = 0; d < dots.length; d++) {
+        (function (dotIndex) {
+            dots[dotIndex].addEventListener('click', function () {
+                if (dotIndex !== currentIndex) {
+                    goToSlide(dotIndex);
+                }
+            });
+        })(d);
+    }
+
+    section.addEventListener('mouseenter', stopAutoplay);
+    section.addEventListener('mouseleave', startAutoplay);
+    section.addEventListener('focusin', stopAutoplay);
+    section.addEventListener('focusout', startAutoplay);
+
+    if (!('IntersectionObserver' in window)) {
+        playEntrance();
+        return;
+    }
+
+    var entranceObserver = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting && entries[i].intersectionRatio >= 0.25) {
+                playEntrance();
+                entranceObserver.disconnect();
+                break;
+            }
+        }
+    }, {
+        threshold: [0, 0.25, 0.5],
+        rootMargin: '0px 0px -8% 0px'
+    });
+
+    entranceObserver.observe(section);
+})();
+
+(function ($) {
+    'use strict';
+
+    if (typeof $ === 'undefined' || !$.fn || typeof $.fn.on !== 'function') {
+        return;
+    }
+
+    $(function () {
+        $('#myModal').on('shown.bs.modal', function () {
+            $('#myInput').trigger('focus');
+        });
+
+        if (typeof $.fn.slick !== 'function') {
+            return;
+        }
+
+        $('.partners').slick({
+            autoplay: true,
+            dots: true,
+            arrows: false,
+            centerMode: true,
+            centerPadding: '60px',
+            slidesToShow: 5,
+            responsive: [
+                {
+                    breakpoint: 768,
+                    settings: {
+                        dots: true,
+                        arrows: true,
+                        centerMode: true,
+                        centerPadding: '40px',
+                        slidesToShow: 1
+                    }
+                },
+                {
+                    breakpoint: 480,
+                    settings: {
+                        arrows: true,
+                        dots: true,
+                        centerPadding: '40px',
+                        slidesToShow: 1
+                    }
+                },
+                {
+                    breakpoint: 360,
+                    settings: {
+                        arrows: false,
+                        dots: true,
+                        centerPadding: '40px',
+                        slidesToShow: 1
+                    }
+                }
+            ]
+        });
+
+        $('.temoignages').slick({
+            autoplay: true,
+            dots: true,
+            arrows: false,
+            centerPadding: '60px',
+            slidesToShow: 3,
+            responsive: [
+                {
+                    breakpoint: 768,
+                    settings: {
+                        dots: true,
+                        arrows: true,
+                        centerMode: true,
+                        centerPadding: '40px',
+                        slidesToShow: 1
+                    }
+                },
+                {
+                    breakpoint: 480,
+                    settings: {
+                        arrows: true,
+                        dots: true,
+                        centerMode: true,
+                        centerPadding: '40px',
+                        slidesToShow: 1
+                    }
+                }
+            ]
+        });
+    });
+})(jQuery);
 
 /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi
  * Moteur coverflow 3D réutilisable (catégories + cours)
  */
 (function ($) { /* IIFE jQuery isolee */
     'use strict'; /* Mode strict */
+
+    if (typeof $ === 'undefined' || !$.fn || typeof $.fn.on !== 'function') {
+        return;
+    }
 
     var instances = []; /* Liste des carrousels actifs */
 

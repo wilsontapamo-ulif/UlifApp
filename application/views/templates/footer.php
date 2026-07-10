@@ -518,13 +518,11 @@
 
 <div class="">
 
-    <script src="<?= import_url('js/jquery-3.3.1.slim.min.js'); ?>"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 
-    <script src="<?= import_url('js/popper.min.js'); ?>"></script>
+    <script src="<?= import_url('js/bootstrap.bundle.js'); ?>"></script>
 
-    <script src="<?= import_url('js/bootstrap.min.js'); ?>"></script>
-
-    <script src="<?= import_url('slick/slick.min.js'); ?>"></script>
+    <script src="<?= import_url('slick/slick.js'); ?>"></script>
 
     <script src="<?= import_url('js/ulif.js'); ?>"></script>
 
@@ -535,7 +533,7 @@
     <!-- suzy tache mobapp 45 — Animation intro accueil (navbar + hero). -->
     <script src="<?= import_url('js/home_intro.js'); ?>"></script>
     <!-- suzy tache mobapp 45 — Typewriter, compteurs stats et flottement hero. -->
-    <script src="<?= import_url('js/hero_animations.js'); ?>"></script>
+    <script src="<?= import_url('js/hero_animations.js'); ?>?v=20260710"></script>
     <?php endif; ?>
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
@@ -584,21 +582,9 @@
 
     </script>
 
-
-
-    <script>
-
-        document.addEventListener('DOMContentLoaded', e => {
-
-            $('#input-datalist').autocomplete()
-
-        }, false);
-
-    </script>
-
     <!-- Service Worker Registration + Update Detection -->
     <script>
-        if ('serviceWorker' in navigator) {
+        if ('serviceWorker' in navigator && window.isSecureContext && !(location.hostname === 'localhost' && location.protocol === 'https:')) {
             let swRegistration = null;
             const updateBanner = document.getElementById('pwa-update-banner');
 

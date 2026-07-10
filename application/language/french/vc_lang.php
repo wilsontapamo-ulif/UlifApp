@@ -582,8 +582,18 @@ $lang["popular_courses_desc"] = "Parcourez nos ouvrages et formations les plus s
 
 $lang["check_courses"] = "Consulter tous les cours";
 
-
-
+$lang["badge_works"] = "Processus simplifié";
+$lang["badge_citation"] = "Inspiration du jour";
+$lang["desc_citation_section"] = "Une pensée motivante pour accompagner votre parcours entrepreneurial chaque jour.";
+$lang["badge_partners"] = "Écosystème ULiF";
+$lang["desc_partners"] = "Des organisations de confiance qui partagent notre vision de l'éducation financière.";
+$lang["badge_testi"] = "La communauté parle";
+$lang["desc_testi"] = "Découvrez les retours d'expérience de nos apprenants et entrepreneurs.";
+$lang["testi_feedback_label"] = "Retour de nos clients";
+$lang["testi_feedback_label"] = "Retour de nos clients";
+$lang["testi_feedback_label"] = "Retour de notre communauté";
+$lang["testi_feedback_label"] = "Retour client";
+$lang["desc_faq"] = "Retrouvez les réponses aux questions les plus courantes sur ULiF.app.";
 
 $lang["titre_testi"] = "témoignages à propos de ul<span class='i_ulif'>i</span>f.app";
 $lang["close"] = "Fermer";
@@ -629,6 +639,22 @@ $lang["sub_title_citation"] = "N'arrêtez jamais d'apprendre !";
 
 
 $lang["description_citation"] = "L’éducation entrepreneuriale est notre passion. Nous apprenons, nous désapprenons et nous réapprenons les secrets de la création des richesses. Car l’indépendance financière totale est le résultat d’une éducation financière radicale.";
+
+
+
+$lang["sub_title_citation_2"] = "L'action bat la perfection";
+
+
+
+$lang["description_citation_2"] = "Chaque jour est une opportunité de progresser. Chez ULIF, nous croyons que l'entrepreneuriat se construit pas à pas, avec courage et détermination.";
+
+
+
+$lang["sub_title_citation_3"] = "Investissez en vous-même";
+
+
+
+$lang["description_citation_3"] = "Votre plus grand actif, c'est votre savoir. Formez-vous, expérimentez, échouez, recommencez — c'est ainsi que naissent les leaders de demain.";
 
 
 

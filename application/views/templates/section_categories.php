@@ -3,7 +3,7 @@
  * Section catégories populaires — coverflow 3D viewport-fit
  */
 ?>
-<div class="section_categories ulif-section-fit" data-ulif-section-reveal> <?php /* Section pleine hauteur + reveal scroll */ ?>
+<div class="section_categories ulif-section-fit ulif-categories-pro" data-ulif-section-reveal> <?php /* Section pleine hauteur + reveal scroll */ ?>
     <div class="container ulif-section-fit__inner"> <?php /* Conteneur interne flex */ ?>
 
         <div class="ulif-coverflow-header"> <?php /* En-tête style page à propos */ ?>

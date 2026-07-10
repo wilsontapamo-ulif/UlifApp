@@ -1,6 +1,6 @@
 ﻿/**
  * suzy tache mobapp 45 — Animations hero accueil :
- * typewriter, compteurs rapides, autoplay vidéo YouTube et Google Drive (section works).
+ * typewriter, compteurs rapides et autoplay vidéo YouTube (hero + section works).
  */
 (function () {
     'use strict';
@@ -244,7 +244,8 @@
         });
     }
 
-    function buildYouTubeAutoplaySrc() {
+    function buildYouTubeAutoplaySrc(videoId) {
+        var id = videoId || YOUTUBE_VIDEO_ID;
         var params = [
             'autoplay=1',
             'mute=1',
@@ -254,11 +255,7 @@
             'modestbranding=1'
         ];
 
-        return 'https://www.youtube.com/embed/' + YOUTUBE_VIDEO_ID + '?' + params.join('&');
-    }
-
-    function buildDriveAutoplaySrc(fileId) {
-        return 'https://drive.google.com/file/d/' + fileId + '/preview?autoplay=1';
+        return 'https://www.youtube.com/embed/' + id + '?' + params.join('&');
     }
 
     function initYouTubeAutoplay() {
@@ -278,14 +275,14 @@
             return;
         }
 
-        var fileId = iframe.getAttribute('data-ulif-works-video');
+        var videoId = iframe.getAttribute('data-ulif-works-video');
 
-        if (!fileId) {
+        if (!videoId) {
             return;
         }
 
         function applyAutoplay() {
-            iframe.src = buildDriveAutoplaySrc(fileId);
+            iframe.src = buildYouTubeAutoplaySrc(videoId);
         }
 
         applyAutoplay();

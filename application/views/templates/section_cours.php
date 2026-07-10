@@ -3,7 +3,7 @@
  * Section cours populaires — coverflow 3D livres portrait viewport-fit
  */
 ?>
-<div class="section_cours ulif-section-fit" data-ulif-section-reveal> <?php /* Section pleine hauteur + reveal scroll */ ?>
+<div class="section_cours ulif-section-fit ulif-courses-compact" data-ulif-section-reveal> <?php /* Section compacte + reveal scroll */ ?>
     <div class="container ulif-section-fit__inner"> <?php /* Conteneur interne flex */ ?>
 
         <div class="ulif-coverflow-header"> <?php /* En-tête style page à propos */ ?>

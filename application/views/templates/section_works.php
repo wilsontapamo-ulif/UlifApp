@@ -1,57 +1,49 @@
 <?php
 $ulif_works_lg = isset($lg) ? $lg : 'fr';
-$ulif_works_steps = array(
-    array('num' => 1, 'text' => t('w_1')),
-    array('num' => 2, 'text' => t('w_2')),
-    array('num' => 3, 'text' => t('w_3')),
-    array('num' => 4, 'text' => t('w_4')),
-);
+$ulif_works_steps = [
+    ['icon' => 'fa-user-plus', 'text' => t('w_1')],
+    ['icon' => 'fa-credit-card', 'text' => t('w_2')],
+    ['icon' => 'fa-graduation-cap', 'text' => t('w_3')],
+    ['icon' => 'fa-line-chart', 'text' => t('w_4')],
+];
 ?>
-<!-- suzy tache mobapp 45 — Section « Comment fonctionne » : fond fils décoratifs, cartes flottantes, vidéo + 4 étapes, CTA inscription + lien FAQs. -->
-<section class="section_works section_works_v2" aria-labelledby="ulif_works_title">
-    <div class="ulif_works_threads" aria-hidden="true">
-        <span class="ulif_works_thread ulif_works_thread--1"></span>
-        <span class="ulif_works_thread ulif_works_thread--2"></span>
-        <span class="ulif_works_thread ulif_works_thread--3"></span>
-        <span class="ulif_works_thread ulif_works_thread--4"></span>
-        <span class="ulif_works_orb ulif_works_orb--1"></span>
-        <span class="ulif_works_orb ulif_works_orb--2"></span>
-    </div>
+<!-- suzy tache mobapp 45 — Section « Comment fonctionne » v3 : fond grillage, vidéo centrée, timeline icônes. -->
+<section class="section_works section_works_v2 section_works_v3" aria-labelledby="ulif_works_title">
+    <div class="ulif_works_grid" aria-hidden="true"></div>
 
     <div class="container section_works_v2__inner">
-        <div class="row ulif_works_header_row text-center">
-            <h2 id="ulif_works_title" class="ulif_works_title w-100"><?= t('titre_works') ?></h2>
-            <div class="trait_long"></div>
-        </div>
-
-        <div class="row ulif_works_intro_row">
-            <div class="col-12 col-lg-10 offset-lg-1">
-                <p class="ulif_works_intro text-center"><?= t('description_works') ?></p>
+        <div class="ulif-coverflow-header">
+            <div class="ulif-coverflow-header__badge"><?= t('badge_works') ?></div>
+            <h2 id="ulif_works_title" class="ulif-coverflow-header__title"><?= t('titre_works') ?></h2>
+            <p class="ulif-coverflow-header__text"><?= t('description_works') ?></p>
+            <div class="ulif-coverflow-header__separator" aria-hidden="true">
+                <span></span>
+                <i class="fa fa-star"></i>
+                <span></span>
             </div>
         </div>
 
-        <div class="row ulif_works_content_row align-items-center" data-aos="fade-up" data-aos-duration="900">
-            <div class="col-12 col-lg-6 ulif_works_video_col">
-                <div class="ulif_works_video_frame ulif_works_float">
-                    <iframe class="ulif_works_video"
-                        data-ulif-works-video="1vyg2VZomtRk6xgsLoLGq9vq8fU1pm1z2"
-                        src="about:blank"
-                        title="<?= htmlspecialchars(strip_tags(t('titre_works')), ENT_QUOTES, 'UTF-8') ?>"
-                        allow="autoplay; encrypted-media"
-                        allowfullscreen></iframe>
-                </div>
+        <div class="ulif_works_video_block" data-aos="fade-up" data-aos-duration="800">
+            <div class="ulif_works_video_frame">
+                <iframe class="ulif_works_video"
+                    data-ulif-works-video="rbR_hhP7QX4"
+                    src="about:blank"
+                    title="<?= htmlspecialchars(strip_tags(t('titre_works')), ENT_QUOTES, 'UTF-8') ?>"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen></iframe>
             </div>
+        </div>
 
-            <div class="col-12 col-lg-6 ulif_works_steps_col">
-                <div class="ulif_works_steps">
-                    <?php foreach ($ulif_works_steps as $ulif_step_index => $ulif_step): ?>
-                    <article class="ulif_works_step_card ulif_works_float" style="--float-delay: <?= (int) ($ulif_step_index * 0.35) ?>s">
-                        <span class="ulif_works_step_num"><?= (int) $ulif_step['num'] ?></span>
-                        <p class="ulif_works_step_text"><?= htmlspecialchars($ulif_step['text'], ENT_QUOTES, 'UTF-8') ?></p>
-                    </article>
-                    <?php endforeach; ?>
+        <div class="ulif_works_timeline" data-aos="fade-up" data-aos-duration="900" data-aos-delay="120">
+            <div class="ulif_works_timeline__track" aria-hidden="true"></div>
+            <?php foreach ($ulif_works_steps as $ulif_step_index => $ulif_step) : ?>
+            <article class="ulif_works_timeline__node ulif_works_timeline__node--<?= (int) ($ulif_step_index + 1) ?>">
+                <div class="ulif_works_timeline__icon-wrap">
+                    <i class="fa <?= htmlspecialchars($ulif_step['icon'], ENT_QUOTES, 'UTF-8') ?>" aria-hidden="true"></i>
                 </div>
-            </div>
+                <p class="ulif_works_timeline__text"><?= htmlspecialchars($ulif_step['text'], ENT_QUOTES, 'UTF-8') ?></p>
+            </article>
+            <?php endforeach; ?>
         </div>
 
         <div class="row ulif_works_cta_row">
