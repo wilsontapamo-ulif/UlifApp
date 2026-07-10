@@ -453,6 +453,11 @@ $lang["seminars"] = "Séminaires";
 
 
 $lang["contact_us"] = "Nous contacter";
+$lang["reponse_24h"]="Reponse sous 24h ouvrees";
+$lang["trust_securise"]="Securise";
+$lang["trust_rapide"]= "Reponse rapide";
+$lang["trust_humain"]="Equipe Humaine";
+// $lang["trust_humain"]="Equipe Humaine";
 
 
 

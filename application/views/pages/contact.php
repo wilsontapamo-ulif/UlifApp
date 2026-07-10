@@ -1,481 +1,150 @@
-<script src="https://www.google.com/recaptcha/api.js"></script>
+<link rel="stylesheet" href="<?=base_url().'importations/assets/css/contact.css'?>">
 
+<!-- =========================================================
+     EN-TÊTE
+     ========================================================= -->
+<div class="section-contact-hero">
+    <div class="container text-center">
+        <span class="contact-badge" data-aos="fade-up" data-aos-duration="600"><?=t("contact_us_2")?></span>
+        <h1 class="contact-titre" data-aos="fade-up" data-aos-duration="700" data-aos-delay="100"><?=t("keep_touch")?></h1>
+        <p class="contact-soustitre" data-aos="fade-up" data-aos-duration="700" data-aos-delay="200"><?=t("we_stay")?></p>
+    </div>
+</div>
 
-
-<script>
-
-
-
-    function onSubmit(token) {
-
-
-
-        var form = document.getElementById("fsign_in");
-
-
-
-
-
-
-
-        if(form.checkValidity())
-
-
-
-        {
-
-
-
-            // alert("Gone !");
-
-
-
-            form.submit();
-
-
-
-        }else
-
-
-
-        {
-
-
-
-            // alert("Not validated !");
-
-
-
-            grecaptcha.reset();
-
-
-
-            form.reportValidity();
-
-
-
-        }
-
-
-
-    }
-
-
-
-</script>
-
-
-
-
-
-
-
-<div class="bg_principal">
-
-
-
+<!-- =========================================================
+     CORPS — PANNEAU INFOS + FORMULAIRE
+     ========================================================= -->
+<div class="section-contact-body">
     <div class="container">
 
+        <?php if(isset($_SESSION["message"])): ?>
+        <div class="row">
+            <div class="col-sm-12 col-md-8 offset-md-2">
+                <div class="contact-flash-message" data-aos="fade-down" data-aos-duration="500">
+                    <i class="fa fa-check-circle"></i> <?=$_SESSION["message"]?>
+                </div>
+            </div>
+        </div>
+        <?php endif; ?>
+        <?php if(isset($_SESSION["message"])) unset($_SESSION["message"]); ?>
 
+        <div class="contact-split">
 
-        <?php if(isset($_SESSION["message"])):?>
+            <!-- ---------- PANNEAU INFOS (fond sombre) ---------- -->
+            <div class="contact-info-panel" data-aos="fade-right" data-aos-duration="800">
 
-
-
-            <div class="row">
-
-
-
-                <div class="mt-3 text-center bg-success text-white col-sm-12 col-md-8 offset-md-2 rounded shadow-sm p-1" style="font-size: medium;">
-
-
-
-                    <?=$_SESSION["message"]?>
-
-
-
+                <div class="contact-info-item" style="animation-delay:0.05s;">
+                    <div class="contact-info-icon">
+                        <i class="fa fa-map-marker" aria-hidden="true"></i>
+                    </div>
+                    <div>
+                        <p class="contact-info-label"><?=t("location")?></p>
+                        <p class="contact-info-value">Rond-point express, St Marc</p>
+                    </div>
                 </div>
 
+                <div class="contact-info-item" style="animation-delay:0.15s;">
+                    <div class="contact-info-icon">
+                        <i class="fa fa-phone" aria-hidden="true"></i>
+                    </div>
+                    <div>
+                        <p class="contact-info-label"><?=t("phone")?></p>
+                        <p class="contact-info-value">(+237) 690 462 829</p>
+                    </div>
+                </div>
 
+                <div class="contact-info-item" style="animation-delay:0.25s;">
+                    <div class="contact-info-icon contact-info-icon-whatsapp">
+                        <i class="fa fa-whatsapp" aria-hidden="true"></i>
+                        <span class="contact-pulse-dot"></span>
+                    </div>
+                    <div>
+                        <p class="contact-info-label"><?=t("on_line")?></p>
+                        <p class="contact-info-value">(+237) 690 462 829</p>
+                    </div>
+                </div>
 
+                <div class="contact-info-item" style="animation-delay:0.35s;">
+                    <div class="contact-info-icon">
+                        <i class="fa fa-envelope" aria-hidden="true"></i>
+                    </div>
+                    <div>
+                        <p class="contact-info-label"><?=t("mail_address")?></p>
+                        <p class="contact-info-value">contact@ulif.app</p>
+                    </div>
+                </div>
+
+                <div class="contact-response-badge" data-aos="fade-up" data-aos-duration="500" data-aos-delay="450">
+                    <i class="fa fa-clock-o"></i> <?=t("reponse_24h")?>
+                </div>
+
+                <div class="contact-trust-row" data-aos="fade-up" data-aos-duration="500" data-aos-delay="550">
+                    <div class="contact-trust-item">
+                        <i class="fa fa-shield"></i>
+                        <span><?=t("trust_securise")?></span>
+                    </div>
+                    <div class="contact-trust-item">
+                        <i class="fa fa-bolt"></i>
+                        <span><?=t("trust_rapide")?></span>
+                    </div>
+                    <div class="contact-trust-item">
+                        <i class="fa fa-users"></i>
+                        <span><?=t("trust_humain")?></span>
+                    </div>
+                </div>
             </div>
 
-
-
-        <?php endif;?>
-
-
-
-        <?php
-
-
-
-            if(isset($_SESSION["message"]))
-
-
-
-                unset($_SESSION["message"]);
-
-
-
-        ?>
-
-
-
-
-
-
-
-        <div class="row">
-
-
-
-            <div class="col-sm-12 col-md-12">
-
-
-
-                <div class="row arriere_contact">
-
-
-
-                    <div data-aos="fade-right" data-aos-duration="1000" class="col-sm-12 col-md-6">
-
-
-
-                        <h3 class="sous_titre_about text-md-left text-center"><?=t("contact_us_2")?></h3>
-
-
-
-                        <h2 class="text-md-left text-center titre_form"><?=t("keep_touch")?></h2>
-
-
-
-                        <p class="text-md-left text-center">
-
-
-
-                            <?=t("we_stay")?>
-
-
-
-                        </p>
-
-
-
-                        <p class="text-md-left text-center">
-
-
-
-                            <span class="icon_contact text-center">
-
-
-
-                                <i class="fa fa-map-marker" aria-hidden="true"></i>
-
-
-
-                            </span>
-
-
-
-                            <span class="text_contact_icone"><?=t("location")?><br></span>
-
-
-
-                            <span class="description_contact_icone">Rond-point express, St Marc</span>
-
-
-
-                            <br>
-
-
-
-                        </p>
-
-
-
-                        <hr>
-
-
-
-                        <p class="text-md-left text-center">
-
-
-
-                            <strong class=""><?=t("phone")?></strong>
-
-
-
-                        </p>
-
-
-
-                        <p class="text-md-left text-center">
-
-
-
-                            <span class="icon_contact text-center">
-
-
-
-                                <i class="fa fa-phone" aria-hidden="true"></i>
-
-
-
-                            </span>
-
-
-
-                            <span class="description_contact_icone">(+237) 690 462 829</span> <br>
-
-
-
-                            
-
-
-
-                            <br>
-
-
-
-<!--                            <span class="icon_contact text-center">
-
-
-
-                                <i class="fa fa-phone" aria-hidden="true"></i>
-
-
-
-                            </span>
-
-
-
-                            <span class="description_contact_icone">(+237) 620 423 279</span> <br>
-
-
-
-                            <br>-->
-
-
-
-                        </p>
-
-
-
-                        <hr>
-
-
-
-                        <p class="text-md-left text-center">
-
-
-
-                            <strong class=""><?=t("on_line")?></strong>
-
-
-
-                        </p>
-
-
-
-                        <p class="text-md-left text-center">
-
-
-
-                            <span class="icon_contact text-center">
-
-
-
-                                <i class="fa fa-whatsapp" aria-hidden="true"></i>
-
-
-
-                            </span>
-
-
-
-                            <span class="text_contact_icone">Whatsapp <br></span>
-
-
-
-                            <span class="description_contact_icone">(+237) 690 462 829</span>
-
-
-
-                            <br>
-
-
-
-                        </p>
-
-
-
-                        <hr>
-
-
-
-                        <p class="text-md-left text-center">
-
-
-
-                            <?=t("more_informations")?>
-
-
-
-                        </p>
-
-
-
-                        <p class="text-md-left text-center">
-
-
-
-                            <span class="icon_contact text-center">
-
-
-
-                                <i class="fa fa-envelope" aria-hidden="true"></i>
-
-
-
-                            </span>
-
-
-
-                            <span class="text_contact_icone"><?=t("mail_address")?><br></span>
-
-
-
-                            <span class="description_contact_icone">contact@ulif.app</span>
-
-
-
-                            <br> <br>
-
-
-
-                        </p>
-
-
-
+            <!-- ---------- FORMULAIRE (carte élevée) ---------- -->
+            <div class="contact-form-panel" data-aos="fade-left" data-aos-duration="800">
+                <form id="fsign_in" action="<?='contact_us'?>" method="post">
+
+                    <div class="contact-field-group">
+                        <label for="input_nom"><?=t("name")?></label>
+                        <div class="contact-field-wrapper">
+                            <i class="fa fa-user"></i>
+                            <input name="nom" type="text" id="input_nom" placeholder="<?=t("type_name")?>" required>
+                        </div>
                     </div>
 
-
-
-                    <form id="fsign_in" action="<?='contact_us'?>" method="post" class="bg-white shadow-sm rounded form_connexion col-sm-12 col-md-5">
-
-
-
-                        <div class="form-group">
-
-
-
-                            <label for="exampleInputNom"><?=t("name")?></label>
-
-
-
-                            <input name="nom" type="text" class="form-control" id="exampleInputNom" aria-describedby="nomHelp" placeholder="<?=t("type_name")?>" required>
-
-
-
+                    <div class="contact-field-group">
+                        <label for="input_email"><?=t("mail_address")?></label>
+                        <div class="contact-field-wrapper">
+                            <i class="fa fa-at"></i>
+                            <input name="email" type="email" id="input_email" placeholder="<?=t("type_email")?>" required>
                         </div>
+                    </div>
 
-
-
-                        <div class="form-group">
-
-
-
-                            <label for="exampleInputEmail1"><?=t("mail_address")?></label>
-
-
-
-                            <input name="email" type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="<?=t("type_email")?>" required>
-
-
-
+                    <div class="contact-field-group">
+                        <label for="input_tel"><?=t("phone_number")?></label>
+                        <div class="contact-field-wrapper">
+                            <i class="fa fa-phone"></i>
+                            <input name="telephone" type="tel" id="input_tel" placeholder="<?=t("phone_number")?>" required>
                         </div>
+                    </div>
 
-
-
-                        <div class="form-group">
-
-
-
-                            <label for="exampleInputPhone"><?=t("phone_number")?></label>
-
-
-
-                            <input name="telephone" type="tel" class="form-control" id="exampleInputPhone" aria-describedby="phonelHelp" placeholder="<?=t("phone_number")?>" required>
-
-
-
+                    <div class="contact-field-group">
+                        <label for="input_message"><?=t("your_message")?></label>
+                        <div class="contact-field-wrapper contact-field-wrapper-textarea">
+                            <textarea name="message" id="input_message" rows="4" placeholder="<?=t("your_message")?>" required></textarea>
                         </div>
+                    </div>
 
+                    <!-- Champ piège anti-spam (remplace le reCAPTCHA) : invisible pour un humain, rempli automatiquement par la plupart des bots -->
+                    <div class="contact-honeypot" aria-hidden="true">
+                        <label for="site_web">Site web</label>
+                        <input type="text" name="site_web" id="site_web" tabindex="-1" autocomplete="off">
+                    </div>
 
+                    <input type="hidden" name="web" value="1">
 
-                        <div class="form-group">
+                    <button type="submit" class="contact-btn-submit">
+                        <span><?=t("contacter")?></span> <i class="fa fa-paper-plane"></i>
+                    </button>
 
-
-
-                            <textarea name="message" id="" cols="33" rows="5" class="w-100" placeholder="<?=t("your_message")?>" required></textarea>
-
-
-
-                        </div>
-
-
-
-                        <input type="hidden" name="web" value="1">
-
-
-
-
-
-
-
-                        <button class="g-recaptcha btn btn_form"
-
-
-
-                                data-sitekey="6LdgcEMlAAAAAM0UGDpun8wvUi65XFnj-R8YLuMh"
-
-
-
-                                data-callback='onSubmit'
-
-
-
-                                data-action='submit'>
-
-
-
-                            <?=t("contacter")?>
-
-
-
-                        </button>
-
-
-
-                    </form>
-
-
-
-                </div>
-
-
-
+                    <!-- <p class="contact-form-footnote"><?=t("contact_footnote")?></p> -->
+                </form>
             </div>
 
-
-
         </div>
-
-
-
     </div>
-
-
-
 </div>

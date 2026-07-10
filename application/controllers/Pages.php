@@ -2789,7 +2789,7 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
 
 
 
-    // Accès à la page Contact
+    // Accès à la page Contact - Version modernisée avec données dynamiques
 
     public function contact_get($page="contact")
 
@@ -2801,7 +2801,8 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
 
         $data["footer"] = $this->footer;
 
-
+        // Passer les paramètres de configuration à la vue pour les données réelles du projet
+        $data["config"] = $this->footer;
 
         $this->load->view('templates/header', $data);
 
