@@ -204,13 +204,17 @@ $lang["text_principal_md"] = "financial education that produces <span class='tex
 
 
 
-/* suzy et ivan tache mobapp 45 — i18n keys for hero section redesign (scrolling quote, subtitle, stats, floating cards). */
+/* suzy tache mobapp 45 — i18n keys for hero section redesign (scrolling quote, subtitle, stats, floating cards). */
 
 $lang["hero_quote_marquee"] = "Total financial independence is the result of radical financial education — Financial freedom begins when your money works for you.";
 
 $lang["hero_title_part1"] = "Financial education that produces";
 
 $lang["hero_title_accent"] = "financial freedom";
+
+$lang["hero_cycle_slot"] = "freedom";
+
+$lang["hero_cycle_words"] = "freedom|independence|wealth|savings|prosperity";
 
 $lang["hero_subtitle"] = "A platform for financial education, personal growth and entrepreneurial development to master your finances and unlock financial freedom.";
 
@@ -242,7 +246,7 @@ $lang["hero_skill_3"] = "Savings";
 
 $lang["hero_card_free"] = "Free courses available";
 
-/* suzy et ivan tache mobapp 45 — Hero CTA button label (replaces « Register on ulif.app »). */
+/* suzy tache mobapp 45 — Hero CTA button label (replaces « Register on ulif.app »). */
 $lang["hero_btn_start"] = "Start now";
 
 
@@ -251,11 +255,14 @@ $lang["btn_inscription"] = "Register on ul<span class='i_ulif'>i</span>f.app";
 
 
 
-$lang["popular_cats"] = "popular categories";
+/* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi — clés i18n coverflow */
+$lang["popular_cats"] = "popular categories"; /* Categories section title */
 
+$lang["popular_cats_desc"] = "Browse our flagship categories and quickly find the training that matches your financial goals."; /* Categories description about-style */
 
+$lang["popular_courses"] = "popular courses"; /* Courses section title */
 
-$lang["popular_courses"] = "popular courses";
+$lang["popular_courses_desc"] = "Explore our most followed books and courses in an immersive library-style coverflow."; /* Courses description about-style */
 
 
 
@@ -264,9 +271,6 @@ $lang["check_courses"] = "View all courses";
 
 
 $lang["titre_testi"] = "testimonials about ul<span class='i_ulif'>i</span>f.app";
-
-
-
 $lang["close"] = "Close";
 
 
@@ -296,6 +300,8 @@ $lang["w_4"] = "Become financially free.";
 
 
 $lang["w_notice"] = "Do not have an account yet ?";
+
+$lang["works_see_more"] = "See more";
 
 
 
@@ -638,6 +644,8 @@ $lang["faq"] = "ulif.app FAQs";
 
 
 $lang["freqaq"] = "Frequently asked questions about ul<span class='i_ulif'>i</span>f.app";
+
+$lang["home_faq_see_all"] = "View all FAQs";
 
 
 
@@ -1753,7 +1761,9 @@ $lang["cta_about_texte"] = "Join the ulif.app community now and start your journ
 // Slogan section (About page)
 $lang["slogan_badge"] = "Financial Freedom";
 $lang["slogan_principal"] = "Our Slogan";
-$lang["slogan_description"] = "Financial education that produces financial freedom.";
+$lang["slogan_principal_debut"] = "Financial education that produces";
+$lang["slogan_principal_fin"] = "financial freedom.";
+$lang["slogan_tag"] = "We are the revolution of financial education";
 
 // Who we are cards
 $lang["qui_card1_titre"] = "Programs that transform";
@@ -1816,7 +1826,8 @@ $lang['btn_contact'] = 'Contact us';
 
 // SLOGAN SECTION
 $lang['slogan_badge'] = 'Our Slogan';
-$lang['slogan_principal'] = 'Financial education that produces financial freedom';
+$lang['slogan_principal_debut'] = 'Financial education that produces';
+$lang['slogan_principal_fin'] = 'financial freedom';
 $lang['slogan_description'] = 'At ulif.app, we strongly believe that financial knowledge is the first step toward a free and fulfilling life. Our mission is to make financial education accessible to everyone, everywhere in the world.';
 
 // QUI SOMMES-NOUS
@@ -1836,7 +1847,7 @@ $lang['stat_pays'] = 'Countries represented';
 
 // VISION
 $lang['vision_badge'] = 'Our Vision';
-$lang['vision_titre'] = 'Building a world where financial education is a right for everyone';
+$lang['vision_titre'] = 'Contribute to the economic development of Africa by making financial education a culture integrated into it';
 $lang['vision_texte'] = 'We envision a future where every individual, regardless of their background or situation, has the keys to understand and manage their personal finances. Our vision is to create an inclusive educational ecosystem that transforms lives.';
 $lang['vision_step1_titre'] = 'Financial Inclusion';
 $lang['vision_step1_texte'] = 'Making financial education accessible to all, without geographic, economic, or social barriers.';
@@ -1866,6 +1877,10 @@ $lang['membre2_nom'] = 'Mary Johnson';
 $lang['membre2_fonction'] = 'Director of Education';
 $lang['membre3_nom'] = 'Peter Brown';
 $lang['membre3_fonction'] = 'Finance Expert';
+$lang['membre5_nom'] = 'David Kamga';
+$lang['membre5_fonction'] = 'Full Stack Developer';
+$lang['membre6_nom'] = 'Estelle Ngo';
+$lang['membre6_fonction'] = 'Community Manager';
 $lang['membre4_nom'] = 'Sophie Wilson';
 $lang['membre4_fonction'] = 'Marketing Manager';
 

@@ -1,18 +1,53 @@
-<div class="section_categories">
-    <div class="container">
-        <div class="row">
-            <h2 class="titre_section w-100"><?=t("popular_cats")?></h2>
-            <div class="trait_long"></div>
-        </div>
-        <div class="row">
-            <?php $i = 1; foreach ($categories as $rubrique):?>
-                <div class="col-sm-12 col-md-3 mt-5" align="center" data-aos="fade-up" data-aos-duration="1000">
-                    <a href="<?=$lg.'/r/'.$rubrique->data_id?>" class="lien_categorie">
-                        <img src="<?=$rubrique->img_cat?>" alt="<?=$rubrique->libelle_cat?>" style="width: 200px; height: 150px; padding: 0px;"  class="img-thumbnail rounded shadow-sm">
-                        <p class="description_cat_pop"><?=$rubrique->libelle_cat?></p>
-                    </a>
-                </div>
-            <?php endforeach;?>
-        </div>
-    </div>
+<?php
+/* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi
+ * Section catégories populaires — coverflow 3D viewport-fit
+ */
+?>
+<div class="section_categories ulif-section-fit" data-ulif-section-reveal> <?php /* Section pleine hauteur + reveal scroll */ ?>
+    <div class="container ulif-section-fit__inner"> <?php /* Conteneur interne flex */ ?>
+
+        <div class="ulif-coverflow-header"> <?php /* En-tête style page à propos */ ?>
+            <div class="ulif-coverflow-header__badge"><?=t("discover_cats")?></div> <?php /* Badge */ ?>
+            <h2 class="ulif-coverflow-header__title"><?=t("popular_cats")?></h2> <?php /* Titre */ ?>
+            <p class="ulif-coverflow-header__text"><?=t("popular_cats_desc")?></p> <?php /* Description */ ?>
+            <div class="ulif-coverflow-header__separator" aria-hidden="true"> <?php /* Séparateur décoratif */ ?>
+                <span></span>
+                <i class="fa fa-star"></i>
+                <span></span>
+            </div>
+        </div>
+
+        <div class="ulif-section-fit__body"> <?php /* Zone carrousel */ ?>
+            <div class="ulif-coverflow ulif-coverflow--categories" data-ulif-coverflow="categories" data-ulif-coverflow-visible="5"> <?php /* Carousel 3D catégories */ ?>
+                <button type="button" class="ulif-coverflow__arrow ulif-coverflow__arrow--prev" aria-label="Precedent" data-ulif-coverflow-prev> <?php /* Flèche précédente */ ?>
+                    <i class="fa fa-chevron-left" aria-hidden="true"></i>
+                    <span class="ulif-coverflow__arrow-dot" aria-hidden="true"></span> <?php /* Point indicateur */ ?>
+                </button>
+
+                <div class="ulif-coverflow__stage"> <?php /* Scène perspective 3D */ ?>
+                    <div class="ulif-coverflow__track"> <?php /* Piste des slides */ ?>
+                        <?php $ulif_coverflow_i = 0; foreach ($categories as $rubrique): ?>
+                            <div class="ulif-coverflow__slide" data-ulif-coverflow-slide="<?=$ulif_coverflow_i?>">
+                                <a href="<?=$lg.'/r/'.$rubrique->data_id?>" class="lien_categorie ulif-coverflow__card">
+                                    <img
+                                        src="<?=$rubrique->img_cat?>"
+                                        alt="<?=htmlspecialchars($rubrique->libelle_cat, ENT_QUOTES, 'UTF-8')?>"
+                                        class="ulif-coverflow__img"
+                                        loading="lazy"
+                                    >
+                                    <span class="ulif-coverflow__overlay-title"><?=$rubrique->libelle_cat?></span> <?php /* Titre flottant */ ?>
+                                </a>
+                            </div>
+                        <?php $ulif_coverflow_i++; endforeach; ?>
+                    </div>
+                </div>
+
+                <button type="button" class="ulif-coverflow__arrow ulif-coverflow__arrow--next" aria-label="Suivant" data-ulif-coverflow-next> <?php /* Flèche suivante */ ?>
+                    <i class="fa fa-chevron-right" aria-hidden="true"></i>
+                    <span class="ulif-coverflow__arrow-dot" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+
+    </div>
 </div>

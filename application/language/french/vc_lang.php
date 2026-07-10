@@ -516,13 +516,17 @@ $lang["text_principal_md"] = "l'éducation financière qui produit <span class='
 
 
 
-/* suzy et ivan tache mobapp 45 — Clés i18n pour la section hero redesign (citation défilante, sous-titre, stats, cartes flottantes). */
+/* suzy tache mobapp 45 — Clés i18n pour la section hero redesign (citation défilante, sous-titre, stats, cartes flottantes). */
 
 $lang["hero_quote_marquee"] = "L'indépendance financière totale est le résultat d'une éducation financière radicale — La liberté financière commence lorsque votre argent travaille pour vous.";
 
 $lang["hero_title_part1"] = "L'éducation financière qui produit";
 
 $lang["hero_title_accent"] = "la liberté financière";
+
+$lang["hero_cycle_slot"] = "financière";
+
+$lang["hero_cycle_words"] = "financière|durable|solide|autonome";
 
 $lang["hero_subtitle"] = "Une plateforme d'éducation financière, de croissance personnelle et de développement entrepreneurial pour maîtriser vos finances et ouvrir les portes de votre liberté financière.";
 
@@ -554,7 +558,7 @@ $lang["hero_skill_3"] = "Épargne";
 
 $lang["hero_card_free"] = "Cours gratuits accessibles";
 
-/* suzy et ivan tache mobapp 45 — Libellé du bouton CTA hero accueil (remplace « S'inscrire sur ulif.app »). */
+/* suzy tache mobapp 45 — Libellé du bouton CTA hero accueil (remplace « S'inscrire sur ulif.app »). */
 $lang["hero_btn_start"] = "Commencer maintenant";
 
 
@@ -565,9 +569,14 @@ $lang["btn_inscription"] = "S'inscrire sur ul<span class='i_ulif'>i</span>f.app"
 
 $lang["popular_cats"] = "catégories populaires";
 
+/* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi — clés i18n coverflow */
+$lang["popular_cats_desc"] = "Explorez nos univers de formation et trouvez rapidement le parcours qui correspond à vos objectifs financiers.";
+
 
 
 $lang["popular_courses"] = "cours populaires";
+
+$lang["popular_courses_desc"] = "Parcourez nos ouvrages et formations les plus suivis, présentés comme une bibliothèque immersive.";
 
 
 
@@ -577,9 +586,6 @@ $lang["check_courses"] = "Consulter tous les cours";
 
 
 $lang["titre_testi"] = "témoignages à propos de ul<span class='i_ulif'>i</span>f.app";
-
-
-
 $lang["close"] = "Fermer";
 
 
@@ -609,6 +615,8 @@ $lang["w_4"] = "Devenez financièrement libre.";
 
 
 $lang["w_notice"] = "Vous n'avez pas encore de compte ?";
+
+$lang["works_see_more"] = "Voir plus";
 
 
 
@@ -951,6 +959,8 @@ $lang["faq"] = "FAQs sur ulif.app ";
 
 
 $lang["freqaq"] = "Questions fréquemment posées sur ul<span class='i_ulif'>i</span>f.app";
+
+$lang["home_faq_see_all"] = "Voir toutes les FAQs";
 
 
 
@@ -1805,8 +1815,12 @@ $lang['btn_contact'] = 'Nous contacter';
 
 // SLOGAN SECTION
 $lang['slogan_badge'] = 'Notre Slogan';
-$lang['slogan_principal'] = 'L\'éducation financière qui produit la liberté financière';
+$lang['slogan_principal_debut'] = 'L\'éducation financière qui produit la';
+$lang['slogan_principal_fin'] = ' liberté financière';
+
 $lang['slogan_description'] = 'Chez ulif.app, nous croyons fermement que la connaissance financière est le premier pas vers une vie libre et épanouie. Notre mission est de rendre l\'éducation financière accessible à tous, partout dans le monde.';
+$lang['slogan_tag'] = 'Nous sommes la révolution de l\'éducation financière';
+
 
 // QUI SOMMES-NOUS
 $lang['badge_qui_sommes_nous'] = 'Qui sommes-nous';
@@ -1825,7 +1839,7 @@ $lang['stat_pays'] = 'Pays représentés';
 
 // VISION
 $lang['vision_badge'] = 'Notre Vision';
-$lang['vision_titre'] = 'Construire un monde où l\'éducation financière est un droit pour tous';
+$lang['vision_titre'] = 'Contribuer au développement économique de l\'Afrique en y faisant de l\'éducation financière une culture intégrée';
 $lang['vision_texte'] = 'Nous imaginons un futur où chaque individu, peu importe son origine ou sa situation, a les clés pour comprendre et maîtriser ses finances personnelles. Notre vision est de créer un écosystème éducatif inclusif qui transforme les vies.';
 $lang['vision_step1_titre'] = 'Inclusion Financière';
 $lang['vision_step1_texte'] = 'Rendre l\'éducation financière accessible à tous, sans barrières géographiques, économiques ou sociales.';
@@ -1849,13 +1863,17 @@ $lang['valeur_resilience_texte'] = 'Dans un monde en constante évolution, nous 
 $lang['equipe_badge'] = 'Notre Équipe';
 $lang['equipe_titre'] = 'Des talents unis par une même passion';
 $lang['equipe_sous_titre'] = 'Rencontrez les experts qui travaillent chaque jour pour vous offrir la meilleure expérience d\'apprentissage financier';
-$lang['membre1_nom'] = 'Jean Dupont';
-$lang['membre1_fonction'] = 'CEO & Fondateur';
+$lang['membre1_nom'] = 'Suzy noubissi';
+$lang['membre1_fonction'] = 'Designer graphique et analyste de données';
 $lang['membre2_nom'] = 'Marie Martin';
 $lang['membre2_fonction'] = 'Directrice Pédagogique';
 $lang['membre3_nom'] = 'Pierre Dubois';
 $lang['membre3_fonction'] = 'Expert en Finance';
 $lang['membre4_nom'] = 'Sophie Laurent';
+$lang['membre5_nom'] = 'David Kamga';
+$lang['membre5_fonction'] = 'Développeur Full Stack';
+$lang['membre6_nom'] = 'Estelle Ngo';
+$lang['membre6_fonction'] = 'Community Manager';
 $lang['membre4_fonction'] = 'Responsable Marketing';
 
 // CARROUSEL

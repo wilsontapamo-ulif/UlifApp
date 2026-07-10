@@ -308,6 +308,35 @@
     left: 0;
 }
 
+/* Centered section-intro variant, styled EXACTLY like the slogan header
+   right below the hero (pill badge + centered heading + subtitle line +
+   star separator). Used only for the Coaching/Séminaires intro block. */
+.page_services .row_intro.row_intro_center {
+    text-align: center;
+}
+.page_services .row_intro.row_intro_center .eyebrow {
+    display: inline-flex;
+    justify-content: center;
+    padding: 8px 24px;
+    background: rgba(224, 150, 32, 0.12);
+    border: 1px solid rgba(224, 150, 32, 0.08);
+    border-radius: 30px;
+    color: var(--primary-dark);
+    letter-spacing: 2px;
+    box-shadow: 0 2px 10px rgba(224, 150, 32, 0.06);
+}
+.page_services .row_intro.row_intro_center .eyebrow::before {
+    display: none;
+}
+.page_services .row_intro.row_intro_center .titre_section {
+    display: block;
+    margin-top: 4px;
+}
+/* No underline for this title, as requested */
+.page_services .row_intro.row_intro_center .titre_section::after {
+    display: none;
+}
+
 .page_services p {
     color: var(--ink-soft);
     line-height: 1.75;
@@ -991,255 +1020,503 @@
     color: var(--primary);
 }
 
-/* ---------- CARD GRID (coaching / seminaires) ---------- */
-.page_services .card_grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
-    gap:26px;
-    align-items:stretch;
-    max-width:1120px;
-    margin:0 auto;
+/* ==================================================================
+   ---------- SHOWCASE (Contactez-nous / coaching & séminaires) ----------
+   Desktop: big auto-playing stage on the left + vertical trigger list
+   on the right, now stretched to fill the stage's full height, each
+   split equally into 3. Each trigger shows icon + title, then a
+   single-line truncated preview of its text ending in a native CSS
+   ellipsis, followed by an eye icon in the platform's primary color.
+   Clicking anywhere on a trigger — or on the stage itself — jumps to
+   that slide and permanently stops autoplay (assume the user reads).
+   Hovering no longer pauses anything; only a click does.
+   Mobile: unchanged peek-carousel with dot pager.
+   ================================================================== */
+
+.page_services .showcase_grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 28px;
+    max-width: 1120px;
+    margin: 0 auto;
+    align-items: stretch;
 }
 
-.page_services .service_card{
-    position:relative;
-    height:100%;
-    display:flex;
-    flex-direction:column;
-    background:#fff;
-    border:1px solid rgba(20,20,30,.06);
-    border-radius:var(--radius);
-    box-shadow:var(--shadow);
-    overflow:hidden;
-    transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+/* ---- Left stage: crossfading full slides ---- */
+.page_services .showcase_stage {
+    position: relative;
+    min-height: 520px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    background: #1b1c20;
+    transition: box-shadow .35s ease, transform .35s ease;
 }
-.page_services .service_card:hover{
-    transform:translateY(-6px);
-    box-shadow:var(--shadow-hover);
-    border-color:rgba(224,150,32,.22);
+.page_services .showcase_stage:hover {
+    box-shadow: 0 24px 54px rgba(20,20,30,.2);
+    transform: translateY(-3px);
 }
-
-/* ---- Card header: image with overlay, number on the left ---- */
-.page_services .card_header{
-    position:relative;
-    height:172px;
-    flex-shrink:0;
-    overflow:hidden;
+.page_services .showcase_slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.03);
+    transition: opacity .7s ease, transform .9s ease, visibility .7s ease;
 }
-.page_services .card_header::before{
-    content:"";
-    position:absolute;
-    inset:0;
-    z-index:1;
-    background:linear-gradient(180deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,.22) 55%, rgba(0,0,0,.12) 100%);
+.page_services .showcase_slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+    z-index: 2;
 }
-.page_services .card_header .card_header_bg{
-    position:absolute;
-    inset:0;
-    z-index:0;
-    background-size:cover;
-    background-position:center;
-    transition:transform .6s ease;
+.page_services .showcase_slide_bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-size: cover;
+    background-position: center;
+    transform: scale(1);
+    transition: transform 7s linear;
 }
-.page_services .service_card:hover .card_header .card_header_bg{
-    transform:scale(1.06);
+.page_services .showcase_slide.is-active .showcase_slide_bg {
+    transform: scale(1.08);
 }
-.page_services .card_header_content{
-    position:relative;
-    z-index:2;
-    height:100%;
-    padding:16px 16px;
-    display:flex;
-    align-items:flex-start;
-    justify-content:flex-start;
+/* Darker overlay than before, for stronger text legibility */
+.page_services .showcase_slide::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(180deg, rgba(0,0,0,.64) 0%, rgba(0,0,0,.4) 55%, rgba(0,0,0,.24) 100%);
 }
-.page_services .card_number{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    width:32px;
-    height:32px;
-    border-radius:50%;
-    background:#fff;
-    color:var(--primary);
-    font-size:12.5px;
-    font-weight:800;
-    letter-spacing:.02em;
-    box-shadow:0 2px 8px rgba(0,0,0,.2);
-    flex-shrink:0;
+.page_services .showcase_slide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(0deg, rgba(0,0,0,.68) 0%, rgba(0,0,0,0) 45%);
 }
 
-/* ---- Card body: title + CTA row (Contactez-nous + Voir plus) ---- */
-.page_services .service_card .card_body{
-    display:flex;
-    flex-direction:column;
-    flex:1 1 auto;
-    padding:22px 24px 24px;
-    text-align:left;
+.page_services .showcase_slide_content {
+    position: relative;
+    z-index: 3;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 40px 46px 34px;
+    color: #fff;
 }
-.page_services .service_card .card_body .titre_section{
-    font-size:19px;
-    padding-bottom:10px;
-    margin-bottom:0;
+.page_services .showcase_slide_head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
 }
-
-.page_services .service_card .card_body .card_cta{
-    margin-top:auto;
-    padding-top:18px;
-    display:flex;
-    align-items:stretch;
-    justify-content:space-between;
-    gap:12px;
-    flex-wrap:nowrap;
-    text-align:left;
+.page_services .showcase_slide_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    background: #fff;
+    color: var(--primary);
+    font-size: 21px;
+    box-shadow: 0 6px 16px rgba(0,0,0,.28);
+    flex-shrink: 0;
 }
-
-.page_services .service_card .card_body .card_cta .btn_join_us,
-.page_services .service_card .card_body .card_cta .card_more_btn{
-    box-sizing:border-box !important;
-    height:42px !important;
-    min-height:42px !important;
-    max-height:42px !important;
-    margin:0 !important;
-    line-height:1 !important;
-    display:inline-flex !important;
-    align-items:center !important;
-    justify-content:center !important;
-    vertical-align:middle !important;
+.page_services .showcase_slide_title {
+    font-size: clamp(20px, 2.4vw, 25px);
+    font-weight: 800;
+    color: #fff;
+    margin: 0;
+    text-shadow: 0 2px 8px rgba(0,0,0,.45);
 }
-
-.page_services .service_card .card_body .card_cta .btn_join_us{
-    padding:0 22px !important;
-    font-size:14px !important;
-    flex-shrink:1;
-    white-space:nowrap;
+/* Text area: scrolls internally instead of ever being cut off */
+.page_services .showcase_slide_body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-right: 6px;
 }
-
-.page_services .card_more_btn{
-    gap:6px;
-    padding:0 14px !important;
-    background:transparent;
-    border:1px solid rgba(20,20,30,.16);
-    color:var(--ink-soft);
-    font-weight:600;
-    font-size:13.5px;
-    border-radius:8px;
-    cursor:pointer;
-    white-space:nowrap;
-    flex-shrink:0;
-    transition:background .2s ease, border-color .2s ease, color .2s ease;
+.page_services .showcase_slide_body::-webkit-scrollbar {
+    width: 6px;
 }
-
-.page_services .card_more_btn:hover{
-    background:var(--bg-alt);
-    border-color:rgba(20,20,30,.28);
-    color:var(--ink);
+.page_services .showcase_slide_body::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,.25);
+    border-radius: 4px;
 }
-.page_services .card_more_btn svg{
-    display:block;
-    transition:transform .2s ease;
+.page_services .showcase_slide_body p {
+    color: rgba(255,255,255,.88);
+    font-size: 15.5px;
+    line-height: 1.75;
 }
-.page_services .card_more_btn[aria-expanded="true"] svg{
-    transform:rotate(180deg);
+.page_services .showcase_slide_body ul li,
+.page_services .showcase_slide_body ol li {
+    color: rgba(255,255,255,.9);
+    border-bottom: 1px solid rgba(255,255,255,.16);
+    font-size: 15px;
 }
-
-/* ---------- Detail popover (discrete, anchored under the trigger) ---------- */
-.page_services .card_popover{
-    position:fixed;
-    z-index:1000;
-    width:320px;
-    max-width:calc(100vw - 32px);
-    max-height:70vh;
-    overflow-y:auto;
-    -webkit-overflow-scrolling:touch;
-    background:#fff;
-    border-radius:14px;
-    border-top:3px solid var(--primary);
-    box-shadow:0 18px 46px rgba(20,20,30,.2);
-    padding:22px 22px 20px;
-    text-align:left;
-    opacity:0;
-    visibility:hidden;
-    transform:translateY(6px);
-    transition:opacity .2s ease, transform .2s ease, visibility .2s ease;
-    pointer-events:none;
+.page_services .showcase_slide_body ol li::before {
+    color: var(--primary);
 }
-.page_services .card_popover.is-open{
-    opacity:1;
-    visibility:visible;
-    transform:translateY(0);
-    pointer-events:auto;
+.page_services .showcase_slide_body ul li::before {
+    background: var(--primary);
 }
-.page_services .card_popover_close{
-    position:absolute;
-    top:14px;
-    right:14px;
-    width:28px;
-    height:28px;
-    border-radius:50%;
-    border:none;
-    background:var(--bg-alt);
-    color:var(--ink-soft);
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    cursor:pointer;
-    transition:background .2s ease, color .2s ease;
-}
-.page_services .card_popover_close:hover{
-    background:var(--primary-soft);
-    color:var(--primary-dark);
-}
-.page_services .card_popover_title{
-    font-weight:800;
-    font-size:16.5px;
-    color:var(--ink);
-    margin:0 30px 12px 0;
-}
-.page_services .card_popover p{
-    font-size:14.5px;
-    line-height:1.7;
-    margin-bottom:10px;
-}
-.page_services .card_popover ul li,
-.page_services .card_popover ol li{
-    font-size:14px;
-    line-height:1.6;
-    padding:6px 0 6px 24px;
-    border-bottom:none;
+.page_services .showcase_slide_footer {
+    margin-top: auto;
+    padding-top: 22px;
+    flex-shrink: 0;
 }
 
-.page_services .contact_block{
-    margin-top:8px;
-    margin-bottom:0;
-    padding:14px 16px;
-    background:var(--primary-soft);
-    border-left:3px solid var(--primary);
-    border-radius:8px;
-    text-align:left;
+/* ---- Right trigger list: now stretched to the stage's full height ---- */
+.page_services .showcase_nav {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    height: 100%;
 }
-.page_services .contact_block h5{
-    font-weight:800;
-    color:var(--ink);
-    margin-bottom:7px;
-    font-size:14.5px;
+.page_services .showcase_nav_item {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    flex: 1 1 0;
+    width: 100%;
+    background: #fff;
+    border: 1px solid rgba(20,20,30,.07);
+    border-radius: 13px;
+    box-shadow: var(--shadow);
+    padding: 20px 22px;
+    cursor: pointer;
+    text-align: left;
+    overflow: hidden; /* clip the inner fill to the rounded shape */
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
-.page_services .contact_block strong{
-    color:var(--primary-dark);
+.page_services .showcase_nav_item:hover {
+    transform: translateX(-5px) scale(1.015);
+    box-shadow: var(--shadow-hover);
+    border-color: rgba(224,150,32,.3);
 }
-.page_services .contact_block p{
-    font-size:14.5px;
-    margin-bottom:5px;
+.page_services .showcase_nav_item.is-active {
+    border-color: rgba(224,150,32,.35);
+    box-shadow: 0 14px 32px rgba(224,150,32,.16);
 }
-.page_services .contact_block ul{
-    margin:5px 0;
+
+/* The "battery/download" style fill: a low-contrast background that
+   grows from left to right while the block is active, sitting behind
+   everything so titles stay readable throughout. */
+.page_services .showcase_nav_fill {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 0%;
+    background: linear-gradient(90deg, rgba(224,150,32,.16), rgba(224,150,32,.22));
+    pointer-events: none;
 }
-.page_services .contact_block ul li{
-    border-bottom:none;
-    padding:3px 0 3px 22px;
-    font-weight:600;
-    color:var(--ink);
-    font-size:14.5px;
+
+/* Content wrapper: centers icon+title / preview vertically within the
+   block's allotted third of the stage's height, consistently across
+   all 3 triggers. */
+.page_services .showcase_nav_content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+}
+.page_services .showcase_nav_top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.page_services .showcase_nav_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 18px;
+    flex-shrink: 0;
+    transition: background .25s ease, color .25s ease, transform .25s ease;
+}
+.page_services .showcase_nav_item.is-active .showcase_nav_icon {
+    background: var(--primary);
+    color: #fff;
+    transform: scale(1.06);
+}
+.page_services .showcase_nav_item:hover .showcase_nav_icon {
+    transform: scale(1.08);
+}
+.page_services .showcase_nav_title {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Truncated preview line: native ellipsis reads as the "..." requested,
+   followed by an eye icon in the platform's primary color. */
+.page_services .showcase_nav_preview {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-left: 58px; /* aligns with the title, right of the icon */
+}
+.page_services .showcase_nav_preview_text {
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.4;
+}
+.page_services .showcase_nav_eye {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--primary-soft);
+    color: var(--primary);
+    transition: background .25s ease, color .25s ease;
+}
+.page_services .showcase_nav_item.is-active .showcase_nav_eye {
+    background: var(--primary);
+    color: #fff;
+}
+.page_services .showcase_nav_eye svg {
+    display: block;
+}
+
+/* Entrance animation for the whole showcase (stage + nav) */
+.page_services .showcase_reveal_stage {
+    opacity: 0;
+    transform: translateY(30px) scale(.97);
+    filter: blur(6px);
+    transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1), filter .8s cubic-bezier(.16,1,.3,1);
+}
+.page_services .showcase_reveal_stage.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+}
+.page_services .showcase_reveal_nav {
+    opacity: 0;
+    transform: translateX(26px);
+    filter: blur(4px);
+    transition: opacity .6s cubic-bezier(.16,1,.3,1), transform .6s cubic-bezier(.16,1,.3,1), filter .6s cubic-bezier(.16,1,.3,1);
+}
+.page_services .showcase_reveal_nav.is-visible {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+}
+.page_services .showcase_nav_item:nth-child(1).is-visible { transition-delay: .08s; }
+.page_services .showcase_nav_item:nth-child(2).is-visible { transition-delay: .18s; }
+.page_services .showcase_nav_item:nth-child(3).is-visible { transition-delay: .28s; }
+
+/* ---- Mobile peek-carousel (hidden on desktop) — unchanged ---- */
+.page_services .showcase_mobile {
+    display: none;
+}
+.page_services .showcase_mobile_track {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 4px 10% 14px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+.page_services .showcase_mobile_track::-webkit-scrollbar {
+    display: none;
+}
+.page_services .showcase_mobile_card {
+    position: relative;
+    flex: 0 0 80%;
+    scroll-snap-align: center;
+    min-height: 380px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    background: #1b1c20;
+}
+.page_services .showcase_mobile_card .showcase_slide_bg {
+    transition: none;
+    transform: none;
+}
+.page_services .showcase_mobile_card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(180deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,.22) 55%, rgba(0,0,0,.12) 100%);
+}
+.page_services .showcase_mobile_content {
+    position: relative;
+    z-index: 3;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 26px 22px 22px;
+    color: #fff;
+}
+.page_services .showcase_mobile_head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+.page_services .showcase_mobile_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--primary);
+    font-size: 16px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,.25);
+}
+.page_services .showcase_mobile_title {
+    font-size: 17px;
+    font-weight: 800;
+    color: #fff;
+    margin: 0;
+    text-shadow: 0 2px 6px rgba(0,0,0,.4);
+}
+.page_services .showcase_mobile_body {
+    position: relative;
+    flex: 1 1 auto;
+    max-height: 150px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-right: 4px;
+}
+.page_services .showcase_mobile_body p {
+    color: rgba(255,255,255,.88);
+    font-size: 14px;
+    line-height: 1.65;
+}
+.page_services .showcase_mobile_body ul li,
+.page_services .showcase_mobile_body ol li {
+    color: rgba(255,255,255,.9);
+    border-bottom: 1px solid rgba(255,255,255,.16);
+    font-size: 13.5px;
+    padding: 7px 0 7px 24px;
+}
+.page_services .showcase_mobile_body ol li::before {
+    color: var(--primary);
+}
+.page_services .showcase_mobile_body ul li::before {
+    background: var(--primary);
+}
+/* Fade + hint so users understand the text area is scrollable —
+   hover doesn't exist on touch, so this replaces that affordance. */
+.page_services .showcase_mobile_scroll_hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255,255,255,.6);
+    text-transform: uppercase;
+    letter-spacing: .05em;
+}
+.page_services .showcase_mobile_scroll_hint i {
+    animation: hint-bounce 1.4s infinite ease-in-out;
+}
+@keyframes hint-bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(3px); }
+}
+.page_services .showcase_mobile_footer {
+    margin-top: auto;
+    padding-top: 16px;
+}
+.page_services .showcase_mobile_footer .btn_join_us {
+    width: 100%;
+    text-align: center;
+    padding: 11px 20px;
+    font-size: 14px;
+}
+.page_services .showcase_mobile_dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+}
+.page_services .showcase_dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(20,20,30,.18);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: background .25s ease, width .25s ease;
+}
+.page_services .showcase_dot.is-active {
+    background: var(--primary);
+    width: 22px;
+    border-radius: 5px;
+}
+
+.page_services .contact_block {
+    margin-top: 8px;
+    margin-bottom: 0;
+    padding: 14px 16px;
+    background: var(--primary-soft);
+    border-left: 3px solid var(--primary);
+    border-radius: 8px;
+    text-align: left;
+}
+.page_services .contact_block h5 {
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 7px;
+    font-size: 14.5px;
+}
+.page_services .contact_block strong {
+    color: var(--primary-dark);
+}
+.page_services .contact_block p {
+    font-size: 14.5px;
+    margin-bottom: 5px;
+}
+.page_services .contact_block ul {
+    margin: 5px 0;
+}
+.page_services .contact_block ul li {
+    border-bottom: none;
+    padding: 3px 0 3px 22px;
+    font-weight: 600;
+    color: var(--ink);
+    font-size: 14.5px;
+}
+.page_services .showcase_mobile_body .contact_block p,
+.page_services .showcase_mobile_body .contact_block ul li {
+    font-size: 13px;
 }
 
 /* ---------- SCROLL REVEAL ---------- */
@@ -1259,9 +1536,6 @@
         transform: none;
         transition: none;
     }
-    .page_services .card_popover {
-        transition: none;
-    }
     .page_services .bento_card {
         opacity: 1;
         transform: none;
@@ -1276,6 +1550,13 @@
     .page_services [class^="bento_visual_"] {
         opacity: 1;
         transform: none !important;
+        filter: none;
+        transition: none;
+    }
+    .page_services .showcase_reveal_stage,
+    .page_services .showcase_reveal_nav {
+        opacity: 1;
+        transform: none;
         filter: none;
         transition: none;
     }
@@ -1344,41 +1625,34 @@
         left: 48%;
         top: 35%;
     }
-}
-@media (max-width: 767px) {
-    .page_services .card_grid {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
+    /* Showcase: stack stage above the trigger list, nav becomes a
+       horizontal row of three compact tabs (height stretch no longer
+       applies since it's not sharing the stage's height anymore). */
+    .page_services .showcase_grid {
+        grid-template-columns: 1fr;
     }
-    .page_services .service_card {
+    .page_services .showcase_nav {
+        flex-direction: row;
+        flex-wrap: wrap;
         height: auto;
     }
-    /* Boutons un peu réduits dès que les cartes passent en pleine largeur */
-    .page_services .service_card .card_body .card_cta .btn_join_us,
-    .page_services .service_card .card_body .card_cta .card_more_btn{
-        height:40px !important;
-        min-height:40px !important;
-        max-height:40px !important;
+    .page_services .showcase_nav_item {
+        flex: 1 1 220px;
     }
-    .page_services .service_card .card_body .card_cta .btn_join_us{
-        padding:0 18px !important;
-        font-size:13.5px !important;
+}
+@media (max-width: 767px) {
+    /* Below this point, the desktop showcase gives way to the mobile
+       peek-carousel described in the brief. */
+    .page_services .showcase_grid {
+        display: none;
     }
-    .page_services .card_more_btn{
-        padding:0 12px !important;
-        font-size:13px;
+    .page_services .showcase_mobile {
+        display: block;
     }
 }
 @media (max-width: 575px) {
     .page_services section {
         padding: 44px 0;
-    }
-    .page_services .card_grid {
-        gap: 22px;
-    }
-    .page_services .card_header {
-        height: 150px;
     }
     .page_services .bento_grid_container {
         grid-template-columns: 1fr;
@@ -1394,31 +1668,12 @@
     .page_services .hero_services_v2 .hero_right_images {
         display: none; /* Hide floating images on very small screens for cleanliness */
     }
-    .page_services .card_popover{
-        width:calc(100vw - 32px);
+    .page_services .showcase_mobile_track {
+        padding: 4px 6% 14px;
     }
-    .page_services .service_card .card_body .card_cta{
-        gap:8px;
-    }
-    /* Boutons encore plus compacts sur très petit écran */
-    .page_services .service_card .card_body .card_cta .btn_join_us,
-    .page_services .service_card .card_body .card_cta .card_more_btn{
-        height:36px !important;
-        min-height:36px !important;
-        max-height:36px !important;
-    }
-    .page_services .service_card .card_body .card_cta .btn_join_us{
-        padding:0 14px !important;
-        font-size:12.5px !important;
-    }
-    .page_services .card_more_btn{
-        padding:0 10px !important;
-        font-size:12px;
-        gap:4px;
-    }
-    .page_services .card_more_btn svg{
-        width:12px;
-        height:12px;
+    .page_services .showcase_mobile_card {
+        flex-basis: 84%;
+        min-height: 360px;
     }
 }
 </style>
@@ -1671,272 +1926,353 @@
     </div>
 </section>
 
-<!-- ============ COACHING / SEMINAIRES (cards) ============ -->
+<!-- ============ COACHING / SEMINAIRES — SHOWCASE ============ -->
 <section class="alt">
     <div class="container">
-        <div class="row_intro reveal">
-            <span class="eyebrow"><?=t("contact_us_2")?></span><br/>
+        <div class="row_intro row_intro_center reveal">
+            <span class="eyebrow"><?=t("contact_us_2")?></span>
             <h2 class="titre_section"><?=t("need_a_coach")?></h2>
+            <p class="slogan-texte">Nos coaching</p>
+            <div class="slogan-separator">
+                <span></span>
+                <i class="fa fa-star"></i>
+                <span></span>
+            </div>
         </div>
 
-        <div class="card_grid">
+        <!-- ===== DESKTOP / TABLET: auto-playing stage + trigger list ===== -->
+        <div class="showcase_grid">
 
-            <!-- Coaching personnel -->
-            <div class="service_card reveal">
-                <div class="card_header">
-                    <div class="card_header_bg" style="background-image:url('<?=base_url().'importations/assets/img/coaching_personnel.jpg'?>')"></div>
-                    <div class="card_header_content">
-                        <span class="card_number">01</span>
+            <div class="showcase_stage showcase_reveal_stage" id="showcaseStage">
+
+                <!-- Slide 1: Coaching personnel -->
+                <div class="showcase_slide is-active" data-index="0">
+                    <div class="showcase_slide_bg" style="background-image:url('<?=base_url().'importations/assets/img/coaching_personnel.jpg'?>')"></div>
+                    <div class="showcase_slide_content">
+                        <div class="showcase_slide_head">
+                            <span class="showcase_slide_icon"><i class="fa fa-user" aria-hidden="true"></i></span>
+                            <h3 class="showcase_slide_title"><?=t("c1")?></h3>
+                        </div>
+                        <div class="showcase_slide_body">
+                            <p><?=t("cd1")?></p>
+                        </div>
+                        <div class="showcase_slide_footer">
+                            <a href="<?=base_url().$lg.'/contact/'?>" class="btn btn-lg btn_join_us"><?=t("contact_us_2")?></a>
+                        </div>
                     </div>
                 </div>
-                <div class="card_body">
-                    <h2 class="titre_section"><?=t("c1")?></h2>
-                    <div class="card_cta">
-                        <a href="<?=base_url().$lg.'/contact/'?>" class="btn btn-lg btn_join_us"><?=t("contact_us_2")?></a>
-                        <button type="button" class="card_more_btn" aria-expanded="false" aria-label="Voir plus"
-                                data-popover-target="popover-coaching-personnel"
-                                onclick="togglePopover('popover-coaching-personnel')"
-                                onmouseenter="hoverOpenPopover('popover-coaching-personnel')"
-                                onmouseleave="hoverMaybeClosePopover('popover-coaching-personnel')">
-                            <span>Voir plus</span>
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                        </button>
+
+                <!-- Slide 2: Coaching entreprises -->
+                <div class="showcase_slide" data-index="1">
+                    <div class="showcase_slide_bg" style="background-image:url('<?=base_url().'importations/assets/img/coaching_entreprises.jpg'?>')"></div>
+                    <div class="showcase_slide_content">
+                        <div class="showcase_slide_head">
+                            <span class="showcase_slide_icon"><i class="fa fa-building" aria-hidden="true"></i></span>
+                            <h3 class="showcase_slide_title"><?=t("c2")?></h3>
+                        </div>
+                        <div class="showcase_slide_body">
+                            <p><?=t("cd2")?></p>
+                            <ul>
+                                <li><?=t("cd21")?></li>
+                                <li><?=t("cd22")?></li>
+                                <li><?=t("cd23")?></li>
+                                <li><?=t("cd24")?></li>
+                            </ul>
+                            <p><?=t("cd25")?></p>
+                        </div>
+                        <div class="showcase_slide_footer">
+                            <a href="<?=base_url().$lg.'/contact/'?>" class="btn btn-lg btn_join_us"><?=t("contact_us_2")?></a>
+                        </div>
                     </div>
                 </div>
+
+                <!-- Slide 3: Séminaires -->
+                <div class="showcase_slide" data-index="2">
+                    <div class="showcase_slide_bg" style="background-image:url('<?=base_url().'importations/assets/img/seminaires.jpg'?>')"></div>
+                    <div class="showcase_slide_content">
+                        <div class="showcase_slide_head">
+                            <span class="showcase_slide_icon"><i class="fa fa-bullhorn" aria-hidden="true"></i></span>
+                            <h3 class="showcase_slide_title"><?=t("seminars_part")?></h3>
+                        </div>
+                        <div class="showcase_slide_body">
+                            <p><?=t("sp_1")?></p>
+                            <div class="contact_block">
+                                <h5><?=t("contact_us_2")?></h5>
+                                <p class="mb-1" style="color:#000;"><?=t("sp_2")?> <strong>contact@ulif.app</strong></p>
+                                <p class="mb-1" style="color:#000;"><?=t("call")?></p>
+                                <ul>
+                                    <li>(+237) 655 662 728</li>
+                                    <li>(+237) 651 648 287</li>
+                                </ul>
+                                <p class="mb-0" style="color:#000;"><?=t("call_2")?></p>
+                            </div>
+                        </div>
+                        <div class="showcase_slide_footer">
+                            <a href="<?=base_url().$lg.'/contact/'?>" class="btn btn-lg btn_join_us"><?=t("contact_us_2")?></a>
+                        </div>
+                    </div>
+                </div>
+
             </div>
 
-            <!-- Coaching entreprises -->
-            <div class="service_card reveal">
-                <div class="card_header">
-                    <div class="card_header_bg" style="background-image:url('<?=base_url().'importations/assets/img/coaching_entreprises.jpg'?>')"></div>
-                    <div class="card_header_content">
-                        <span class="card_number">02</span>
-                    </div>
-                </div>
-                <div class="card_body">
-                    <h2 class="titre_section"><?=t("c2")?></h2>
-                    <div class="card_cta">
-                        <a href="<?=base_url().$lg.'/contact/'?>" class="btn btn-lg btn_join_us"><?=t("contact_us_2")?></a>
-                        <button type="button" class="card_more_btn" aria-expanded="false" aria-label="Voir plus"
-                                data-popover-target="popover-coaching-entreprises"
-                                onclick="togglePopover('popover-coaching-entreprises')"
-                                onmouseenter="hoverOpenPopover('popover-coaching-entreprises')"
-                                onmouseleave="hoverMaybeClosePopover('popover-coaching-entreprises')">
-                            <span>Voir plus</span>
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Seminaires -->
-            <div class="service_card reveal">
-                <div class="card_header">
-                    <div class="card_header_bg" style="background-image:url('<?=base_url().'importations/assets/img/seminaires.jpg'?>')"></div>
-                    <div class="card_header_content">
-                        <span class="card_number">03</span>
-                    </div>
-                </div>
-                <div class="card_body">
-                    <h2 class="titre_section"><?=t("seminars_part")?></h2>
-                    <div class="card_cta">
-                        <a href="<?=base_url().$lg.'/contact/'?>" class="btn btn-lg btn_join_us"><?=t("contact_us_2")?></a>
-                        <button type="button" class="card_more_btn" aria-expanded="false" aria-label="Voir plus"
-                                data-popover-target="popover-seminaires"
-                                onclick="togglePopover('popover-seminaires')"
-                                onmouseenter="hoverOpenPopover('popover-seminaires')"
-                                onmouseleave="hoverMaybeClosePopover('popover-seminaires')">
-                            <span>Voir plus</span>
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
+            <div class="showcase_nav" id="showcaseNav">
+                <button type="button" class="showcase_nav_item is-active showcase_reveal_nav" data-index="0">
+                    <span class="showcase_nav_fill"></span>
+                    <span class="showcase_nav_content">
+                        <span class="showcase_nav_top">
+                            <span class="showcase_nav_icon"><i class="fa fa-user" aria-hidden="true"></i></span>
+                            <span class="showcase_nav_title"><?=t("c1")?></span>
+                        </span>
+                        <span class="showcase_nav_preview">
+                            <span class="showcase_nav_preview_text"><?=t("cd1")?></span>
+                            <span class="showcase_nav_eye" aria-hidden="true">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M1.5 12C1.5 12 5 5 12 5C19 5 22.5 12 22.5 12C22.5 12 19 19 12 19C5 19 1.5 12 1.5 12Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.8"/>
+                                </svg>
+                            </span>
+                        </span>
+                    </span>
+                </button>
+                <button type="button" class="showcase_nav_item showcase_reveal_nav" data-index="1">
+                    <span class="showcase_nav_fill"></span>
+                    <span class="showcase_nav_content">
+                        <span class="showcase_nav_top">
+                            <span class="showcase_nav_icon"><i class="fa fa-building" aria-hidden="true"></i></span>
+                            <span class="showcase_nav_title"><?=t("c2")?></span>
+                        </span>
+                        <span class="showcase_nav_preview">
+                            <span class="showcase_nav_preview_text"><?=t("cd2")?></span>
+                            <span class="showcase_nav_eye" aria-hidden="true">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M1.5 12C1.5 12 5 5 12 5C19 5 22.5 12 22.5 12C22.5 12 19 19 12 19C5 19 1.5 12 1.5 12Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.8"/>
+                                </svg>
+                            </span>
+                        </span>
+                    </span>
+                </button>
+                <button type="button" class="showcase_nav_item showcase_reveal_nav" data-index="2">
+                    <span class="showcase_nav_fill"></span>
+                    <span class="showcase_nav_content">
+                        <span class="showcase_nav_top">
+                            <span class="showcase_nav_icon"><i class="fa fa-bullhorn" aria-hidden="true"></i></span>
+                            <span class="showcase_nav_title"><?=t("seminars_part")?></span>
+                        </span>
+                        <span class="showcase_nav_preview">
+                            <span class="showcase_nav_preview_text"><?=t("sp_1")?></span>
+                            <span class="showcase_nav_eye" aria-hidden="true">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M1.5 12C1.5 12 5 5 12 5C19 5 22.5 12 22.5 12C22.5 12 19 19 12 19C5 19 1.5 12 1.5 12Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.8"/>
+                                </svg>
+                            </span>
+                        </span>
+                    </span>
+                </button>
             </div>
 
         </div>
+
+        <!-- ===== MOBILE: peek-carousel + dots (unchanged) ===== -->
+        <div class="showcase_mobile">
+            <div class="showcase_mobile_track" id="showcaseMobileTrack">
+
+                <div class="showcase_mobile_card">
+                    <div class="showcase_slide_bg" style="background-image:url('<?=base_url().'importations/assets/img/coaching_personnel.jpg'?>')"></div>
+                    <div class="showcase_mobile_content">
+                        <div class="showcase_mobile_head">
+                            <span class="showcase_mobile_icon"><i class="fa fa-user" aria-hidden="true"></i></span>
+                            <h3 class="showcase_mobile_title"><?=t("c1")?></h3>
+                        </div>
+                        <div class="showcase_mobile_body">
+                            <p><?=t("cd1")?></p>
+                        </div>
+                        <div class="showcase_mobile_scroll_hint"><i class="fa fa-chevron-down" aria-hidden="true"></i> Faites défiler</div>
+                        <div class="showcase_mobile_footer">
+                            <a href="<?=base_url().$lg.'/contact/'?>" class="btn btn-lg btn_join_us"><?=t("contact_us_2")?></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="showcase_mobile_card">
+                    <div class="showcase_slide_bg" style="background-image:url('<?=base_url().'importations/assets/img/coaching_entreprises.jpg'?>')"></div>
+                    <div class="showcase_mobile_content">
+                        <div class="showcase_mobile_head">
+                            <span class="showcase_mobile_icon"><i class="fa fa-building" aria-hidden="true"></i></span>
+                            <h3 class="showcase_mobile_title"><?=t("c2")?></h3>
+                        </div>
+                        <div class="showcase_mobile_body">
+                            <p><?=t("cd2")?></p>
+                            <ul>
+                                <li><?=t("cd21")?></li>
+                                <li><?=t("cd22")?></li>
+                                <li><?=t("cd23")?></li>
+                                <li><?=t("cd24")?></li>
+                            </ul>
+                            <p><?=t("cd25")?></p>
+                        </div>
+                        <div class="showcase_mobile_scroll_hint"><i class="fa fa-chevron-down" aria-hidden="true"></i> Faites défiler</div>
+                        <div class="showcase_mobile_footer">
+                            <a href="<?=base_url().$lg.'/contact/'?>" class="btn btn-lg btn_join_us"><?=t("contact_us_2")?></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="showcase_mobile_card">
+                    <div class="showcase_slide_bg" style="background-image:url('<?=base_url().'importations/assets/img/seminaires.jpg'?>')"></div>
+                    <div class="showcase_mobile_content">
+                        <div class="showcase_mobile_head">
+                            <span class="showcase_mobile_icon"><i class="fa fa-bullhorn" aria-hidden="true"></i></span>
+                            <h3 class="showcase_mobile_title"><?=t("seminars_part")?></h3>
+                        </div>
+                        <div class="showcase_mobile_body">
+                            <p><?=t("sp_1")?></p>
+                            <div style="color: #000!important;" class="contact_block">
+                                <h5><?=t("contact_us_2")?></h5>
+                                <p class="mb-1" style="color:#000;"><?=t("sp_2")?> <strong>contact@ulif.app</strong></p>
+                                <p class="mb-1" style="color:#000;"><?=t("call")?></p>
+                                <ul>
+                                    <li>(+237) 655 662 728</li>
+                                    <li>(+237) 651 648 287</li>
+                                </ul>
+                                <p class="mb-0" style="color:#000;"><?=t("call_2")?></p>
+                            </div>
+                        </div>
+                        <div class="showcase_mobile_scroll_hint"><i class="fa fa-chevron-down" aria-hidden="true"></i> Faites défiler</div>
+                        <div class="showcase_mobile_footer">
+                            <a href="<?=base_url().$lg.'/contact/'?>" class="btn btn-lg btn_join_us"><?=t("contact_us_2")?></a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="showcase_mobile_dots" id="showcaseMobileDots">
+                <button type="button" class="showcase_dot is-active" data-index="0" aria-label="Voir 1"></button>
+                <button type="button" class="showcase_dot" data-index="1" aria-label="Voir 2"></button>
+                <button type="button" class="showcase_dot" data-index="2" aria-label="Voir 3"></button>
+            </div>
+        </div>
+
     </div>
 </section>
 
-<!-- ============ DETAIL POPOVERS (outside the cards, viewport-fixed, positioned via JS) ============ -->
-<div class="card_popover" id="popover-coaching-personnel"
-     onmouseenter="cancelPopoverClose()" onmouseleave="hoverMaybeClosePopover('popover-coaching-personnel')">
-    <button type="button" class="card_popover_close" aria-label="Fermer" onclick="closePopover('popover-coaching-personnel')">
-        <svg width="12" height="12" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-        </svg>
-    </button>
-    <h3 class="card_popover_title"><?=t("c1")?></h3>
-    <p><?=t("cd1")?></p>
-</div>
-
-<div class="card_popover" id="popover-coaching-entreprises"
-     onmouseenter="cancelPopoverClose()" onmouseleave="hoverMaybeClosePopover('popover-coaching-entreprises')">
-    <button type="button" class="card_popover_close" aria-label="Fermer" onclick="closePopover('popover-coaching-entreprises')">
-        <svg width="12" height="12" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-        </svg>
-    </button>
-    <h3 class="card_popover_title"><?=t("c2")?></h3>
-    <p><?=t("cd2")?></p>
-    <ul>
-        <li><?=t("cd21")?></li>
-        <li><?=t("cd22")?></li>
-        <li><?=t("cd23")?></li>
-        <li><?=t("cd24")?></li>
-    </ul>
-    <p><?=t("cd25")?></p>
-</div>
-
-<div class="card_popover" id="popover-seminaires"
-     onmouseenter="cancelPopoverClose()" onmouseleave="hoverMaybeClosePopover('popover-seminaires')">
-    <button type="button" class="card_popover_close" aria-label="Fermer" onclick="closePopover('popover-seminaires')">
-        <svg width="12" height="12" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-        </svg>
-    </button>
-    <h3 class="card_popover_title"><?=t("seminars_part")?></h3>
-    <p><?=t("sp_1")?></p>
-    <div class="contact_block">
-        <h5><?=t("contact_us_2")?></h5>
-        <p class="mb-1"><?=t("sp_2")?> <strong>contact@ulif.app</strong></p>
-        <p class="mb-1"><?=t("call")?></p>
-        <ul>
-            <li>(+237) 655 662 728</li>
-            <li>(+237) 651 648 287</li>
-        </ul>
-        <p class="mb-0"><?=t("call_2")?></p>
-    </div>
-</div>
-
 <script>
-var openPopoverId = null;
-var popoverCloseTimer = null;
+/* ---------- Showcase: desktop auto-playing stage ---------- */
+(function(){
+    var grid = document.querySelector('.showcase_grid');
+    if(!grid) return;
 
-function isFinePointer(){
-    return window.matchMedia('(hover:hover) and (pointer:fine)').matches;
-}
+    var stage = document.getElementById('showcaseStage');
+    var slides = grid.querySelectorAll('.showcase_slide');
+    var navItems = grid.querySelectorAll('.showcase_nav_item');
+    var fills = grid.querySelectorAll('.showcase_nav_fill');
+    var total = slides.length;
+    if(!total) return;
 
-function getPopoverTrigger(id){
-    return document.querySelector('[data-popover-target="' + id + '"]');
-}
+    var DURATION = 6000; // ms per slide
+    var current = 0;
+    var elapsed = 0;
+    var startTs = null;
+    var rafId = null;
+    var isPaused = false;
+    var stoppedByClick = false; // once true, autoplay never resumes
 
-function positionPopover(id){
-    var popover = document.getElementById(id);
-    var btn = getPopoverTrigger(id);
-    if(!popover || !btn) return;
-
-    var rect = btn.getBoundingClientRect();
-    var popoverWidth = popover.offsetWidth || 320;
-    var viewportWidth = window.innerWidth;
-    var viewportHeight = window.innerHeight;
-
-    var left = rect.right - popoverWidth;
-    if(left < 12) left = 12;
-    if(left + popoverWidth > viewportWidth - 12) left = viewportWidth - popoverWidth - 12;
-
-    var top = rect.bottom + 10;
-    var estimatedHeight = popover.offsetHeight || 200;
-    if(top + estimatedHeight > viewportHeight - 12){
-        top = rect.top - estimatedHeight - 10;
-        if(top < 12) top = 12;
+    function applyActive(){
+        slides.forEach(function(s, i){ s.classList.toggle('is-active', i === current); });
+        navItems.forEach(function(n, i){ n.classList.toggle('is-active', i === current); });
+        fills.forEach(function(f){ f.style.width = '0%'; });
     }
 
-    popover.style.left = left + 'px';
-    popover.style.top = top + 'px';
-}
+    function frame(ts){
+        if(startTs === null){ startTs = ts - elapsed; }
+        elapsed = ts - startTs;
+        var pct = Math.min(100, (elapsed / DURATION) * 100);
+        if(fills[current]){ fills[current].style.width = pct + '%'; }
 
-function openPopover(id){
-    closeAllPopovers(id);
-    var popover = document.getElementById(id);
-    if(!popover) return;
-    popover.classList.add('is-open');
-    positionPopover(id);
-    popover.scrollTop = 0;
-    openPopoverId = id;
-    var btn = getPopoverTrigger(id);
-    if(btn){ btn.setAttribute('aria-expanded', 'true'); }
-}
+        if(pct >= 100){
+            goTo((current + 1) % total);
+            return;
+        }
+        rafId = requestAnimationFrame(frame);
+    }
 
-function closePopover(id){
-    var popover = document.getElementById(id);
-    if(!popover) return;
-    popover.classList.remove('is-open');
-    var btn = getPopoverTrigger(id);
-    if(btn){ btn.setAttribute('aria-expanded', 'false'); }
-    if(openPopoverId === id){ openPopoverId = null; }
-}
+    function goTo(index){
+        current = index;
+        elapsed = 0;
+        startTs = null;
+        applyActive();
+        if(!isPaused){
+            cancelAnimationFrame(rafId);
+            rafId = requestAnimationFrame(frame);
+        }
+    }
 
-function closeAllPopovers(exceptId){
-    document.querySelectorAll('.page_services .card_popover.is-open').forEach(function(p){
-        if(p.id !== exceptId){ closePopover(p.id); }
+    function stopForGood(){
+        stoppedByClick = true;
+        isPaused = true;
+        cancelAnimationFrame(rafId);
+    }
+
+    // Only a click — on a trigger block or on the stage itself — stops
+    // the cycle, so the user can read without interruption. Hover no
+    // longer pauses anything.
+    navItems.forEach(function(item, i){
+        item.addEventListener('click', function(){
+            goTo(i);
+            stopForGood();
+        });
     });
-}
-
-function togglePopover(id){
-    var popover = document.getElementById(id);
-    if(!popover) return;
-    if(popover.classList.contains('is-open')){
-        closePopover(id);
-    } else {
-        openPopover(id);
+    if(stage){
+        stage.addEventListener('click', function(){
+            stopForGood();
+        });
     }
-}
 
-function cancelPopoverClose(){
-    if(popoverCloseTimer){
-        clearTimeout(popoverCloseTimer);
-        popoverCloseTimer = null;
+    applyActive();
+    rafId = requestAnimationFrame(frame);
+})();
+
+/* ---------- Showcase: mobile peek-carousel dots ---------- */
+(function(){
+    var track = document.getElementById('showcaseMobileTrack');
+    if(!track) return;
+
+    var cards = track.querySelectorAll('.showcase_mobile_card');
+    var dots = document.querySelectorAll('#showcaseMobileDots .showcase_dot');
+    var scrollTimeout;
+
+    function updateActiveDot(){
+        var trackRect = track.getBoundingClientRect();
+        var center = trackRect.left + trackRect.width / 2;
+        var closest = 0;
+        var closestDist = Infinity;
+
+        cards.forEach(function(card, i){
+            var r = card.getBoundingClientRect();
+            var cardCenter = r.left + r.width / 2;
+            var dist = Math.abs(cardCenter - center);
+            if(dist < closestDist){ closestDist = dist; closest = i; }
+        });
+
+        dots.forEach(function(d, i){ d.classList.toggle('is-active', i === closest); });
     }
-}
 
-function hoverOpenPopover(id){
-    if(!isFinePointer()) return;
-    cancelPopoverClose();
-    openPopover(id);
-}
-function hoverMaybeClosePopover(id){
-    if(!isFinePointer()) return;
-    cancelPopoverClose();
-    popoverCloseTimer = setTimeout(function(){
-        closePopover(id);
-    }, 250);
-}
+    track.addEventListener('scroll', function(){
+        clearTimeout(scrollTimeout);
+        scrollTimeout = setTimeout(updateActiveDot, 60);
+    }, { passive: true });
 
-document.addEventListener('click', function(e){
-    if(!openPopoverId) return;
-    var popover = document.getElementById(openPopoverId);
-    var btn = getPopoverTrigger(openPopoverId);
-    var clickedInsidePopover = popover && popover.contains(e.target);
-    var clickedTrigger = btn && btn.contains(e.target);
-    if(!clickedInsidePopover && !clickedTrigger){
-        closePopover(openPopoverId);
-    }
-});
+    dots.forEach(function(dot, i){
+        dot.addEventListener('click', function(){
+            var card = cards[i];
+            if(card){ card.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); }
+        });
+    });
 
-window.addEventListener('scroll', function(e){
-    if(!openPopoverId) return;
-    var popover = document.getElementById(openPopoverId);
-    if(popover && e.target && (e.target === popover || (popover.contains && popover.contains(e.target)))){
-        return;
-    }
-    closePopover(openPopoverId);
-}, true);
-
-window.addEventListener('resize', function(){
-    if(openPopoverId){ closePopover(openPopoverId); }
-});
-
-document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape' && openPopoverId){
-        closePopover(openPopoverId);
-    }
-});
+    updateActiveDot();
+})();
 
 document.addEventListener("DOMContentLoaded", function() {
     // Helper: reveal inner visuals of a bento card after a delay
@@ -1949,8 +2285,9 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 
-    // Reveal Observer for scroll-triggered elements including Bento Cards & center badge
-    var items = document.querySelectorAll('.page_services .reveal, .page_services .bento_card, .page_services .bento_center_badge');
+    // Reveal Observer for scroll-triggered elements including Bento Cards,
+    // center badge, and the showcase stage/nav entrance.
+    var items = document.querySelectorAll('.page_services .reveal, .page_services .bento_card, .page_services .bento_center_badge, .page_services .showcase_reveal_stage, .page_services .showcase_reveal_nav');
     if(!('IntersectionObserver' in window)){
         items.forEach(function(el){
             el.classList.add('is-visible');

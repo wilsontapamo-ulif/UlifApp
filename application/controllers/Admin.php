@@ -670,13 +670,23 @@ class Admin extends REST_Controller
 
         $data["type_compte"] = "user";
 
-        $data["date_naissance"] = $data["year"].'-'.$data["month"].'-'.$data["day"];
+        if (isset($data["year"], $data["month"], $data["day"]) && $data["year"] !== "" && $data["month"] !== "" && $data["day"] !== "") {
+            $data["date_naissance"] = $data["year"].'-'.$data["month"].'-'.$data["day"];
+        } else {
+            $data["date_naissance"] = null;
+        }
 
         unset($data["year"]);
 
         unset($data["month"]);
 
         unset($data["day"]);
+
+        $data["pays"] = isset($data["pays"]) && $data["pays"] !== "" ? $data["pays"] : null;
+
+        $data["sexe"] = isset($data["sexe"]) && $data["sexe"] !== "" ? $data["sexe"] : null;
+
+        $data["profession"] = isset($data["profession"]) && $data["profession"] !== "" ? $data["profession"] : null;
 
 
 

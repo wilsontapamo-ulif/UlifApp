@@ -3,7 +3,7 @@
 <!-- =========================================================
      HERO
      ========================================================= -->
-<div class="hero-about" style="background-image:url('<?=base_url().'importations/assets/img/formations.jpg'?>');">
+<div class="hero-about" style="background-image:url('<?=base_url().'importations/assets/img/ulif/hero.webp'?>')">
     <div class="hero-about-overlay"></div>
     <div class="container hero-about-content">
         <div class="row">
@@ -21,19 +21,40 @@
 </div>
 
 <!-- =========================================================
-     SLOGAN SECTION - Bloc Style 1
+     SLOGAN SECTION - Version Modernisée
      ========================================================= -->
 <div class="section-slogan">
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-sm-12 col-md-10 col-lg-8 text-center" data-aos="fade-up" data-aos-duration="800">
-                <div class="slogan-badge"><?=t("slogan_badge")?></div>
-                <h2 class="slogan-titre"><?=t("slogan_principal")?></h2>
+                <div class="slogan-glass-card">
+                <!-- Badge avec icône -->
+                <div class="slogan-badge">
+                    <i class="fa fa-quote-left" style="margin-right: 8px;"></i>
+                    <?=t("slogan_badge")?>
+                    <i class="fa fa-quote-right" style="margin-left: 8px;"></i>
+                </div>
+                
+                <!-- Titre avec effet de texte -->
+                <h2 class="slogan-titre">
+                    <?=t("slogan_principal_debut")?> <span class="slogan-highlight"><?=t("slogan_principal_fin")?></span>
+                </h2>
+                
+                <!-- Description -->
                 <p class="slogan-texte"><?=t("slogan_description")?></p>
+                
+                <!-- Séparateur avec animation -->
                 <div class="slogan-separator">
-                    <span></span>
-                    <i class="fa fa-star"></i>
-                    <span></span>
+                    <span class="slogan-line"></span>
+                    <i class="fa fa-star slogan-star"></i>
+                    <span class="slogan-line"></span>
+                </div>
+                
+                <!-- Petit tag en bas -->
+                <div class="slogan-tag">
+                    <i class="fa fa-heart" style="color: #E09620;"></i>
+                    <span><?=t("slogan_tag")?></span>
+                </div>
                 </div>
             </div>
         </div>
@@ -41,22 +62,22 @@
 </div>
 
 <!-- =========================================================
-     QUI SOMMES-NOUS - Bloc Style 2 (avec statistiques améliorées)
+     QUI SOMMES-NOUS
      ========================================================= -->
-<div class="section-qui-sommes-nous">
+<div class="section-qui-sommes-nous section-orange-center">
     <div class="container">
         <div class="row justify-content-center">
-            <div class="col-sm-12 col-lg-10" data-aos="fade-up" data-aos-duration="800">
+            <div class="col-sm-12 col-lg-10" data-aos="zoom-in" data-aos-duration="800">
                 <div class="qui-header">
-                    <span class="qui-sommes-nous-badge"><?=t("badge_qui_sommes_nous")?></span>
-                    <h2 class="titre_section"><?=t("qui_sommes_nous_titre")?></h2>
+                    <span class="slogan-badge"><?=t("badge_qui_sommes_nous")?></span>
+                    <h2 class="slogan-titre"><?=t("qui_sommes_nous_titre")?></h2>
                     <p class="qui-description"><?=t("qui_sommes_nous_texte")?></p>
                 </div>
             </div>
         </div>
         
         <div class="row mt-5">
-            <div class="col-sm-12 col-md-4 mb-4" data-aos="fade-up" data-aos-duration="700">
+            <div class="col-sm-12 col-md-4 mb-4" data-aos="fade-right" data-aos-duration="800" data-aos-easing="ease-out-back">
                 <div class="qui-card">
                     <div class="qui-card-icon">
                         <i class="fa fa-rocket"></i>
@@ -65,7 +86,7 @@
                     <p><?=t("qui_card1_texte")?></p>
                 </div>
             </div>
-            <div class="col-sm-12 col-md-4 mb-4" data-aos="fade-up" data-aos-duration="700" data-aos-delay="150">
+            <div class="col-sm-12 col-md-4 mb-4" data-aos="fade-up" data-aos-duration="700" data-aos-delay="150" data-aos-easing="ease-out-back">
                 <div class="qui-card">
                     <div class="qui-card-icon">
                         <i class="fa fa-users"></i>
@@ -74,7 +95,7 @@
                     <p><?=t("qui_card2_texte")?></p>
                 </div>
             </div>
-            <div class="col-sm-12 col-md-4 mb-4" data-aos="fade-up" data-aos-duration="700" data-aos-delay="300">
+            <div class="col-sm-12 col-md-4 mb-4" data-aos="fade-left" data-aos-duration="800" data-aos-delay="300" data-aos-easing="ease-out-back">
                 <div class="qui-card">
                     <div class="qui-card-icon">
                         <i class="fa fa-graduation-cap"></i>
@@ -85,7 +106,7 @@
             </div>
         </div>
 
-        <!-- Statistiques professionnelles -->
+        <!-- Statistiques -->
         <div class="row mt-5">
             <div class="col-sm-12" data-aos="fade-up" data-aos-duration="800">
                 <div class="qui-stats-container">
@@ -146,48 +167,122 @@
 </div>
 
 <!-- =========================================================
-     NOTRE VISION - Bloc Style 3
+     NOTRE VISION - Design Moderne avec Effets Premium
      ========================================================= -->
 <div class="section-vision">
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-sm-12 col-lg-10" data-aos="fade-up" data-aos-duration="800">
                 <div class="vision-header">
-                    <span class="vision-badge"><?=t("vision_badge")?></span>
-                    <h2 class="titre_section"><?=t("vision_titre")?></h2>
-                    <p class="vision-description"><?=t("vision_texte")?></p>
+                    <span class="vision-badge-modern">
+                        <i class="fa fa-eye"></i>
+                        <?=t("vision_badge")?>
+                    </span>
+                    <h2 class="vision-titre-modern"><?=t("vision_titre")?></h2>
+                    <p class="vision-description-modern"><?=t("vision_texte")?></p>
                 </div>
             </div>
         </div>
 
-        <div class="row mt-5">
-            <div class="col-sm-12 col-md-4 mb-4" data-aos="fade-up" data-aos-duration="700">
-                <div class="vision-step">
-                    <div class="vision-step-number">01</div>
-                    <div class="vision-step-line"></div>
-                    <div class="vision-step-content">
-                        <h3><?=t("vision_step1_titre")?></h3>
-                        <p><?=t("vision_step1_texte")?></p>
+        <div class="swipe-hint-mobile"><i class="fa fa-arrows-h"></i> <?=t("swipe_hint")?></div>
+        <div class="row mt-5 vision-cards-container">
+            <!-- Carte 1 - 3D Flip -->
+            <div class="col-sm-12 col-md-4 mb-4" data-aos="fade-right" data-aos-duration="900" data-aos-delay="0">
+                <div class="vision-card-modern vision-card-1">
+                    <div class="vision-card-inner">
+                        <div class="vision-card-front">
+                            <div class="vision-card-number">01</div>
+                            <div class="vision-card-icon-wrapper">
+                                <div class="vision-card-icon">
+                                    <i class="fa fa-hand-holding-heart"></i>
+                                </div>
+                            </div>
+                            <h3 class="vision-card-title"><?=t("vision_step1_titre")?></h3>
+                            <p class="vision-card-text"><?=t("vision_step1_texte")?></p>
+                            <div class="vision-card-progress">
+                                <span>Objectif 2025</span>
+                                <div class="vision-progress-bar">
+                                    <div class="vision-progress-fill" style="width: 85%;"></div>
+                                </div>
+                            </div>
+                            <div class="vision-card-arrow">
+                                <i class="fa fa-arrow-right"></i>
+                            </div>
+                        </div>
+                        <div class="vision-card-back">
+                            <div class="vision-card-back-content">
+                                <i class="fa fa-check-circle"></i>
+                                <h4>Impact 2025</h4>
+                                <ul>
+                                    <li><i class="fa fa-check"></i> +50 000 bénéficiaires</li>
+                                    <li><i class="fa fa-check"></i> 20 pays touchés</li>
+                                    <li><i class="fa fa-check"></i> 100% accessible</li>
+                                </ul>
+                                <span class="vision-card-tag">En cours</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-            <div class="col-sm-12 col-md-4 mb-4" data-aos="fade-up" data-aos-duration="700" data-aos-delay="150">
-                <div class="vision-step">
-                    <div class="vision-step-number">02</div>
-                    <div class="vision-step-line"></div>
-                    <div class="vision-step-content">
-                        <h3><?=t("vision_step2_titre")?></h3>
-                        <p><?=t("vision_step2_texte")?></p>
+
+            <!-- Carte 2 - Glow Effect -->
+            <div class="col-sm-12 col-md-4 mb-4" data-aos="zoom-in" data-aos-duration="900" data-aos-delay="150">
+                <div class="vision-card-modern vision-card-2">
+                    <div class="vision-card-glow"></div>
+                    <div class="vision-card-number">02</div>
+                    <div class="vision-card-icon-wrapper">
+                        <div class="vision-card-icon">
+                            <i class="fa fa-rocket"></i>
+                        </div>
+                    </div>
+                    <h3 class="vision-card-title"><?=t("vision_step2_titre")?></h3>
+                    <p class="vision-card-text"><?=t("vision_step2_texte")?></p>
+                    <div class="vision-card-stats">
+                        <div class="vision-stat">
+                            <span class="vision-stat-number">100K+</span>
+                            <span class="vision-stat-label">Utilisateurs</span>
+                        </div>
+                        <div class="vision-stat-divider"></div>
+                        <div class="vision-stat">
+                            <span class="vision-stat-number">98%</span>
+                            <span class="vision-stat-label">Satisfaction</span>
+                        </div>
+                    </div>
+                    <div class="vision-card-pulse">
+                        <span class="pulse-dot"></span>
+                        <span>En croissance</span>
                     </div>
                 </div>
             </div>
-            <div class="col-sm-12 col-md-4 mb-4" data-aos="fade-up" data-aos-duration="700" data-aos-delay="300">
-                <div class="vision-step">
-                    <div class="vision-step-number">03</div>
-                    <div class="vision-step-line"></div>
-                    <div class="vision-step-content">
-                        <h3><?=t("vision_step3_titre")?></h3>
-                        <p><?=t("vision_step3_texte")?></p>
+
+            <!-- Carte 3 - Timeline -->
+            <div class="col-sm-12 col-md-4 mb-4" data-aos="fade-left" data-aos-duration="900" data-aos-delay="300">
+                <div class="vision-card-modern vision-card-3">
+                    <div class="vision-card-number">03</div>
+                    <div class="vision-card-icon-wrapper">
+                        <div class="vision-card-icon">
+                            <i class="fa fa-globe"></i>
+                        </div>
+                    </div>
+                    <h3 class="vision-card-title"><?=t("vision_step3_titre")?></h3>
+                    <p class="vision-card-text"><?=t("vision_step3_texte")?></p>
+                    <div class="vision-card-timeline">
+                        <div class="vision-timeline-item">
+                            <span class="vision-timeline-dot"></span>
+                            <span>2024 - Lancement</span>
+                        </div>
+                        <div class="vision-timeline-item">
+                            <span class="vision-timeline-dot"></span>
+                            <span>2025 - Expansion</span>
+                        </div>
+                        <div class="vision-timeline-item">
+                            <span class="vision-timeline-dot active"></span>
+                            <span>2026 - Impact Global</span>
+                        </div>
+                    </div>
+                    <div class="vision-card-badge">
+                        <i class="fa fa-flag-checkered"></i>
+                        Objectif atteint
                     </div>
                 </div>
             </div>
@@ -196,34 +291,38 @@
 </div>
 
 <!-- =========================================================
-     NOS VALEURS - Bloc Style 4
+     NOS VALEURS
      ========================================================= -->
-<div class="section-valeurs">
+<div class="section-valeurs section-orange-center">
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-sm-12 col-md-8 text-center" data-aos="fade-up">
-                <span class="valeurs-badge"><?=t("valeurs_badge")?></span>
-                <h2 class="titre_section"><?=t("valeurs_titre")?></h2>
+                <span class="slogan-badge"><?=t("valeurs_badge")?></span>
+                <h2 class="slogan-titre"><?=t("valeurs_titre")?></h2>
                 <p class="valeurs-sous-titre"><?=t("valeurs_sous_titre")?></p>
             </div>
         </div>
+        <div class="swipe-hint-mobile"><i class="fa fa-arrows-h"></i> <?=t("swipe_hint")?></div>
         <div class="row mt-4">
-            <div class="col-sm-12 col-md-4 mb-4" data-aos="fade-up" data-aos-duration="700">
+            <div class="col-sm-12 col-md-4 mb-4" data-aos="flip-left" data-aos-duration="750">
                 <div class="valeur-card">
+                    <span class="valeur-number">01</span>
                     <div class="valeur-icone"><i class="fa fa-lightbulb-o"></i></div>
                     <h3 class="valeur-titre"><?=t("valeur_intelligence_titre")?></h3>
                     <p class="valeur-texte"><?=t("valeur_intelligence_texte")?></p>
                 </div>
             </div>
-            <div class="col-sm-12 col-md-4 mb-4" data-aos="fade-up" data-aos-duration="700" data-aos-delay="150">
+            <div class="col-sm-12 col-md-4 mb-4" data-aos="zoom-in-up" data-aos-duration="700" data-aos-delay="150">
                 <div class="valeur-card">
+                    <span class="valeur-number">02</span>
                     <div class="valeur-icone"><i class="fa fa-line-chart"></i></div>
                     <h3 class="valeur-titre"><?=t("valeur_performance_titre")?></h3>
                     <p class="valeur-texte"><?=t("valeur_performance_texte")?></p>
                 </div>
             </div>
-            <div class="col-sm-12 col-md-4 mb-4" data-aos="fade-up" data-aos-duration="700" data-aos-delay="300">
+            <div class="col-sm-12 col-md-4 mb-4" data-aos="flip-right" data-aos-duration="750" data-aos-delay="300">
                 <div class="valeur-card">
+                    <span class="valeur-number">03</span>
                     <div class="valeur-icone"><i class="fa fa-shield"></i></div>
                     <h3 class="valeur-titre"><?=t("valeur_resilience_titre")?></h3>
                     <p class="valeur-texte"><?=t("valeur_resilience_texte")?></p>
@@ -234,35 +333,36 @@
 </div>
 
 <!-- =========================================================
-     ÉQUIPE - Bloc Style 5
+     ÉQUIPE
      ========================================================= -->
-<div class="section-equipe">
+<div class="section-equipe section-orange-center">
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-sm-12 col-md-8 text-center" data-aos="fade-up">
-                <span class="equipe-badge"><?=t("equipe_badge")?></span>
-                <h2 class="titre_section"><?=t("equipe_titre")?></h2>
+                <span class="slogan-badge"><?=t("equipe_badge")?></span>
+                <h2 class="slogan-titre"><?=t("equipe_titre")?></h2>
                 <p class="equipe-sous-titre"><?=t("equipe_sous_titre")?></p>
             </div>
         </div>
-        <div class="row mt-4">
-            <div class="col-sm-6 col-md-3 mb-4" data-aos="fade-up" data-aos-duration="600">
+        <div class="swipe-hint-mobile"><i class="fa fa-arrows-h"></i> <?=t("swipe_hint")?></div>
+        <div class="equipe-scroll-wrapper">
+            <div class="col-sm-6 col-md-3 mb-4" data-aos="zoom-in-down" data-aos-duration="650">
                 <div class="membre-card">
                     <div class="membre-image">
-                        <img src="<?=base_url().'importations/assets/img/finances.jpg'?>" alt="Membre 1">
+                        <img src="<?=base_url().'importations/assets/img/ulif/su.jpg'?>" alt="Membre 1">
                         <div class="membre-social">
-                            <a href="#"><i class="fa fa-linkedin"></i></a>
-                            <a href="#"><i class="fa fa-twitter"></i></a>
+                            <a href="https://fr.linkedin.com/"><i class="fa fa-linkedin"></i></a>
+                            <a href="https://fr.linkedin.com/"><i class="fa fa-twitter"></i></a>
                         </div>
                     </div>
                     <h4 class="membre-nom"><?=t("membre1_nom")?></h4>
                     <p class="membre-fonction"><?=t("membre1_fonction")?></p>
                 </div>
             </div>
-            <div class="col-sm-6 col-md-3 mb-4" data-aos="fade-up" data-aos-duration="600" data-aos-delay="150">
+            <div class="col-sm-6 col-md-3 mb-4" data-aos="fade-right" data-aos-duration="650" data-aos-delay="120">
                 <div class="membre-card">
                     <div class="membre-image">
-                        <img src="<?=base_url().'importations/assets/img/team/team2.jpg'?>" alt="Membre 2">
+                        <img src="<?=base_url().'importations/assets/img/ulif/3.jpg'?>" alt="Membre 2">
                         <div class="membre-social">
                             <a href="#"><i class="fa fa-linkedin"></i></a>
                             <a href="#"><i class="fa fa-twitter"></i></a>
@@ -272,10 +372,10 @@
                     <p class="membre-fonction"><?=t("membre2_fonction")?></p>
                 </div>
             </div>
-            <div class="col-sm-6 col-md-3 mb-4" data-aos="fade-up" data-aos-duration="600" data-aos-delay="300">
+            <div class="col-sm-6 col-md-3 mb-4" data-aos="fade-left" data-aos-duration="650" data-aos-delay="240">
                 <div class="membre-card">
                     <div class="membre-image">
-                        <img src="<?=base_url().'importations/assets/img/team/team3.jpg'?>" alt="Membre 3">
+                        <img src="<?=base_url().'importations/assets/img/ulif/5.jpg'?>" alt="Membre 3">
                         <div class="membre-social">
                             <a href="#"><i class="fa fa-linkedin"></i></a>
                             <a href="#"><i class="fa fa-twitter"></i></a>
@@ -285,10 +385,10 @@
                     <p class="membre-fonction"><?=t("membre3_fonction")?></p>
                 </div>
             </div>
-            <div class="col-sm-6 col-md-3 mb-4" data-aos="fade-up" data-aos-duration="600" data-aos-delay="450">
+            <div class="col-sm-6 col-md-3 mb-4" data-aos="zoom-in-up" data-aos-duration="650" data-aos-delay="360">
                 <div class="membre-card">
                     <div class="membre-image">
-                        <img src="<?=base_url().'importations/assets/img/team/team4.jpg'?>" alt="Membre 4">
+                        <img src="<?=base_url().'importations/assets/img/ulif/9.jpg'?>" alt="Membre 4">
                         <div class="membre-social">
                             <a href="#"><i class="fa fa-linkedin"></i></a>
                             <a href="#"><i class="fa fa-twitter"></i></a>
@@ -298,72 +398,92 @@
                     <p class="membre-fonction"><?=t("membre4_fonction")?></p>
                 </div>
             </div>
-        </div>
-    </div>
-</div>
-
-<!-- =========================================================
-     CARROUSEL - Bloc Style 6
-     ========================================================= -->
-<div class="section-carousel-about">
-    <div class="container">
-        <h2 class="titre_section text-center mb-5" data-aos="fade-up"><?=t("carousel_titre")?></h2>
-        <div id="carouselUlifAbout" class="carousel slide carousel-about" data-ride="carousel" data-aos="fade-up" data-aos-duration="800">
-            <ol class="carousel-indicators">
-                <li data-target="#carouselUlifAbout" data-slide-to="0" class="active"></li>
-                <li data-target="#carouselUlifAbout" data-slide-to="1"></li>
-                <li data-target="#carouselUlifAbout" data-slide-to="2"></li>
-            </ol>
-            <div class="carousel-inner">
-                <div class="carousel-item active">
-                    <img src="<?=base_url().'importations/assets/img/formations.jpg'?>" alt="Formation ulif.app 1">
-                    <div class="carousel-about-caption"><span><?=t("carousel_legende_1")?></span></div>
-                </div>
-                <div class="carousel-item">
-                    <img src="<?=base_url().'importations/assets/img/coaching_entreprises.jpg'?>" alt="Formation ulif.app 2">
-                    <div class="carousel-about-caption"><span><?=t("carousel_legende_2")?></span></div>
-                </div>
-                <div class="carousel-item">
-                    <img src="<?=base_url().'importations/assets/img/formations.jpg'?>" alt="Formation ulif.app 3">
-                    <div class="carousel-about-caption"><span><?=t("carousel_legende_3")?></span></div>
+            <!-- Membre 5 - Nouveau avec image su1.jpg -->
+            <div class="col-sm-6 col-md-3 mb-4" data-aos="flip-up" data-aos-duration="650" data-aos-delay="120">
+                <div class="membre-card">
+                    <div class="membre-image">
+                        <img src="<?=base_url().'importations/assets/img/ulif/su1.jpg'?>" alt="Membre 5">
+                        <div class="membre-social">
+                            <a href="#"><i class="fa fa-linkedin"></i></a>
+                            <a href="#"><i class="fa fa-twitter"></i></a>
+                        </div>
+                    </div>
+                    <h4 class="membre-nom"><?=t("membre5_nom")?></h4>
+                    <p class="membre-fonction"><?=t("membre5_fonction")?></p>
                 </div>
             </div>
-            <a class="carousel-control-prev" href="#carouselUlifAbout" role="button" data-slide="prev">
-                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                <span class="sr-only">Précédent</span>
-            </a>
-            <a class="carousel-control-next" href="#carouselUlifAbout" role="button" data-slide="next">
-                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                <span class="sr-only">Suivant</span>
-            </a>
+            <!-- Membre 6 - Nouveau avec image 8.jpg -->
+            <div class="col-sm-6 col-md-3 mb-4" data-aos="flip-right" data-aos-duration="650" data-aos-delay="240">
+                <div class="membre-card">
+                    <div class="membre-image">
+                        <img src="<?=base_url().'importations/assets/img/ulif/8.jpg'?>" alt="Membre 6">
+                        <div class="membre-social">
+                            <a href="#"><i class="fa fa-linkedin"></i></a>
+                            <a href="#"><i class="fa fa-twitter"></i></a>
+                        </div>
+                    </div>
+                    <h4 class="membre-nom"><?=t("membre6_nom")?></h4>
+                    <p class="membre-fonction"><?=t("membre6_fonction")?></p>
+                </div>
+            </div>
         </div>
     </div>
 </div>
 
 <!-- =========================================================
-     MOSAÏQUE - Bloc Style 7
+     MOSAÏQUE
      ========================================================= -->
+<div class="section-galerie-mosaique section-orange-center">
 <?php
 $galerie_mosaique = [
-    'galerie/photo1.jpg', 'galerie/photo2.jpg', 'galerie/photo3.jpg',
-    'galerie/photo4.jpg', 'galerie/photo5.jpg', 'galerie/photo6.jpg',
+    'ulif/1.jpg',  // ancre gauche
+    'ulif/2.jpg',  // colonne A - haut
+    'ulif/3.jpg',  // colonne B - haut
+    'ulif/5.jpg',  // colonne A - bas
+    'ulif/6.jpg',  // colonne B - bas
+    'ulif/7.jpg',  // ancre droite
 ];
 ?>
-<div class="section-galerie-mosaique">
     <div class="container">
         <h2 class="titre_section text-center mb-5" data-aos="fade-up"><?=t("galerie_titre")?></h2>
         <div class="galerie-mosaique-wrapper">
-            <?php $g = 0; foreach ($galerie_mosaique as $photo): $g++; ?>
-            <div class="galerie-item galerie-offset-<?=$g?>" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="<?=$g * 100?>">
-                <img src="<?=base_url().'importations/assets/img/'.$photo?>" alt="Photo équipe ulif.app <?=$g?>">
+
+            <div class="mosaique-col mosaique-anchor">
+                <div class="galerie-item" data-aos="zoom-in" data-aos-duration="600">
+                    <img src="<?=base_url().'importations/assets/img/'.$galerie_mosaique[0]?>" alt="Photo équipe ulif.app 1">
+                </div>
             </div>
-            <?php endforeach; ?>
+
+            <div class="mosaique-col mosaique-pair mosaique-pair-a">
+                <div class="galerie-item" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="100">
+                    <img src="<?=base_url().'importations/assets/img/'.$galerie_mosaique[1]?>" alt="Photo équipe ulif.app 2">
+                </div>
+                <div class="galerie-item" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="250">
+                    <img src="<?=base_url().'importations/assets/img/'.$galerie_mosaique[3]?>" alt="Photo équipe ulif.app 4">
+                </div>
+            </div>
+
+            <div class="mosaique-col mosaique-pair mosaique-pair-b">
+                <div class="galerie-item" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="150">
+                    <img src="<?=base_url().'importations/assets/img/'.$galerie_mosaique[2]?>" alt="Photo équipe ulif.app 3">
+                </div>
+                <div class="galerie-item" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="300">
+                    <img src="<?=base_url().'importations/assets/img/'.$galerie_mosaique[4]?>" alt="Photo équipe ulif.app 5">
+                </div>
+            </div>
+
+            <div class="mosaique-col mosaique-anchor">
+                <div class="galerie-item" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="200">
+                    <img src="<?=base_url().'importations/assets/img/'.$galerie_mosaique[5]?>" alt="Photo équipe ulif.app 6">
+                </div>
+            </div>
+
         </div>
     </div>
 </div>
 
 <!-- =========================================================
-     CTA FINAL - Bloc Style 8
+     CTA FINAL
      ========================================================= -->
 <div class="section-cta-about" data-aos="zoom-in" data-aos-duration="700">
     <div class="container">
@@ -384,7 +504,6 @@ $galerie_mosaique = [
 <!-- JavaScript pour l'animation des chiffres -->
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    // Animation des statistiques
     const statNumbers = document.querySelectorAll('.stat-number');
     
     const animateStats = (el) => {

@@ -10,9 +10,9 @@ config.zip
 /.env
 /application/config/database.php
 repomix-output.xml
-
 # Playwright - Tests E2E
-
+cisessions/
+database/renewal_message_clickable_links.sql
 tests-e2e/node_modules/
 tests-e2e/playwright-report/
 tests-e2e/test-results/

@@ -1,815 +1,215 @@
-<script src="https://www.google.com/recaptcha/api.js"></script>
+<main class="ulif-auth-shell">
+    <section class="ulif-auth-brand">
+        <div class="ulif-auth-brand-inner">
+            <div class="ulif-auth-logo-row">
+                <img src="<?=base_url().'importations/assets/img/logo2.png'?>" alt="ULIF" class="ulif-auth-logo">
+                <span class="ulif-auth-badge">Université de la Liberté Financière</span>
+            </div>
 
+            <div class="ulif-auth-copy">
+                <h1>Transformez vos connaissances en richesse durable</h1>
+                <p>Rejoignez la communauté qui forme les leaders, entrepreneurs et investisseurs de demain.</p>
+            </div>
 
+            <div class="ulif-auth-stats" aria-label="Statistiques ULIF">
+                <div class="ulif-auth-stat"><strong data-count="50000">+50 000</strong><span>Apprenants</span></div>
+                <div class="ulif-auth-stat"><strong data-count="120">+120</strong><span>Formations</span></div>
+                <div class="ulif-auth-stat"><strong data-count="95">95%</strong><span>Satisfaction</span></div>
+            </div>
+
+            <div class="ulif-auth-visual" aria-hidden="true">
+                <div class="ulif-auth-orbit"></div>
+                <div class="ulif-auth-device">
+                    <img src="<?=base_url().'importations/assets/img/ulif/1.jpg'?>" alt="">
+                    <div class="ulif-auth-device-panel">
+                        <span>Liberté financière</span>
+                        <strong>ULIF</strong>
+                    </div>
+                </div>
+                <div class="ulif-auth-mini-card ulif-auth-mini-card-a">
+                    <i class="fa fa-graduation-cap"></i>
+                    <span>Excellence</span>
+                </div>
+                <div class="ulif-auth-mini-card ulif-auth-mini-card-b">
+                    <i class="fa fa-diamond"></i>
+                    <span>Prestige</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="ulif-auth-panel">
+        <div class="ulif-auth-card">
+            <?php if(isset($_SESSION["message"])):?>
+                <div class="ulif-auth-alert"><?=$_SESSION["message"]?></div>
+            <?php endif;?>
+
+            <div class="ulif-auth-card-head">
+                <span>Nouvelle trajectoire</span>
+                <h2><?=t("sign_up")?></h2>
+                <p>Créez votre accès en moins d'une minute. Le profil détaillé se complète ensuite dans vos paramètres.</p>
+            </div>
+
+            <form id="fsign_in" action="<?='sign_up'?>" method="post" class="ulif-auth-form" novalidate>
+                <div class="ulif-auth-grid">
+                    <div class="ulif-field">
+                        <i class="fa fa-user-o" aria-hidden="true"></i>
+                        <input name="nom" type="text" id="exampleInputNom" placeholder=" " autocomplete="family-name" required>
+                        <label for="exampleInputNom"><?=t("your_name")?></label>
+                        <span class="ulif-field-error"></span>
+                    </div>
+                    <div class="ulif-field">
+                        <i class="fa fa-user-o" aria-hidden="true"></i>
+                        <input name="prenom" type="text" id="exampleInputPreNom" placeholder=" " autocomplete="given-name" required>
+                        <label for="exampleInputPreNom"><?=t("your_surname")?></label>
+                        <span class="ulif-field-error"></span>
+                    </div>
+                </div>
+
+                <div class="ulif-field">
+                    <i class="fa fa-envelope-o" aria-hidden="true"></i>
+                    <input name="email" type="email" id="exampleInputEmail1" placeholder=" " autocomplete="email" required>
+                    <label for="exampleInputEmail1"><?=t("email")?></label>
+                    <span class="ulif-field-error"></span>
+                </div>
+
+                <div class="ulif-field">
+                    <i class="fa fa-phone" aria-hidden="true"></i>
+                    <input name="telephone" type="tel" id="exampleInputPhone" placeholder=" " autocomplete="tel" required>
+                    <label for="exampleInputPhone"><?=t("phone_number")?></label>
+                    <span class="ulif-field-error"></span>
+                </div>
+
+                <div class="ulif-auth-grid">
+                    <div class="ulif-field">
+                        <i class="fa fa-lock" aria-hidden="true"></i>
+                        <input name="mdp" type="password" id="exampleInputPassword1" placeholder=" " autocomplete="new-password" required>
+                        <label for="exampleInputPassword1"><?=t("password")?></label>
+                        <a href="" class="ulif-password-toggle eye_mdp" aria-label="Afficher le mot de passe">
+                            <i class="fa fa-eye-slash" aria-hidden="true"></i>
+                        </a>
+                        <span class="ulif-field-error"></span>
+                    </div>
+                    <div class="ulif-field">
+                        <i class="fa fa-lock" aria-hidden="true"></i>
+                        <input name="passcf" type="password" id="exampleInputPassword2" placeholder=" " autocomplete="new-password" required>
+                        <label for="exampleInputPassword2"><?=t("pass_confirm")?></label>
+                        <a href="" class="ulif-password-toggle eye_mdp" aria-label="Afficher le mot de passe">
+                            <i class="fa fa-eye-slash" aria-hidden="true"></i>
+                        </a>
+                        <span class="ulif-field-error"></span>
+                    </div>
+                </div>
+
+                <label class="ulif-check ulif-terms">
+                    <input name="terms" type="checkbox" id="exampleCheck1" required>
+                    <span><a href="<?=base_url().$lg.'/terms/'?>" target="_blank"><?=t("i_agree")?></a></span>
+                </label>
+
+                <div class="ulif-captcha">
+                    <label for="captcha_answer"><i class="fa fa-shield" aria-hidden="true"></i> Vérification rapide</label>
+                    <div>
+                        <span><?= isset($captcha_num1) ? $captcha_num1 : rand(1,9) ?> + <?= isset($captcha_num2) ? $captcha_num2 : rand(1,9) ?> =</span>
+                        <input type="number" name="captcha_answer" id="captcha_answer" placeholder="Réponse" required>
+                    </div>
+                </div>
+
+                <div class="ulif-honeypot" aria-hidden="true">
+                    <label for="honeypot_email">Veuillez laisser ce champ vide :</label>
+                    <input type="text" name="honeypot_email" id="honeypot_email" value="" tabindex="-1" autocomplete="off">
+                </div>
+
+                <input name="web" type="hidden" value="1">
+
+                <button type="submit" class="ulif-auth-submit"><?=t("register")?></button>
+
+                <div class="ulif-auth-divider"><span>ou continuer avec</span></div>
+
+                <div class="ulif-social-row">
+                    <button type="button" class="ulif-social-btn"><i class="fa fa-google"></i><span>Google</span></button>
+                    <button type="button" class="ulif-social-btn"><i class="fa fa-facebook"></i><span>Facebook</span></button>
+                    <button type="button" class="ulif-social-btn"><i class="fa fa-apple"></i><span>Apple</span></button>
+                </div>
+
+                <p class="ulif-auth-switch">
+                    <?=t("already_account")?>
+                    <a href="<?=base_url().$lg.'/connexion/'?>"><?=t("login")?></a>
+                </p>
+            </form>
+        </div>
+    </section>
+</main>
 
 <script>
+(function () {
+    var form = document.getElementById('fsign_in');
+    if (!form) return;
 
-    function seterrorinput(input, message){
+    Array.prototype.forEach.call(document.querySelectorAll('.ulif-auth-stat strong'), function (stat) {
+        var target = parseInt(stat.getAttribute('data-count'), 10);
+        var isPercent = stat.textContent.indexOf('%') !== -1;
+        var start = performance.now();
+        function tick(now) {
+            var progress = Math.min((now - start) / 950, 1);
+            var value = Math.floor(target * (1 - Math.pow(1 - progress, 3)));
+            stat.textContent = (isPercent ? value : '+' + value.toLocaleString('fr-FR')) + (isPercent ? '%' : '');
+            if (progress < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+    });
 
-        input.style.borderColor = "red";
+    Array.prototype.forEach.call(document.querySelectorAll('.ulif-password-toggle'), function (toggle) {
+        toggle.addEventListener('click', function (event) {
+            event.preventDefault();
+            var input = toggle.closest('.ulif-field').querySelector('input');
+            var icon = toggle.querySelector('i');
+            var isPassword = input.type === 'password';
+            input.type = isPassword ? 'text' : 'password';
+            icon.classList.toggle('fa-eye-slash', !isPassword);
+            icon.classList.toggle('fa-eye', isPassword);
+        });
+    });
 
-        input.parentElement.querySelector("span").innerHTML = message;
+    function validateField(field) {
+        var wrapper = field.closest('.ulif-field');
+        var error = wrapper ? wrapper.querySelector('.ulif-field-error') : null;
+        var message = '';
+        var password = document.getElementById('exampleInputPassword1');
+        var passwordConfirm = document.getElementById('exampleInputPassword2');
 
-    }
-
-    
-
-    function emptyvalidation(elmnt){
-
-        if(elmnt.value.trim() == ""){
-
-            seterrorinput(elmnt,"ce champ ne doit pas etre vide !!!");
-
-        } 
-
-        if(elmnt.getAttribute("id") == "exampleInputEmail1"){
-
-            let email = elmnt.value;
-
-            const regex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-            const estValide = regex.test(email);
-
-
-
-            if(!estValide){
-
-                seterrorinput(elmnt,"Adresse email invaide!!!");
-
-            }
-
-        } 
-
-        if(elmnt.getAttribute("id") == "exampleInputPassword1"){
-
-            let mdp1 = document.getElementById("exampleInputPassword1").value;
-
-            let mdp2 = document.getElementById("exampleInputPassword2").value;
-
-
-
-            if(elmnt.value.trim() != ""){
-
-                if(mdp1 != mdp2){
-
-                    seterrorinput(elmnt,"Les mots de passe ne correspondent pas!!!");
-
-                }else{
-
-                    if(mdp1.length < 8){
-
-                        seterrorinput(elmnt,"Le mot de passe doit contenir au moins 8 caractéres");
-
-                    }
-
-                }
-
-            } 
-
+        if (!field.value.trim()) {
+            message = 'Ce champ est requis.';
+        } else if (field.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(field.value)) {
+            message = 'Adresse email invalide.';
+        } else if (field.id === 'exampleInputPassword1' && field.value.length < 8) {
+            message = 'Le mot de passe doit contenir au moins 8 caractères.';
+        } else if (field.id === 'exampleInputPassword2' && password && field.value !== password.value) {
+            message = 'Les mots de passe ne correspondent pas.';
         }
 
-    }
-
-    function onSubmit(token) {
-
-
-
-        //alert("Well arrived !");
-
-        var form = document.getElementById("fsign_in");
-
-        var champs = document.querySelectorAll("#fsign_in input");
-
-        champs.forEach(function(champ){
-
-            champ.onfocus = function(){
-
-                this.style.borderColor = "#ced4da";
-
-                this.parentElement.querySelector("span").innerHTML = "";
-
-            }
-
-        })
-
-
-
-        
-
-        if(form.checkValidity())
-
-
-
-        {
-
-            // alert("Gone !");
-
-
-
-            form.submit();
-
-
-
-        }else{
-
-            
-
-            // alert("Not validated !");
-
-            champs.forEach(function(champ){
-
-                emptyvalidation(champ);
-
-            })
-
-            grecaptcha.reset();
-
-
-
-            
-
-
-
+        if (passwordConfirm && field.id === 'exampleInputPassword1' && passwordConfirm.value) {
+            validateField(passwordConfirm);
         }
 
-
-
+        if (wrapper) wrapper.classList.toggle('is-invalid', Boolean(message));
+        if (error) error.textContent = message;
+        return !message;
     }
 
+    Array.prototype.forEach.call(form.querySelectorAll('input[required]'), function (field) {
+        if (field.type === 'checkbox') return;
+        field.addEventListener('input', function () { validateField(field); });
+        field.addEventListener('blur', function () { validateField(field); });
+    });
 
-
-
-
-
-
+    form.addEventListener('submit', function (event) {
+        var valid = true;
+        Array.prototype.forEach.call(form.querySelectorAll('.ulif-field input[required]'), function (field) {
+            valid = validateField(field) && valid;
+        });
+        if (!form.querySelector('#exampleCheck1').checked) valid = false;
+        if (!form.querySelector('#captcha_answer').value.trim()) valid = false;
+        if (!valid) event.preventDefault();
+    });
+})();
 </script>
-
-
-
-
-
-
-
-
-
-
-
-<div class="bg_principal">
-
-
-
-
-
-
-
-    <div class="container">
-
-
-
-        <?php if(isset($_SESSION["message"])):?>
-
-
-
-            <div class="row">
-
-
-
-                <div class="mt-3 text-center bg-danger text-white col-sm-12 col-md-8 offset-md-2 rounded shadow-sm p-1" style="font-size: medium;">
-
-
-
-                    <?=$_SESSION["message"]?>
-
-
-
-                </div>
-
-
-
-            </div>
-
-
-
-        <?php endif;?>
-
-
-
-        <?php
-
-
-
-        $pays = array("Afghanistan", "Albania", "Algeria", "American Samoa", "Andorra", "Angola", "Anguilla", "Antarctica", "Antigua and Barbuda", "Argentina", "Armenia", "Aruba", "Australia", "Austria", "Azerbaijan", "Bahamas", "Bahrain", "Bangladesh", "Barbados", "Belarus", "Belgium", "Belize", "Benin", "Bermuda", "Bhutan", "Bolivia", "Bosnia and Herzegowina", "Botswana", "Bouvet Island", "Brazil", "British Indian Ocean Territory", "Brunei Darussalam", "Bulgaria", "Burkina Faso", "Burundi", "Cambodia", "Cameroon", "Canada", "Cape Verde", "Cayman Islands", "Central African Republic", "Chad", "Chile", "China", "Christmas Island", "Cocos (Keeling) Islands", "Colombia", "Comoros", "Congo", "Congo, the Democratic Republic of the", "Cook Islands", "Costa Rica", "Cote d'Ivoire", "Croatia (Hrvatska)", "Cuba", "Cyprus", "Czech Republic", "Denmark", "Djibouti", "Dominica", "Dominican Republic", "East Timor", "Ecuador", "Egypt", "El Salvador", "Equatorial Guinea", "Eritrea", "Estonia", "Ethiopia", "Falkland Islands (Malvinas)", "Faroe Islands", "Fiji", "Finland", "France", "France Metropolitan", "French Guiana", "French Polynesia", "French Southern Territories", "Gabon", "Gambia", "Georgia", "Germany", "Ghana", "Gibraltar", "Greece", "Greenland", "Grenada", "Guadeloupe", "Guam", "Guatemala", "Guinea", "Guinea-Bissau", "Guyana", "Haiti", "Heard and Mc Donald Islands", "Holy See (Vatican City State)", "Honduras", "Hong Kong", "Hungary", "Iceland", "India", "Indonesia", "Iran (Islamic Republic of)", "Iraq", "Ireland", "Israel", "Italy", "Jamaica", "Japan", "Jordan", "Kazakhstan", "Kenya", "Kiribati", "Korea, Democratic People's Republic of", "Korea, Republic of", "Kuwait", "Kyrgyzstan", "Lao, People's Democratic Republic", "Latvia", "Lebanon", "Lesotho", "Liberia", "Libyan Arab Jamahiriya", "Liechtenstein", "Lithuania", "Luxembourg", "Macau", "Macedonia, The Former Yugoslav Republic of", "Madagascar", "Malawi", "Malaysia", "Maldives", "Mali", "Malta", "Marshall Islands", "Martinique", "Mauritania", "Mauritius", "Mayotte", "Mexico", "Micronesia, Federated States of", "Moldova, Republic of", "Monaco", "Mongolia", "Montserrat", "Morocco", "Mozambique", "Myanmar", "Namibia", "Nauru", "Nepal", "Netherlands", "Netherlands Antilles", "New Caledonia", "New Zealand", "Nicaragua", "Niger", "Nigeria", "Niue", "Norfolk Island", "Northern Mariana Islands", "Norway", "Oman", "Pakistan", "Palau", "Panama", "Papua New Guinea", "Paraguay", "Peru", "Philippines", "Pitcairn", "Poland", "Portugal", "Puerto Rico", "Qatar", "Reunion", "Romania", "Russian Federation", "Rwanda", "Saint Kitts and Nevis", "Saint Lucia", "Saint Vincent and the Grenadines", "Samoa", "San Marino", "Sao Tome and Principe", "Saudi Arabia", "Senegal", "Seychelles", "Sierra Leone", "Singapore", "Slovakia (Slovak Republic)", "Slovenia", "Solomon Islands", "Somalia", "South Africa", "South Georgia and the South Sandwich Islands", "Spain", "Sri Lanka", "St. Helena", "St. Pierre and Miquelon", "Sudan", "Suriname", "Svalbard and Jan Mayen Islands", "Swaziland", "Sweden", "Switzerland", "Syrian Arab Republic", "Taiwan, Province of China", "Tajikistan", "Tanzania, United Republic of", "Thailand", "Togo", "Tokelau", "Tonga", "Trinidad and Tobago", "Tunisia", "Turkey", "Turkmenistan", "Turks and Caicos Islands", "Tuvalu", "Uganda", "Ukraine", "United Arab Emirates", "United Kingdom", "United States", "United States Minor Outlying Islands", "Uruguay", "Uzbekistan", "Vanuatu", "Venezuela", "Vietnam", "Virgin Islands (British)", "Virgin Islands (U.S.)", "Wallis and Futuna Islands", "Western Sahara", "Yemen", "Yugoslavia", "Zambia", "Zimbabwe");
-
-
-
-        ?>
-
-
-
-
-
-
-
-        <div class="row">
-
-
-
-            <div class="col-sm-10 offset-sm-1 col-md-10 offset-md-1">
-
-
-
-                <div class="row arriere_form ombre">
-
-
-
-                    <div class="d-none d-md-block col-md-4 bg_form"></div>
-
-
-
-                    <form id="fsign_in" action="<?='sign_up'?>" method="post" class="form_connexion col-sm-12 col-md-8">
-
-
-
-                        <h5 class="titre_form"><?=t("sign_up")?></h5>
-
-
-
-                        <div class="form-row">
-
-
-
-                            <div class="col-sm-12 col-md-6 form-group">
-
-                                <label for="exampleInputNom"><?=t("your_name")?></label>
-
-                                
-
-                                <input name="nom" type="text" class="form-control" id="exampleInputNom" aria-describedby="nomHelp" placeholder="<?=t("your_name_enter")?>" required>
-
-                                <span style="color:red; font-size:.6em"></span>
-
-
-
-                            </div>
-
-
-
-                            <div class="col-sm-12 col-md-6 form-group">
-
-
-
-                                <label for="exampleInputpreNom"><?=t("your_surname")?></label>
-
-
-
-                                <input name="prenom" type="text" class="form-control" id="exampleInputPreNom" aria-describedby="prenomHelp" placeholder="<?=t("your_surname_enter")?>" required>
-
-                                <span style="color:red; font-size:.6em"></span>
-
-
-
-                            </div>
-
-
-
-                        </div>
-
-
-
-                        <div class="form-row">
-
-
-
-                            <div class="form-group col-sm-12 col-md-6">
-
-
-
-                                <label for="exampleInputEmail1"><?=t("email")?></label>
-
-
-
-                                <input name="email" type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="<?=t("email_enter")?>" required>
-
-                                <span style="color:red; font-size:.6em"></span>
-
-
-
-                            </div>
-
-
-
-                            <div class="form-group col-sm-12 col-md-6">
-
-
-
-                                <label for="exampleInputPhone"><?=t("phone_number")?></label>
-
-
-
-                                <input name="telephone" type="tel" class="form-control" id="exampleInputPhone" aria-describedby="phonelHelp" placeholder="<?=t("phone_number")?>" required>
-
-                                <span style="color:red; font-size:.6em"></span>
-
-
-
-                            </div>
-
-
-
-                        </div>
-
-
-
-
-
-
-
-                        <div class="form-row">
-
-
-
-                            <div class="form-group col-sm-12 col-md-6" id="show_hide_password">
-
-
-
-                                <label for="exampleInputPassword1"><?=t("password")?></label>
-
-
-
-                                <input name="mdp" type="password" class="form-control" id="exampleInputPassword1" placeholder="<?=t("password_enter")?>" required>
-
-                                <span style="color:red; font-size:.6em"></span>
-
-                                <div class="input-group-addon eye_mdp">
-
-
-
-                                    <a href=""><i class="fa fa-eye-slash" aria-hidden="true"></i></a>
-
-
-
-                                </div>
-
-
-
-                                <small id="passwordlHelp" class="form-text text-muted"><?=t("detail_pass")?></small>
-
-
-
-                            </div>
-
-
-
-                            <div class="form-group col-sm-12 col-md-6" id="show_hide_password">
-
-
-
-                                <label for="exampleInputPassword2"><?=t("pass_confirm")?></label>
-
-
-
-                                <input name="passcf" type="password" class="form-control" id="exampleInputPassword2" placeholder="<?=t("pass_confirm_enter")?>" required>
-
-                                <span style="color:red; font-size:.6em"></span>
-
-
-
-                                <div class="input-group-addon eye_mdp">
-
-
-
-                                    <a href=""><i class="fa fa-eye-slash" aria-hidden="true"></i></a>
-
-
-
-                                </div>
-
-
-
-                                <small id="passwordlHelp2" class="form-text text-muted"><?=t("pass_detail_confirm")?></small>
-
-
-
-                            </div>
-
-
-
-                        </div>
-
-
-
-
-
-
-
-                        <div class="form-row">
-
-
-
-                            <div class="form-group col-sm-12 col-md-6">
-
-
-
-                                <label for="date_naissance"><?=t("birth_date")?></label>
-
-
-
-                                <br>
-
-
-
-                                <!--<input class="date_perso" name="day" type="number" min="1" max="31" maxlength="2" placeholder="DD" style="width: 70px;" required>-->
-
-                                <select class="date_perso" name="day" style="width: 70px;" required>
-
-                                    <option value="" disabled selected>DD</option>
-
-                                    <!-- Generate day options from 1 to 31 -->
-
-                                    <?php for ($i = 1; $i <= 31; $i++): ?>
-
-                                        <option value="<?= $i ?>"><?= str_pad($i, 2, '0', STR_PAD_LEFT) ?></option>
-
-                                    <?php endfor; ?>
-
-                                </select>
-
-                                <!--<input class="date_perso" name="month" type="number" min="1" max="12" maxlength="2" placeholder="MM" style="width: 70px;" required>-->
-
-                                <select class="date_perso" name="month" style="width: 70px;" required>
-
-                                    <option value="" disabled selected>MM</option>
-
-                                    <option value="1"><?= t("january") ?></option>
-
-                                    <option value="2"><?= t("february") ?></option>
-
-                                    <option value="3"><?= t("march") ?></option>
-
-                                    <option value="4"><?= t("april") ?></option>
-
-                                    <option value="5"><?= t("may") ?></option>
-
-                                    <option value="6"><?= t("june") ?></option>
-
-                                    <option value="7"><?= t("july") ?></option>
-
-                                    <option value="8"><?= t("august") ?></option>
-
-                                    <option value="9"><?= t("september") ?></option>
-
-                                    <option value="10"><?= t("october") ?></option>
-
-                                    <option value="11"><?= t("november") ?></option>
-
-                                    <option value="12"><?= t("december") ?></option>
-
-                                </select>
-
-                                <input class="date_perso" name="year" type="number" min="1930" max="<?= date('Y')?>" placeholder="YYYY" style="width: 100px;" required>
-
-                                <span style="color:red; font-size:.6em"></span>
-
-
-
-                            </div>
-
-
-
-                            <div class="form-group col-sm-12 col-md-6">
-
-
-
-                                <label for="paysControlSelect1"><?=t("country")?></label>
-
-
-
-                                <select name="pays" class="form-control" id="paysControlSelect1" required>
-
-
-
-                                    <?php foreach ($pays as $pay):?>
-
-
-
-                                    <option value="<?=$pay?>"><?=$pay?></option>
-
-
-
-                                    <?php endforeach;?>
-
-
-
-                                </select>
-
-
-
-                            </div>
-
-
-
-                        </div>
-
-
-
-
-
-
-
-                        <div class="form-row">
-
-
-
-                            <div class="form-group col-sm-12 col-md-6">
-
-
-
-                                <label for="sexeControlSelect1"><?=t("sex")?></label>
-
-
-
-                                <select name="sexe" class="form-control" id="sexeControlSelect1" required>
-
-
-
-                                    <option value="F"><?=t("female")?></option>
-
-
-
-                                    <option value="H"><?=t("male")?></option>
-
-
-
-                                </select>
-
-
-
-                            </div>
-
-
-
-                            <div class="form-group col-sm-12 col-md-6">
-
-
-
-                                <label for="exampleInputProfession"><?=t("profession")?></label>
-
-
-
-                                <input name="profession" type="text" class="form-control" id="exampleInputProfession" aria-describedby="professionlHelp" placeholder="<?=t("profession_enter")?>">
-
-                                <span style="color:red; font-size:.6em"></span>
-
-
-
-                            </div>
-
-
-
-                        </div>
-
-
-
-
-
-
-
-                        <div class="form-check">
-
-
-
-                            <input name="terms" type="checkbox" class="form-check-input" id="exampleCheck1" required>
-
-
-
-                            <label class="form-check-label" for="exampleCheck1">
-
-
-
-                                <a href="<?=base_url().$lg.'/terms/'?>" target="_blank">
-
-
-
-                                    <?=t("i_agree")?>
-
-
-
-                                </a>
-
-
-
-                            </label>
-
-
-
-                        </div>
-
-
-
-                        <div class="input-field col s12">
-
-
-
-                            <input name="web" id="" type="hidden" value="1">
-
-
-
-                        </div>
-
-
-
-                        
-                        <!-- Sécurité Anti-Robot (Math Captcha & Honeypot) -->
-                        <div class="form-group p-3 rounded mt-3" style="background-color: #f8f9fa; border: 1px dashed #e09620;">
-                            <label class="font-weight-bold mb-1" style="color: #495057;">
-                                <i class="fa fa-shield text-success mr-2"></i> Question de sécurité (Anti-robot)
-                            </label>
-                            <p class="small text-muted mb-3">Veuillez résoudre ce calcul pour prouver que vous êtes humain :</p>
-                            <div class="d-flex align-items-center">
-                                <span class="h5 m-0 mr-3 px-3 py-2 bg-white border rounded font-weight-bold text-dark shadow-sm">
-                                    <?= isset($captcha_num1) ? $captcha_num1 : rand(1,9) ?> + <?= isset($captcha_num2) ? $captcha_num2 : rand(1,9) ?> = ?
-                                </span>
-                                <input type="number" name="captcha_answer" class="form-control font-weight-bold" style="max-width: 130px; font-size: 1.1rem; text-align: center;" placeholder="Réponse" required>
-                            </div>
-                        </div>
-
-                        <!-- Honeypot Field -->
-                        <div style="opacity: 0; position: absolute; top: 0; left: -9999px; height: 0; width: 0; z-index: -1;">
-                            <label for="honeypot_email">Veuillez laisser ce champ vide :</label>
-                            <input type="text" name="honeypot_email" id="honeypot_email" value="" tabindex="-1" autocomplete="off">
-                        </div>
-
-                        <button type="submit" class="btn btn_form w-100 mt-3" style="font-weight: bold; font-size: 1.1rem; padding: 12px; border-radius: 8px;">
-                            <?=t("register")?>
-                        </button>
-
-
-
-
-
-
-
-
-                        <div class="form-group">
-
-
-
-                            <p>
-
-
-
-                                <br>
-
-
-
-                                <small id="registerHelp" class="form-text text-muted"><?=t("already_account")?></small>
-
-
-
-                                <a href="<?=base_url().$lg.'/connexion/'?>" class="text-right lien_form card-link"><?=t("login")?></a>
-
-
-
-                            </p>
-
-
-
-                            <!-- ULiF Phaz2 MEFOHO LAURA 09/10/2024 -->
-
-
-
-
-
-                                <div class="message" style="opacity: 0.85;">
-
-                                    <p>Chez utilisateurs, la sécurité de vos données personnelles est notre priorité absolue. Nous comprenons l'importance de la confidentialité et avons mis en place des mesures de sécurité avancées pour protéger toutes les informations que vous partagez avec nous.</p>
-
-                                </div>
-
-
-
-                        </div>
-
-
-
-                    </form>
-
-
-
-                </div>
-
-
-
-            </div>
-
-
-
-        </div>
-
-
-
-    </div>
-
-
-
-</div>
-
-
-
-
-
-
-
-<style>
-
-
-
-/*ULiF Phaz2 MEFOHO LAURA 09/10/2024 */
-
-
-
-
-
-    /* Applique une couleur de fond rose au champ textarea */
-
-    .message {
-
-        background-color: white; /* Fond rose */
-
-        border: 1px solid #E09620;
-
-        border-radius: 45px;
-
-        width: auto; /* Prend toute la largeur disponible */
-
-        height: max-content; /* Ajuste la hauteur du champ */
-
-        padding: 20px 15px 8px 15px; /* Espace à l'intérieur du champ */
-
-            
-
-        }
-
-
-
-    .date_perso
-
-
-
-    {
-
-
-
-        display: inline-block;
-
-
-
-        width: 100%;
-
-
-
-        height: calc(2.25rem + 2px);
-
-
-
-        padding: 0.375rem 0.75rem;
-
-
-
-        font-size: 1rem;
-
-
-
-        line-height: 1.5;
-
-
-
-        color: #495057;
-
-
-
-        background-color: #fff;
-
-
-
-        background-clip: padding-box;
-
-
-
-        border: 1px solid #ced4da;
-
-
-
-        border-radius: 0.25rem;
-
-
-
-        transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
-
-
-
-    }
-
-
-
-</style>
