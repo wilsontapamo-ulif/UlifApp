@@ -1,0 +1,570 @@
+/**
+ * ticket : MOBAPP-30
+ * Nom : Ivan asegning
+ * Styles dédiés à la page FAQ publique ulif.app
+ */
+
+/* Variables charte graphique ULiF (alignées sur about.css) */
+:root {
+    /* Couleur primaire officielle ULiF */
+    --ulif-faq-primary: #E09620;
+    /* Orange foncé pour contrastes et cartes */
+    --ulif-faq-primary-dark: #cc6414;
+    /* Orange plus sombre pour les accents */
+    --ulif-faq-primary-deep: #b9760f;
+    /* Orange clair pour les touches décoratives */
+    --ulif-faq-primary-light: #ff9a4d;
+    /* Fond neutre clair — sans dominante rosée */
+    --ulif-faq-bg-soft: #f9f9f9;
+    /* Fond neutre intermédiaire */
+    --ulif-faq-bg-mid: #f5f5f5;
+    /* Texte principal foncé */
+    --ulif-faq-text-dark: #1a1a1a;
+    /* Texte secondaire */
+    --ulif-faq-text-muted: #555555;
+    /* Texte blanc — conservé pour les cartes accent */
+    --ulif-faq-text-light: #ffffff;
+    /* Transition fluide standard ULiF */
+    --ulif-faq-transition: 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    /* Rayon léger — barre de recherche et conteneurs de texte */
+    --ulif-faq-radius: 6px;
+    /* Bordure neutre discrète */
+    --ulif-faq-border: #e6e6e6;
+}
+
+/* Section pleine page — fond clair adouci */
+.ulif_faq_page {
+    /* Position relative pour les vagues en arrière-plan */
+    position: relative;
+    /* Dégradé gris neutre — sans teinte rosée */
+    background: linear-gradient(165deg, var(--ulif-faq-bg-soft) 0%, var(--ulif-faq-bg-mid) 55%, #f2f2f2 100%);
+    /* Espacement vertical réduit */
+    padding: 36px 0 52px;
+    /* Masque les vagues qui dépassent */
+    overflow: hidden;
+    /* Hauteur minimale confortable */
+    min-height: 70vh;
+}
+
+/* Halo orange très léger au centre — touche de marque sans saturation */
+.ulif_faq_page::before {
+    /* Pseudo-élément décoratif */
+    content: '';
+    /* Position absolue centrée */
+    position: absolute;
+    /* Centrage */
+    top: 18%;
+    left: 50%;
+    /* Dimensions du halo */
+    width: 520px;
+    height: 520px;
+    /* Dégradé radial atténué — orange très léger */
+    background: radial-gradient(circle, rgba(224, 150, 32, 0.04) 0%, transparent 68%);
+    /* Centrage horizontal */
+    transform: translateX(-50%);
+    /* Sous le contenu */
+    z-index: 0;
+    /* Non interactif */
+    pointer-events: none;
+}
+
+/* Calque des formes fluides animées */
+.ulif_faq_page__waves {
+    /* Position absolue sur toute la section */
+    position: absolute;
+    /* Ancrage haut-gauche */
+    inset: 0;
+    /* Sous le contenu */
+    z-index: 0;
+    /* Ne bloque pas les clics */
+    pointer-events: none;
+    /* Opacité minimale — décoration à peine visible */
+    opacity: 0.14;
+}
+
+/* SVG des vagues — animation de translation */
+.ulif_faq_page__wave {
+    /* Position absolue dans le calque */
+    position: absolute;
+    /* Largeur responsive */
+    width: 140%;
+    /* Hauteur fixe des vagues */
+    height: auto;
+    /* Animation fluide continue */
+    animation: ulifFaqWaveDrift 14s ease-in-out infinite alternate;
+}
+
+/* Première vague — partie haute */
+.ulif_faq_page__wave--top {
+    /* Placement en haut, légèrement décalée */
+    top: -8%;
+    /* Décalage horizontal */
+    left: -18%;
+    /* Animation plus lente */
+    animation-duration: 18s;
+}
+
+/* Deuxième vague — partie basse */
+.ulif_faq_page__wave--bottom {
+    /* Placement en bas */
+    bottom: -12%;
+    /* Décalage opposé */
+    right: -22%;
+    /* Décalage temporel pour effet organique */
+    animation-delay: -4s;
+    /* Durée différente */
+    animation-duration: 16s;
+}
+
+/* Animation de dérive des vagues */
+@keyframes ulifFaqWaveDrift {
+    /* Position initiale */
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    /* Légère translation et zoom */
+    100% { transform: translate3d(3%, 2%, 0) scale(1.04); }
+}
+
+/* Conteneur centré au-dessus des vagues */
+.ulif_faq_page__inner {
+    /* Au-dessus du fond animé */
+    position: relative;
+    /* Passe devant les vagues */
+    z-index: 2;
+    /* Largeur mobile par défaut — hérite du container Bootstrap */
+    max-width: 100%;
+}
+
+/* Largeur élargie sur tablette et desktop uniquement */
+@media (min-width: 768px) {
+    /* Conteneur FAQ plus large hors mobile */
+    .ulif_faq_page__inner {
+        max-width: 980px;
+    }
+}
+
+/* En-tête centré de la page FAQ */
+.ulif_faq_page__header {
+    /* Centrage du contenu */
+    text-align: center;
+    /* Marge sous le header réduite */
+    margin-bottom: 28px;
+}
+
+/* Lien logo ULiF */
+.ulif_faq_page__logo_link {
+    /* Affichage bloc pour centrage */
+    display: inline-block;
+    /* Marge sous le logo */
+    margin-bottom: 24px;
+    /* Transition au survol */
+    transition: transform var(--ulif-faq-transition), opacity var(--ulif-faq-transition);
+}
+
+/* Effet survol logo */
+.ulif_faq_page__logo_link:hover {
+    /* Légère élévation */
+    transform: translateY(-3px) scale(1.02);
+    /* Opacité pleine */
+    opacity: 1;
+}
+
+/* Image logo */
+.ulif_faq_page__logo {
+    /* Hauteur fixe responsive */
+    height: 56px;
+    /* Largeur automatique */
+    width: auto;
+    /* Logo couleur naturelle sur fond clair */
+    filter: none;
+}
+
+/* Badge section — styles identiques à la page À propos */
+.ulif_faq_page .slogan-badge {
+    /* Affichage en ligne */
+    display: inline-block;
+    /* Fond orange très léger */
+    background: rgba(224, 150, 32, 0.12);
+    /* Texte orange charte */
+    color: var(--ulif-faq-primary);
+    /* Taille compacte */
+    font-size: 0.85rem;
+    /* Graisse semi-bold */
+    font-weight: 600;
+    /* Espacement lettres comme À propos */
+    letter-spacing: 2px;
+    /* Majuscules */
+    text-transform: uppercase;
+    /* Padding interne */
+    padding: 8px 24px;
+    /* Forme pilule */
+    border-radius: 30px;
+    /* Marge basse */
+    margin-bottom: 20px;
+    /* Bordure subtile */
+    border: 1px solid rgba(224, 150, 32, 0.08);
+    /* Ombre douce */
+    box-shadow: 0 2px 10px rgba(224, 150, 32, 0.06);
+}
+
+/* Titre principal — styles identiques à la page À propos */
+.ulif_faq_page .slogan-titre {
+    /* Texte foncé sur fond clair */
+    color: var(--ulif-faq-text-dark);
+    /* Taille généreuse type maquette */
+    font-size: clamp(1.6rem, 4vw, 2.35rem);
+    /* Graisse forte */
+    font-weight: 800;
+    /* Interligne serré */
+    line-height: 1.2;
+    /* Marge basse */
+    margin-bottom: 28px;
+    /* Animation d'apparition */
+    animation: ulifFaqFadeDown 0.9s ease both;
+}
+
+/* Style du « i » stylisé dans le titre ulif.app */
+.ulif_faq_page .slogan-titre .i_ulif {
+    /* Couleur accent orange */
+    color: var(--ulif-faq-primary);
+    /* Graisse renforcée */
+    font-weight: 900;
+}
+
+/* Animation d'entrée du titre */
+@keyframes ulifFaqFadeDown {
+    /* État initial */
+    from { opacity: 0; transform: translateY(-18px); }
+    /* État final */
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Conteneur barre de recherche */
+.ulif_faq_page__search {
+    /* Flex horizontal */
+    display: flex;
+    /* Alignement vertical */
+    align-items: center;
+    /* Espacement interne réduit */
+    gap: 8px;
+    /* Fond orange ULiF très léger */
+    background: rgba(224, 150, 32, 0.08);
+    /* Coins légèrement arrondis */
+    border-radius: var(--ulif-faq-radius);
+    /* Bordure orange charte ULiF */
+    border: 1px solid rgba(224, 150, 32, 0.42);
+    /* Padding interne compact */
+    padding: 6px 6px 6px 14px;
+    /* Ombre teintée orange */
+    box-shadow: 0 2px 10px rgba(224, 150, 32, 0.12);
+    /* Transition focus */
+    transition: box-shadow var(--ulif-faq-transition), border-color var(--ulif-faq-transition), background var(--ulif-faq-transition);
+    /* Animation d'apparition */
+    animation: ulifFaqFadeUp 0.9s ease both 0.15s;
+}
+
+/* État focus de la barre de recherche */
+.ulif_faq_page__search:focus-within {
+    /* Fond orange un peu plus marqué */
+    background: rgba(224, 150, 32, 0.12);
+    /* Bordure orange pleine */
+    border-color: var(--ulif-faq-primary);
+    /* Halo orange ULiF */
+    box-shadow: 0 0 0 3px rgba(224, 150, 32, 0.18), 0 4px 14px rgba(224, 150, 32, 0.16);
+    /* Pas d'élévation — rendu plus plat */
+    transform: none;
+}
+
+/* Animation d'entrée recherche */
+@keyframes ulifFaqFadeUp {
+    /* État initial */
+    from { opacity: 0; transform: translateY(16px); }
+    /* État final */
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Champ de recherche */
+.ulif_faq_page__search_input {
+    /* Prend l'espace disponible */
+    flex: 1;
+    /* Pas de bordure native */
+    border: none;
+    /* Fond transparent */
+    background: transparent;
+    /* Texte foncé */
+    color: var(--ulif-faq-text-dark);
+    /* Taille lisible */
+    font-size: 1rem;
+    /* Pas de contour focus navigateur */
+    outline: none;
+}
+
+/* Placeholder du champ */
+.ulif_faq_page__search_input::placeholder {
+    /* Placeholder teinté orange atténué */
+    color: rgba(185, 118, 15, 0.55);
+    /* Style italique comme la maquette */
+    font-style: italic;
+}
+
+/* Bouton envoi / recherche */
+.ulif_faq_page__search_btn {
+    /* Dimensions compactes */
+    width: 34px;
+    height: 34px;
+    /* Coins alignés sur la barre */
+    border-radius: var(--ulif-faq-radius);
+    /* Pas de bordure */
+    border: none;
+    /* Fond orange ULiF plein */
+    background: var(--ulif-faq-primary);
+    /* Icône blanche */
+    color: var(--ulif-faq-text-light);
+    /* Taille icône réduite */
+    font-size: 0.85rem;
+    /* Curseur pointeur */
+    cursor: pointer;
+    /* Transition fluide */
+    transition: background var(--ulif-faq-transition), color var(--ulif-faq-transition), box-shadow var(--ulif-faq-transition);
+}
+
+/* Survol du bouton recherche */
+.ulif_faq_page__search_btn:hover {
+    /* Orange foncé au survol */
+    background: var(--ulif-faq-primary-dark);
+    /* Ombre orange légère */
+    box-shadow: 0 2px 8px rgba(224, 150, 32, 0.35);
+    /* Pas de rotation — rendu sobre */
+    transform: none;
+}
+
+/* Liste des questions */
+.ulif_faq_page__list {
+    /* Espacement entre les blocs FAQ */
+    display: flex;
+    flex-direction: column;
+    /* Gap vertical réduit */
+    gap: 22px;
+    /* Marge haute réduite */
+    margin-top: 28px;
+}
+
+/* Bloc question + réponse */
+.ulif_faq_page_item {
+    /* Transition pour le filtre recherche */
+    transition: opacity var(--ulif-faq-transition), transform var(--ulif-faq-transition);
+    /* Origine animation */
+    transform-origin: center top;
+}
+
+/* État masqué par la recherche */
+.ulif_faq_page_item.is-hidden {
+    /* Retire l'élément du flux pour éviter les espaces vides */
+    display: none;
+}
+
+/* Titre question */
+.ulif_faq_page_item__question {
+    /* Marge basse réduite */
+    margin: 0 0 10px;
+    /* Taille grande */
+    font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+    /* Graisse normale — l'em porte l'italique */
+    font-weight: 500;
+    /* Texte foncé sur fond clair */
+    color: var(--ulif-faq-text-dark);
+    /* Alignement gauche comme la maquette */
+    text-align: left;
+    /* Interligne confortable */
+    line-height: 1.45;
+}
+
+/* Italique de la question */
+.ulif_faq_page_item__question_em {
+    /* Style italique maquette */
+    font-style: italic;
+    /* Graisse légère */
+    font-weight: 400;
+}
+
+/* Carte réponse surélevée */
+.ulif_faq_page_item__card {
+    /* Fond blanc */
+    background: #ffffff;
+    /* Coins légèrement arrondis */
+    border-radius: var(--ulif-faq-radius);
+    /* Ombre très légère */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    /* Bordure fine neutre */
+    border: 1px solid var(--ulif-faq-border);
+    /* Accent orange fin à gauche */
+    border-left: 3px solid var(--ulif-faq-primary);
+    /* Transition au survol */
+    transition: box-shadow var(--ulif-faq-transition), border-color var(--ulif-faq-transition);
+}
+
+/* Survol carte réponse */
+.ulif_faq_page_item__card:hover {
+    /* Pas d'élévation — rendu plat */
+    transform: none;
+    /* Ombre légèrement renforcée */
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+    /* Accent orange plus visible */
+    border-left-color: var(--ulif-faq-primary-dark);
+}
+
+/* Contenu de la réponse */
+.ulif_faq_page_item__answer {
+    /* Padding interne réduit */
+    padding: 16px 18px;
+    /* Texte gris foncé */
+    color: var(--ulif-faq-text-muted);
+    /* Taille lisible */
+    font-size: 0.98rem;
+    /* Interligne confortable */
+    line-height: 1.75;
+}
+
+/* Liens dans les réponses */
+.ulif_faq_page_item__answer a {
+    /* Liens orange charte */
+    color: var(--ulif-faq-primary-dark);
+    /* Soulignement */
+    text-decoration: underline;
+    /* Transition */
+    transition: opacity var(--ulif-faq-transition);
+}
+
+/* Survol lien réponse */
+.ulif_faq_page_item__answer a:hover {
+    /* Opacité réduite */
+    opacity: 0.85;
+}
+
+/* Texte gras dans les réponses */
+.ulif_faq_page_item__answer strong {
+    /* Poids renforcé */
+    font-weight: 700;
+    /* Couleur plus foncée */
+    color: var(--ulif-faq-text-dark);
+}
+
+/* Message aucun résultat recherche */
+.ulif_faq_page__no_results {
+    /* Centré */
+    text-align: center;
+    /* Texte gris */
+    color: var(--ulif-faq-text-muted);
+    /* Padding réduit */
+    padding: 20px 14px;
+    /* Fond blanc */
+    background: #ffffff;
+    /* Coins légèrement arrondis */
+    border-radius: var(--ulif-faq-radius);
+    /* Bordure fine neutre */
+    border: 1px solid var(--ulif-faq-border);
+    /* Masqué par défaut */
+    display: none;
+}
+
+/* Affichage du message vide */
+.ulif_faq_page__no_results.is-visible {
+    /* Visible */
+    display: block;
+    /* Animation */
+    animation: ulifFaqFadeUp 0.5s ease both;
+}
+
+/* État vide — aucune FAQ en base */
+.ulif_faq_page__empty {
+    /* Centrage */
+    text-align: center;
+    /* Texte gris foncé */
+    color: var(--ulif-faq-text-muted);
+    /* Fond blanc */
+    background: #ffffff;
+    /* Bordure fine neutre */
+    border: 1px solid var(--ulif-faq-border);
+    /* Padding réduit */
+    padding: 24px 16px;
+    /* Coins légèrement arrondis */
+    border-radius: var(--ulif-faq-radius);
+    /* Marge haute */
+    margin-top: 32px;
+}
+
+/* Pied de page discret */
+.ulif_faq_page__footer_url {
+    /* Centré */
+    text-align: center;
+    /* Marge haute */
+    margin-top: 48px;
+    /* Texte gris atténué */
+    color: rgba(85, 85, 85, 0.72);
+    /* Taille petite */
+    font-size: 0.88rem;
+    /* Espacement lettres */
+    letter-spacing: 0.04em;
+}
+
+/* Lien pied de page */
+.ulif_faq_page__footer_url a {
+    /* Couleur héritée */
+    color: inherit;
+    /* Pas de soulignement */
+    text-decoration: none;
+    /* Transition */
+    transition: color var(--ulif-faq-transition);
+}
+
+/* Survol lien pied de page */
+.ulif_faq_page__footer_url a:hover {
+    /* Orange charte au survol */
+    color: var(--ulif-faq-primary);
+}
+
+/* Responsive — tablettes et mobiles */
+@media (max-width: 767px) {
+    /* Padding réduit sur mobile */
+    .ulif_faq_page {
+        padding: 32px 0 48px;
+    }
+
+    /* Logo plus petit */
+    .ulif_faq_page__logo {
+        height: 44px;
+    }
+
+    /* Liste plus compacte */
+    .ulif_faq_page__list {
+        gap: 22px;
+        margin-top: 28px;
+    }
+
+    /* Carte réponse — padding encore plus compact sur mobile */
+    .ulif_faq_page_item__answer {
+        padding: 14px 14px;
+    }
+
+    /* Conteneur — largeur pleine sur mobile */
+    .ulif_faq_page__inner {
+        max-width: 100%;
+    }
+}
+
+/* Respect des préférences utilisateur — réduire les animations */
+@media (prefers-reduced-motion: reduce) {
+    /* Désactive les animations des vagues */
+    .ulif_faq_page__wave,
+    .ulif_faq_page .slogan-titre,
+    .ulif_faq_page__search {
+        animation: none;
+    }
+
+    /* Transitions instantanées */
+    .ulif_faq_page_item,
+    .ulif_faq_page_item__card,
+    .ulif_faq_page__search,
+    .ulif_faq_page__search_btn {
+        transition: none;
+    }
+}
