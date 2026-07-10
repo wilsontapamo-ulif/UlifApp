@@ -308,9 +308,9 @@
     left: 0;
 }
 
-/* Centered section-intro variant, styled EXACTLY like the slogan header
-   right below the hero (pill badge + centered heading + subtitle line +
-   star separator). Used only for the Coaching/Séminaires intro block. */
+/* Centered section-intro variant, styled to echo the slogan header
+   right below the hero (pill badge + centered heading). Used only for
+   the Coaching/Séminaires intro block below. */
 .page_services .row_intro.row_intro_center {
     text-align: center;
 }
@@ -328,13 +328,23 @@
 .page_services .row_intro.row_intro_center .eyebrow::before {
     display: none;
 }
+/* Titre identique au grand titre juste après le hero (slogan-titre) :
+   plus de trait de soulignement, taille agrandie, remplacé par une
+   étoile positionnée en dessous. */
 .page_services .row_intro.row_intro_center .titre_section {
     display: block;
     margin-top: 4px;
+    font-size: clamp(24px, 4vw, 42px);
+    padding-bottom: 0;
+    margin-bottom: 0;
 }
-/* No underline for this title, as requested */
 .page_services .row_intro.row_intro_center .titre_section::after {
     display: none;
+}
+.page_services .row_intro_star {
+    color: var(--primary);
+    font-size: 18px;
+    margin-top: 16px;
 }
 
 .page_services p {
@@ -1023,13 +1033,14 @@
 /* ==================================================================
    ---------- SHOWCASE (Contactez-nous / coaching & séminaires) ----------
    Desktop: big auto-playing stage on the left + vertical trigger list
-   on the right, now stretched to fill the stage's full height, each
-   split equally into 3. Each trigger shows icon + title, then a
-   single-line truncated preview of its text ending in a native CSS
-   ellipsis, followed by an eye icon in the platform's primary color.
-   Clicking anywhere on a trigger — or on the stage itself — jumps to
-   that slide and permanently stops autoplay (assume the user reads).
-   Hovering no longer pauses anything; only a click does.
+   on the right. Each trigger block fills the full height of the stage
+   and shows an icon+title header plus a truncated text preview ending
+   with an ellipsis and an eye icon (platform color). Clicking the eye,
+   the text, or anywhere on a trigger block jumps to that slide AND
+   permanently stops autoplay (assume the user is reading). Hovering
+   never pauses anything anymore — only a click (on a trigger or on the
+   big stage itself) stops the auto-cycling, so the intro animation
+   plays uninterrupted until the user actually interacts.
    Mobile: unchanged peek-carousel with dot pager.
    ================================================================== */
 
@@ -1082,20 +1093,20 @@
 .page_services .showcase_slide.is-active .showcase_slide_bg {
     transform: scale(1.08);
 }
-/* Darker overlay than before, for stronger text legibility */
+/* Fond assombri davantage pour une meilleure lisibilité du texte */
 .page_services .showcase_slide::before {
     content: "";
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: linear-gradient(180deg, rgba(0,0,0,.64) 0%, rgba(0,0,0,.4) 55%, rgba(0,0,0,.24) 100%);
+    background: linear-gradient(180deg, rgba(0,0,0,.7) 0%, rgba(0,0,0,.42) 55%, rgba(0,0,0,.28) 100%);
 }
 .page_services .showcase_slide::after {
     content: "";
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: linear-gradient(0deg, rgba(0,0,0,.68) 0%, rgba(0,0,0,0) 45%);
+    background: linear-gradient(0deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,0) 46%);
 }
 
 .page_services .showcase_slide_content {
@@ -1133,7 +1144,8 @@
     margin: 0;
     text-shadow: 0 2px 8px rgba(0,0,0,.45);
 }
-/* Text area: scrolls internally instead of ever being cut off */
+/* Text area: scrolls internally instead of ever being cut off, exactly
+   like the mobile card's behaviour. */
 .page_services .showcase_slide_body {
     flex: 1 1 auto;
     min-height: 0;
@@ -1171,7 +1183,7 @@
     flex-shrink: 0;
 }
 
-/* ---- Right trigger list: now stretched to the stage's full height ---- */
+/* ---- Right trigger list ---- */
 .page_services .showcase_nav {
     display: flex;
     flex-direction: column;
@@ -1181,14 +1193,18 @@
 .page_services .showcase_nav_item {
     position: relative;
     display: flex;
+    flex-direction: column;
+    justify-content: center;
     align-items: stretch;
+    gap: 14px;
     flex: 1 1 0;
+    min-height: 0;
     width: 100%;
     background: #fff;
     border: 1px solid rgba(20,20,30,.07);
     border-radius: 13px;
     box-shadow: var(--shadow);
-    padding: 20px 22px;
+    padding: 22px 22px;
     cursor: pointer;
     text-align: left;
     overflow: hidden; /* clip the inner fill to the rounded shape */
@@ -1206,7 +1222,7 @@
 
 /* The "battery/download" style fill: a low-contrast background that
    grows from left to right while the block is active, sitting behind
-   everything so titles stay readable throughout. */
+   the icon/text so the title stays readable throughout. */
 .page_services .showcase_nav_fill {
     position: absolute;
     inset: 0;
@@ -1216,25 +1232,16 @@
     pointer-events: none;
 }
 
-/* Content wrapper: centers icon+title / preview vertically within the
-   block's allotted third of the stage's height, consistently across
-   all 3 triggers. */
-.page_services .showcase_nav_content {
+.page_services .showcase_nav_header {
     position: relative;
     z-index: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 12px;
-    width: 100%;
-    min-width: 0;
-}
-.page_services .showcase_nav_top {
     display: flex;
     align-items: center;
     gap: 14px;
 }
 .page_services .showcase_nav_icon {
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1255,6 +1262,12 @@
 .page_services .showcase_nav_item:hover .showcase_nav_icon {
     transform: scale(1.08);
 }
+.page_services .showcase_nav_text {
+    position: relative;
+    z-index: 1;
+    flex: 1 1 auto;
+    min-width: 0;
+}
 .page_services .showcase_nav_title {
     font-weight: 700;
     font-size: 15px;
@@ -1264,45 +1277,48 @@
     text-overflow: ellipsis;
 }
 
-/* Truncated preview line: native ellipsis reads as the "..." requested,
-   followed by an eye icon in the platform's primary color. */
+/* Aperçu tronqué sous le titre + icône œil (couleur plateforme) */
 .page_services .showcase_nav_preview {
+    position: relative;
+    z-index: 1;
     display: flex;
-    align-items: center;
-    gap: 10px;
-    padding-left: 58px; /* aligns with the title, right of the icon */
+    align-items: flex-end;
+    gap: 12px;
 }
 .page_services .showcase_nav_preview_text {
     flex: 1 1 auto;
     min-width: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
     font-size: 13px;
+    line-height: 1.6;
     color: var(--ink-soft);
-    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 .page_services .showcase_nav_eye {
     flex-shrink: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 26px;
-    height: 26px;
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
     background: var(--primary-soft);
     color: var(--primary);
-    transition: background .25s ease, color .25s ease;
+    font-size: 13px;
+    transition: background .25s ease, color .25s ease, transform .25s ease;
+}
+.page_services .showcase_nav_item:hover .showcase_nav_eye {
+    transform: scale(1.1);
 }
 .page_services .showcase_nav_item.is-active .showcase_nav_eye {
     background: var(--primary);
     color: #fff;
 }
-.page_services .showcase_nav_eye svg {
-    display: block;
-}
 
-/* Entrance animation for the whole showcase (stage + nav) */
+/* Entrance animation for the whole showcase (stage + nav), a bit
+   more expressive than a plain fade to match the rest of the page. */
 .page_services .showcase_reveal_stage {
     opacity: 0;
     transform: translateY(30px) scale(.97);
@@ -1626,15 +1642,13 @@
         top: 35%;
     }
     /* Showcase: stack stage above the trigger list, nav becomes a
-       horizontal row of three compact tabs (height stretch no longer
-       applies since it's not sharing the stage's height anymore). */
+       horizontal row of three compact tabs. */
     .page_services .showcase_grid {
         grid-template-columns: 1fr;
     }
     .page_services .showcase_nav {
         flex-direction: row;
         flex-wrap: wrap;
-        height: auto;
     }
     .page_services .showcase_nav_item {
         flex: 1 1 220px;
@@ -1932,12 +1946,7 @@
         <div class="row_intro row_intro_center reveal">
             <span class="eyebrow"><?=t("contact_us_2")?></span>
             <h2 class="titre_section"><?=t("need_a_coach")?></h2>
-            <p class="slogan-texte">Nos coaching</p>
-            <div class="slogan-separator">
-                <span></span>
-                <i class="fa fa-star"></i>
-                <span></span>
-            </div>
+            <div class="row_intro_star" aria-hidden="true"><i class="fa fa-star"></i></div>
         </div>
 
         <!-- ===== DESKTOP / TABLET: auto-playing stage + trigger list ===== -->
@@ -2018,56 +2027,41 @@
             <div class="showcase_nav" id="showcaseNav">
                 <button type="button" class="showcase_nav_item is-active showcase_reveal_nav" data-index="0">
                     <span class="showcase_nav_fill"></span>
-                    <span class="showcase_nav_content">
-                        <span class="showcase_nav_top">
-                            <span class="showcase_nav_icon"><i class="fa fa-user" aria-hidden="true"></i></span>
+                    <span class="showcase_nav_header">
+                        <span class="showcase_nav_icon"><i class="fa fa-user" aria-hidden="true"></i></span>
+                        <span class="showcase_nav_text">
                             <span class="showcase_nav_title"><?=t("c1")?></span>
                         </span>
-                        <span class="showcase_nav_preview">
-                            <span class="showcase_nav_preview_text"><?=t("cd1")?></span>
-                            <span class="showcase_nav_eye" aria-hidden="true">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M1.5 12C1.5 12 5 5 12 5C19 5 22.5 12 22.5 12C22.5 12 19 19 12 19C5 19 1.5 12 1.5 12Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.8"/>
-                                </svg>
-                            </span>
-                        </span>
+                    </span>
+                    <span class="showcase_nav_preview">
+                        <span class="showcase_nav_preview_text"><?=t("cd1")?></span>
+                        <span class="showcase_nav_eye"><i class="fa fa-eye" aria-hidden="true"></i></span>
                     </span>
                 </button>
                 <button type="button" class="showcase_nav_item showcase_reveal_nav" data-index="1">
                     <span class="showcase_nav_fill"></span>
-                    <span class="showcase_nav_content">
-                        <span class="showcase_nav_top">
-                            <span class="showcase_nav_icon"><i class="fa fa-building" aria-hidden="true"></i></span>
+                    <span class="showcase_nav_header">
+                        <span class="showcase_nav_icon"><i class="fa fa-building" aria-hidden="true"></i></span>
+                        <span class="showcase_nav_text">
                             <span class="showcase_nav_title"><?=t("c2")?></span>
                         </span>
-                        <span class="showcase_nav_preview">
-                            <span class="showcase_nav_preview_text"><?=t("cd2")?></span>
-                            <span class="showcase_nav_eye" aria-hidden="true">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M1.5 12C1.5 12 5 5 12 5C19 5 22.5 12 22.5 12C22.5 12 19 19 12 19C5 19 1.5 12 1.5 12Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.8"/>
-                                </svg>
-                            </span>
-                        </span>
+                    </span>
+                    <span class="showcase_nav_preview">
+                        <span class="showcase_nav_preview_text"><?=t("cd2")?></span>
+                        <span class="showcase_nav_eye"><i class="fa fa-eye" aria-hidden="true"></i></span>
                     </span>
                 </button>
                 <button type="button" class="showcase_nav_item showcase_reveal_nav" data-index="2">
                     <span class="showcase_nav_fill"></span>
-                    <span class="showcase_nav_content">
-                        <span class="showcase_nav_top">
-                            <span class="showcase_nav_icon"><i class="fa fa-bullhorn" aria-hidden="true"></i></span>
+                    <span class="showcase_nav_header">
+                        <span class="showcase_nav_icon"><i class="fa fa-bullhorn" aria-hidden="true"></i></span>
+                        <span class="showcase_nav_text">
                             <span class="showcase_nav_title"><?=t("seminars_part")?></span>
                         </span>
-                        <span class="showcase_nav_preview">
-                            <span class="showcase_nav_preview_text"><?=t("sp_1")?></span>
-                            <span class="showcase_nav_eye" aria-hidden="true">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M1.5 12C1.5 12 5 5 12 5C19 5 22.5 12 22.5 12C22.5 12 19 19 12 19C5 19 1.5 12 1.5 12Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.8"/>
-                                </svg>
-                            </span>
-                        </span>
+                    </span>
+                    <span class="showcase_nav_preview">
+                        <span class="showcase_nav_preview_text"><?=t("sp_1")?></span>
+                        <span class="showcase_nav_eye"><i class="fa fa-eye" aria-hidden="true"></i></span>
                     </span>
                 </button>
             </div>
@@ -2164,7 +2158,6 @@
     var grid = document.querySelector('.showcase_grid');
     if(!grid) return;
 
-    var stage = document.getElementById('showcaseStage');
     var slides = grid.querySelectorAll('.showcase_slide');
     var navItems = grid.querySelectorAll('.showcase_nav_item');
     var fills = grid.querySelectorAll('.showcase_nav_fill');
@@ -2195,7 +2188,7 @@
             goTo((current + 1) % total);
             return;
         }
-        rafId = requestAnimationFrame(frame);
+        if(!isPaused){ rafId = requestAnimationFrame(frame); }
     }
 
     function goTo(index){
@@ -2209,24 +2202,36 @@
         }
     }
 
-    function stopForGood(){
-        stoppedByClick = true;
+    function pause(){
+        if(isPaused) return;
         isPaused = true;
         cancelAnimationFrame(rafId);
     }
+    function resume(){
+        if(isPaused === false || stoppedByClick) return;
+        isPaused = false;
+        startTs = null;
+        rafId = requestAnimationFrame(frame);
+    }
 
-    // Only a click — on a trigger block or on the stage itself — stops
-    // the cycle, so the user can read without interruption. Hover no
-    // longer pauses anything.
+    // Seul un clic (sur un bloc de droite, ou sur le grand card à
+    // gauche) arrête définitivement le défilement automatique — plus
+    // aucun hover ne met en pause, pour laisser l'animation d'intro
+    // se dérouler sans interruption tant que l'utilisateur n'a pas
+    // explicitement cliqué quelque part.
     navItems.forEach(function(item, i){
         item.addEventListener('click', function(){
+            stoppedByClick = true; // user is reading: stop cycling for good
             goTo(i);
-            stopForGood();
+            pause();
         });
     });
-    if(stage){
-        stage.addEventListener('click', function(){
-            stopForGood();
+
+    var stageEl = document.getElementById('showcaseStage');
+    if(stageEl){
+        stageEl.addEventListener('click', function(){
+            stoppedByClick = true;
+            pause();
         });
     }
 
