@@ -3,12 +3,25 @@ $ulif_home_faqs = isset($faqs) ? array_slice($faqs, 0, 5) : array();
 $ulif_faq_lg = isset($lg) ? $lg : 'fr';
 ?>
 <!-- suzy tache mobapp 45 — Section FAQ accueil : affiche les 5 premières questions/réponses de la base, accordéon Bootstrap. -->
-<section class="section_faq_home" aria-labelledby="ulif_home_faq_title">
+<section class="section_faq_home section_faq_v2" aria-labelledby="ulif_home_faq_title">
+    <div class="ulif_faq_stars" aria-hidden="true">
+        <i class="fa fa-star"></i>
+        <i class="fa fa-star"></i>
+        <i class="fa fa-star"></i>
+        <i class="fa fa-star"></i>
+        <i class="fa fa-star"></i>
+        <i class="fa fa-star"></i>
+    </div>
     <div class="container section_faq_home__inner">
-        <div class="row ulif_faq_header_row text-center">
-            <p class="ulif_faq_badge w-100"><?= t('faq') ?></p>
-            <h2 id="ulif_home_faq_title" class="ulif_faq_title w-100"><?= t('freqaq') ?></h2>
-            <div class="trait_long"></div>
+        <div class="ulif-coverflow-header">
+            <div class="ulif-coverflow-header__badge"><?= t('faq') ?></div>
+            <h2 id="ulif_home_faq_title" class="ulif-coverflow-header__title"><?= t('freqaq') ?></h2>
+            <p class="ulif-coverflow-header__text"><?= t('desc_faq') ?></p>
+            <div class="ulif-coverflow-header__separator" aria-hidden="true">
+                <span></span>
+                <i class="fa fa-star"></i>
+                <span></span>
+            </div>
         </div>
 
         <?php if (count($ulif_home_faqs) > 0): ?>

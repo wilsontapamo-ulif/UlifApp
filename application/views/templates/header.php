@@ -80,6 +80,7 @@ header('Content-type: text/html; charset=UTF-8');
 
     <!-- PWA Manifest & Apple Meta Tags -->
     <link rel="manifest" href="<?=base_url()?>manifest.json">
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="ULiF">
@@ -96,6 +97,7 @@ header('Content-type: text/html; charset=UTF-8');
     <link rel="stylesheet" type="text/css" href="<?=import_url('slick/slick-theme.css');?>">
 
     <link rel="stylesheet" type="text/css" href="<?=import_url('css/style.css');?>"/>
+    <link rel="stylesheet" type="text/css" href="<?=import_url('css/ulif-sections-v3.css');?>?v=20260710l"/>
 
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 

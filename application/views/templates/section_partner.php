@@ -1,42 +1,70 @@
 <?php
 $ulif_partners_list = isset($partners) ? $partners : array();
 $ulif_partner_total = count($ulif_partners_list);
-$ulif_partner_half = (int) ceil($ulif_partner_total / 2);
-$ulif_partners_top = array_slice($ulif_partners_list, 0, $ulif_partner_half);
-$ulif_partners_bottom = array_slice($ulif_partners_list, $ulif_partner_half);
 
-if (empty($ulif_partners_bottom)) {
-    $ulif_partners_bottom = $ulif_partners_top;
+$ulif_bento_shapes = [
+    ['class' => 'ulif_bento__cell--pill-dark', 'max' => 3],
+    ['class' => 'ulif_bento__cell--wide-grad', 'max' => 6, 'large' => true],
+    ['class' => 'ulif_bento__cell--square-dark', 'max' => 3],
+    ['class' => 'ulif_bento__cell--hero', 'max' => 8, 'large' => true],
+    ['class' => 'ulif_bento__cell--pill-orange', 'max' => 3],
+    ['class' => 'ulif_bento__cell--bar-grad', 'max' => 5, 'large' => true],
+    ['class' => 'ulif_bento__cell--medium-navy', 'max' => 6, 'large' => true],
+];
+
+$ulif_bento_cells = count($ulif_bento_shapes);
+$ulif_bento_assignments = array_fill(0, $ulif_bento_cells, array());
+
+if ($ulif_partner_total > 0) {
+    $ulif_partner_offset = 0;
+    foreach ($ulif_bento_shapes as $ulif_shape_index => $ulif_shape) {
+        $ulif_logo_max = (int) $ulif_shape['max'];
+        $ulif_logo_min = min(3, $ulif_partner_total);
+        $ulif_logo_count = min($ulif_logo_max, max($ulif_logo_min, min($ulif_partner_total, $ulif_logo_max)));
+
+        for ($ulif_logo_i = 0; $ulif_logo_i < $ulif_logo_count; $ulif_logo_i++) {
+            $ulif_bento_assignments[$ulif_shape_index][] = $ulif_partners_list[($ulif_partner_offset + $ulif_logo_i) % $ulif_partner_total];
+        }
+
+        $ulif_partner_offset += $ulif_logo_count;
+    }
 }
 ?>
-<!-- suzy tache mobapp 45 — Section partenaires : titre centré + deux rangées en défilement continu (haut droite→gauche, bas gauche→droite). -->
-<div class="partner partner_v2">
+<!-- suzy tache mobapp 45 — Partenaires bento : logos statiques sur fond blanc dans chaque forme. -->
+<div class="partner partner_v2 partner_v3">
     <div class="container">
-        <div class="row ulif_partner_header_row text-center">
-            <h2 class="titre_section w-100"><?= t("titre_partners") ?></h2>
-            <div class="trait_long"></div>
+        <div class="ulif-coverflow-header">
+            <div class="ulif-coverflow-header__badge"><?= t('badge_partners') ?></div>
+            <h2 class="ulif-coverflow-header__title"><?= t('titre_partners') ?></h2>
+            <p class="ulif-coverflow-header__text"><?= t('desc_partners') ?></p>
+            <div class="ulif-coverflow-header__separator" aria-hidden="true">
+                <span></span>
+                <i class="fa fa-star"></i>
+                <span></span>
+            </div>
         </div>
     </div>
 
-    <div class="ulif_partner_marquee">
-        <div class="ulif_partner_track ulif_partner_track--rtl" aria-hidden="false">
-            <?php for ($ulif_dup = 0; $ulif_dup < 2; $ulif_dup++): ?>
-            <?php foreach ($ulif_partners_top as $partner): ?>
-            <a href="<?= htmlspecialchars($partner->lien, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener" class="ulif_partner_item">
-                <img class="ulif_partner_logo" src="<?= htmlspecialchars($partner->img_p, ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($partner->libelle, ENT_QUOTES, 'UTF-8') ?>">
-            </a>
-            <?php endforeach; ?>
-            <?php endfor; ?>
-        </div>
-
-        <div class="ulif_partner_track ulif_partner_track--ltr" aria-hidden="false">
-            <?php for ($ulif_dup = 0; $ulif_dup < 2; $ulif_dup++): ?>
-            <?php foreach ($ulif_partners_bottom as $partner): ?>
-            <a href="<?= htmlspecialchars($partner->lien, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener" class="ulif_partner_item">
-                <img class="ulif_partner_logo" src="<?= htmlspecialchars($partner->img_p, ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($partner->libelle, ENT_QUOTES, 'UTF-8') ?>">
-            </a>
-            <?php endforeach; ?>
-            <?php endfor; ?>
-        </div>
+    <?php if ($ulif_partner_total > 0): ?>
+    <div class="ulif_partner_bento" aria-label="<?= htmlspecialchars(t('titre_partners'), ENT_QUOTES, 'UTF-8') ?>">
+        <?php foreach ($ulif_bento_shapes as $ulif_shape_index => $ulif_shape): ?>
+            <?php $ulif_cell_partners = $ulif_bento_assignments[$ulif_shape_index]; ?>
+            <div class="ulif_bento__cell <?= htmlspecialchars($ulif_shape['class'], ENT_QUOTES, 'UTF-8') ?><?= !empty($ulif_shape['large']) ? ' ulif_bento__cell--large' : '' ?>">
+                <div class="ulif_bento__showcase ulif_bento__showcase--grid">
+                    <?php foreach ($ulif_cell_partners as $ulif_partner): ?>
+                    <a href="<?= htmlspecialchars($ulif_partner->lien, ENT_QUOTES, 'UTF-8') ?>"
+                        target="_blank"
+                        rel="noopener"
+                        class="ulif_bento__logo-link">
+                        <img class="ulif_bento__logo"
+                            src="<?= htmlspecialchars($ulif_partner->img_p, ENT_QUOTES, 'UTF-8') ?>"
+                            alt="<?= htmlspecialchars($ulif_partner->libelle, ENT_QUOTES, 'UTF-8') ?>"
+                            loading="lazy">
+                    </a>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+        <?php endforeach; ?>
     </div>
+    <?php endif; ?>
 </div>

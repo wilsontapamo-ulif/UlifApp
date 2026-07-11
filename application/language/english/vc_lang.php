@@ -145,6 +145,10 @@ $lang["seminars"] = "Seminars";
 
 
 $lang["contact_us"] = "Contact us";
+$lang["reponse_24h"]="Reponse sous 24h ouvrees";
+$lang["trust_securise"]="Securise";
+$lang["trust_rapide"]= "Reponse rapide";
+$lang["trust_humain"]="Equipe Humaine";
 
 
 
@@ -268,7 +272,16 @@ $lang["popular_courses_desc"] = "Explore our most followed books and courses in 
 
 $lang["check_courses"] = "View all courses";
 
-
+$lang["badge_works"] = "Simple process";
+$lang["badge_citation"] = "Daily inspiration";
+$lang["desc_citation_section"] = "A motivating thought to support your entrepreneurial journey every day.";
+$lang["badge_partners"] = "ULiF ecosystem";
+$lang["desc_partners"] = "Trusted organizations that share our vision of financial education.";
+$lang["badge_testi"] = "Community voices";
+$lang["desc_testi"] = "Discover feedback from our learners and entrepreneurs.";
+$lang["testi_feedback_label"] = "Our clients feedback";
+$lang["testi_feedback_label"] = "Client feedback";
+$lang["desc_faq"] = "Find answers to the most common questions about ULiF.app.";
 
 $lang["titre_testi"] = "testimonials about ul<span class='i_ulif'>i</span>f.app";
 $lang["close"] = "Close";
@@ -314,6 +327,22 @@ $lang["sub_title_citation"] = "Never stop learning !";
 
 
 $lang["description_citation"] = "Entrepreneurial education is our passion. We learn, we unlearn and we relearn the secrets of wealth creation. Because total financial independence is the result of radical financial education.";
+
+
+
+$lang["sub_title_citation_2"] = "Action beats perfection";
+
+
+
+$lang["description_citation_2"] = "Every day is an opportunity to grow. At ULIF, we believe entrepreneurship is built step by step, with courage and determination.";
+
+
+
+$lang["sub_title_citation_3"] = "Invest in yourself";
+
+
+
+$lang["description_citation_3"] = "Your greatest asset is your knowledge. Learn, experiment, fail, start again — that is how tomorrow's leaders are born.";
 
 
 
