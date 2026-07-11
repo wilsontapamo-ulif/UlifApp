@@ -815,13 +815,8 @@ class Pages extends REST_Controller
 
         $this->load->view('templates/header', $data);
 
-        $this->load->view('templates/menu_principal');
-
         $this->load->view('pages/connexion');
-
-        $this->load->view('templates/app_footer');
-
-        $this->load->view('templates/footer');
+        $this->load->view('templates/auth_footer');
 
         return;
 
@@ -2162,13 +2157,8 @@ class Pages extends REST_Controller
 
         $this->load->view('templates/header', $data);
 
-        $this->load->view('templates/menu_principal');
-
         $this->load->view('pages/inscription');
-
-        $this->load->view('templates/app_footer');
-
-        $this->load->view('templates/footer');
+        $this->load->view('templates/auth_footer');
 
         return;
 
