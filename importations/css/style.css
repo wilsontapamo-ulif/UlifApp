@@ -4749,10 +4749,10 @@ background-color: #E09620; /* suzy tache mobapp 45 — Orange charte CTA */
     --ulif-gold: #df9a32;
     position: relative;
     display: grid;
-    grid-template-columns: minmax(470px, .96fr) minmax(440px, 1.04fr);
-    gap: 24px;
+    grid-template-columns: minmax(540px, 1.12fr) minmax(440px, .88fr);
+    gap: 18px;
     min-height: 100vh;
-    padding: 24px;
+    padding: 18px;
     overflow: hidden;
     background: #eef2f6;
     color: var(--ulif-ink);
@@ -4773,37 +4773,52 @@ background-color: #E09620; /* suzy tache mobapp 45 — Orange charte CTA */
     align-items: center;
     justify-content: center;
     min-height: 0;
-    padding: 68px clamp(24px, 5vw, 84px) 36px;
+    padding: 58px clamp(30px, 4vw, 70px) 38px;
 }
 
 .ulif-auth-panel-inner {
-    width: min(470px, 100%);
+    width: 100%;
     animation: ulifAuthEnter .62s cubic-bezier(.2, .8, .2, 1) both;
 }
 
 .ulif-auth-back {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
+    gap: 11px;
+    min-height: 46px;
     margin: 0 0 24px;
-    padding: 9px 11px;
-    border: 1px solid var(--ulif-line);
+    padding: 6px 15px 6px 6px;
+    border: 1px solid #142843;
     border-radius: 6px;
-    background: rgba(255, 255, 255, .7);
-    color: #526177;
+    background: var(--ulif-ink);
+    color: #fff;
     font-size: .82rem;
     font-weight: 800;
     line-height: 1;
     text-decoration: none;
-    transition: color .2s ease, border-color .2s ease, transform .2s ease, background .2s ease;
+    box-shadow: 0 10px 22px rgba(16, 28, 44, .16);
+    transition: color .2s ease, border-color .2s ease, transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+.ulif-auth-back i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    background: var(--ulif-gold);
+    color: var(--ulif-ink);
+    font-size: .95rem;
 }
 
 .ulif-auth-back:hover,
 .ulif-auth-back:focus {
-    border-color: rgba(223, 154, 50, .72);
-    background: #fff;
-    color: var(--ulif-ink);
+    border-color: var(--ulif-gold);
+    background: #1b2c43;
+    color: #fff;
     text-decoration: none;
+    box-shadow: 0 14px 28px rgba(16, 28, 44, .23);
     transform: translateX(-3px);
 }
 
@@ -5186,38 +5201,35 @@ background-color: #E09620; /* suzy tache mobapp 45 — Orange charte CTA */
 }
 
 @media (max-width: 1060px) {
-    .ulif-auth-shell { grid-template-columns: minmax(410px, .9fr) minmax(350px, 1.1fr); gap: 18px; padding: 18px; }
-    .ulif-auth-panel { padding-right: clamp(18px, 3vw, 36px); padding-left: clamp(18px, 3vw, 36px); }
+    .ulif-auth-shell { grid-template-columns: minmax(440px, 1.05fr) minmax(350px, .95fr); gap: 14px; padding: 14px; }
+    .ulif-auth-panel { padding-right: clamp(24px, 3vw, 42px); padding-left: clamp(24px, 3vw, 42px); }
     .ulif-auth-visual-copy h1 { font-size: clamp(1.8rem, 3.8vw, 3.1rem); }
     .ulif-auth-mini-card-b { bottom: 45%; }
 }
 
 @media (max-width: 840px) {
-    .ulif-auth-shell { display: flex; flex-direction: column; gap: 0; min-height: 100vh; padding: 0; background: #f2f5f8; }
-    .ulif-auth-shell::before { display: none; }
-    .ulif-auth-brand { order: 1; height: min(37vh, 290px); min-height: 226px; }
-    .ulif-auth-panel { position: static; order: 2; display: block; padding: 0 18px 34px; }
-    .ulif-auth-panel-inner { width: min(530px, 100%); margin: 0 auto; }
-    .ulif-auth-back { position: absolute; z-index: 8; top: 16px; left: 16px; margin: 0; border-color: rgba(255,255,255,.36); background: rgba(10, 23, 40, .54); color: #fff; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-    .ulif-auth-back:hover, .ulif-auth-back:focus { background: rgba(10, 23, 40, .78); color: #fff; transform: translateX(-3px); }
-    .ulif-auth-card { margin-top: -24px; padding: 30px; box-shadow: 0 18px 42px rgba(16, 28, 44, .11); }
-    .ulif-auth-visual { min-height: 0; border-radius: 0 0 6px 6px; }
-    .ulif-auth-hero-image { object-position: center 42%; }
-    .ulif-auth-visual-copy { right: 24px; bottom: 23px; left: 24px; }
-    .ulif-auth-visual-copy > span { margin-bottom: 8px; font-size: .64rem; }
-    .ulif-auth-visual-copy h1 { max-width: 570px; font-size: clamp(1.42rem, 5vw, 2.1rem); line-height: 1.04; }
-    .ulif-auth-visual-copy p { display: none; }
-    .ulif-auth-mini-card { padding: 8px 10px; font-size: .68rem; }
-    .ulif-auth-mini-card-a { top: 18px; right: 18px; }
-    .ulif-auth-mini-card-b { display: none; }
-    .ulif-auth-visual::after { top: -34%; width: 46%; }
+    .ulif-auth-shell { display: block; min-height: 100dvh; padding: 0; background: radial-gradient(circle at 100% 0, rgba(223, 154, 50, .16), transparent 31%), #f4f7fa; }
+    .ulif-auth-shell::before { display: block; inset: -190px -175px auto auto; width: 390px; height: 390px; opacity: .9; }
+    .ulif-auth-brand { display: none; }
+    .ulif-auth-panel { position: relative; display: block; min-height: 100dvh; padding: 0 20px 34px; }
+    .ulif-auth-panel-inner { width: min(560px, 100%); margin: 0 auto; padding-top: 68px; }
+    .ulif-auth-back { position: absolute; z-index: 8; top: 18px; left: 20px; width: 46px; min-height: 46px; margin: 0; padding: 6px; box-shadow: 0 10px 24px rgba(16, 28, 44, .2); }
+    .ulif-auth-back span { display: none; }
+    .ulif-auth-back i { width: 32px; height: 32px; }
+    .ulif-auth-back:hover, .ulif-auth-back:focus { background: #1b2c43; color: #fff; transform: translateX(-3px); }
+    .ulif-auth-card { margin: 0; padding: 30px; border: 1px solid rgba(222, 229, 237, .92); border-top: 4px solid var(--ulif-gold); box-shadow: 0 18px 42px rgba(16, 28, 44, .1); }
+    .ulif-auth-logo-row { margin-bottom: 28px; }
+    .ulif-auth-card-head h2 { font-size: clamp(2rem, 7vw, 2.5rem); }
+    .ulif-field input { min-height: 58px; }
+    .ulif-auth-submit { min-height: 56px; }
 }
 
 @media (max-width: 560px) {
-    .ulif-auth-brand { height: 238px; min-height: 238px; }
-    .ulif-auth-panel { padding: 0 12px 24px; }
-    .ulif-auth-card { margin-top: -17px; padding: 25px 19px; }
-    .ulif-auth-logo-row { margin-bottom: 25px; }
+    .ulif-auth-panel { padding: 0 14px 24px; }
+    .ulif-auth-panel-inner { padding-top: 64px; }
+    .ulif-auth-back { top: 15px; left: 14px; }
+    .ulif-auth-card { padding: 26px 19px 24px; }
+    .ulif-auth-logo-row { margin-bottom: 24px; }
     .ulif-auth-logo { width: 43px; height: 43px; }
     .ulif-auth-badge { font-size: .67rem; }
     .ulif-auth-card-head { margin-bottom: 21px; }
