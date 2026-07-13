@@ -116,9 +116,9 @@ CREATE TABLE IF NOT EXISTS `plan` (
 CREATE TABLE IF NOT EXISTS `config` (
   `id_config` int(11) NOT NULL AUTO_INCREMENT,
   `nom_site` varchar(255) DEFAULT 'ULIF',
-  `email_pro` varchar(255) DEFAULT 'contact@ulif.app',
+  `email_pro` varchar(255) DEFAULT 'training@ulif.app',
   `telephone` varchar(50) DEFAULT '(+237) 690 462 829',
-  `adresse` varchar(255) DEFAULT 'Rond-point express, St Marc',
+  `adresse` varchar(255) DEFAULT 'Emombo, dernier étage au-dessus de la boulangerie Elvis — Yaoundé, Cameroun',
   `description` text,
   `logo` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id_config`)
@@ -128,5 +128,5 @@ CREATE TABLE IF NOT EXISTS `config` (
 -- Insertion des données de configuration par défaut
 -- -----------------------------------------------------------
 INSERT INTO `config` (`id_config`, `nom_site`, `email_pro`, `telephone`, `adresse`, `description`, `logo`) VALUES
-(1, 'ULIF', 'contact@ulif.app', '(+237) 690 462 829', 'Rond-point express, St Marc', 'Liberté financière pour tous', NULL)
+(1, 'ULIF', 'training@ulif.app', '(+237) 690 462 829', 'Emombo, dernier étage au-dessus de la boulangerie Elvis — Yaoundé, Cameroun', 'Liberté financière pour tous', NULL)
 ON DUPLICATE KEY UPDATE `id_config` = `id_config`;

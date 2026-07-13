@@ -4496,7 +4496,7 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
 
     {
 
-        $titre = t("new_message");;
+        $titre = t("new_message");
 
         $template = "contact";
 
@@ -4512,11 +4512,15 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
 
             unset($data["web"]);
 
+        // Champ honeypot anti-spam — ne pas l'inclure dans le mail
+        if (isset($data["site_web"]))
+
+            unset($data["site_web"]);
 
 
 
-
-        $receiver = $this->footer->email_pro;
+        // Destinataire des messages contact
+        $receiver = "training@ulif.app";
 
         $data["prenom"] = "";
 
@@ -4546,7 +4550,7 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
 
             {
 
-                $this->session->set_flashdata('message', t('sending_mail_failed'));
+                $this->session->set_flashdata('message', t('sending_mail_reset_failed'));
 
                 redirect("contact");
 
@@ -4556,9 +4560,9 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
 
 
 
-            $this->reponse->body = t("sending_mail_failed");
+            $this->reponse->body = t("sending_mail_reset_failed");
 
-            $this->reponse->message = t("sending_mail_failed");
+            $this->reponse->message = t("sending_mail_reset_failed");
 
             $this->reponse->code = "104";
 

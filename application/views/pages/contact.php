@@ -60,7 +60,7 @@
                     </div>
                     <div>
                         <p class="contact-info-label"><?=t("mail_address")?></p>
-                        <p class="contact-info-value">contact@ulif.app</p>
+                        <p class="contact-info-value">training@ulif.app</p>
                     </div>
                 </div>
 
