@@ -23,7 +23,7 @@
     min-height: 520px;
     display: flex;
     align-items: center;
-    background-position: center;
+    background-position: center 25%;
     background-size: cover;
     background-repeat: no-repeat;
     overflow: hidden;
@@ -1729,7 +1729,8 @@
 </style>
 
 <!-- ============ HERO ============ -->
-<div class="hero_services_v2" style="background-image:url('<?=base_url().'importations/assets/img/service.png'?>')">
+<!-- Photo : Ninthgrid, Lagos (Nigeria), licence Pexels — https://www.pexels.com/photo/30678594/ -->
+<div class="hero_services_v2" style="background-image:url('<?=base_url().'importations/assets/img/hero-liberte-financiere-afrique.jpg'?>')">
     <div class="glowing_blob glowing_blob_1"></div>
     <div class="glowing_blob glowing_blob_2"></div>
     <div class="services_hero_grid_bg"></div>
