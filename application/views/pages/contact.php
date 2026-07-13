@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="<?=base_url().'importations/assets/css/contact.css'?>">
+<link rel="stylesheet" href="<?=base_url().'importations/assets/css/contact.css'?>?v=20260713a">
 
 <!-- =========================================================
      EN-TÊTE
@@ -32,16 +32,6 @@
 
             <!-- ---------- PANNEAU INFOS (fond sombre) ---------- -->
             <div class="contact-info-panel" data-aos="fade-right" data-aos-duration="800">
-
-                <div class="contact-info-item" style="animation-delay:0.05s;">
-                    <div class="contact-info-icon">
-                        <i class="fa fa-map-marker" aria-hidden="true"></i>
-                    </div>
-                    <div>
-                        <p class="contact-info-label"><?=t("location")?></p>
-                        <p class="contact-info-value">Rond-point express, St Marc</p>
-                    </div>
-                </div>
 
                 <div class="contact-info-item" style="animation-delay:0.15s;">
                     <div class="contact-info-icon">
@@ -145,6 +135,26 @@
                 </form>
             </div>
 
+        </div>
+
+        <!-- ---------- CARTE ---------- -->
+        <div class="contact-map-wrap" data-aos="fade-up" data-aos-duration="700">
+            <div class="contact-map-frame">
+                <iframe
+                    class="contact-map-iframe"
+                    title="<?= ($lg === 'en') ? 'Emombo, top floor above Boulangerie Elvis — Yaoundé, Cameroon' : 'Emombo, dernier étage au-dessus de la boulangerie Elvis — Yaoundé, Cameroun' ?>"
+                    src="https://www.openstreetmap.org/export/embed.html?bbox=11.53592%2C3.85458%2C11.55592%2C3.87458&amp;layer=mapnik&amp;marker=3.86458%2C11.54592"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen></iframe>
+            </div>
+            <p class="contact-map-caption">
+                <i class="fa fa-map-marker" aria-hidden="true"></i>
+                <?= ($lg === 'en') ? 'Emombo, top floor above Boulangerie Elvis — Yaoundé, Cameroon' : 'Emombo, dernier étage au-dessus de la boulangerie Elvis — Yaoundé, Cameroun' ?>
+                <a href="https://www.openstreetmap.org/?mlat=3.86458&amp;mlon=11.54592#map=16/3.86458/11.54592"
+                   target="_blank"
+                   rel="noopener noreferrer"><?= ($lg === 'en') ? 'Open map' : 'Ouvrir la carte' ?></a>
+            </p>
         </div>
     </div>
 </div>

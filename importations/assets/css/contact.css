@@ -323,6 +323,55 @@
     margin: 12px 0 0;
 }
 
+/* ---------- CARTE ---------- */
+.contact-map-wrap {
+    max-width: 960px;
+    margin: 28px auto 0;
+    position: relative;
+    z-index: 1;
+}
+
+.contact-map-frame {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.08);
+    border: 1px solid rgba(0,0,0,0.06);
+    background: #e8e8e8;
+}
+
+.contact-map-iframe {
+    display: block;
+    width: 100%;
+    height: 320px;
+    border: 0;
+}
+
+.contact-map-caption {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 0;
+    font-size: 0.85rem;
+    color: var(--ulif-text-muted);
+}
+
+.contact-map-caption i {
+    color: var(--ulif-primary);
+}
+
+.contact-map-caption a {
+    color: var(--ulif-primary-dark);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.contact-map-caption a:hover {
+    color: var(--ulif-primary);
+    text-decoration: underline;
+}
+
 /* ---------- RESPONSIVE ---------- */
 @media (max-width: 767px) {
     .contact-titre {
@@ -338,5 +387,13 @@
     .contact-form-panel {
         flex: 1 1 100%;
         padding: 28px 22px;
+    }
+
+    .contact-map-frame {
+        border-radius: 16px;
+    }
+
+    .contact-map-iframe {
+        height: 260px;
     }
 }
