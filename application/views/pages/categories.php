@@ -328,13 +328,13 @@
 .page_services .row_intro.row_intro_center.slogan-glass-card {
     max-width: 760px;
     margin: 0 auto 36px;
-    padding: clamp(28px, 5vw, 48px) clamp(20px, 5vw, 40px);
-    background: rgba(255, 255, 255, 0.62);
-    border: 1px solid rgba(255, 255, 255, 0.72);
-    border-radius: 24px;
-    box-shadow: 0 20px 60px rgba(224, 150, 32, 0.09), 0 4px 20px rgba(0, 0, 0, 0.04);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
 }
 .page_services .row_intro.row_intro_center .eyebrow {
     display: inline-flex;
@@ -370,7 +370,12 @@
 .page_services .row_intro.row_intro_center .titre_section {
     display: block;
     margin-top: 4px;
-    font-size: clamp(24px, 4vw, 42px);
+    font-family: inherit;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--ink);
+    text-transform: none;
     padding-bottom: 0;
     margin-bottom: 0;
 }
