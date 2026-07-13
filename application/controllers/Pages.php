@@ -815,13 +815,8 @@ class Pages extends REST_Controller
 
         $this->load->view('templates/header', $data);
 
-        $this->load->view('templates/menu_principal');
-
         $this->load->view('pages/connexion');
-
-        $this->load->view('templates/app_footer');
-
-        $this->load->view('templates/footer');
+        $this->load->view('templates/auth_footer');
 
         return;
 
@@ -2162,13 +2157,8 @@ class Pages extends REST_Controller
 
         $this->load->view('templates/header', $data);
 
-        $this->load->view('templates/menu_principal');
-
         $this->load->view('pages/inscription');
-
-        $this->load->view('templates/app_footer');
-
-        $this->load->view('templates/footer');
+        $this->load->view('templates/auth_footer');
 
         return;
 
@@ -2789,7 +2779,7 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
 
 
 
-    // Accès à la page Contact
+    // Accès à la page Contact - Version modernisée avec données dynamiques
 
     public function contact_get($page="contact")
 
@@ -2801,7 +2791,8 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
 
         $data["footer"] = $this->footer;
 
-
+        // Passer les paramètres de configuration à la vue pour les données réelles du projet
+        $data["config"] = $this->footer;
 
         $this->load->view('templates/header', $data);
 
@@ -4505,7 +4496,7 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
 
     {
 
-        $titre = t("new_message");;
+        $titre = t("new_message");
 
         $template = "contact";
 
@@ -4521,11 +4512,15 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
 
             unset($data["web"]);
 
+        // Champ honeypot anti-spam — ne pas l'inclure dans le mail
+        if (isset($data["site_web"]))
+
+            unset($data["site_web"]);
 
 
 
-
-        $receiver = $this->footer->email_pro;
+        // Destinataire des messages contact
+        $receiver = "training@ulif.app";
 
         $data["prenom"] = "";
 
@@ -4555,7 +4550,7 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
 
             {
 
-                $this->session->set_flashdata('message', t('sending_mail_failed'));
+                $this->session->set_flashdata('message', t('sending_mail_reset_failed'));
 
                 redirect("contact");
 
@@ -4565,9 +4560,9 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
 
 
 
-            $this->reponse->body = t("sending_mail_failed");
+            $this->reponse->body = t("sending_mail_reset_failed");
 
-            $this->reponse->message = t("sending_mail_failed");
+            $this->reponse->message = t("sending_mail_reset_failed");
 
             $this->reponse->code = "104";
 

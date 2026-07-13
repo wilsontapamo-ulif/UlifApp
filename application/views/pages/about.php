@@ -9,7 +9,7 @@
         <div class="row">
             <div class="col-sm-12 col-md-9">
                 <p class="hero-about-slogan"><?=t("slogan_about")?></p>
-                <h1 class="hero-about-titre">ulif.app <span style="font-weight:300">— <?=t("sub_titre_about")?></span></h1>
+                <h1 style="color: var(--ulif-primary);" class="hero-about-titre">ulif.app  <span style="color:#fff">— <?=t("sub_titre_about")?></span></h1>
                 <p class="hero-about-texte"><?=t("hero_about_texte")?></p>
                 <div class="hero-about-actions">
                     <a href="<?=base_url().$lg.'/courses/'?>" class="btn-ulif-primary"><?=t("btn_decouvrir")?></a>
@@ -187,6 +187,37 @@
         <div class="swipe-hint-mobile"><i class="fa fa-arrows-h"></i> <?=t("swipe_hint")?></div>
         <div class="row mt-5 vision-cards-container">
             <!-- Carte 1 - 3D Flip -->
+            
+
+            <!-- Carte 2 - Glow Effect -->
+            <div class="col-sm-12 col-md-4 mb-4" data-aos="zoom-in" data-aos-duration="900" data-aos-delay="150">
+                <div class="vision-card-modern vision-card-2">
+                    <div class="vision-card-glow"></div>
+                    <div class="vision-card-number">02</div>
+                    <div class="vision-card-icon-wrapper">
+                        <div class="vision-card-icon">
+                            <i class="fa fa-rocket"></i>
+                        </div>
+                    </div>
+                    <h3 class="vision-card-title"><?=t("vision_step2_titre")?></h3>
+                    <p class="vision-card-text"><?=t("vision_step2_texte")?></p>
+                    <div class="vision-card-stats">
+                        <div class="vision-stat">
+                            <span class="vision-stat-number">100K+</span>
+                            <span class="vision-stat-label">Utilisateurs</span>
+                        </div>
+                        <div class="vision-stat-divider"></div>
+                        <div class="vision-stat">
+                            <span class="vision-stat-number">98%</span>
+                            <span class="vision-stat-label">Satisfaction</span>
+                        </div>
+                    </div>
+                    <div class="vision-card-pulse">
+                        <span class="pulse-dot"></span>
+                        <span>En croissance</span>
+                    </div>
+                </div>
+            </div>
             <div class="col-sm-12 col-md-4 mb-4" data-aos="fade-right" data-aos-duration="900" data-aos-delay="0">
                 <div class="vision-card-modern vision-card-1">
                     <div class="vision-card-inner">
@@ -221,36 +252,6 @@
                                 <span class="vision-card-tag">En cours</span>
                             </div>
                         </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Carte 2 - Glow Effect -->
-            <div class="col-sm-12 col-md-4 mb-4" data-aos="zoom-in" data-aos-duration="900" data-aos-delay="150">
-                <div class="vision-card-modern vision-card-2">
-                    <div class="vision-card-glow"></div>
-                    <div class="vision-card-number">02</div>
-                    <div class="vision-card-icon-wrapper">
-                        <div class="vision-card-icon">
-                            <i class="fa fa-rocket"></i>
-                        </div>
-                    </div>
-                    <h3 class="vision-card-title"><?=t("vision_step2_titre")?></h3>
-                    <p class="vision-card-text"><?=t("vision_step2_texte")?></p>
-                    <div class="vision-card-stats">
-                        <div class="vision-stat">
-                            <span class="vision-stat-number">100K+</span>
-                            <span class="vision-stat-label">Utilisateurs</span>
-                        </div>
-                        <div class="vision-stat-divider"></div>
-                        <div class="vision-stat">
-                            <span class="vision-stat-number">98%</span>
-                            <span class="vision-stat-label">Satisfaction</span>
-                        </div>
-                    </div>
-                    <div class="vision-card-pulse">
-                        <span class="pulse-dot"></span>
-                        <span>En croissance</span>
                     </div>
                 </div>
             </div>
@@ -302,9 +303,9 @@
                 <p class="valeurs-sous-titre"><?=t("valeurs_sous_titre")?></p>
             </div>
         </div>
-        <div class="swipe-hint-mobile"><i class="fa fa-arrows-h"></i> <?=t("swipe_hint")?></div>
-        <div class="row mt-4">
-            <div class="col-sm-12 col-md-4 mb-4" data-aos="flip-left" data-aos-duration="750">
+<div class="swipe-hint-mobile"><i class="fa fa-arrows-h"></i> <?=t("swipe_hint")?></div>
+        <div class="row mt-3 valeurs-row">
+            <div class="col-sm-12 col-md-4 mb-3" data-aos="flip-left" data-aos-duration="750">
                 <div class="valeur-card">
                     <span class="valeur-number">01</span>
                     <div class="valeur-icone"><i class="fa fa-lightbulb-o"></i></div>
@@ -312,7 +313,7 @@
                     <p class="valeur-texte"><?=t("valeur_intelligence_texte")?></p>
                 </div>
             </div>
-            <div class="col-sm-12 col-md-4 mb-4" data-aos="zoom-in-up" data-aos-duration="700" data-aos-delay="150">
+            <div class="col-sm-12 col-md-4 mb-3" data-aos="zoom-in-up" data-aos-duration="700" data-aos-delay="150">
                 <div class="valeur-card">
                     <span class="valeur-number">02</span>
                     <div class="valeur-icone"><i class="fa fa-line-chart"></i></div>
@@ -320,7 +321,7 @@
                     <p class="valeur-texte"><?=t("valeur_performance_texte")?></p>
                 </div>
             </div>
-            <div class="col-sm-12 col-md-4 mb-4" data-aos="flip-right" data-aos-duration="750" data-aos-delay="300">
+            <div class="col-sm-12 col-md-4 mb-3" data-aos="flip-right" data-aos-duration="750" data-aos-delay="300">
                 <div class="valeur-card">
                     <span class="valeur-number">03</span>
                     <div class="valeur-icone"><i class="fa fa-shield"></i></div>

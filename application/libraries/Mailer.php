@@ -132,7 +132,7 @@ Quota de la boite: 5000 Mo
 
         'smtp_port' => 465,
 
-        'smtp_user' => 'contact@ulif.app',
+        'smtp_user' => 'training@ulif.app',
 
         'smtp_pass' => 'cXX{t&L%Wc~M',
 
@@ -156,9 +156,15 @@ Quota de la boite: 5000 Mo
 
         'smtp_pass' => "]^mePa,yOc^",
 
+        'smtp_crypto' => 'ssl',
+
         'mailtype'  => 'html',
 
-        'charset'   => 'utf-8'
+        'charset'   => 'utf-8',
+
+        'newline'   => "\r\n",
+
+        'crlf'      => "\r\n"
 
     );
 
@@ -248,7 +254,9 @@ Quota de la boite: 5000 Mo
 
 
 
-        $this->CI->load->library("email", $this->config);
+        $this->CI->load->library("email");
+
+        $this->CI->email->initialize($this->config);
 
         $this->CI->email->set_mailtype("html");
 
@@ -261,6 +269,12 @@ Quota de la boite: 5000 Mo
         $this->CI->email->from($this->from, $this->senderName);
 
         $this->CI->email->to($to);
+
+        // Reply-To vers l'expéditeur du formulaire contact si disponible
+        if (!empty($datas['email'])) {
+            $reply_name = trim((isset($datas['nom']) ? $datas['nom'] : '') . ' ' . (isset($datas['prenom']) ? $datas['prenom'] : ''));
+            $this->CI->email->reply_to($datas['email'], $reply_name !== '' ? $reply_name : $datas['email']);
+        }
 
         $this->CI->email->subject($subject);
 

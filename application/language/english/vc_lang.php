@@ -145,6 +145,10 @@ $lang["seminars"] = "Seminars";
 
 
 $lang["contact_us"] = "Contact us";
+$lang["reponse_24h"]="Reponse sous 24h ouvrees";
+$lang["trust_securise"]="Securise";
+$lang["trust_rapide"]= "Reponse rapide";
+$lang["trust_humain"]="Equipe Humaine";
 
 
 

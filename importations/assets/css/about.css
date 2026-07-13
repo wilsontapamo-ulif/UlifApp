@@ -14,7 +14,7 @@
 /* ---------- HERO ---------- */
 .hero-about {
     position: relative;
-    min-height: 620px;
+    min-height: 600px;
     display: flex;
     align-items: center;
     background-size: cover;
@@ -33,7 +33,7 @@
     content: '';
     position: absolute;
     width: 380px;
-    height: 380px;
+    height: 320px;
     border-radius: 50%;
     background: rgba(224,150,32,0.35);
     filter: blur(90px);
@@ -56,6 +56,18 @@
     letter-spacing: 0.5px;
     color: #f2d6d7;
     margin-bottom: 12px;
+    display: inline-block;
+    padding: 6px 18px;
+    background: rgba(224, 150, 32, 0.15);
+    border: 1px solid rgba(224, 150, 32, 0.3);
+    color: var(--ulif-primary);
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(224, 150, 32, 0.1);
     animation: fadeInUp 0.8s ease both;
 }
 
@@ -627,7 +639,7 @@
     border-radius: 50px;
     margin-bottom: 20px;
     border: 1px solid rgba(224, 150, 32, 0.15);
-    backdrop-filter: blur(10px);
+    /* backdrop-filter: blur(10px); */
     box-shadow: 0 0 30px rgba(224, 150, 32, 0.05);
     transition: all 0.4s ease;
 }
@@ -1894,7 +1906,7 @@
         font-size: 1.8rem; 
     }
     .hero-about { 
-        min-height: 380px; 
+        min-height: 300px; 
         text-align: center; 
     }
     .hero-about-texte { 
@@ -2043,6 +2055,12 @@
     .membre-image img {
         height: 220px;
     }
+    
+    .equipe-scroll-wrapper > [class*="col-"] {
+        flex: 0 0 65% !important;
+        max-width: 65% !important;
+        width: 65% !important;
+    }
 
     /* ---- SCROLL HORIZONTAL: NOTRE VISION ---- */
     .vision-cards-container {
@@ -2064,28 +2082,8 @@
         scroll-snap-align: center;
     }
 
-    /* ---- SCROLL HORIZONTAL: NOTRE ÉQUIPE ---- */
-    .section-equipe .row.mt-4 {
-        display: flex !important;
-        flex-wrap: nowrap !important;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scroll-snap-type: x mandatory;
-        gap: 14px;
-        padding: 6px 20px 16px !important;
-        margin: 0 -15px !important;
-    }
-
-    .section-equipe .row.mt-4 > [class*="col-"] {
-        flex: 0 0 48% !important;
-        max-width: 48% !important;
-        width: 48% !important;
-        margin-bottom: 0 !important;
-        scroll-snap-align: start;
-    }
-
     /* ---- SCROLL HORIZONTAL: NOS VALEURS ---- */
-    .section-valeurs .row.mt-4 {
+    .section-valeurs .valeurs-row {
         display: flex !important;
         flex-wrap: nowrap !important;
         overflow-x: auto;
@@ -2096,30 +2094,39 @@
         margin: 0 -15px !important;
     }
 
-    .section-valeurs .row.mt-4 > [class*="col-"] {
+    .section-valeurs .valeurs-row > [class*="col-"] {
         flex: 0 0 78% !important;
         max-width: 78% !important;
         width: 78% !important;
         margin-bottom: 0 !important;
         scroll-snap-align: center;
     }
+    
+    /* Cards valeurs carrées en mobile */
+    .valeur-card {
+        min-height: 320px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
 
     .vision-cards-container::-webkit-scrollbar,
-    .section-equipe .row.mt-4::-webkit-scrollbar,
-    .section-valeurs .row.mt-4::-webkit-scrollbar {
+    .equipe-scroll-wrapper::-webkit-scrollbar,
+    .section-valeurs .valeurs-row::-webkit-scrollbar {
         height: 5px;
     }
 
     .vision-cards-container::-webkit-scrollbar-thumb,
-    .section-equipe .row.mt-4::-webkit-scrollbar-thumb,
-    .section-valeurs .row.mt-4::-webkit-scrollbar-thumb {
+    .equipe-scroll-wrapper::-webkit-scrollbar-thumb,
+    .section-valeurs .valeurs-row::-webkit-scrollbar-thumb {
         background: rgba(224,150,32,0.35);
         border-radius: 10px;
     }
 
     .vision-cards-container::-webkit-scrollbar-track,
-    .section-equipe .row.mt-4::-webkit-scrollbar-track,
-    .section-valeurs .row.mt-4::-webkit-scrollbar-track {
+    .equipe-scroll-wrapper::-webkit-scrollbar-track,
+    .section-valeurs .valeurs-row::-webkit-scrollbar-track {
         background: transparent;
     }
 
