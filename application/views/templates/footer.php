@@ -528,6 +528,7 @@
 
     <!-- suzy tache mobapp 45 — Navbar scroll style Meriaz (transparente → fond solide). -->
     <script src="<?= import_url('js/navbar_scroll.js'); ?>"></script>
+    <script src="<?= import_url('js/mobile_nav_drawer.js'); ?>?v=20260713h"></script>
 
     <?php if (isset($title) && $title === 'home'): ?>
     <!-- suzy tache mobapp 45 — Animation intro accueil (navbar + hero). -->
