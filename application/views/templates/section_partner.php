@@ -33,7 +33,7 @@ if ($ulif_partner_total > 0) {
 <!-- suzy tache mobapp 45 — Partenaires bento : logos statiques sur fond blanc dans chaque forme. -->
 <div class="partner partner_v2 partner_v3">
     <div class="container">
-        <div class="ulif-coverflow-header">
+        <div class="ulif-coverflow-header ulif-coverflow-header--glass">
             <div class="ulif-coverflow-header__badge"><?= t('badge_partners') ?></div>
             <h2 class="ulif-coverflow-header__title"><?= t('titre_partners') ?></h2>
             <p class="ulif-coverflow-header__text"><?= t('desc_partners') ?></p>

@@ -6,7 +6,7 @@
 <div class="section_categories ulif-section-fit ulif-categories-pro" data-ulif-section-reveal> <?php /* Section pleine hauteur + reveal scroll */ ?>
     <div class="container ulif-section-fit__inner"> <?php /* Conteneur interne flex */ ?>
 
-        <div class="ulif-coverflow-header"> <?php /* En-tête style page à propos */ ?>
+        <div class="ulif-coverflow-header ulif-coverflow-header--glass"> <?php /* En-tête style page à propos */ ?>
             <div class="ulif-coverflow-header__badge"><?=t("discover_cats")?></div> <?php /* Badge */ ?>
             <h2 class="ulif-coverflow-header__title"><?=t("popular_cats")?></h2> <?php /* Titre */ ?>
             <p class="ulif-coverflow-header__text"><?=t("popular_cats_desc")?></p> <?php /* Description */ ?>

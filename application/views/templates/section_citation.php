@@ -38,7 +38,7 @@ $ulif_citation_slides = [
     </div>
 
     <div class="container section_citation_v2__inner">
-        <div class="ulif-coverflow-header ulif-coverflow-header--inverse">
+        <div class="ulif-coverflow-header ulif-coverflow-header--inverse ulif-coverflow-header--glass">
             <div class="ulif-coverflow-header__badge"><?= t('badge_citation') ?></div>
             <h2 id="ulif_citation_title" class="ulif-coverflow-header__title"><?= t('titre_citation') ?></h2>
             <p class="ulif-coverflow-header__text"><?= t('desc_citation_section') ?></p>

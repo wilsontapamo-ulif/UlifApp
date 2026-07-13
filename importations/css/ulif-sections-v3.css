@@ -24,6 +24,49 @@
     color: #E09620;
 }
 
+/* En-tetes des sections d'accueil : carte vitree inspiree du slogan About. */
+.ulif-coverflow-header--glass {
+    width: min(100%, 46rem);
+    padding: clamp(1.5rem, 3vw, 3rem) clamp(1.25rem, 4vw, 2.5rem);
+    background: rgba(255, 255, 255, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(224, 150, 32, 0.09), 0 4px 20px rgba(0, 0, 0, 0.04);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.ulif-coverflow-header--glass .ulif-coverflow-header__badge::before,
+.ulif-coverflow-header--glass .ulif-coverflow-header__badge::after {
+    color: #E09620;
+    font-size: 1.15em;
+    opacity: 0.65;
+}
+
+.ulif-coverflow-header--glass .ulif-coverflow-header__badge::before {
+    content: "\201C";
+    margin-right: 0.55rem;
+}
+
+.ulif-coverflow-header--glass .ulif-coverflow-header__badge::after {
+    content: "\201D";
+    margin-left: 0.55rem;
+}
+
+.ulif-coverflow-header--glass.ulif-coverflow-header--inverse .ulif-coverflow-header__title {
+    color: #222222;
+}
+
+.ulif-coverflow-header--glass.ulif-coverflow-header--inverse .ulif-coverflow-header__text {
+    color: #666666;
+}
+
+@media (max-width: 767px) {
+    .ulif-coverflow-header--glass {
+        border-radius: 20px;
+    }
+}
+
 .section_works_v3 .ulif-coverflow-header,
 .partner_v2 .ulif-coverflow-header,
 .partner_v3 .ulif-coverflow-header,

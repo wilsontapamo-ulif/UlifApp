@@ -1741,7 +1741,7 @@
    ============================================================ */
 .section-cta-about {
     padding: 80px 0;
-    background: linear-gradient(135deg, var(--ulif-primary) 0%, #d46918 40%, var(--ulif-primary-dark) 100%);
+    background: linear-gradient(135deg, var(--ulif-primary) 0%, #f1a937 40%, #d48f23 100%);
     text-align: center;
     color: #fff;
     position: relative;

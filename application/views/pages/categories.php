@@ -23,11 +23,22 @@
     min-height: 520px;
     display: flex;
     align-items: center;
-    background: radial-gradient(circle at 80% 20%, rgba(224, 150, 32, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 10% 80%, rgba(138, 90, 16, 0.12) 0%, transparent 45%),
-                #121316;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
     overflow: hidden;
     padding: 90px 0;
+}
+.page_services .hero_services_v2::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(105deg, rgba(18, 19, 22, 0.96) 0%, rgba(18, 19, 22, 0.88) 48%, rgba(18, 19, 22, 0.58) 100%);
+}
+.page_services .hero_services_v2 > .container {
+    position: relative;
+    z-index: 1;
 }
 .page_services .hero_services_v2 .services_hero_grid_bg {
     position: absolute;
@@ -314,6 +325,17 @@
 .page_services .row_intro.row_intro_center {
     text-align: center;
 }
+.page_services .row_intro.row_intro_center.slogan-glass-card {
+    max-width: 760px;
+    margin: 0 auto 36px;
+    padding: clamp(28px, 5vw, 48px) clamp(20px, 5vw, 40px);
+    background: rgba(255, 255, 255, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(224, 150, 32, 0.09), 0 4px 20px rgba(0, 0, 0, 0.04);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
 .page_services .row_intro.row_intro_center .eyebrow {
     display: inline-flex;
     justify-content: center;
@@ -327,6 +349,20 @@
 }
 .page_services .row_intro.row_intro_center .eyebrow::before {
     display: none;
+}
+.page_services .row_intro.row_intro_center .eyebrow {
+    gap: 8px;
+}
+.page_services .row_intro.row_intro_center .eyebrow::before {
+    content: "\201C";
+    display: inline;
+    color: var(--primary);
+    opacity: 0.65;
+}
+.page_services .row_intro.row_intro_center .eyebrow::after {
+    content: "\201D";
+    color: var(--primary);
+    opacity: 0.65;
 }
 /* Titre identique au grand titre juste après le hero (slogan-titre) :
    plus de trait de soulignement, taille agrandie, remplacé par une
@@ -1693,7 +1729,7 @@
 </style>
 
 <!-- ============ HERO ============ -->
-<div class="hero_services_v2">
+<div class="hero_services_v2" style="background-image:url('<?=base_url().'importations/assets/img/service.png'?>')">
     <div class="glowing_blob glowing_blob_1"></div>
     <div class="glowing_blob glowing_blob_2"></div>
     <div class="services_hero_grid_bg"></div>
@@ -1943,7 +1979,7 @@
 <!-- ============ COACHING / SEMINAIRES — SHOWCASE ============ -->
 <section class="alt">
     <div class="container">
-        <div class="row_intro row_intro_center reveal">
+        <div class="row_intro row_intro_center slogan-glass-card reveal">
             <span class="eyebrow"><?=t("contact_us_2")?></span>
             <h2 class="titre_section"><?=t("need_a_coach")?></h2>
             <div class="row_intro_star" aria-hidden="true"><i class="fa fa-star"></i></div>

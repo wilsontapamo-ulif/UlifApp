@@ -1,7 +1,7 @@
 <!-- suzy tache mobapp 45 — Témoignages v4 : timeline verticale, cartes alternées gauche/droite. -->
 <div class="section_temoignages section_temoignages_v3 section_temoignages_v4">
     <div class="container section_temoignages__inner">
-        <div class="ulif-coverflow-header">
+        <div class="ulif-coverflow-header ulif-coverflow-header--glass">
             <div class="ulif-coverflow-header__badge"><?= t('badge_testi') ?></div>
             <h2 class="ulif-coverflow-header__title"><?= t('titre_testi') ?></h2>
             <p class="ulif-coverflow-header__text"><?= t('desc_testi') ?></p>

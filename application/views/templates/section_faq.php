@@ -13,7 +13,7 @@ $ulif_faq_lg = isset($lg) ? $lg : 'fr';
         <i class="fa fa-star"></i>
     </div>
     <div class="container section_faq_home__inner">
-        <div class="ulif-coverflow-header">
+        <div class="ulif-coverflow-header ulif-coverflow-header--glass">
             <div class="ulif-coverflow-header__badge"><?= t('faq') ?></div>
             <h2 id="ulif_home_faq_title" class="ulif-coverflow-header__title"><?= t('freqaq') ?></h2>
             <p class="ulif-coverflow-header__text"><?= t('desc_faq') ?></p>
