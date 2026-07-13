@@ -1,7 +1,7 @@
 <main class="ulif-auth-shell">
     <section class="ulif-auth-panel">
         <div class="ulif-auth-panel-inner">
-            <a class="ulif-auth-back" href="<?=base_url().$lg.'/'?>"><i class="fa fa-long-arrow-left" aria-hidden="true"></i><span>Retour à l'accueil</span></a>
+            <a class="ulif-auth-back" href="<?=base_url().$lg.'/'?>" aria-label="Retour à l'accueil"><i class="fa fa-chevron-left" aria-hidden="true"></i><span class="sr-only">Retour à l'accueil</span></a>
             <div class="ulif-auth-card">
                 <div class="ulif-auth-logo-row">
                     <img src="<?=base_url().'importations/assets/img/logo2.png'?>" alt="ULIF" class="ulif-auth-logo">
@@ -19,7 +19,7 @@
                 <?php if(isset($_SESSION["message"])) unset($_SESSION["message"]); ?>
 
                 <div class="ulif-auth-card-head">
-                    <span>Accès membre</span>
+                    <span class="ulif-coverflow-header__badge">Accès membre</span>
                     <h2><?=t("login")?></h2>
                     <p>Retrouvez vos formations et votre trajectoire de progression.</p>
                 </div>
@@ -46,7 +46,7 @@
                     </div>
 
                     <input name="web" type="hidden" value="1">
-                    <button type="submit" class="ulif-auth-submit"><?=t("connexion")?></button>
+                    <button type="submit" class="btn btn-lg ulif_works_btn_more ulif-auth-submit"><?=t("connexion")?></button>
 
                     <div class="ulif-auth-divider"><span>ou continuer avec</span></div>
                     <div class="ulif-social-row">

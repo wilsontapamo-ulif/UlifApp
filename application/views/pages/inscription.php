@@ -1,7 +1,7 @@
 <main class="ulif-auth-shell">
     <section class="ulif-auth-panel">
         <div class="ulif-auth-panel-inner">
-            <a class="ulif-auth-back" href="<?=base_url().$lg.'/'?>"><i class="fa fa-long-arrow-left" aria-hidden="true"></i><span>Retour à l'accueil</span></a>
+            <a class="ulif-auth-back" href="<?=base_url().$lg.'/'?>" aria-label="Retour à l'accueil"><i class="fa fa-chevron-left" aria-hidden="true"></i><span class="sr-only">Retour à l'accueil</span></a>
             <div class="ulif-auth-card">
                 <div class="ulif-auth-logo-row">
                     <img src="<?=base_url().'importations/assets/img/logo2.png'?>" alt="ULIF" class="ulif-auth-logo">
@@ -11,7 +11,7 @@
                 <?php if(isset($_SESSION["message"])):?><div class="ulif-auth-alert"><?=$_SESSION["message"]?></div><?php endif;?>
 
                 <div class="ulif-auth-card-head">
-                    <span>Nouvelle trajectoire</span>
+                    <span class="ulif-coverflow-header__badge">Nouvelle trajectoire</span>
                     <h2><?=t("sign_up")?></h2>
                     <p>Créez votre accès en moins d'une minute. Le profil détaillé se complète ensuite dans vos paramètres.</p>
                 </div>
@@ -31,7 +31,7 @@
                     <div class="ulif-captcha"><label for="captcha_answer"><i class="fa fa-shield" aria-hidden="true"></i> Vérification rapide</label><div><span><?= isset($captcha_num1) ? $captcha_num1 : rand(1,9) ?> + <?= isset($captcha_num2) ? $captcha_num2 : rand(1,9) ?> =</span><input type="number" name="captcha_answer" id="captcha_answer" placeholder="Réponse" required></div></div>
                     <div class="ulif-honeypot" aria-hidden="true"><label for="honeypot_email">Veuillez laisser ce champ vide :</label><input type="text" name="honeypot_email" id="honeypot_email" value="" tabindex="-1" autocomplete="off"></div>
                     <input name="web" type="hidden" value="1">
-                    <button type="submit" class="ulif-auth-submit"><?=t("register")?></button>
+                    <button type="submit" class="btn btn-lg ulif_works_btn_more ulif-auth-submit"><?=t("register")?></button>
                     <div class="ulif-auth-divider"><span>ou continuer avec</span></div>
                     <div class="ulif-social-row"><button type="button" class="ulif-social-btn"><i class="fa fa-google"></i><span>Google</span></button><button type="button" class="ulif-social-btn"><i class="fa fa-facebook"></i><span>Facebook</span></button><button type="button" class="ulif-social-btn"><i class="fa fa-apple"></i><span>Apple</span></button></div>
                     <p class="ulif-auth-switch"><?=t("already_account")?> <a href="<?=base_url().$lg.'/connexion/'?>"><?=t("login")?></a></p>
