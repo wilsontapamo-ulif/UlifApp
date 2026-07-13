@@ -17,6 +17,29 @@
 iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
     display:none !important;
 }
+
+/* Curseur pointeur sur tous les liens et boutons du site */
+a,
+button,
+.btn,
+[role="button"],
+input[type="submit"],
+input[type="button"],
+input[type="reset"],
+label[for],
+select,
+summary {
+    cursor: pointer;
+}
+
+button:disabled,
+.btn:disabled,
+input[type="submit"]:disabled,
+input[type="button"]:disabled,
+input[type="reset"]:disabled {
+    cursor: not-allowed;
+}
+
 /****************** SECTION MENU PRINCIPAL *****************/
 
 .btn_menu
@@ -33,9 +56,13 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
     background-color: transparent;
 
-    padding-bottom: 40px;
+    padding-bottom: 12px;
 
-    padding-top: 40px;
+    padding-top: 12px;
+
+    padding-left: 20px;
+
+    padding-right: 20px;
 
     transition: background-color 0.35s ease, box-shadow 0.35s ease, padding 0.35s ease, backdrop-filter 0.35s ease;
 
@@ -57,7 +84,11 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
     z-index: 1030;
 
-    transform: none;
+    transform: translateZ(0);
+
+    -webkit-backface-visibility: hidden;
+
+    backface-visibility: hidden;
 
 }
 
@@ -69,7 +100,7 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
 .navbar-custom.ulif-navbar-scrolled {
 
-    transform: none;
+    transform: translateZ(0);
 
 }
 
@@ -117,9 +148,9 @@ body.ulif-page-home .navbar-custom.ulif-navbar-at-top {
 
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.70);
 
-    padding-bottom: 18px;
+    padding-bottom: 10px;
 
-    padding-top: 18px;
+    padding-top: 10px;
 
 }
 
@@ -167,15 +198,19 @@ body:not(.ulif-page-home) .navbar-custom.ulif-navbar-at-top .nav-link:focus {
 
 {
 
-    width: 100px;
+    width: 56px;
 
-    position: absolute;
+    height: auto;
 
-    top: -45px;
+    display: block;
 
-    left: 150px;
+    position: static;
 
-    transition: width 0.35s ease, top 0.35s ease;
+    top: auto;
+
+    left: auto;
+
+    transition: width 0.35s ease;
 
 }
 
@@ -185,9 +220,7 @@ body:not(.ulif-page-home) .navbar-custom.ulif-navbar-at-top .nav-link:focus {
 
 {
 
-    width: 86px;
-
-    top: -38px;
+    width: 48px;
 
 }
 
@@ -220,6 +253,8 @@ body:not(.ulif-page-home) .navbar-custom.ulif-navbar-at-top .nav-link:focus {
     border-bottom: 3px solid transparent;
 
     border-radius: 8px;
+
+    cursor: pointer;
 
     transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
 
@@ -289,7 +324,7 @@ body.ulif-page-home .navbar-custom.ulif-navbar-at-top .navbar-nav > .active
 
 {
 
-    border-bottom: 3px solid #E09620;
+    border-bottom: none;
 
 }
 
@@ -303,6 +338,8 @@ body.ulif-page-home .navbar-custom.ulif-navbar-at-top .navbar-nav > .active
 
     font-weight: bold;
 
+    border-bottom: none;
+
 }
 
 
@@ -311,7 +348,7 @@ body.ulif-page-home .navbar-custom.ulif-navbar-at-top .navbar-nav > .active
 
 {
 
-    border-bottom: 3px solid #E09620;
+    border-bottom: none;
 
 }
 
@@ -379,12 +416,17 @@ body.ulif-page-home .navbar-custom.ulif-navbar-at-top .navbar-nav > .active
 
 }
 
-.desktop_only_nav_item
-
+.desktop_header_actions
 {
+    display: none;
+    align-items: center;
+    gap: 12px;
+    flex: 0 0 auto;
+}
 
+.desktop_only_nav_item
+{
     display: list-item;
-
 }
 
 .mobile_only_nav_item
@@ -398,21 +440,34 @@ body.ulif-page-home .navbar-custom.ulif-navbar-at-top .navbar-nav > .active
 /* ========== DRAWER NAVIGATION MOBILE ========== */
 .ulif_mobile_menu_btn {
     border: none;
-    background: rgba(51, 51, 51, 0.08);
-    color: #333333;
+    background: transparent;
+    color: #E09620;
     cursor: pointer;
-    font-size: 0.95rem;
+    font-size: 1.125rem;
     width: 34px;
     height: 34px;
-    border-radius: 50%;
+    min-width: 34px;
+    border-radius: 6px;
     padding: 0;
+    box-shadow: none;
+}
+
+.ulif_mobile_menu_btn .fa {
+    color: #E09620;
 }
 
 .ulif_mobile_menu_btn:hover,
-.ulif_mobile_menu_btn:focus {
-    background: rgba(224, 150, 32, 0.16);
+.ulif_mobile_menu_btn:focus,
+.ulif_mobile_menu_btn:focus-visible,
+.ulif_mobile_menu_btn:active,
+.ulif_mobile_menu_btn:hover .fa,
+.ulif_mobile_menu_btn:focus .fa,
+.ulif_mobile_menu_btn:focus-visible .fa,
+.ulif_mobile_menu_btn:active .fa {
+    background: transparent;
     color: #E09620;
     outline: none;
+    box-shadow: none;
 }
 
 .ulif_mobile_drawer {
@@ -523,9 +578,9 @@ body.ulif-page-home .navbar-custom.ulif-navbar-at-top .navbar-nav > .active
 }
 
 .ulif_mobile_drawer__avatar--colorful {
-    background: linear-gradient(135deg, #E09620 0%, #ff7eb3 38%, #7c5cff 72%, #4facfe 100%);
+    background: linear-gradient(135deg, #C8841A 0%, #E09620 42%, #F5C067 100%);
     box-shadow:
-        0 6px 18px rgba(124, 92, 255, 0.28),
+        0 6px 18px rgba(224, 150, 32, 0.32),
         0 0 0 2px rgba(255, 255, 255, 0.55);
     font-size: 1.1rem;
 }
@@ -540,7 +595,7 @@ body.ulif-page-home .navbar-custom.ulif-navbar-at-top .navbar-nav > .active
     font-size: 0.9rem;
     font-weight: 700;
     line-height: 1.25;
-    background: linear-gradient(100deg, #1a1a1a 0%, #E09620 45%, #c4a0e8 75%, #1a1a1a 100%);
+    background: linear-gradient(100deg, #1a1a1a 0%, #E09620 40%, #F5C067 70%, #1a1a1a 100%);
     background-size: 220% auto;
     -webkit-background-clip: text;
     background-clip: text;
@@ -741,36 +796,57 @@ body.ulif-page-home .navbar-custom.ulif-navbar-at-top .navbar-nav > .active
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    padding: 9px 10px;
-    border-radius: 999px;
-    font-size: 0.74rem;
+    gap: 5px;
+    min-width: 0;
+    padding: 9px 8px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font-size: 0.72rem;
     font-weight: 600;
+    line-height: 1.1;
     text-decoration: none;
-    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    white-space: nowrap;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ulif_mobile_drawer__btn .fa {
+    flex-shrink: 0;
+    font-size: 0.85rem;
+}
+
+.ulif_mobile_drawer__btn span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .ulif_mobile_drawer__btn--primary {
-    background: #111111;
+    background: #E09620;
+    border-color: #E09620;
     color: #ffffff;
 }
 
 .ulif_mobile_drawer__btn--primary:hover,
 .ulif_mobile_drawer__btn--primary:focus {
+    background: #C8841A;
+    border-color: #C8841A;
     color: #ffffff;
     transform: translateY(-1px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    box-shadow: 0 8px 20px rgba(224, 150, 32, 0.28);
 }
 
 .ulif_mobile_drawer__btn--secondary {
-    background: rgba(51, 51, 51, 0.08);
-    color: #333333;
+    background: #FFFFFF;
+    border-color: rgba(224, 150, 32, 0.35);
+    color: #E09620;
 }
 
 .ulif_mobile_drawer__btn--secondary:hover,
 .ulif_mobile_drawer__btn--secondary:focus {
-    color: #1a1a1a;
-    background: rgba(224, 150, 32, 0.14);
+    color: #C8841A;
+    background: #FFFFFF;
+    border-color: #E09620;
+    box-shadow: 0 6px 16px rgba(224, 150, 32, 0.16);
 }
 
 body.ulif-mobile-drawer-open {
@@ -817,18 +893,31 @@ body.ulif-mobile-drawer-open {
         flex-wrap: nowrap !important;
         padding-bottom: 10px !important;
         padding-top: 10px !important;
+        padding-left: 20px !important;
+        padding-right: 20px !important;
     }
 
     .navbar-custom .navbar-collapse {
         display: none !important;
     }
 
+    .desktop_header_actions {
+        display: none !important;
+    }
+
     .ulif_header_flow_spacer {
-        height: 58px !important;
+        height: 52px !important;
     }
 
     .ulif_mobile_menu_btn {
         display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+        padding: 0;
+        border-radius: 6px;
     }
 
     .mobile_lang_action,
@@ -841,7 +930,7 @@ body.ulif-mobile-drawer-open {
     }
 
     .logo_menu {
-        width: 68px;
+        width: 44px;
     }
 }
 
@@ -876,7 +965,7 @@ body.ulif-mobile-drawer-open {
 
     background-color: #FFFFFF; /* Reprend le fond blanc du switch de référence. */
 
-    border-radius: 999px; /* Donne la forme pill complète au conteneur du switch. */
+    border-radius: 8px; /* Aligne le radius avec les boutons du site. */
 
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); /* Ajoute une légère profondeur comme sur la maquette. */
 
@@ -898,7 +987,7 @@ body.ulif-mobile-drawer-open {
 
     background-color: #E09620; /* Utilise l'orange de la charte ULiF pour la langue active. */
 
-    border-radius: 999px; /* Garde le curseur actif en forme de pill. */
+    border-radius: 6px; /* Radius cohérent avec le conteneur du switch langue. */
 
     box-shadow: 0 1px 4px rgba(224, 150, 32, 0.35); /* Accentue légèrement le curseur actif. */
 
@@ -1140,6 +1229,11 @@ body.ulif-home-intro.ulif-home-intro-blocks-dropping .section_accueil_hero_v2
 
 }
 
+body.ulif-home-intro.ulif-home-intro-blocks-dropping .menu_principal
+{
+    z-index: 1060;
+}
+
 
 
 body.ulif-home-intro.ulif-home-intro-blocks-dropping .menu_principal .navbar.fixed-top
@@ -1188,7 +1282,11 @@ body.ulif-home-intro .section_accueil_hero_v2
 
 }
 
-
+/* Le menu doit rester au-dessus du hero : le drawer mobile est dans .menu_principal. */
+body.ulif-home-intro .menu_principal
+{
+    z-index: 1060;
+}
 
 body.ulif-home-intro.ulif-home-intro-staggering .menu_principal,
 
@@ -1198,6 +1296,25 @@ body.ulif-home-intro.ulif-home-intro-staggering .section_accueil_hero_v2
 
     z-index: 1050;
 
+}
+
+body.ulif-home-intro.ulif-home-intro-staggering .menu_principal
+{
+    z-index: 1060;
+}
+
+/* Après l'intro, ne plus créer de contexte d'empilement qui masque le drawer. */
+body.ulif-home-intro-done .menu_principal,
+body.ulif-home-intro-done .section_accueil_hero_v2
+{
+    z-index: auto;
+}
+
+/* Filet de sécurité : drawer ouvert toujours au-dessus du contenu de page. */
+body.ulif-mobile-drawer-open .menu_principal
+{
+    position: relative;
+    z-index: 1100;
 }
 
 
@@ -1296,48 +1413,52 @@ body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item--hero-vide
 
 
 
-.hero_typewriter_word
-
+.hero_typewriter_slot
 {
-
-    min-width: 0.5em;
-
+    display: inline-block;
+    vertical-align: baseline;
+    position: relative;
 }
 
+/* Mot invisible qui fixe largeur + hauteur/baseline ; le texte animé est superposé. */
+.hero_typewriter_sizer
+{
+    display: inline-block;
+    visibility: hidden;
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+}
 
+.hero_typewriter_word
+{
+    white-space: nowrap;
+}
 
 .hero_typewriter_cycle
-
 {
-
+    position: absolute;
+    left: 0;
+    top: 0;
+    margin: 0;
+    padding: 0;
+    line-height: inherit;
+    white-space: nowrap;
     background: linear-gradient(120deg, #1A1A1A 0%, #333333 42%, #E09620 100%);
-
     -webkit-background-clip: text;
-
     background-clip: text;
-
     -webkit-text-fill-color: transparent;
-
     color: transparent;
-
 }
 
-
-
 .hero_typewriter_word.hero_typewriter_active::after
-
 {
-
     content: '|';
-
-    display: inline-block;
-
-    margin-left: 1px;
-
+    display: inline;
+    margin-left: 2px;
     color: #E09620;
-
+    -webkit-text-fill-color: #E09620;
     animation: hero_typewriter_cursor 0.85s step-end infinite;
-
 }
 
 
@@ -1525,6 +1646,8 @@ body.ulif-home-intro.ulif-home-intro-staggering .hero_enlango_visual.ulif_hero_r
 
     min-height: 520px;
 
+    align-items: flex-start !important;
+
 }
 
 
@@ -1540,27 +1663,16 @@ body.ulif-home-intro.ulif-home-intro-staggering .hero_enlango_visual.ulif_hero_r
 
 
 .hero_enlango_title
-
 {
-
     margin-top: 0;
-
     margin-bottom: 20px;
-
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-
     font-size: clamp(1.75rem, 3.2vw, 2.65rem);
-
     font-weight: 800;
-
     line-height: 1.2;
-
     text-transform: none;
-
     color: #1A1A1A;
-
     letter-spacing: -0.02em;
-
 }
 
 
@@ -1857,9 +1969,13 @@ body.ulif-home-intro.ulif-home-intro-staggering .hero_enlango_visual.ulif_hero_r
 
     display: flex;
 
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
 
-    gap: 28px 36px;
+    align-items: flex-start;
+
+    gap: 16px 24px;
+
+    width: 100%;
 
 }
 
@@ -1871,9 +1987,11 @@ body.ulif-home-intro.ulif-home-intro-staggering .hero_enlango_visual.ulif_hero_r
 
     display: flex;
 
+    flex: 1 1 0;
+
     flex-direction: column;
 
-    min-width: 90px;
+    min-width: 0;
 
 }
 
@@ -1935,7 +2053,7 @@ body.ulif-home-intro.ulif-home-intro-staggering .hero_enlango_visual.ulif_hero_r
 
     margin: 0 auto;
 
-    padding: 24px 0 40px;
+    padding: 0 0 40px;
 
     overflow: visible;
 
@@ -1987,9 +2105,9 @@ body.ulif-home-intro.ulif-home-intro-staggering .hero_enlango_visual.ulif_hero_r
 
     position: absolute;
 
-    top: 0;
+    top: 12px;
 
-    right: -8px;
+    right: 12px;
 
     z-index: 3;
 
@@ -2317,7 +2435,7 @@ body.ulif-home-intro.ulif-home-intro-staggering .hero_enlango_visual.ulif_hero_r
 
     background-color: #FFFFFF;
 
-    border-radius: 50px;
+    border-radius: 8px;
 
     color: #E09620;
 
@@ -2328,6 +2446,8 @@ body.ulif-home-intro.ulif-home-intro-staggering .hero_enlango_visual.ulif_hero_r
     text-transform: uppercase;
 
     font-size: small;
+
+    white-space: nowrap;
 
     transition: transform 500ms ease-in-out, box-shadow 500ms linear;
 
@@ -7271,41 +7391,69 @@ html
 
     .navbar-custom {
 
-        align-content: normal; /* Annule l'empilement forcé du header mobile. */
+        display: grid;
 
-        flex-wrap: wrap; /* Conserve le flux Bootstrap d'origine sur desktop. */
+        grid-template-columns: 1fr auto 1fr;
 
-        justify-content: space-between; /* Restaure la répartition Bootstrap du header desktop. */
+        align-items: center;
+
+        align-content: normal;
+
+        flex-wrap: nowrap;
+
+        justify-content: unset;
+
+        padding-bottom: 10px;
+
+        padding-top: 10px;
+
+        padding-left: 20px;
+
+        padding-right: 20px;
+
+        column-gap: 20px;
 
     }
 
     .navbar-custom.ulif-navbar-scrolled {
 
-        padding-bottom: 14px;
+        padding-bottom: 8px;
 
-        padding-top: 14px;
+        padding-top: 8px;
 
     }
 
     .navbar-custom .navbar-brand {
 
-        flex: none; /* Laisse le logo reprendre son comportement desktop d'origine. */
+        grid-column: 1;
 
-        margin-right: 1rem; /* Restaure la marge Bootstrap du logo sur desktop. */
+        justify-self: start;
 
-        order: unset; /* Supprime l'ordre forcé utilisé uniquement en mobile. */
+        flex: 0 0 auto;
 
-        width: auto !important; /* Laisse la classe w-100 gérer la largeur desktop comme avant. */
+        margin-right: 0;
+
+        margin-left: 0;
+
+        order: unset;
+
+        width: auto !important;
+
+        padding-left: 0;
 
     }
 
     .menu_principal .navbar > .w-100:last-child {
 
-        display: block; /* Réaffiche l'espaceur desktop masqué en mobile. */
+        display: none;
 
     }
 
     .navbar-custom .navbar-collapse {
+
+        grid-column: 2;
+
+        justify-self: center;
 
         background-color: transparent;
 
@@ -7313,19 +7461,21 @@ html
 
         flex-basis: auto;
 
-        flex-grow: 1;
+        flex-grow: 0;
 
-        justify-content: flex-end;
+        justify-content: center;
 
         margin-top: 0;
+
+        margin-left: 0;
+
+        margin-right: 0;
 
         order: unset;
 
         overflow: visible;
 
         padding: 0;
-
-        padding-right: max(15px, calc((100vw - 960px) / 2 + 15px));
 
         position: static;
 
@@ -7337,7 +7487,7 @@ html
 
         .navbar-custom .navbar-collapse {
 
-            padding-right: max(15px, calc((100vw - 1140px) / 2 + 15px));
+            padding-right: 0;
 
         }
 
@@ -7353,9 +7503,9 @@ html
 
         gap: normal;
 
-        justify-content: flex-end;
+        justify-content: center;
 
-        margin-left: auto !important;
+        margin-left: 0 !important;
 
         margin-right: 0 !important;
 
@@ -7366,6 +7516,20 @@ html
         padding: 0;
 
         white-space: normal;
+
+    }
+
+    .desktop_header_actions {
+
+        grid-column: 3;
+
+        justify-self: end;
+
+        display: inline-flex !important;
+
+        align-items: center;
+
+        gap: 12px;
 
     }
 
@@ -7457,13 +7621,19 @@ html
 
     .logo_menu {
 
-        left: 150px; /* Restaure le positionnement absolu d'origine du logo desktop. */
+        left: auto;
 
-        position: absolute; /* Replace le logo dans sa position historique sur desktop. */
+        position: static;
 
-        top: -45px; /* Restaure le décalage vertical d'origine du logo desktop. */
+        top: auto;
 
-        width: 100px; /* Restaure la taille d'origine du logo desktop. */
+        width: 56px;
+
+    }
+
+    .navbar-custom.ulif-navbar-scrolled .logo_menu {
+
+        width: 48px;
 
     }
 
@@ -7582,7 +7752,21 @@ html
 
     .hero_stats_row {
 
-        justify-content: center;
+        justify-content: space-between;
+
+        gap: 10px 12px;
+
+    }
+
+    .hero_stat_value {
+
+        font-size: 1.35rem;
+
+    }
+
+    .hero_stat_label {
+
+        font-size: 0.72rem;
 
     }
 
@@ -7590,7 +7774,7 @@ html
 
         max-width: 100%;
 
-        padding-top: 56px;
+        padding-top: 0;
 
     }
 
@@ -7604,9 +7788,9 @@ html
 
     .hero_float_badges_top {
 
-        right: 0;
+        right: 12px;
 
-        top: 0;
+        top: 12px;
 
     }
 
@@ -7706,7 +7890,7 @@ html
 
         top: auto;
 
-        width: 76px;
+        width: 44px;
 
     }
 
@@ -7754,6 +7938,20 @@ html
 
         padding: 0 12px; /* Garde une zone cliquable suffisante autour des icônes. */
 
+    }
+
+    .ulif_mobile_menu_btn.mobile_header_icon_link {
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+        padding: 0;
+        border-radius: 6px;
+        color: #E09620;
+        background: transparent;
+    }
+
+    .ulif_mobile_menu_btn.mobile_header_icon_link .fa {
+        color: #E09620;
     }
 
     .mobile_login_link {
@@ -8039,7 +8237,7 @@ html
 
     {
 
-        width: 76px;
+        width: 44px;
 
         position: static;
 
@@ -8093,6 +8291,20 @@ html
 
         padding: 0 12px; /* Garde une zone cliquable suffisante autour des icônes. */
 
+    }
+
+    .ulif_mobile_menu_btn.mobile_header_icon_link {
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+        padding: 0;
+        border-radius: 6px;
+        color: #E09620;
+        background: transparent;
+    }
+
+    .ulif_mobile_menu_btn.mobile_header_icon_link .fa {
+        color: #E09620;
     }
 
     .mobile_login_link {
@@ -8210,13 +8422,19 @@ html
 
     .hero_stats_row {
 
-        gap: 20px 24px;
+        gap: 8px 10px;
 
     }
 
     .hero_stat_value {
 
-        font-size: 1.45rem;
+        font-size: 1.25rem;
+
+    }
+
+    .hero_stat_label {
+
+        font-size: 0.68rem;
 
     }
 

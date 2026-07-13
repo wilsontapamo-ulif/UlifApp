@@ -158,7 +158,8 @@ $route['(\w{2})?/?events'] = 'Pages/events';
 
 $route['(\w{2})?/?category'] = 'Pages/category';
 
-$route['(\w{2})?/?testimony'] = 'Pages/testimony';
+/* Page témoignages publique retirée — redirection vers l'accueil. */
+$route['(\w{2})?/?testimony'] = 'Pages/home';
 
 $route['(\w{2})?/?shop'] = 'Pages/shop';
 

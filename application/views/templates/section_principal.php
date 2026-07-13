@@ -28,6 +28,15 @@
         $hero_words_accent = preg_split('/\s+/u', trim(t('hero_title_accent')), -1, PREG_SPLIT_NO_EMPTY);
         $hero_cycle_slot = t('hero_cycle_slot');
         $hero_cycle_words_list = array_values(array_filter(array_map('trim', explode('|', t('hero_cycle_words')))));
+        $hero_typewriter_json = !empty($hero_cycle_words_list)
+            ? htmlspecialchars(json_encode($hero_cycle_words_list, JSON_UNESCAPED_UNICODE), ENT_QUOTES, 'UTF-8')
+            : '';
+        $hero_cycle_longest = !empty($hero_cycle_words_list) ? $hero_cycle_words_list[0] : '';
+        foreach ($hero_cycle_words_list as $cycle_word) {
+            if (mb_strlen($cycle_word) > mb_strlen($hero_cycle_longest)) {
+                $hero_cycle_longest = $cycle_word;
+            }
+        }
 
         ?>
 
@@ -59,7 +68,10 @@
 
                         <?php if ($hero_word === $hero_cycle_slot && !empty($hero_cycle_words_list)): ?>
 
-                        <span class="ulif_home_intro_word hero_title_accent_word hero_typewriter_word hero_typewriter_cycle" data-typewriter-words="<?=htmlspecialchars(json_encode($hero_cycle_words_list, JSON_UNESCAPED_UNICODE), ENT_QUOTES, 'UTF-8')?>"><?=htmlspecialchars($hero_cycle_words_list[0], ENT_QUOTES, 'UTF-8')?></span>
+                        <span class="ulif_home_intro_word hero_title_accent_word hero_typewriter_slot">
+                            <span class="hero_typewriter_sizer" aria-hidden="true"><?=htmlspecialchars($hero_cycle_longest, ENT_QUOTES, 'UTF-8')?></span>
+                            <span class="hero_typewriter_word hero_typewriter_cycle" data-typewriter-words="<?=$hero_typewriter_json?>"><?=htmlspecialchars($hero_cycle_words_list[0], ENT_QUOTES, 'UTF-8')?></span>
+                        </span>
 
                         <?php else: ?>
 
@@ -93,7 +105,10 @@
 
                         <?php if ($hero_word === $hero_cycle_slot && !empty($hero_cycle_words_list)): ?>
 
-                        <span class="ulif_home_intro_word hero_title_accent_word hero_typewriter_word hero_typewriter_cycle" data-typewriter-words="<?=htmlspecialchars(json_encode($hero_cycle_words_list, JSON_UNESCAPED_UNICODE), ENT_QUOTES, 'UTF-8')?>"><?=htmlspecialchars($hero_cycle_words_list[0], ENT_QUOTES, 'UTF-8')?></span>
+                        <span class="ulif_home_intro_word hero_title_accent_word hero_typewriter_slot">
+                            <span class="hero_typewriter_sizer" aria-hidden="true"><?=htmlspecialchars($hero_cycle_longest, ENT_QUOTES, 'UTF-8')?></span>
+                            <span class="hero_typewriter_word hero_typewriter_cycle" data-typewriter-words="<?=$hero_typewriter_json?>"><?=htmlspecialchars($hero_cycle_words_list[0], ENT_QUOTES, 'UTF-8')?></span>
+                        </span>
 
                         <?php else: ?>
 

@@ -534,7 +534,7 @@
     <!-- suzy tache mobapp 45 — Animation intro accueil (navbar + hero). -->
     <script src="<?= import_url('js/home_intro.js'); ?>?v=20260713d"></script>
     <!-- suzy tache mobapp 45 — Typewriter, compteurs stats et flottement hero. -->
-    <script src="<?= import_url('js/hero_animations.js'); ?>?v=20260710"></script>
+    <script src="<?= import_url('js/hero_animations.js'); ?>?v=20260713b"></script>
     <?php endif; ?>
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
@@ -804,7 +804,7 @@
                 showBanner();
             }
         })();
-
+
     </script>
 
 </div>
