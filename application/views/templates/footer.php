@@ -1,4 +1,4 @@
-﻿<style>
+<style>
 
     .menu_principal
 
@@ -803,7 +803,8 @@
                 showBanner();
             }
         })();
-
+
+    </script>
 
 </div>
 
