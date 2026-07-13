@@ -13,8 +13,8 @@ $ulif_works_steps = [
 
     <div class="container section_works_v2__inner">
         <div class="ulif-coverflow-header ulif-coverflow-header--glass">
-            <div class="ulif-coverflow-header__badge"><?= t('badge_works') ?></div>
-            <h2 id="ulif_works_title" class="ulif-coverflow-header__title"><?= t('titre_works') ?></h2>
+            <div class="ulif-coverflow-header__badge"><?= t('titre_works') ?></div>
+            <h2 id="ulif_works_title" class="ulif-coverflow-header__title ulif-coverflow-header__title--shimmer"><?= t('badge_works') ?></h2>
             <p class="ulif-coverflow-header__text"><?= t('description_works') ?></p>
             <div class="ulif-coverflow-header__separator" aria-hidden="true">
                 <span></span>

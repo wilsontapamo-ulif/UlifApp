@@ -2043,7 +2043,7 @@
                             <p><?=t("sp_1")?></p>
                             <div class="contact_block">
                                 <h5><?=t("contact_us_2")?></h5>
-                                <p class="mb-1" style="color:#000;"><?=t("sp_2")?> <strong>contact@ulif.app</strong></p>
+                                <p class="mb-1" style="color:#000;"><?=t("sp_2")?> <strong>training@ulif.app</strong></p>
                                 <p class="mb-1" style="color:#000;"><?=t("call")?></p>
                                 <ul>
                                     <li>(+237) 655 662 728</li>
@@ -2160,7 +2160,7 @@
                             <p><?=t("sp_1")?></p>
                             <div style="color: #000!important;" class="contact_block">
                                 <h5><?=t("contact_us_2")?></h5>
-                                <p class="mb-1" style="color:#000;"><?=t("sp_2")?> <strong>contact@ulif.app</strong></p>
+                                <p class="mb-1" style="color:#000;"><?=t("sp_2")?> <strong>training@ulif.app</strong></p>
                                 <p class="mb-1" style="color:#000;"><?=t("call")?></p>
                                 <ul>
                                     <li>(+237) 655 662 728</li>

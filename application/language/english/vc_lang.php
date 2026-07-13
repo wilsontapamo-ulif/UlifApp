@@ -281,7 +281,7 @@ $lang["badge_testi"] = "Community voices";
 $lang["desc_testi"] = "Discover feedback from our learners and entrepreneurs.";
 $lang["testi_feedback_label"] = "Our clients feedback";
 $lang["testi_feedback_label"] = "Client feedback";
-$lang["desc_faq"] = "Find answers to the most common questions about ULiF.app.";
+$lang["desc_faq"] = "Essential answers to understand ULiF.app and start your journey with confidence.";
 
 $lang["titre_testi"] = "testimonials about ul<span class='i_ulif'>i</span>f.app";
 $lang["close"] = "Close";

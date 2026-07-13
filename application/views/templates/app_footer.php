@@ -52,7 +52,7 @@
     <div class="container">
         <div class="row">
             <div class="col-sm-12">
-                <p class="copyright end_zone_description" style="font-family: 'Open Sans Light'">Copyright 2026 ulif.app - All Rights Reserved</p>
+                <p class="copyright end_zone_description">Copyright 2026 ulif.app - All Rights Reserved</p>
             </div>
         </div>
     </div>

@@ -96,8 +96,8 @@ header('Content-type: text/html; charset=UTF-8');
 
     <link rel="stylesheet" type="text/css" href="<?=import_url('slick/slick-theme.css');?>">
 
-    <link rel="stylesheet" type="text/css" href="<?=import_url('css/style.css');?>"/>
-    <link rel="stylesheet" type="text/css" href="<?=import_url('css/ulif-sections-v3.css');?>?v=20260710l"/>
+    <link rel="stylesheet" type="text/css" href="<?=import_url('css/style.css');?>?v=20260713e"/>
+    <link rel="stylesheet" type="text/css" href="<?=import_url('css/ulif-sections-v3.css');?>?v=20260713d"/>
 
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
@@ -154,8 +154,3 @@ if (isset($title) && $title === 'home') {
 }
 ?>
 <body<?= !empty($ulif_body_classes) ? ' class="' . implode(' ', $ulif_body_classes) . '"' : '' ?>>
-
-<?php if (isset($title) && $title === 'home'): ?>
-<!-- suzy tache mobapp 45 — Overlay gradient intro accueil (navbar + hero), animé par home_intro.js. -->
-<div id="ulif_home_intro_overlay" class="ulif_home_intro_overlay" aria-hidden="true"></div>
-<?php endif; ?>
