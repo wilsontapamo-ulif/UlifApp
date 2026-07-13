@@ -390,7 +390,7 @@
 
 
 
-                <p class="copyright end_zone_description" style="font-family: 'Open Sans Light'">Copyright 2026 ulif.app -
+                <p class="copyright end_zone_description">Copyright 2026 ulif.app -
 
                     All Rights Reserved</p>
 

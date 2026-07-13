@@ -593,7 +593,7 @@ $lang["testi_feedback_label"] = "Retour de nos clients";
 $lang["testi_feedback_label"] = "Retour de nos clients";
 $lang["testi_feedback_label"] = "Retour de notre communauté";
 $lang["testi_feedback_label"] = "Retour client";
-$lang["desc_faq"] = "Retrouvez les réponses aux questions les plus courantes sur ULiF.app.";
+$lang["desc_faq"] = "Les réponses essentielles pour comprendre ULiF.app et démarrer sereinement votre parcours.";
 
 $lang["titre_testi"] = "témoignages à propos de ul<span class='i_ulif'>i</span>f.app";
 $lang["close"] = "Fermer";

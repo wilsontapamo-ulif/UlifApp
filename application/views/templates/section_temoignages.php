@@ -3,7 +3,7 @@
     <div class="container section_temoignages__inner">
         <div class="ulif-coverflow-header">
             <div class="ulif-coverflow-header__badge"><?= t('badge_testi') ?></div>
-            <h2 class="ulif-coverflow-header__title"><?= t('titre_testi') ?></h2>
+            <h2 class="ulif-coverflow-header__title ulif-coverflow-header__title--shimmer"><?= t('titre_testi') ?></h2>
             <p class="ulif-coverflow-header__text"><?= t('desc_testi') ?></p>
             <div class="ulif-coverflow-header__separator" aria-hidden="true">
                 <span></span>

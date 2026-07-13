@@ -8,7 +8,7 @@
 
         <div class="ulif-coverflow-header"> <?php /* En-tête style page à propos */ ?>
             <div class="ulif-coverflow-header__badge"><?=t("check_courses")?></div> <?php /* Badge */ ?>
-            <h2 class="ulif-coverflow-header__title"><?=t("popular_courses")?></h2> <?php /* Titre */ ?>
+            <h2 class="ulif-coverflow-header__title ulif-coverflow-header__title--shimmer"><?=t("popular_courses")?></h2> <?php /* Titre */ ?>
             <p class="ulif-coverflow-header__text"><?=t("popular_courses_desc")?></p> <?php /* Description */ ?>
             <div class="ulif-coverflow-header__separator" aria-hidden="true"> <?php /* Séparateur décoratif */ ?>
                 <span></span>
