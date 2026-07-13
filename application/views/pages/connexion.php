@@ -1,3 +1,4 @@
+<?php $this->load->view('templates/auth_toast'); ?>
 <main class="ulif-auth-shell">
     <section class="ulif-auth-panel">
         <div class="ulif-auth-panel-inner">
@@ -7,16 +8,6 @@
                     <img src="<?=base_url().'importations/assets/img/logo2.png'?>" alt="ULIF" class="ulif-auth-logo">
                     <span class="ulif-auth-badge">Université de la Liberté Financière</span>
                 </div>
-
-                <?php if(isset($_SESSION["message"])):?>
-                    <div class="ulif-auth-alert">
-                        <?=$_SESSION["message"]?>
-                        <?php if(isset($_SESSION["user_tmp"])):?>
-                            <a href="<?=base_url().$lg.'/rl/1'?>"><?=t("resend_link")?></a>
-                        <?php endif;?>
-                    </div>
-                <?php endif;?>
-                <?php if(isset($_SESSION["message"])) unset($_SESSION["message"]); ?>
 
                 <div class="ulif-auth-card-head">
                     <span class="ulif-coverflow-header__badge">Accès membre</span>
