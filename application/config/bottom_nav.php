@@ -16,32 +16,32 @@ $config['bottom_nav_profiles'] = array(
         array(
             'page'  => 'dashboard',
             'route' => 'u/dashboard',
-            'icon'  => 'fa-home', /* Icône accueil pour « Mon espace ». */
+            'icon_svg' => 'home',
             'label' => 'my_space',
         ),
         array(
             'page'  => 'courses',
             'route' => 'u/courses',
-            'icon'  => 'fa-graduation-cap',
+            'icon_svg' => 'courses',
             'label' => 'cours',
         ),
         array(
             'page'  => 'stats',
             'route' => 'u/stats',
-            'icon'  => 'fa-bar-chart',
+            'icon_svg' => 'stats',
             'label' => 'my_stats',
         ),
         array(
             'page'  => 'messages',
             'route' => 'u/messages',
-            'icon'  => 'fa-envelope-o',
+            'icon_svg' => 'messages',
             'label' => 'Messages',
             'badge' => 'messages',
         ),
         array(
             'page'  => 'paiements',
             'route' => 'u/paiements',
-            'icon'  => 'fa-money',
+            'icon_svg' => 'wallet',
             'label' => 'Transactions',
         ),
         /* Profil retiré du bottom menu : déplacé dans le header mobile (icône à droite de la cloche). */

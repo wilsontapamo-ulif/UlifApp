@@ -68,8 +68,11 @@
 
 
             <li class="nav-item <?=($page == 'dashboard')?'active':''?>">
-
-                            <?=anchor('u/dashboard', '<i class="fa fa-user"></i> '.t('my_space'), ['class'=> "dropdown-item"]);?></li>
+                <a href="<?=site_url('u/dashboard')?>" class="dropdown-item">
+                    <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'home')); ?>
+                    <span><?=t('my_space')?></span>
+                </a>
+            </li>
 
 
 
@@ -81,7 +84,10 @@
 
             <li class="nav-item <?=($page == 'courses')?'active':''?>">
 
-                <?=anchor('u/courses', '<i class="fa fa-graduation-cap"></i> '.t('cours'), ['class'=> "nav-link"]);?>
+                <a href="<?=site_url('u/courses')?>" class="nav-link">
+                    <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'courses')); ?>
+                    <span><?=t('cours')?></span>
+                </a>
 
             </li>
 
@@ -97,7 +103,11 @@
 
             <li class="nav-item <?=($page == 'stats')?'active':''?>">
 
-                <?=anchor('u/stats', '<i class="fa fa-bar-chart"></i> '.t('my_stats'), ['class'=> "nav-link"]);?></li>
+                <a href="<?=site_url('u/stats')?>" class="nav-link">
+                    <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'stats')); ?>
+                    <span><?=t('my_stats')?></span>
+                </a>
+            </li>
 
 
 
@@ -109,7 +119,10 @@
                         $messages_badge = ' <span class="badge badge-pill" style="background-color:#E09620;font-size:11px;">' . (int) $unread_messages_count . '</span>';
                     }
                 ?>
-                <?=anchor('u/messages', '<i class="fa fa-envelope-o"></i> '.t('Messages').$messages_badge, ['class'=> "nav-link"]);?>
+                <a href="<?=site_url('u/messages')?>" class="nav-link">
+                    <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'messages')); ?>
+                    <span><?=t('Messages')?><?=$messages_badge?></span>
+                </a>
 
             </li>
 
@@ -117,7 +130,10 @@
 
             <li class="nav-item <?=($page == 'paiements')?'active':''?>">
 
-                <?=anchor('u/paiements', '<i class="fa fa-money"></i> '.t('Transactions'), ['class'=> "nav-link"]);?>
+                <a href="<?=site_url('u/paiements')?>" class="nav-link">
+                    <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'wallet')); ?>
+                    <span><?=t('Transactions')?></span>
+                </a>
 
             </li>
 
@@ -125,11 +141,18 @@
 
             <li class="nav-item <?=($page == 'settings')?'active':''?>">
 
-                <?=anchor('u/settings', '<i class="fa fa-cogs"></i> '.t('Paramètres'), ['class'=> "nav-link"]);?></li>
+                <a href="<?=site_url('u/settings')?>" class="nav-link">
+                    <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'settings')); ?>
+                    <span><?=t('Paramètres')?></span>
+                </a>
+            </li>
 
             <?php if(!empty($user->affiliated_code)): ?>
             <li class="nav-item <?=($page == 'affiliation')?'active':''?>">
-                <?=anchor('u/affiliation', '<i class="fa fa-users"></i> '.t('Mon Affiliation'), ['class'=> "nav-link"]);?>
+                <a href="<?=site_url('u/affiliation')?>" class="nav-link">
+                    <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'users')); ?>
+                    <span><?=t('Mon Affiliation')?></span>
+                </a>
             </li>
             <?php endif; ?>
 
@@ -141,7 +164,10 @@
 
             <li class="nav-item <?=($page == 'logout')?'active':''?>">
 
-                <?=anchor('deconnexion', '<i class="fa fa-sign-out"></i> '.t('Déconnexion'), ['class'=> "fixed-bottom position-relative nav-link"]);?>
+                <a href="<?=site_url('deconnexion')?>" class="fixed-bottom position-relative nav-link">
+                    <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'logout')); ?>
+                    <span><?=t('Déconnexion')?></span>
+                </a>
 
             </li>
 

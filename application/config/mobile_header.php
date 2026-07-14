@@ -61,7 +61,7 @@ $config['mobile_header_actions'] = array(
         array(
             'page'  => 'settings', /* Page Profil (ex-Paramètres). */
             'route' => 'u/settings', /* Lien vers la page profil utilisateur. */
-            'icon'  => 'fa-user-circle-o', /* Icône profil (identique à l'ancien bottom menu). */
+            'icon_svg' => 'user', /* Icône profil moderne. */
             'label' => 'profil', /* Libellé accessibilité uniquement, pas affiché sous l'icône. */
         ),
     ),

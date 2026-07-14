@@ -5114,6 +5114,62 @@ background-color: #E09620; /* suzy tache mobapp 45 — Orange charte CTA */
     font-size: .84rem;
 }
 
+/* Icônes SVG et navigation moderne de l'espace utilisateur. */
+.ulif-icon {
+    display: inline-block;
+    height: 1.25em;
+    width: 1.25em;
+    vertical-align: middle;
+}
+
+.menu_droite {
+    background: #161813 !important;
+    border-right: 1px solid rgba(255, 255, 255, .06);
+    padding: 20px 14px !important;
+}
+
+.menu_droite::-webkit-scrollbar { width: 0; }
+.logo_user_space {
+    height: auto !important;
+    margin: 0 0 22px 10px;
+    max-height: 58px;
+    object-fit: contain;
+    width: 76px !important;
+}
+
+#menu_user { display: flex; flex-direction: column; gap: 5px; }
+#menu_user > li { border-radius: 13px !important; border-right: 0 !important; overflow: hidden; }
+#menu_user a {
+    align-items: center;
+    border-radius: 13px !important;
+    color: #bdbfb8 !important;
+    display: flex;
+    font-family: "Montserrat", "Segoe UI", sans-serif !important;
+    font-size: 11px;
+    font-weight: 600;
+    gap: 12px;
+    padding: 12px 14px !important;
+}
+#menu_user a .ulif-icon { flex: 0 0 auto; font-size: 18px; }
+#menu_user a:hover { background: rgba(255, 255, 255, .07) !important; color: #fff !important; text-decoration: none; }
+#menu_user > .active { background: transparent !important; }
+#menu_user > .active > a { background: #e59618 !important; box-shadow: 0 8px 20px rgba(229, 150, 24, .24); color: #fff !important; }
+
+@media only screen and (max-width: 767.98px) {
+    .ulif_mobile_header_icon_link .ulif-icon,
+    .ulif_bottom_nav_icon_wrap .ulif-icon { height: 19px; width: 19px; }
+
+    .ulif_bottom_nav_track {
+        border: 1px solid #eee9df;
+        border-radius: 22px;
+        box-shadow: 0 12px 35px rgba(34, 28, 17, .16);
+    }
+
+    .ulif_bottom_nav_item { border-radius: 16px; color: #86837b; }
+    .ulif_bottom_nav_item.is-active { background: #fff0d5; color: #b8650a; }
+    .ulif_bottom_nav_icon_wrap { align-items: center; display: flex; height: 22px; justify-content: center; }
+}
+
 /* Toasts des pages d'authentification : glassmorphisme, types et swipe horizontal. */
 .ulif-auth-toast-region {
     position: fixed;

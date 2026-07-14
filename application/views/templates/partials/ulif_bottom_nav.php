@@ -45,7 +45,11 @@ $bottom_nav_aria_label = (isset($bottom_nav_aria_labels[$bottom_nav_profile]))
                 <span class="ulif_bottom_nav_label">+</span>
                 <?php else: ?>
                 <span class="ulif_bottom_nav_icon_wrap">
-                    <i class="fa <?=$bottom_nav_item['icon']?>" aria-hidden="true"></i>
+                    <?php if (!empty($bottom_nav_item['icon_svg'])): ?>
+                        <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => $bottom_nav_item['icon_svg'])); ?>
+                    <?php else: ?>
+                        <i class="fa <?=$bottom_nav_item['icon']?>" aria-hidden="true"></i>
+                    <?php endif; ?>
                     <?php if ($bottom_nav_show_badge): ?>
                     <span class="ulif_bottom_nav_badge"><?=$bottom_nav_unread?></span>
                     <?php endif; ?>

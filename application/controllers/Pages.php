@@ -4667,6 +4667,26 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
 
             $data["user"] = $this->admin_model->get_user($_SESSION["id_user"]);
 
+            // Donnees reelles du tableau de bord. On s'appuie uniquement sur les
+            // tables existantes afin de ne pas modifier les contrats du back-end.
+            $data["dashboard_user_modules"] = $this->admin_model->get_user_modules($_SESSION["id_user"], 0, 100);
+            $data["dashboard_announcements"] = $this->admin_model->get_user_messages($_SESSION["id_user"], 0, 4);
+            $data["dashboard_courses"] = $this->admin_model->get_modules(0, 4);
+
+            usort($data["dashboard_user_modules"], function ($left, $right) {
+                return strtotime($right->date_achat) - strtotime($left->date_achat);
+            });
+
+            $data["dashboard_current_lesson"] = null;
+            if (!empty($data["dashboard_user_modules"])) {
+                $current_module = $data["dashboard_user_modules"][0];
+                $current_position = max(1, (int) $current_module->niveau_progression);
+                $data["dashboard_current_lesson"] = $this->admin_model->get_lesson_pos(
+                    $current_module->id_module,
+                    $current_position
+                );
+            }
+
             $_SESSION["niveau_adhesion"] = $data["user"]->niveau_adhesion;
 
             $_SESSION["date_fin_abonnement"] = $data["user"]->date_fin_abonnement;

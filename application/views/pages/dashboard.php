@@ -1,346 +1,270 @@
-<div class="col-sm-12 offset-md-2  col-md-9">
-    <div class="content_userspace w-100 h-100">
-        <?php if($flash_message !=""):?>
-            <div class="row">
-                <div class="mt-3 text-center bg-success text-white col-sm-12 rounded shadow-sm p-1 " style="font-size: medium;">
-                    <?=$flash_message?>
-                </div>
-            </div>
-        <?php endif;?>
-        <?php
-            if(isset($_SESSION["message"]))
-                unset($_SESSION["message"]);
-        ?>
-        <div class="row">
-            <h5 class="col-sm-12 text-md-left text-center titre_user_space mt-0"><?=t("welcome_back")?>,  <?=$_SESSION["nom"]." ".$_SESSION["prenom"]?> !</h5>
+<?php
+defined('BASEPATH') OR exit('No direct script access allowed');
+
+$modules = isset($dashboard_user_modules) && is_array($dashboard_user_modules) ? $dashboard_user_modules : array();
+$announcements = isset($dashboard_announcements) && is_array($dashboard_announcements) ? $dashboard_announcements : array();
+$suggested_courses = isset($dashboard_courses) && is_array($dashboard_courses) ? $dashboard_courses : array();
+$current_module = !empty($modules) ? $modules[0] : null;
+$started_count = count($modules);
+$completed_modules = 0;
+$completed_lessons = 0;
+$total_lessons = 0;
+$activity_days = array();
+
+foreach ($modules as $dashboard_module) {
+    $lesson_count = max(0, (int) $dashboard_module->nb_lesson);
+    $lesson_position = min($lesson_count, max(0, (int) $dashboard_module->niveau_progression));
+    $total_lessons += $lesson_count;
+    $completed_lessons += $lesson_position;
+    if ($lesson_count > 0 && $lesson_position >= $lesson_count) {
+        $completed_modules++;
+    }
+    if (!empty($dashboard_module->date_achat)) {
+        $activity_days[date('Y-m-d', strtotime($dashboard_module->date_achat))] = true;
+    }
+}
+
+$global_progress = $total_lessons > 0 ? min(100, (int) round(($completed_lessons / $total_lessons) * 100)) : 0;
+$points = ($completed_lessons * 20) + ($completed_modules * 100);
+$levels = array(
+    array('name' => 'Débutant financier', 'min' => 0),
+    array('name' => 'Explorateur financier', 'min' => 300),
+    array('name' => 'Bâtisseur', 'min' => 700),
+    array('name' => 'Entrepreneur', 'min' => 1200),
+    array('name' => 'Investisseur', 'min' => 2000),
+    array('name' => 'Stratège financier', 'min' => 3200),
+    array('name' => 'Mentor', 'min' => 5000),
+    array('name' => 'Ambassadeur Ulif', 'min' => 7500),
+);
+$level_index = 0;
+foreach ($levels as $index => $level) {
+    if ($points >= $level['min']) { $level_index = $index; }
+}
+$current_level = $levels[$level_index];
+$next_level = isset($levels[$level_index + 1]) ? $levels[$level_index + 1] : null;
+$level_progress = $next_level
+    ? (int) round((($points - $current_level['min']) / max(1, $next_level['min'] - $current_level['min'])) * 100)
+    : 100;
+
+$streak = 0;
+$streak_cursor = new DateTime('today');
+if (!isset($activity_days[$streak_cursor->format('Y-m-d')])) {
+    $streak_cursor->modify('-1 day');
+}
+while (isset($activity_days[$streak_cursor->format('Y-m-d')])) {
+    $streak++;
+    $streak_cursor->modify('-1 day');
+}
+$week_start = new DateTime('monday this week');
+$week_days = array();
+$weekly_active = 0;
+for ($day_index = 0; $day_index < 7; $day_index++) {
+    $day_date = clone $week_start;
+    $day_date->modify('+' . $day_index . ' day');
+    $day_key = $day_date->format('Y-m-d');
+    $is_active_day = isset($activity_days[$day_key]);
+    if ($is_active_day) { $weekly_active++; }
+    $week_days[] = array('date' => $day_date, 'active' => $is_active_day);
+}
+
+$first_name = !empty($user->prenom) ? $user->prenom : (!empty($_SESSION['prenom']) ? $_SESSION['prenom'] : 'Apprenant');
+$last_name = !empty($user->nom) ? $user->nom : (!empty($_SESSION['nom']) ? $_SESSION['nom'] : '');
+$initials = strtoupper(substr($first_name, 0, 1) . substr($last_name, 0, 1));
+$profile_photo = '';
+foreach (array('photo', 'photo_profil', 'avatar', 'img_user') as $photo_field) {
+    if (!empty($user->{$photo_field})) { $profile_photo = $user->{$photo_field}; break; }
+}
+$membership_level = isset($_SESSION['niveau_adhesion']) ? (int) $_SESSION['niveau_adhesion'] : 1;
+$subscription_end = !empty($_SESSION['date_fin_abonnement']) ? strtotime($_SESSION['date_fin_abonnement']) : false;
+$subscription_active = $membership_level > 1 && $subscription_end && $subscription_end >= strtotime('today');
+$subscription_expired = $membership_level > 1 && !$subscription_active;
+$days_remaining = $subscription_active ? max(0, (int) ceil(($subscription_end - strtotime('today')) / 86400)) : 0;
+$current_progress = 0;
+if ($current_module && (int) $current_module->nb_lesson > 0) {
+    $current_progress = min(100, (int) round(((int) $current_module->niveau_progression / (int) $current_module->nb_lesson) * 100));
+}
+$current_lesson_title = '';
+if (!empty($dashboard_current_lesson)) {
+    foreach (array('titre_lesson', 'titre_lecon', 'titre', 'libelle') as $lesson_field) {
+        if (!empty($dashboard_current_lesson->{$lesson_field})) {
+            $current_lesson_title = $dashboard_current_lesson->{$lesson_field};
+            break;
+        }
+    }
+}
+if ($current_lesson_title === '' && $current_module) {
+    $current_lesson_title = 'Module ' . max(1, (int) $current_module->niveau_progression) . ' sur ' . max(1, (int) $current_module->nb_lesson);
+}
+$date_formatter = class_exists('IntlDateFormatter')
+    ? new IntlDateFormatter('fr_FR', IntlDateFormatter::LONG, IntlDateFormatter::NONE)
+    : null;
+?>
+
+<link rel="stylesheet" href="<?=import_url('css/dashboard.css')?>?v=20260714a">
+
+<main class="ulif-dashboard offset-md-2 col-sm-12 col-md-10" aria-label="Mon espace d'apprentissage">
+    <?php if (!empty($flash_message)): ?>
+        <div class="ulif-dashboard-alert" role="status"><?=htmlspecialchars($flash_message, ENT_QUOTES, 'UTF-8')?></div>
+    <?php endif; ?>
+
+    <header class="ulif-dashboard-topbar">
+        <form class="ulif-global-search" action="<?=site_url('u/search')?>" method="post" role="search">
+            <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'search')); ?>
+            <label class="sr-only" for="dashboard-search">Rechercher une formation</label>
+            <input id="dashboard-search" name="cle" type="search" placeholder="Rechercher une formation, un module..." autocomplete="off">
+            <input type="hidden" name="web" value="1">
+        </form>
+        <div class="ulif-topbar-actions">
+            <a href="<?=site_url('u/messages')?>" class="ulif-icon-button" aria-label="Notifications">
+                <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'bell')); ?>
+                <?php if (!empty($unread_messages_count)): ?><span class="ulif-notification-dot"><?=min(99, (int) $unread_messages_count)?></span><?php endif; ?>
+            </a>
+            <a href="<?=site_url('u/settings')?>" class="ulif-profile-pill">
+                <span class="ulif-avatar"><?php if ($profile_photo !== ''): ?><img src="<?=htmlspecialchars($profile_photo, ENT_QUOTES, 'UTF-8')?>" alt=""><?php else: ?><?=htmlspecialchars($initials, ENT_QUOTES, 'UTF-8')?><?php endif; ?></span>
+                <span><strong><?=htmlspecialchars(trim($first_name . ' ' . $last_name), ENT_QUOTES, 'UTF-8')?></strong><small><?=htmlspecialchars($current_level['name'], ENT_QUOTES, 'UTF-8')?></small></span>
+            </a>
         </div>
-        <div class="row">
-            <div class="col-sm-12 bg-info rounded pl-0">
-                <?php if($_SESSION["niveau_adhesion"] == 1):?>
-                    <div class="plan_free_header">
-                        <div class="plan_free_left">
-                            <h5 class="titre_user"><?=t("your_free_plan")?></h5>
-                            <p class="description_user mb-0"><?=t("your_free_modules")?></p>
-                        </div>
-                        <button type="button" class="btn btn-sm btn_join_us btn_subscribe_year" data-toggle="modal" data-target="#annuel">
-                            <i class="fa fa-check-circle"></i> <?=t("je_mabonne_annuel")?>
-                        </button>
-                    </div>
-                <?php elseif(strtotime($_SESSION["date_fin_abonnement"]) < strtotime(date("Y-m-d"))):?>
-                    <div class="plan_free_header">
-                        <div class="plan_free_left">
-                            <h5 class="titre_user"> <?=t("expiration_plan")?> <?= date("d-m-Y", strtotime($_SESSION["date_fin_abonnement"])) ?> !</h5>
-                            <p class="description_user mb-0"><?=t("Please_renew")?></p>
-                        </div>
-                        <button type="button" class="btn btn-sm btn_join_us btn_subscribe_year" data-toggle="modal" data-target="#annuel">
-                            <i class="fa fa-check-circle"></i> <?=t("je_mabonne_annuel")?>
-                        </button>
-                    </div>
-                    <div class="mb-3">
-                        <div class="description_user mt-3 col-sm-12 ml-0 text-center text-md-left">
-                            <button type="button" class="btn btn-lg btn_achat mt-1" data-toggle="modal" data-target="#annuel">
-                                <i class="fa fa-check-circle"></i> <?=t("annual_renew")?>
-                            </button>
-                        </div>
-                    </div>
-                <?php elseif($_SESSION["niveau_adhesion"] == 2 || $_SESSION["niveau_adhesion"] == 3):?>
-                    <h5 class="titre_user text-md-left text-center"><?=t("actual_plan")?> <?= ($_SESSION["niveau_adhesion"] == 2)? t("monthly_plan_label"):t("annual_plan_label") ?></h5>
-                    <p class="description_user text-md-left text-center"><?=t("actual_offers")?>  <?= ($_SESSION["date_fin_abonnement"])? date("d-m-Y", strtotime($_SESSION["date_fin_abonnement"])):t("date_error") ?>   </p>
-                <?php else:?>
-                    <h5 class="titre_user text-md-left text-center"><?=t("error_system")?></h5>
-                    <p class="description_user text-md-left text-center"><?=t("contact_admin_please")?></p>
-                <?php endif;?>
-            </div>
+    </header>
+
+    <section class="ulif-welcome">
+        <div>
+            <p class="ulif-eyebrow"><?=date('d/m/Y')?> · Bon retour parmi nous</p>
+            <h1>Bonjour, <span><?=htmlspecialchars($first_name, ENT_QUOTES, 'UTF-8')?>.</span></h1>
+            <p>Votre espace pour reprendre votre progression et garder le rythme.</p>
         </div>
+        <div class="ulif-level-summary">
+            <span class="ulif-level-icon"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'sparkles')); ?></span>
+            <div><small>Niveau actuel</small><strong><?=htmlspecialchars($current_level['name'], ENT_QUOTES, 'UTF-8')?></strong></div>
+            <div class="ulif-points"><strong><?=number_format($points, 0, ',', ' ')?></strong><small>points</small></div>
+        </div>
+    </section>
 
-        <div class="row">
-            <div class="">
-                <div class="container">
-                    <div class="row">
-                        <div class="col">
-                            <h2 class="titre_user_space text-md-left text-center"><?=t("wish_to_change")?></h2>
-                            <p class="text-md-left text-center">
-                                <strong>N. B. :</strong>  <?=t("nota_bene")?>
-                            </p>
-                        </div>
+    <section class="ulif-dashboard-grid ulif-dashboard-grid--hero">
+        <article class="ulif-plan-card <?=$subscription_active ? 'is-active' : ($subscription_expired ? 'is-expired' : 'is-free')?>">
+            <div class="ulif-plan-copy">
+                <span class="ulif-plan-badge"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => $subscription_active ? 'award' : 'sparkles')); ?> <?=$subscription_active ? (($membership_level === 3 ? 'Plan annuel' : 'Plan mensuel') . ' — actif') : ($subscription_expired ? 'Abonnement expiré' : 'Abonnement gratuit')?></span>
+                <h2><?=$subscription_active ? ($membership_level === 3 ? 'Plan annuel' : 'Plan mensuel') : ($subscription_expired ? 'Abonnement expiré' : 'Abonnement gratuit')?></h2>
+                <p><?=$subscription_active ? 'Votre accès à l’ensemble des formations Ulif est actif.' : 'Abonnez-vous pour débloquer tous les modules, ressources et parcours d’apprentissage.'?></p>
+            </div>
+            <div class="ulif-plan-meta">
+                <?php if ($subscription_active): ?>
+                    <div><small>Expire le</small><strong><?=date('d/m/Y', $subscription_end)?></strong></div>
+                    <div><small>Jours restants</small><strong><?=$days_remaining?> jours</strong></div>
+                    <a href="<?=site_url('u/paiements')?>" class="ulif-button ulif-button--light">Gérer mon plan <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'arrow')); ?></a>
+                <?php else: ?>
+                    <div><small>Plan actuel</small><strong><?=$subscription_expired ? 'Inactif' : 'Gratuit'?></strong></div>
+                    <button type="button" class="ulif-button ulif-button--light" data-toggle="modal" data-target="#annuel">S’abonner <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'arrow')); ?></button>
+                <?php endif; ?>
+            </div>
+        </article>
+
+        <article class="ulif-streak-card ulif-card">
+            <div class="ulif-card-heading">
+                <div><span class="ulif-section-kicker">Série d’apprentissage</span><h2><strong><?=$streak?></strong> jour<?=$streak === 1 ? '' : 's'?></h2></div>
+                <span class="ulif-round-icon"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'flame')); ?></span>
+            </div>
+            <div class="ulif-week-calendar">
+                <?php $day_names = array('L', 'M', 'M', 'J', 'V', 'S', 'D'); foreach ($week_days as $index => $week_day): ?>
+                    <div class="ulif-day <?=$week_day['active'] ? 'is-active' : ''?> <?=$week_day['date']->format('Y-m-d') === date('Y-m-d') ? 'is-today' : ''?>">
+                        <span><?=(int) $week_day['date']->format('d')?></span><small><?=$day_names[$index]?></small>
                     </div>
-                    <div class="row <?=($_SESSION['niveau_adhesion'] == '1')?'zone_select pb-3 mt-2 rounded':''?>">
-                        <div class="col-sm-12 col-md-4">
-                            <img class="img-fluid img_about_3" src="<?=base_url().'importations/assets/img/formations.jpg'?>" alt="img_about">
-                        </div>
-                        <div class="col-sm-12 offset-md-1 col-md-7">
-                            <h2 class="titre_user_space text-md-left text-center"><?=t("free_access")?></h2>
-                            <p class="text-justify">
-                                <?=t("detail_free")?>
-                            </p>
-                            <p class="text-md-left text-center <?=($_SESSION['niveau_adhesion'] == '1')?'titre_select':'d-none'?>">
-                                <?=t("automatical_renew")?>
-                            </p>
-                        </div>
-                    </div>
+                <?php endforeach; ?>
+            </div>
+            <div class="ulif-streak-meta"><span><strong><?=$weekly_active?>/5</strong> objectif hebdo</span><span><strong><?=$streak?></strong> record actuel</span><span><strong>—</strong> temps cette semaine</span></div>
+        </article>
+    </section>
 
-                    <!-- Désactivation plan d'abonnement Mensuel en attendant la validation -->
-                    <div class="d-none row <?=($_SESSION['niveau_adhesion'] == '2')?'zone_select pb-3 mt-2 rounded':''?>">
-                        <div class="col-sm-12 col-md-4">
-                            <img class="img-fluid img_about_3" src="<?=base_url().'importations/assets/img/coaching_personnel.jpg'?>" alt="img_about">
-                        </div>
-                        <div class="col-sm-12 offset-md-1 col-md-7">
-                            <h2 class="titre_user_space text-md-left text-center"><?=t("plan_2$")?></h2>
-                            <p class="text-justify">
-                                <?=t("month_user_space1")?>
-                                <br>
-                                <?=t("month_user_space2")?>
-                            </p>
-
-                            <p class="text-md-left text-center <?=($_SESSION['niveau_adhesion'] == '1')?'':'d-none'?>">
-                                <!-- Button trigger modal -->
-                                <button type="button" class="btn btn-lg btn_join_us" data-toggle="modal" data-target="#mensuel">
-                                    <i class="fa fa-check-circle"></i>
-                                    <?=t("je_mabonne")?>
-                                </button>
-                            </p>
-
-                            <p class="text-md-left text-center <?=($_SESSION['niveau_adhesion'] == '2')?'titre_select':'d-none'?>">
-                                <?=t("you_subscribe")?><br>
-                                <?=t("improve_offer")?>
-                            </p>
-                            <p class="text-md-left text-center <?=($_SESSION['niveau_adhesion'] == '3')?'titre_select':'d-none'?>">
-                                <?=t("on_top")?>
-                            </p>
-                        </div>
-                        <!-- Modal -->
-                        <div class="modal fade" id="mensuel" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
-                            <div class="modal-dialog modal-dialog-centered" role="document">
-                                <div class="modal-content">
-                                    <div class="modal-header">
-                                        <h5 class="modal-title text-md-left text-center col-sm-12 titre_select" id="exampleModalLongTitle"><?=t("what_paiement")?></h5>
-                                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                            <span aria-hidden="true">&times;</span>
-                                        </button>
-                                    </div>
-                                    <div class="modal-body">
-                                        <h5 class="text-center text-md-left titre_select"><?=t("pay_by")?></h5>
-                                        <p class="text-center text-md-left"><?=t("price_2dol")?></p>
-                                        <form method="post" class="mt-3 mx-auto <?=($_SESSION['niveau_adhesion'] == '2')?'d-none':''?>" action="<?='pay'?>">
-                                            <input type="hidden" name="data_id" value="<?="0"?>">
-                                            <input type="hidden" name="id_plan" value="1">
-                                            <input type="hidden" name="version" value="<?="adhesion"?>">
-                                            <input type="hidden" name="web" value="1">
-                                            <p class="text-center text-md-left">
-                                                <button type="submit" class="btn btn-lg btn_join_us"> <i class="fa fa-check-circle"></i> <?=t("local_pay")?></button>
-                                            </p>
-                                        </form>
-                                        <hr>
-                                        <h5 class="text-center text-md-left titre_select"><?=t("pay_card")?></h5>
-                                        <p class="text-center text-md-left"><?=t("price_dol2")?></p>
-                                        <form action="handleStripePayment" method="post" class="pb-2">
-                                            <input name="type" id="" type="hidden" value="adhesion">
-                                            <input name="id_module" id="" type="hidden" value="<?=$_SESSION['id_user']?>">
-                                            <input type="hidden" name="data_id" value="<?="0"?>">
-                                            <input type="hidden" name="id_plan" value="1">
-                                            <input type="hidden" name="type" value="<?="adhesion"?>">
-                                            <input type="hidden" name="version" value="<?="adhesion"?>">
-                                            <input type="hidden" name="web" value="1">
-                                            <p class="text-center text-md-left">
-                                                <button class="btn btn-lg btn_add" type="submit" id="checkout-button"><i class="fa fa-check-circle"></i> <?=t("card_pay")?></button>
-                                            </p>
-                                        </form>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="row <?=($_SESSION['niveau_adhesion'] == '3')?'zone_select pb-3 mt-2 rounded':''?>">
-                        <div class="col-sm-12 col-md-4">
-                            <img class="img-fluid img_about_3" src="<?=base_url().'importations/assets/img/coaching_entreprises.jpg'?>" alt="img_about">
-                        </div>
-                        <div class="col-sm-12 offset-md-1 col-md-7">
-                            <h2 class="titre_user_space text-md-left text-center "><?=t("plan_20$")?></h2>
-                            <p class="text-justify">
-                                <?=t("description_20_user1")?>
-                                <?=t("description_20_user2")?>
-                            </p>
-                            <p class="text-md-left text-center <?=($_SESSION['niveau_adhesion'] == '2')?'':(($_SESSION['niveau_adhesion'] == '1')?'':'d-none')?>">
-                                <!-- Button trigger modal -->
-                                <button type="button" class="btn btn-lg btn_join_us" data-toggle="modal" data-target="#annuel">
-                                    <i class="fa fa-check-circle"></i> <?=t("je_mabonne")?>
-                                </button>
-                            </p>
-                            <p class="text-md-left text-center <?=($_SESSION['niveau_adhesion'] == '3')?'titre_select':'d-none'?>">
-                                <?=t("you_subscribe")?>
-                            </p>
-                        </div>
-                        <!-- Modal -->
-                        <div class="modal fade" id="annuel" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
-                            <div class="modal-dialog modal-dialog-centered" role="document">
-                                <div class="modal-content">
-                                    <div class="modal-header">
-                                        <h5 class="modal-title text-md-left text-center col-sm-12 titre_select" id="exampleModalLongTitle"><?=t("what_paiement")?></h5>
-                                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                            <span aria-hidden="true">&times;</span>
-                                        </button>
-                                    </div>
-                                    <div class="modal-body">
-                                        <hr>
-                                        <h5 class="text-center text-md-left titre_select"><?=t("pay_by")?></h5>
-                                        <p class="text-center text-md-left">Prix : <?php
-                                            $plan_annual = null;
-                                            if (!empty($plans)) {
-                                                foreach ($plans as $p) {
-                                                    if ($p->id_plan == 2) { $plan_annual = $p; break; }
-                                                }
-                                            }
-                                            echo $plan_annual ? number_format($plan_annual->prix, 0, ',', ' ') . ' ' . $plan_annual->devise : t("price_20dol");
-                                        ?></p>
-                                        <?php if(strtotime($_SESSION["date_fin_abonnement"]) < strtotime(date("Y-m-d"))) :?>
-                                        <form method="post" class="mt-3 mx-auto" action="<?='pay'?>">
-                                        <?php else :?>
-                                        <form method="post" class="mt-3 mx-auto <?=($_SESSION['niveau_adhesion'] == '3')?'d-none':''?>" action="<?='pay'?>">
-                                        <?php endif;?>
-                                            <input type="hidden" name="data_id" value="<?="0"?>">
-                                            <input type="hidden" name="id_plan" value="2">
-                                            <input type="hidden" name="version" value="<?="adhesion"?>">
-                                            <input type="hidden" name="web" value="1">
-                                            <p class="text-center text-md-left">
-                                                <button type="submit" class="btn btn-lg btn_join_us"> <i class="fa fa-check-circle"></i> <?=t("local_pay")?></button>
-                                            </p>
-                                        </form>
-                                        <hr>
-                                        <h5 class="text-center text-md-left titre_select"><?=t("pay_card")?></h5>
-                                        <p class="text-center text-md-left">Prix : <?php
-                                            $plan_usd = null;
-                                            if (!empty($plans)) {
-                                                foreach ($plans as $p) {
-                                                    if ($p->id_plan == 4) { $plan_usd = $p; break; }
-                                                }
-                                            }
-                                            echo $plan_usd ? number_format($plan_usd->prix, 0, ',', ' ') . ' ' . $plan_usd->devise : t("price_dol20");
-                                        ?></p>
-                                        <form action="handleStripePayment2" method="post" class="pb-2">
-                                            <input name="type" id="" type="hidden" value="adhesion">
-                                            <input name="id_module" id="" type="hidden" value="<?=$_SESSION['id_user']?>">
-                                            <input type="hidden" name="data_id" value="<?="0"?>">
-                                            <input type="hidden" name="id_plan" value="2">
-                                            <input type="hidden" name="type" value="<?="adhesion"?>">
-                                            <input type="hidden" name="version" value="<?="adhesion"?>">
-                                            <input type="hidden" name="web" value="1">
-                                            <p class="text-center text-md-left">
-                                                <button class="btn btn-lg btn_add" type="submit" id="checkout-button"><i class="fa fa-check-circle"></i> <?=t("card_pay")?></button>
-                                            </p>
-                                        </form>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
+    <section class="ulif-dashboard-grid ulif-dashboard-grid--learning">
+        <article class="ulif-continue-card ulif-card">
+            <div class="ulif-section-header"><div><span class="ulif-section-kicker">Reprendre là où vous étiez</span><h2>Continuer ma formation</h2></div><a href="<?=site_url('u/courses')?>">Toutes les formations</a></div>
+            <?php if ($current_module): ?>
+                <div class="ulif-current-course">
+                    <a class="ulif-course-cover" href="<?=base_url().$lg.'/f/'.$current_module->id_module?>">
+                        <img src="<?=htmlspecialchars($current_module->img_module, ENT_QUOTES, 'UTF-8')?>" alt="">
+                        <span><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'play')); ?></span>
+                    </a>
+                    <div class="ulif-current-course-copy">
+                        <span class="ulif-course-label">En cours</span>
+                        <h3><?=htmlspecialchars($current_module->titre_module, ENT_QUOTES, 'UTF-8')?></h3>
+                        <p class="ulif-trainer">Dr T.G SONFFO</p>
+                        <p class="ulif-module-now"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'book')); ?> <?=htmlspecialchars($current_lesson_title, ENT_QUOTES, 'UTF-8')?></p>
+                        <div class="ulif-progress-line"><span><strong><?=$current_progress?>%</strong> terminé</span><span>Dernière activité : <?=date('d/m/Y', strtotime($current_module->date_achat))?></span></div>
+                        <div class="ulif-progress"><span style="width: <?=$current_progress?>%"></span></div>
+                        <a href="<?=base_url().$lg.'/f/'.$current_module->id_module?>" class="ulif-button ulif-button--dark">Continuer <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'arrow')); ?></a>
                     </div>
                 </div>
-                <br>
-                <br>
-                <br>
+            <?php else: ?>
+                <div class="ulif-empty-state"><span><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'courses')); ?></span><div><h3>Commencez votre première formation</h3><p>Choisissez un parcours et retrouvez ici votre prochaine leçon.</p></div><a href="<?=site_url('u/courses')?>" class="ulif-button ulif-button--dark">Explorer les cours</a></div>
+            <?php endif; ?>
+        </article>
 
+        <article class="ulif-progress-card ulif-card">
+            <div class="ulif-card-heading"><div><span class="ulif-section-kicker">Votre évolution</span><h2>Progression globale</h2></div><div class="ulif-progress-ring" style="--progress: <?=$global_progress?>"><strong><?=$global_progress?>%</strong></div></div>
+            <div class="ulif-stat-list">
+                <div><span class="ulif-stat-icon"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'courses')); ?></span><p><strong><?=$started_count?></strong><small>formations commencées</small></p></div>
+                <div><span class="ulif-stat-icon"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'check')); ?></span><p><strong><?=$completed_lessons?></strong><small>modules complétés</small></p></div>
+                <div><span class="ulif-stat-icon"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'award')); ?></span><p><strong><?=$completed_modules?></strong><small>parcours terminés</small></p></div>
+                <div><span class="ulif-stat-icon"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'award')); ?></span><p><strong>0</strong><small>certificats obtenus · bientôt disponible</small></p></div>
             </div>
+        </article>
+    </section>
+
+    <section class="ulif-dashboard-grid ulif-dashboard-grid--content">
+        <article class="ulif-gamification-card ulif-card">
+            <div class="ulif-section-header"><div><span class="ulif-section-kicker">Niveau & récompenses</span><h2>Votre progression Ulif</h2></div><strong class="ulif-score"><?=number_format($points, 0, ',', ' ')?> pts</strong></div>
+            <div class="ulif-level-track"><div><strong><?=htmlspecialchars($current_level['name'], ENT_QUOTES, 'UTF-8')?></strong><span><?=$next_level ? htmlspecialchars($next_level['name'], ENT_QUOTES, 'UTF-8') : 'Niveau maximum atteint'?></span></div><div class="ulif-progress"><span style="width: <?=$level_progress?>%"></span></div><?php if ($next_level): ?><small><?=max(0, $next_level['min'] - $points)?> points avant le prochain niveau</small><?php endif; ?></div>
+            <div class="ulif-badges">
+                <?php
+                $badges = array(
+                    array('Premier cours terminé', $completed_modules >= 1, 'award'),
+                    array('Première semaine active', $streak >= 7, 'flame'),
+                    array('10 modules terminés', $completed_lessons >= 10, 'check'),
+                    array('Futur investisseur', $points >= 2000, 'sparkles'),
+                );
+                foreach ($badges as $badge): ?>
+                    <div class="ulif-badge <?=$badge[1] ? 'is-earned' : ''?>"><span><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => $badge[2])); ?></span><small><?=htmlspecialchars($badge[0], ENT_QUOTES, 'UTF-8')?></small></div>
+                <?php endforeach; ?>
+            </div>
+        </article>
+
+        <article class="ulif-announcements-card ulif-card">
+            <div class="ulif-section-header"><div><span class="ulif-section-kicker">Restez informé</span><h2>Dernières annonces Ulif</h2></div><a href="<?=site_url('u/messages')?>">Voir tout</a></div>
+            <div class="ulif-announcement-list">
+                <?php if (!empty($announcements)): foreach ($announcements as $announcement): ?>
+                    <a href="<?=site_url('u/messages')?>" class="ulif-announcement"><span><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'bell')); ?></span><div><strong><?=htmlspecialchars(localized_db_field($announcement, 'libelle'), ENT_QUOTES, 'UTF-8')?></strong><small><?=!empty($announcement->date_envoi) ? date('d/m/Y', strtotime($announcement->date_envoi)) : 'Ulif'?></small></div><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'arrow')); ?></a>
+                <?php endforeach; else: ?>
+                    <div class="ulif-empty-compact"><span><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'bell')); ?></span><p><strong>Vous êtes à jour</strong><small>Les nouvelles annonces apparaîtront ici.</small></p></div>
+                <?php endif; ?>
+            </div>
+        </article>
+    </section>
+
+    <section class="ulif-dashboard-grid ulif-dashboard-grid--footer">
+        <article class="ulif-favorites-card ulif-card">
+            <div class="ulif-section-header"><div><span class="ulif-section-kicker">À garder près de soi</span><h2>Mes favoris</h2></div></div>
+            <div class="ulif-empty-compact"><span><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'heart')); ?></span><p><strong>Aucun favori pour le moment</strong><small>La sauvegarde des favoris sera bientôt disponible.</small></p></div>
+        </article>
+        <article class="ulif-discover-card ulif-card">
+            <div class="ulif-section-header"><div><span class="ulif-section-kicker">Pour aller plus loin</span><h2>À découvrir</h2></div><a href="<?=site_url('u/courses')?>">Voir les cours</a></div>
+            <div class="ulif-mini-courses">
+                <?php foreach (array_slice($suggested_courses, 0, 3) as $course): ?>
+                    <a href="<?=base_url().$lg.'/f/'.$course->id_module?>"><img src="<?=htmlspecialchars($course->img_module, ENT_QUOTES, 'UTF-8')?>" alt=""><span><strong><?=htmlspecialchars($course->titre_module, ENT_QUOTES, 'UTF-8')?></strong><small>Dr T.G SONFFO</small></span><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'arrow')); ?></a>
+                <?php endforeach; ?>
+            </div>
+        </article>
+    </section>
+</main>
+
+<div class="modal fade" id="annuel" tabindex="-1" role="dialog" aria-labelledby="annualPlanTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document"><div class="modal-content ulif-plan-modal">
+        <div class="modal-header"><div><span class="ulif-section-kicker">Abonnement Ulif</span><h5 class="modal-title" id="annualPlanTitle">Choisissez votre moyen de paiement</h5></div><button type="button" class="close" data-dismiss="modal" aria-label="Fermer"><span aria-hidden="true">&times;</span></button></div>
+        <div class="modal-body">
+            <?php
+            $plan_annual = null; $plan_usd = null;
+            if (!empty($plans)) { foreach ($plans as $plan) { if ((int) $plan->id_plan === 2) { $plan_annual = $plan; } if ((int) $plan->id_plan === 4) { $plan_usd = $plan; } } }
+            ?>
+            <div class="ulif-payment-option"><div><strong>Paiement local</strong><span><?=$plan_annual ? number_format($plan_annual->prix, 0, ',', ' ') . ' ' . $plan_annual->devise : 'Plan annuel'?></span></div><form method="post" action="pay"><input type="hidden" name="data_id" value="0"><input type="hidden" name="id_plan" value="2"><input type="hidden" name="version" value="adhesion"><input type="hidden" name="web" value="1"><button type="submit" class="ulif-button ulif-button--dark">Continuer</button></form></div>
+            <div class="ulif-payment-option"><div><strong>Paiement par carte</strong><span><?=$plan_usd ? number_format($plan_usd->prix, 0, ',', ' ') . ' ' . $plan_usd->devise : 'Plan annuel'?></span></div><form action="handleStripePayment2" method="post"><input type="hidden" name="id_module" value="<?=$_SESSION['id_user']?>"><input type="hidden" name="data_id" value="0"><input type="hidden" name="id_plan" value="2"><input type="hidden" name="type" value="adhesion"><input type="hidden" name="version" value="adhesion"><input type="hidden" name="web" value="1"><button class="ulif-button ulif-button--dark" type="submit">Continuer</button></form></div>
         </div>
-
-
-    </div>
+    </div></div>
 </div>
-
-<style>
-    .zone_select
-    {
-        background-color: #cfd4d8;
-    }
-
-    .titre_select
-    {
-        color: #00a884;
-        text-transform: uppercase;
-        font-weight: bold;
-        font-size: medium;
-    }
-
-    .plan_free_header
-    {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 10px 15px;
-        width: 100%;
-        flex-wrap: wrap;
-        gap: 10px;
-    }
-
-    .plan_free_left
-    {
-        display: flex;
-        flex-direction: column;
-        flex: 1;
-        min-width: 0;
-    }
-
-    .plan_free_left .titre_user
-    {
-        margin: 0;
-        font-size: 1.1rem;
-    }
-
-    .plan_free_left .description_user
-    {
-        margin: 2px 0 0 0;
-        padding: 0;
-        font-size: 0.12rem;
-        color: #EFEEFA;
-    }
-
-    .plan_free_header .btn_subscribe_year
-    {
-        margin-left: auto;
-        white-space: normal;
-        padding: 8px 20px;
-        font-size: 0.8rem;
-        min-width: auto;
-        max-width: 100%;
-        flex-shrink: 0;
-        background-color: #0F1310;
-        border-color: #090F0A;
-        color: white;
-        border-radius: 5px;
-        font-weight: bold;
-    }
-
-    .plan_free_header .btn_subscribe_year:hover
-    {
-        background-color: #218838;
-        border-color: #1e7e34;
-        color: white;
-    }
-
-    @media (max-width: 700.98px)
-    {
-        .plan_free_header
-        {
-            flex-direction: column;
-            align-items: stretch;
-            gap: 12px;
-        }
-        
-        .plan_free_header .btn_subscribe_year
-        {
-            margin-left: 0;
-            width: 100%;
-            text-align: center;
-        }
-        
-        .plan_free_left .titre_user
-        {
-            text-align: center;
-        }
-        
-        .plan_free_left .description_user
-        {
-            text-align: center;
-        }
-    }
-</style>

@@ -96,7 +96,7 @@ if ($mobile_header_title_space !== false) {
                 class="ulif_mobile_header_action ulif_mobile_header_icon_link"
                 aria-label="<?=t('Messages')?>">
                 <span class="ulif_mobile_header_icon_wrap">
-                    <i class="fa fa-bell-o" aria-hidden="true"></i>
+                    <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'bell')); ?>
                     <?php if ($mobile_header_unread > 0): ?>
                     <span class="ulif_mobile_header_badge"><?=$mobile_header_unread?></span>
                     <?php endif; ?>
@@ -112,7 +112,11 @@ if ($mobile_header_title_space !== false) {
                 class="ulif_mobile_header_action ulif_mobile_header_icon_link<?=$mobile_header_action_is_active ? ' is-active' : ''?>"
                 aria-label="<?=t($mobile_header_action_item['label'])?>">
                 <span class="ulif_mobile_header_icon_wrap">
-                    <i class="fa <?=$mobile_header_action_item['icon']?>" aria-hidden="true"></i>
+                    <?php if (!empty($mobile_header_action_item['icon_svg'])): ?>
+                        <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => $mobile_header_action_item['icon_svg'])); ?>
+                    <?php else: ?>
+                        <i class="fa <?=$mobile_header_action_item['icon']?>" aria-hidden="true"></i>
+                    <?php endif; ?>
                 </span>
             </a>
             <?php endforeach; ?>
