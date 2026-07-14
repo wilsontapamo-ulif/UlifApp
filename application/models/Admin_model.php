@@ -3183,4 +3183,120 @@ class Admin_model extends CI_Model
             ->update('message', array('is_read_user' => 1));
     }
 
+    /**
+     * Marque un message comme lu pour l'utilisateur connecte.
+     */
+    public function mark_single_message_read($id_user, $id_message)
+    {
+        $message = $this->get_message((int) $id_message);
+        if (!$message || (int) $message->show_user !== 1) {
+            return FALSE;
+        }
+
+        $is_personal = !empty($message->id_user);
+        $can_access = $is_personal
+            ? ((int) $message->id_user === (int) $id_user)
+            : ((int) $message->show_admin === 1);
+
+        if (!$can_access) {
+            return FALSE;
+        }
+
+        $this->db->where('id_message', (int) $id_message)
+            ->update('message', array('is_read_user' => 1));
+
+        return $this->db->affected_rows() >= 0;
+    }
+
+    /**
+     * Nombre de messages admin (annonces globales).
+     */
+    public function count_admin_messages()
+    {
+        return (int) $this->db->from('message')
+            ->where('show_admin', 1)
+            ->count_all_results();
+    }
+
+    /**
+     * Messages admin envoyes depuis le debut du mois en cours.
+     */
+    public function count_admin_messages_this_month()
+    {
+        return (int) $this->db->from('message')
+            ->where('show_admin', 1)
+            ->where('date_envoi >=', date('Y-m-01 00:00:00'))
+            ->count_all_results();
+    }
+
+    /**
+     * Destinataires estimes pour un message (1 si personnel, sinon tous les utilisateurs actifs).
+     */
+    public function get_message_recipients_count($message)
+    {
+        if (!empty($message->id_user)) {
+            return 1;
+        }
+
+        return max(1, (int) $this->count_user());
+    }
+
+    /**
+     * Taux de lecture estime pour un message (base sur is_read_user).
+     */
+    public function get_message_read_rate($message)
+    {
+        if (!isset($message->is_read_user)) {
+            return 0;
+        }
+
+        return ((int) $message->is_read_user === 1) ? 100 : 0;
+    }
+
+    /**
+     * Filtre les champs du formulaire message selon le schema reel de la table.
+     */
+    public function normalize_message_input($data, $for_update = FALSE)
+    {
+        $normalized = array();
+
+        if (isset($data['libelle'])) {
+            $normalized['libelle'] = trim((string) $data['libelle']);
+        }
+
+        if (isset($data['description'])) {
+            $normalized['description'] = trim((string) $data['description']);
+        }
+
+        if (!$for_update) {
+            $normalized['show_admin'] = 1;
+            $normalized['show_user'] = (isset($data['show_user']) && (int) $data['show_user'] === 0) ? 0 : 1;
+            $normalized['is_read_user'] = 0;
+            $normalized['id_user'] = NULL;
+            $normalized['date_envoi'] = date('Y-m-d H:i:s');
+        } else {
+            if (isset($data['show_user'])) {
+                $normalized['show_user'] = ((int) $data['show_user'] === 1) ? 1 : 0;
+            }
+        }
+
+        return $normalized;
+    }
+
+    /**
+     * Verifie qu'un utilisateur peut consulter un message.
+     */
+    public function user_can_view_message($id_user, $message)
+    {
+        if (!$message || (int) $message->show_user !== 1) {
+            return FALSE;
+        }
+
+        if (!empty($message->id_user)) {
+            return (int) $message->id_user === (int) $id_user;
+        }
+
+        return (int) $message->show_admin === 1;
+    }
+
 }

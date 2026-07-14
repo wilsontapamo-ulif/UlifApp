@@ -120,6 +120,7 @@ body:has(.hero-about) .ulif_header_flow_spacer {
     color: #fff;
     transform: translateY(-2px);
     box-shadow: 0 8px 18px rgba(224,150,32,0.35);
+    text-decoration: none;
 }
 
 .btn-ulif-outline {
@@ -138,6 +139,7 @@ body:has(.hero-about) .ulif_header_flow_spacer {
 .btn-ulif-outline:hover {
     background-color: #fff;
     color: var(--ulif-primary);
+    text-decoration: none;
 }
 
 /* ============================================================
@@ -1836,6 +1838,7 @@ body:has(.hero-about) .ulif_header_flow_spacer {
     transform: translateY(-3px);
     box-shadow: 0 10px 40px rgba(0,0,0,0.15);
     color: var(--ulif-primary);
+    text-decoration: none;
 }
 
 .btn-cta-outline {
@@ -1856,6 +1859,7 @@ body:has(.hero-about) .ulif_header_flow_spacer {
     transform: translateY(-3px);
     border-color: #fff;
     box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+    text-decoration: none;
 }
 
 /* ============================================================
@@ -1920,6 +1924,9 @@ body:has(.hero-about) .ulif_header_flow_spacer {
         padding: 110px 0 48px;
         text-align: center; 
     }
+    .hero-about-overlay {
+        background: linear-gradient(120deg, rgba(0,0,0,0.85) 0%, rgba(224,150,32,0.65) 100%);
+    }
     .hero-about-texte { 
         margin-left: auto; 
         margin-right: auto; 
@@ -1951,6 +1958,10 @@ body:has(.hero-about) .ulif_header_flow_spacer {
     .section-carousel-about,
     .section-galerie-mosaique {
         padding: 50px 0;
+    }
+    
+    .section-galerie-mosaique {
+        display: none !important;
     }
     
     .section-cta-about h2 { 
