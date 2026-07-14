@@ -18,16 +18,24 @@
 }
 
 /* ---------- HERO REDESIGN ---------- */
+/* Aligné avec le hero À propos : même hauteur min + mêmes paddings. */
+body:has(.hero_services_v2) .ulif_header_flow_spacer {
+    height: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden;
+}
 .page_services .hero_services_v2 {
     position: relative;
-    min-height: 520px;
+    min-height: 560px;
     display: flex;
     align-items: center;
     background-position: center 25%;
     background-size: cover;
     background-repeat: no-repeat;
     overflow: hidden;
-    padding: 90px 0;
+    padding: 100px 0 60px;
 }
 .page_services .hero_services_v2::before {
     content: "";
@@ -1704,6 +1712,10 @@
     .page_services .showcase_mobile {
         display: block;
     }
+    .page_services .hero_services_v2 {
+        min-height: auto;
+        padding: 110px 0 48px;
+    }
 }
 @media (max-width: 575px) {
     .page_services section {
@@ -1715,10 +1727,6 @@
     }
     .page_services .bento_wide {
         grid-column: span 1;
-    }
-    .page_services .hero_services_v2 {
-        min-height: auto;
-        padding: 60px 0;
     }
     .page_services .hero_services_v2 .hero_right_images {
         display: none; /* Hide floating images on very small screens for cleanliness */

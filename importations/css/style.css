@@ -17,6 +17,29 @@
 iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
     display:none !important;
 }
+
+/* Curseur pointeur sur tous les liens et boutons du site */
+a,
+button,
+.btn,
+[role="button"],
+input[type="submit"],
+input[type="button"],
+input[type="reset"],
+label[for],
+select,
+summary {
+    cursor: pointer;
+}
+
+button:disabled,
+.btn:disabled,
+input[type="submit"]:disabled,
+input[type="button"]:disabled,
+input[type="reset"]:disabled {
+    cursor: not-allowed;
+}
+
 /****************** SECTION MENU PRINCIPAL *****************/
 
 .btn_menu
@@ -33,9 +56,13 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
     background-color: transparent;
 
-    padding-bottom: 40px;
+    padding-bottom: 12px;
 
-    padding-top: 40px;
+    padding-top: 12px;
+
+    padding-left: 20px;
+
+    padding-right: 20px;
 
     transition: background-color 0.35s ease, box-shadow 0.35s ease, padding 0.35s ease, backdrop-filter 0.35s ease;
 
@@ -57,7 +84,11 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
     z-index: 1030;
 
-    transform: none;
+    transform: translateZ(0);
+
+    -webkit-backface-visibility: hidden;
+
+    backface-visibility: hidden;
 
 }
 
@@ -69,7 +100,7 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
 .navbar-custom.ulif-navbar-scrolled {
 
-    transform: none;
+    transform: translateZ(0);
 
 }
 
@@ -79,7 +110,11 @@ iframe + div button, .ndfHFb-c4YZDc-to915-LgbsSe.ndfHFb-c4YZDc-LgbsSe {
 
     background-color: #FFFFFF;
 
-    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.80);
+    box-shadow: none;
+
+    border: none;
+
+    border-bottom: none;
 
     backdrop-filter: none;
 
@@ -95,6 +130,10 @@ body.ulif-page-home .navbar-custom.ulif-navbar-at-top {
 
     box-shadow: none;
 
+    border: none;
+
+    border-bottom: none;
+
 }
 
 
@@ -109,9 +148,9 @@ body.ulif-page-home .navbar-custom.ulif-navbar-at-top {
 
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.70);
 
-    padding-bottom: 18px;
+    padding-bottom: 10px;
 
-    padding-top: 18px;
+    padding-top: 10px;
 
 }
 
@@ -159,15 +198,19 @@ body:not(.ulif-page-home) .navbar-custom.ulif-navbar-at-top .nav-link:focus {
 
 {
 
-    width: 100px;
+    width: 56px;
 
-    position: absolute;
+    height: auto;
 
-    top: -45px;
+    display: block;
 
-    left: 150px;
+    position: static;
 
-    transition: width 0.35s ease, top 0.35s ease;
+    top: auto;
+
+    left: auto;
+
+    transition: width 0.35s ease;
 
 }
 
@@ -177,9 +220,7 @@ body:not(.ulif-page-home) .navbar-custom.ulif-navbar-at-top .nav-link:focus {
 
 {
 
-    width: 86px;
-
-    top: -38px;
+    width: 48px;
 
 }
 
@@ -212,6 +253,8 @@ body:not(.ulif-page-home) .navbar-custom.ulif-navbar-at-top .nav-link:focus {
     border-bottom: 3px solid transparent;
 
     border-radius: 8px;
+
+    cursor: pointer;
 
     transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
 
@@ -281,7 +324,7 @@ body.ulif-page-home .navbar-custom.ulif-navbar-at-top .navbar-nav > .active
 
 {
 
-    border-bottom: 3px solid #E09620;
+    border-bottom: none;
 
 }
 
@@ -295,6 +338,8 @@ body.ulif-page-home .navbar-custom.ulif-navbar-at-top .navbar-nav > .active
 
     font-weight: bold;
 
+    border-bottom: none;
+
 }
 
 
@@ -303,7 +348,7 @@ body.ulif-page-home .navbar-custom.ulif-navbar-at-top .navbar-nav > .active
 
 {
 
-    border-bottom: 3px solid #E09620;
+    border-bottom: none;
 
 }
 
@@ -371,12 +416,17 @@ body.ulif-page-home .navbar-custom.ulif-navbar-at-top .navbar-nav > .active
 
 }
 
-.desktop_only_nav_item
-
+.desktop_header_actions
 {
+    display: none;
+    align-items: center;
+    gap: 12px;
+    flex: 0 0 auto;
+}
 
+.desktop_only_nav_item
+{
     display: list-item;
-
 }
 
 .mobile_only_nav_item
@@ -385,6 +435,503 @@ body.ulif-page-home .navbar-custom.ulif-navbar-at-top .navbar-nav > .active
 
     display: none;
 
+}
+
+/* ========== DRAWER NAVIGATION MOBILE ========== */
+.ulif_mobile_menu_btn {
+    border: none;
+    background: transparent;
+    color: #E09620;
+    cursor: pointer;
+    font-size: 1.125rem;
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    border-radius: 6px;
+    padding: 0;
+    box-shadow: none;
+}
+
+.ulif_mobile_menu_btn .fa {
+    color: #E09620;
+}
+
+.ulif_mobile_menu_btn:hover,
+.ulif_mobile_menu_btn:focus,
+.ulif_mobile_menu_btn:focus-visible,
+.ulif_mobile_menu_btn:active,
+.ulif_mobile_menu_btn:hover .fa,
+.ulif_mobile_menu_btn:focus .fa,
+.ulif_mobile_menu_btn:focus-visible .fa,
+.ulif_mobile_menu_btn:active .fa {
+    background: transparent;
+    color: #E09620;
+    outline: none;
+    box-shadow: none;
+}
+
+.ulif_mobile_drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 1060;
+    pointer-events: none;
+    visibility: hidden;
+}
+
+.ulif_mobile_drawer.is-open {
+    pointer-events: auto;
+    visibility: visible;
+}
+
+.ulif_mobile_drawer__backdrop {
+    position: absolute;
+    inset: 0;
+    border: none;
+    padding: 0;
+    margin: 0;
+    background: rgba(8, 8, 12, 0.38);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    cursor: pointer;
+}
+
+.ulif_mobile_drawer.is-open .ulif_mobile_drawer__backdrop {
+    opacity: 1;
+}
+
+.ulif_mobile_drawer__panel {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    bottom: 10px;
+    width: min(74vw, 268px);
+    display: flex;
+    flex-direction: column;
+    padding: 14px 12px 12px;
+    border-radius: 22px;
+    background: linear-gradient(
+        165deg,
+        rgba(255, 255, 255, 0.88) 0%,
+        rgba(255, 250, 245, 0.84) 55%,
+        rgba(255, 244, 232, 0.8) 100%
+    );
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow:
+        0 18px 44px rgba(0, 0, 0, 0.18),
+        0 0 0 1px rgba(255, 255, 255, 0.45);
+    opacity: 0;
+    transform: translateX(calc(-100% - 20px)) scale(0.97);
+    transition:
+        transform 0.52s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.48s ease;
+    overflow: hidden;
+}
+
+.ulif_mobile_drawer.is-open .ulif_mobile_drawer__panel {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+}
+
+.ulif_mobile_drawer__glow {
+    position: absolute;
+    top: -30px;
+    right: -24px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(224, 150, 32, 0.18) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.ulif_mobile_drawer__header {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.ulif_mobile_drawer__profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    text-decoration: none;
+    color: inherit;
+}
+
+.ulif_mobile_drawer__avatar {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #E09620 0%, #ffd9a0 100%);
+    color: #ffffff;
+    font-size: 1rem;
+    box-shadow: 0 6px 16px rgba(224, 150, 32, 0.24);
+}
+
+.ulif_mobile_drawer__avatar--colorful {
+    background: linear-gradient(135deg, #C8841A 0%, #E09620 42%, #F5C067 100%);
+    box-shadow:
+        0 6px 18px rgba(224, 150, 32, 0.32),
+        0 0 0 2px rgba(255, 255, 255, 0.55);
+    font-size: 1.1rem;
+}
+
+.ulif_mobile_drawer__profile_text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.ulif_mobile_drawer__name {
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.25;
+    background: linear-gradient(100deg, #1a1a1a 0%, #E09620 40%, #F5C067 70%, #1a1a1a 100%);
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: ulif_drawer_name_shimmer 5s linear infinite;
+}
+
+.ulif_mobile_drawer__email {
+    margin-top: 3px;
+    font-size: 0.7rem;
+    color: #888888;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.35;
+}
+
+.ulif_mobile_drawer__close {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(51, 51, 51, 0.08);
+    color: #555555;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.ulif_mobile_drawer__close:hover,
+.ulif_mobile_drawer__close:focus {
+    background: rgba(224, 150, 32, 0.14);
+    color: #E09620;
+    outline: none;
+}
+
+.ulif_mobile_drawer__nav {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 2px;
+}
+
+.ulif_mobile_drawer__link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #333333;
+    font-size: 0.82rem;
+    font-weight: 500;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.ulif_mobile_drawer__link:hover,
+.ulif_mobile_drawer__link:focus {
+    background: rgba(51, 51, 51, 0.06);
+    color: #1a1a1a;
+    text-decoration: none;
+}
+
+.ulif_mobile_drawer__link.is-active {
+    background: rgba(224, 150, 32, 0.12);
+    color: #1a1a1a;
+}
+
+.ulif_mobile_drawer__link_icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(224, 150, 32, 0.1);
+    color: #E09620;
+    font-size: 0.82rem;
+    flex-shrink: 0;
+}
+
+.ulif_mobile_drawer__link_label {
+    flex: 1;
+    min-width: 0;
+}
+
+.ulif_mobile_drawer__link_hint {
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #7c5cff;
+    background: rgba(124, 92, 255, 0.1);
+    padding: 3px 7px;
+    border-radius: 999px;
+}
+
+.ulif_mobile_drawer__link--ai {
+    margin-top: 6px;
+    background: linear-gradient(135deg, rgba(124, 92, 255, 0.08) 0%, rgba(224, 150, 32, 0.1) 100%);
+    border: 1px solid rgba(124, 92, 255, 0.14);
+}
+
+.ulif_mobile_drawer__link_icon--ai {
+    background: linear-gradient(135deg, rgba(124, 92, 255, 0.18) 0%, rgba(79, 172, 254, 0.2) 100%);
+    color: #7c5cff;
+}
+
+.ulif_mobile_drawer__link_badge {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #E09620;
+    box-shadow: 0 0 10px rgba(224, 150, 32, 0.65);
+    animation: ulif_drawer_badge_pulse 2s ease-in-out infinite;
+}
+
+.ulif_mobile_drawer__utilities {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(51, 51, 51, 0.08);
+}
+
+.ulif_mobile_drawer__utility_row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 4px 2px;
+}
+
+.ulif_mobile_drawer__utility_label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #555555;
+}
+
+.ulif_mobile_drawer__utility_label .fa {
+    color: #E09620;
+}
+
+.ulif_mobile_drawer__lang_toggle .ulif_lang_toggle_track {
+    height: 28px;
+    min-width: 78px;
+}
+
+.ulif_mobile_drawer__utility_link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #333333;
+    font-size: 0.82rem;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+.ulif_mobile_drawer__utility_link:hover,
+.ulif_mobile_drawer__utility_link:focus {
+    background: rgba(51, 51, 51, 0.06);
+    color: #1a1a1a;
+    text-decoration: none;
+}
+
+.ulif_mobile_drawer__utility_link--logout .ulif_mobile_drawer__link_icon {
+    background: rgba(220, 53, 69, 0.1);
+    color: #c82333;
+}
+
+.ulif_mobile_drawer__footer {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(51, 51, 51, 0.08);
+}
+
+.ulif_mobile_drawer__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-width: 0;
+    padding: 9px 8px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.1;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ulif_mobile_drawer__btn .fa {
+    flex-shrink: 0;
+    font-size: 0.85rem;
+}
+
+.ulif_mobile_drawer__btn span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ulif_mobile_drawer__btn--primary {
+    background: #E09620;
+    border-color: #E09620;
+    color: #ffffff;
+}
+
+.ulif_mobile_drawer__btn--primary:hover,
+.ulif_mobile_drawer__btn--primary:focus {
+    background: #C8841A;
+    border-color: #C8841A;
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(224, 150, 32, 0.28);
+}
+
+.ulif_mobile_drawer__btn--secondary {
+    background: #FFFFFF;
+    border-color: rgba(224, 150, 32, 0.35);
+    color: #E09620;
+}
+
+.ulif_mobile_drawer__btn--secondary:hover,
+.ulif_mobile_drawer__btn--secondary:focus {
+    color: #C8841A;
+    background: #FFFFFF;
+    border-color: #E09620;
+    box-shadow: 0 6px 16px rgba(224, 150, 32, 0.16);
+}
+
+body.ulif-mobile-drawer-open {
+    overflow: hidden;
+}
+
+@keyframes ulif_drawer_name_shimmer {
+    0% { background-position: 0% center; }
+    100% { background-position: -220% center; }
+}
+
+@keyframes ulif_drawer_badge_pulse {
+    0%, 100% { transform: scale(1); opacity: 0.85; }
+    50% { transform: scale(1.15); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ulif_mobile_drawer__panel,
+    .ulif_mobile_drawer__backdrop {
+        transition: none;
+    }
+
+    .ulif_mobile_drawer__name,
+    .ulif_mobile_drawer__link_badge {
+        animation: none;
+    }
+
+    .ulif_mobile_drawer__name {
+        -webkit-text-fill-color: #1a1a1a;
+        color: #1a1a1a;
+        background: none;
+    }
+}
+
+@media only screen and (min-width: 992px) {
+    .ulif_mobile_drawer,
+    .ulif_mobile_menu_btn {
+        display: none !important;
+    }
+}
+
+@media only screen and (max-width: 991.98px) {
+    .navbar-custom {
+        flex-wrap: nowrap !important;
+        padding-bottom: 10px !important;
+        padding-top: 10px !important;
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+
+    .navbar-custom .navbar-collapse {
+        display: none !important;
+    }
+
+    .desktop_header_actions {
+        display: none !important;
+    }
+
+    .ulif_header_flow_spacer {
+        height: 52px !important;
+    }
+
+    .ulif_mobile_menu_btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+        padding: 0;
+        border-radius: 6px;
+    }
+
+    .mobile_lang_action,
+    .mobile_login_link {
+        display: none !important;
+    }
+
+    .mobile_header_actions {
+        gap: 0;
+    }
+
+    .logo_menu {
+        width: 44px;
+    }
 }
 
 /* Interrupteur pill FR/EN partagé entre header mobile et desktop. */
@@ -418,7 +965,7 @@ body.ulif-page-home .navbar-custom.ulif-navbar-at-top .navbar-nav > .active
 
     background-color: #FFFFFF; /* Reprend le fond blanc du switch de référence. */
 
-    border-radius: 999px; /* Donne la forme pill complète au conteneur du switch. */
+    border-radius: 8px; /* Aligne le radius avec les boutons du site. */
 
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); /* Ajoute une légère profondeur comme sur la maquette. */
 
@@ -440,7 +987,7 @@ body.ulif-page-home .navbar-custom.ulif-navbar-at-top .navbar-nav > .active
 
     background-color: #E09620; /* Utilise l'orange de la charte ULiF pour la langue active. */
 
-    border-radius: 999px; /* Garde le curseur actif en forme de pill. */
+    border-radius: 6px; /* Radius cohérent avec le conteneur du switch langue. */
 
     box-shadow: 0 1px 4px rgba(224, 150, 32, 0.35); /* Accentue légèrement le curseur actif. */
 
@@ -682,6 +1229,11 @@ body.ulif-home-intro.ulif-home-intro-blocks-dropping .section_accueil_hero_v2
 
 }
 
+body.ulif-home-intro.ulif-home-intro-blocks-dropping .menu_principal
+{
+    z-index: 1060;
+}
+
 
 
 body.ulif-home-intro.ulif-home-intro-blocks-dropping .menu_principal .navbar.fixed-top
@@ -730,7 +1282,11 @@ body.ulif-home-intro .section_accueil_hero_v2
 
 }
 
-
+/* Le menu doit rester au-dessus du hero : le drawer mobile est dans .menu_principal. */
+body.ulif-home-intro .menu_principal
+{
+    z-index: 1060;
+}
 
 body.ulif-home-intro.ulif-home-intro-staggering .menu_principal,
 
@@ -740,6 +1296,25 @@ body.ulif-home-intro.ulif-home-intro-staggering .section_accueil_hero_v2
 
     z-index: 1050;
 
+}
+
+body.ulif-home-intro.ulif-home-intro-staggering .menu_principal
+{
+    z-index: 1060;
+}
+
+/* Après l'intro, ne plus créer de contexte d'empilement qui masque le drawer. */
+body.ulif-home-intro-done .menu_principal,
+body.ulif-home-intro-done .section_accueil_hero_v2
+{
+    z-index: auto;
+}
+
+/* Filet de sécurité : drawer ouvert toujours au-dessus du contenu de page. */
+body.ulif-mobile-drawer-open .menu_principal
+{
+    position: relative;
+    z-index: 1100;
 }
 
 
@@ -838,48 +1413,52 @@ body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item--hero-vide
 
 
 
-.hero_typewriter_word
-
+.hero_typewriter_slot
 {
-
-    min-width: 0.5em;
-
+    display: inline-block;
+    vertical-align: baseline;
+    position: relative;
 }
 
+/* Mot invisible qui fixe largeur + hauteur/baseline ; le texte animé est superposé. */
+.hero_typewriter_sizer
+{
+    display: inline-block;
+    visibility: hidden;
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+}
 
+.hero_typewriter_word
+{
+    white-space: nowrap;
+}
 
 .hero_typewriter_cycle
-
 {
-
+    position: absolute;
+    left: 0;
+    top: 0;
+    margin: 0;
+    padding: 0;
+    line-height: inherit;
+    white-space: nowrap;
     background: linear-gradient(120deg, #1A1A1A 0%, #333333 42%, #E09620 100%);
-
     -webkit-background-clip: text;
-
     background-clip: text;
-
     -webkit-text-fill-color: transparent;
-
     color: transparent;
-
 }
 
-
-
 .hero_typewriter_word.hero_typewriter_active::after
-
 {
-
     content: '|';
-
-    display: inline-block;
-
-    margin-left: 1px;
-
+    display: inline;
+    margin-left: 2px;
     color: #E09620;
-
+    -webkit-text-fill-color: #E09620;
     animation: hero_typewriter_cursor 0.85s step-end infinite;
-
 }
 
 
@@ -1067,6 +1646,8 @@ body.ulif-home-intro.ulif-home-intro-staggering .hero_enlango_visual.ulif_hero_r
 
     min-height: 520px;
 
+    align-items: flex-start !important;
+
 }
 
 
@@ -1082,27 +1663,16 @@ body.ulif-home-intro.ulif-home-intro-staggering .hero_enlango_visual.ulif_hero_r
 
 
 .hero_enlango_title
-
 {
-
     margin-top: 0;
-
     margin-bottom: 20px;
-
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-
     font-size: clamp(1.75rem, 3.2vw, 2.65rem);
-
     font-weight: 800;
-
     line-height: 1.2;
-
     text-transform: none;
-
     color: #1A1A1A;
-
     letter-spacing: -0.02em;
-
 }
 
 
@@ -1399,9 +1969,13 @@ body.ulif-home-intro.ulif-home-intro-staggering .hero_enlango_visual.ulif_hero_r
 
     display: flex;
 
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
 
-    gap: 28px 36px;
+    align-items: flex-start;
+
+    gap: 16px 24px;
+
+    width: 100%;
 
 }
 
@@ -1413,9 +1987,11 @@ body.ulif-home-intro.ulif-home-intro-staggering .hero_enlango_visual.ulif_hero_r
 
     display: flex;
 
+    flex: 1 1 0;
+
     flex-direction: column;
 
-    min-width: 90px;
+    min-width: 0;
 
 }
 
@@ -1477,7 +2053,7 @@ body.ulif-home-intro.ulif-home-intro-staggering .hero_enlango_visual.ulif_hero_r
 
     margin: 0 auto;
 
-    padding: 24px 0 40px;
+    padding: 0 0 40px;
 
     overflow: visible;
 
@@ -1529,9 +2105,9 @@ body.ulif-home-intro.ulif-home-intro-staggering .hero_enlango_visual.ulif_hero_r
 
     position: absolute;
 
-    top: 0;
+    top: 12px;
 
-    right: -8px;
+    right: 12px;
 
     z-index: 3;
 
@@ -1859,7 +2435,7 @@ body.ulif-home-intro.ulif-home-intro-staggering .hero_enlango_visual.ulif_hero_r
 
     background-color: #FFFFFF;
 
-    border-radius: 50px;
+    border-radius: 8px;
 
     color: #E09620;
 
@@ -1870,6 +2446,8 @@ body.ulif-home-intro.ulif-home-intro-staggering .hero_enlango_visual.ulif_hero_r
     text-transform: uppercase;
 
     font-size: small;
+
+    white-space: nowrap;
 
     transition: transform 500ms ease-in-out, box-shadow 500ms linear;
 
@@ -6869,41 +7447,69 @@ html
 
     .navbar-custom {
 
-        align-content: normal; /* Annule l'empilement forcé du header mobile. */
+        display: grid;
 
-        flex-wrap: wrap; /* Conserve le flux Bootstrap d'origine sur desktop. */
+        grid-template-columns: 1fr auto 1fr;
 
-        justify-content: space-between; /* Restaure la répartition Bootstrap du header desktop. */
+        align-items: center;
+
+        align-content: normal;
+
+        flex-wrap: nowrap;
+
+        justify-content: unset;
+
+        padding-bottom: 10px;
+
+        padding-top: 10px;
+
+        padding-left: 20px;
+
+        padding-right: 20px;
+
+        column-gap: 20px;
 
     }
 
     .navbar-custom.ulif-navbar-scrolled {
 
-        padding-bottom: 14px;
+        padding-bottom: 8px;
 
-        padding-top: 14px;
+        padding-top: 8px;
 
     }
 
     .navbar-custom .navbar-brand {
 
-        flex: none; /* Laisse le logo reprendre son comportement desktop d'origine. */
+        grid-column: 1;
 
-        margin-right: 1rem; /* Restaure la marge Bootstrap du logo sur desktop. */
+        justify-self: start;
 
-        order: unset; /* Supprime l'ordre forcé utilisé uniquement en mobile. */
+        flex: 0 0 auto;
 
-        width: auto !important; /* Laisse la classe w-100 gérer la largeur desktop comme avant. */
+        margin-right: 0;
+
+        margin-left: 0;
+
+        order: unset;
+
+        width: auto !important;
+
+        padding-left: 0;
 
     }
 
     .menu_principal .navbar > .w-100:last-child {
 
-        display: block; /* Réaffiche l'espaceur desktop masqué en mobile. */
+        display: none;
 
     }
 
     .navbar-custom .navbar-collapse {
+
+        grid-column: 2;
+
+        justify-self: center;
 
         background-color: transparent;
 
@@ -6911,19 +7517,21 @@ html
 
         flex-basis: auto;
 
-        flex-grow: 1;
+        flex-grow: 0;
 
-        justify-content: flex-end;
+        justify-content: center;
 
         margin-top: 0;
+
+        margin-left: 0;
+
+        margin-right: 0;
 
         order: unset;
 
         overflow: visible;
 
         padding: 0;
-
-        padding-right: max(15px, calc((100vw - 960px) / 2 + 15px));
 
         position: static;
 
@@ -6935,7 +7543,7 @@ html
 
         .navbar-custom .navbar-collapse {
 
-            padding-right: max(15px, calc((100vw - 1140px) / 2 + 15px));
+            padding-right: 0;
 
         }
 
@@ -6951,9 +7559,9 @@ html
 
         gap: normal;
 
-        justify-content: flex-end;
+        justify-content: center;
 
-        margin-left: auto !important;
+        margin-left: 0 !important;
 
         margin-right: 0 !important;
 
@@ -6964,6 +7572,20 @@ html
         padding: 0;
 
         white-space: normal;
+
+    }
+
+    .desktop_header_actions {
+
+        grid-column: 3;
+
+        justify-self: end;
+
+        display: inline-flex !important;
+
+        align-items: center;
+
+        gap: 12px;
 
     }
 
@@ -7055,13 +7677,19 @@ html
 
     .logo_menu {
 
-        left: 150px; /* Restaure le positionnement absolu d'origine du logo desktop. */
+        left: auto;
 
-        position: absolute; /* Replace le logo dans sa position historique sur desktop. */
+        position: static;
 
-        top: -45px; /* Restaure le décalage vertical d'origine du logo desktop. */
+        top: auto;
 
-        width: 100px; /* Restaure la taille d'origine du logo desktop. */
+        width: 56px;
+
+    }
+
+    .navbar-custom.ulif-navbar-scrolled .logo_menu {
+
+        width: 48px;
 
     }
 
@@ -7120,7 +7748,7 @@ html
 
         display: block; /* Occupe la hauteur du header fixe dans le flux de la page. */
 
-        height: 118px; /* Aligné sur la hauteur header mobile + rangée de tags. */
+        height: 58px; /* Hauteur header mobile : logo + icône menu uniquement. */
 
         margin: 0;
 
@@ -7180,7 +7808,21 @@ html
 
     .hero_stats_row {
 
-        justify-content: center;
+        justify-content: space-between;
+
+        gap: 10px 12px;
+
+    }
+
+    .hero_stat_value {
+
+        font-size: 1.35rem;
+
+    }
+
+    .hero_stat_label {
+
+        font-size: 0.72rem;
 
     }
 
@@ -7188,7 +7830,7 @@ html
 
         max-width: 100%;
 
-        padding-top: 56px;
+        padding-top: 0;
 
     }
 
@@ -7202,9 +7844,9 @@ html
 
     .hero_float_badges_top {
 
-        right: 0;
+        right: 12px;
 
-        top: 0;
+        top: 12px;
 
     }
 
@@ -7238,21 +7880,14 @@ html
     }
 
     .navbar-custom {
-
-        display: flex; /* Active une structure flexible pour répartir le header mobile sur deux lignes. */
-
-        align-content: flex-start; /* Empile les deux lignes du header mobile depuis le haut. */
-
-        align-items: center; /* Aligne verticalement le logo et les actions mobiles. */
-
-        flex-wrap: wrap; /* Autorise le retour à la ligne pour placer les onglets sous le header. */
-
-        justify-content: space-between; /* Place le logo à gauche et les actions mobiles à droite. */
-
-        padding-bottom: 0; /* Supprime l'espace bas pour coller la ligne d'onglets au header. */
-
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        padding-bottom: 14px;
         padding-top: 14px;
-
+        border: none;
+        box-shadow: none;
     }
 
     .navbar-custom .navbar-brand {
@@ -7274,29 +7909,7 @@ html
     }
 
     .navbar-custom .navbar-collapse {
-
-        background-color: transparent; /* Supprime la bande séparée pour fondre les tags dans le header. */
-
-        display: block; /* Affiche en permanence les tags mobiles sous le header. */
-
-        flex-basis: 100%; /* Force la ligne des tags à passer sous le logo et les actions. */
-
-        order: 3; /* Force les tags à venir après le logo et les boutons d'action. */
-
-        margin-top: 8px; /* Garde un petit espace respirant sous la première ligne du header. */
-
-        overflow-x: auto; /* Permet le défilement horizontal si l'écran est trop étroit pour tous les tags. */
-
-        overflow-y: visible; /* Laisse les tags visibles sans couper la rangée mobile. */
-
-        padding: 0; /* Évite l'effet de sous-barre et colle les tags au header. */
-
-        position: static; /* Laisse la zone des tags intégrée au flux du header. */
-
-        width: 100% !important; /* Étire la zone des tags sur toute la largeur mobile. */
-
-        z-index: auto; /* Revient au flux normal puisque la zone n'est plus superposée. */
-
+        display: none !important; /* Navigation mobile via drawer latéral gauche. */
     }
 
     .navbar-custom .navbar-nav {
@@ -7333,7 +7946,7 @@ html
 
         top: auto;
 
-        width: 76px;
+        width: 44px;
 
     }
 
@@ -7383,6 +7996,20 @@ html
 
     }
 
+    .ulif_mobile_menu_btn.mobile_header_icon_link {
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+        padding: 0;
+        border-radius: 6px;
+        color: #E09620;
+        background: transparent;
+    }
+
+    .ulif_mobile_menu_btn.mobile_header_icon_link .fa {
+        color: #E09620;
+    }
+
     .mobile_login_link {
 
         width: 38px; /* Réduit le bouton connexion à une simple pastille d'icône sur mobile. */
@@ -7397,7 +8024,7 @@ html
 
     .mobile_only_nav_item {
 
-        display: list-item; /* Affiche les anciens liens du menu Plus comme tags mobiles. */
+        display: none; /* Masqué : liens accessibles via le drawer mobile. */
 
     }
 
@@ -7577,7 +8204,7 @@ html
 
         display: block; /* Occupe la hauteur du header fixe dans le flux de la page. */
 
-        height: 118px; /* Aligné sur la hauteur header mobile + rangée de tags. */
+        height: 58px; /* Hauteur header mobile : logo + icône menu uniquement. */
 
         margin: 0;
 
@@ -7604,21 +8231,14 @@ html
     }
 
     .navbar-custom {
-
-        display: flex; /* Active une structure flexible pour répartir le header mobile sur deux lignes. */
-
-        align-content: flex-start; /* Empile les deux lignes du header mobile depuis le haut. */
-
-        align-items: center; /* Aligne verticalement le logo et les actions mobiles. */
-
-        flex-wrap: wrap; /* Autorise le retour à la ligne pour placer les onglets sous le header. */
-
-        justify-content: space-between; /* Place le logo à gauche et les actions mobiles à droite. */
-
-        padding-bottom: 0; /* Supprime l'espace bas pour coller la ligne d'onglets au header. */
-
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        padding-bottom: 14px;
         padding-top: 14px;
-
+        border: none;
+        box-shadow: none;
     }
 
     .navbar-custom .navbar-brand {
@@ -7640,29 +8260,7 @@ html
     }
 
     .navbar-custom .navbar-collapse {
-
-        background-color: transparent; /* Supprime la bande séparée pour fondre les tags dans le header. */
-
-        display: block; /* Affiche en permanence les tags mobiles sous le header. */
-
-        flex-basis: 100%; /* Force la ligne des tags à passer sous le logo et les actions. */
-
-        order: 3; /* Force les tags à venir après le logo et les boutons d'action. */
-
-        margin-top: 8px; /* Garde un petit espace respirant sous la première ligne du header. */
-
-        overflow-x: auto; /* Permet le défilement horizontal si l'écran est trop étroit pour tous les tags. */
-
-        overflow-y: visible; /* Laisse les tags visibles sans couper la rangée mobile. */
-
-        padding: 0; /* Évite l'effet de sous-barre et colle les tags au header. */
-
-        position: static; /* Laisse la zone des tags intégrée au flux du header. */
-
-        width: 100% !important; /* Étire la zone des tags sur toute la largeur mobile. */
-
-        z-index: auto; /* Revient au flux normal puisque la zone n'est plus superposée. */
-
+        display: none !important; /* Navigation mobile via drawer latéral gauche. */
     }
 
     .navbar-custom .navbar-nav {
@@ -7695,7 +8293,7 @@ html
 
     {
 
-        width: 76px;
+        width: 44px;
 
         position: static;
 
@@ -7751,6 +8349,20 @@ html
 
     }
 
+    .ulif_mobile_menu_btn.mobile_header_icon_link {
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+        padding: 0;
+        border-radius: 6px;
+        color: #E09620;
+        background: transparent;
+    }
+
+    .ulif_mobile_menu_btn.mobile_header_icon_link .fa {
+        color: #E09620;
+    }
+
     .mobile_login_link {
 
         width: 38px; /* Réduit le bouton connexion à une simple pastille d'icône sur mobile. */
@@ -7765,7 +8377,7 @@ html
 
     .mobile_only_nav_item {
 
-        display: list-item; /* Affiche les anciens liens du menu Plus comme tags mobiles. */
+        display: none; /* Masqué : liens accessibles via le drawer mobile. */
 
     }
 
@@ -7866,13 +8478,19 @@ html
 
     .hero_stats_row {
 
-        gap: 20px 24px;
+        gap: 8px 10px;
 
     }
 
     .hero_stat_value {
 
-        font-size: 1.45rem;
+        font-size: 1.25rem;
+
+    }
+
+    .hero_stat_label {
+
+        font-size: 0.68rem;
 
     }
 

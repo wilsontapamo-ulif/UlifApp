@@ -12,15 +12,25 @@
 }
 
 /* ---------- HERO ---------- */
+/* Supprime l'espaceur sous la navbar : le hero démarre directement sous le header fixe. */
+body:has(.hero-about) .ulif_header_flow_spacer {
+    height: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden;
+}
+
 .hero-about {
     position: relative;
-    min-height: 600px;
+    min-height: 560px;
     display: flex;
     align-items: center;
     background-size: cover;
     background-position: center;
     overflow: hidden;
     box-shadow: 0 4px 40px rgba(0,0,0,0.15);
+    padding: 100px 0 60px;
 }
 
 .hero-about-overlay {
@@ -47,7 +57,7 @@
     position: relative;
     z-index: 2;
     color: #fff;
-    padding: 60px 0;
+    padding: 0;
 }
 
 .hero-about-slogan {
@@ -1906,7 +1916,8 @@
         font-size: 1.8rem; 
     }
     .hero-about { 
-        min-height: 300px; 
+        min-height: auto;
+        padding: 110px 0 48px;
         text-align: center; 
     }
     .hero-about-texte { 

@@ -25,10 +25,39 @@
     70%      { box-shadow: 0 0 0 8px rgba(37,211,102,0); }
 }
 
+/* ---------- GRILLAGE PLEINE PAGE (style FAQ) ---------- */
+.page-contact {
+    position: relative;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.page-contact__grid {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(224, 150, 32, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(224, 150, 32, 0.1) 1px, transparent 1px),
+        radial-gradient(circle, rgba(224, 150, 32, 0.06) 1px, transparent 1px);
+    background-size: 40px 40px, 40px 40px, 72px 72px;
+    background-position: 0 0, 0 0, 24px 24px;
+    mask-image: radial-gradient(ellipse 90% 80% at 50% 45%, #000 20%, transparent 85%);
+    -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 45%, #000 20%, transparent 85%);
+}
+
+.page-contact > .section-contact-hero,
+.page-contact > .section-contact-body {
+    position: relative;
+    z-index: 1;
+    background: transparent;
+}
+
 /* ---------- EN-TÊTE ---------- */
 .section-contact-hero {
     padding: 60px 0 30px;
-    background: var(--ulif-bg-light);
+    background: transparent;
 }
 
 .contact-badge {
@@ -61,7 +90,7 @@
 /* ---------- CORPS ---------- */
 .section-contact-body {
     padding: 20px 0 90px;
-    background: var(--ulif-bg-light);
+    background: transparent;
     position: relative;
     overflow: hidden;
 }

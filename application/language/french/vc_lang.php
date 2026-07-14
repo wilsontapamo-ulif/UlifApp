@@ -442,6 +442,12 @@ $lang["profil"] = "Profil";
 
 $lang["login"] = "Connexion";
 
+$lang["menu_language"] = "Langue";
+
+$lang["menu_ai_messaging"] = "Messagerie IA";
+
+$lang["menu_ai_messaging_hint"] = "Assistant";
+
 
 
 $lang["more"] = "Plus";

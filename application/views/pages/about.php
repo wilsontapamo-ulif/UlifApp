@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="<?=base_url().'importations/assets/css/about.css'?>">
+<link rel="stylesheet" href="<?=base_url().'importations/assets/css/about.css'?>?v=20260713c">
 
 <!-- =========================================================
      HERO

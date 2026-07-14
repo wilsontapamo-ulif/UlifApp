@@ -134,6 +134,12 @@ $lang["profil"] = "Profile";
 
 $lang["login"] = "Login";
 
+$lang["menu_language"] = "Language";
+
+$lang["menu_ai_messaging"] = "AI Messaging";
+
+$lang["menu_ai_messaging_hint"] = "Assistant";
+
 
 
 $lang["more"] = "More";

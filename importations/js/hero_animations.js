@@ -1,6 +1,6 @@
 ﻿/**
  * suzy tache mobapp 45 — Animations hero accueil :
- * typewriter, compteurs rapides et autoplay vidéo YouTube (hero + section works).
+ * typewriter (boucle setTimeout stable), compteurs et autoplay YouTube.
  */
 (function () {
     'use strict';
@@ -56,7 +56,11 @@
         var visible = [];
 
         words.forEach(function (wordEl) {
-            if (isVisible(wordEl)) {
+            var title = wordEl.closest('.hero_enlango_title');
+            var slot = wordEl.closest('.hero_typewriter_slot');
+
+            /* Visibilité du titre (pas du span clipé) : plus fiable sur mobile. */
+            if ((title && isVisible(title)) || (slot && isVisible(slot)) || isVisible(wordEl)) {
                 visible.push(wordEl);
             }
         });
@@ -72,107 +76,96 @@
         }
     }
 
-    function sleep(ms) {
-        return new Promise(function (resolve) {
-            window.setTimeout(resolve, ms);
-        });
-    }
-
+    /**
+     * Boucle typewriter basée sur setTimeout (évite les chaînes de Promises
+     * qui peuvent s'interrompre après de nombreux cycles).
+     * Le layout est figé côté CSS via .hero_typewriter_slot / .hero_typewriter_sizer.
+     */
     function runCycleTypewriterLoop(wordEl) {
         var words = parseJsonAttribute(wordEl, 'data-typewriter-words', []);
         var cancelled = false;
         var wordIndex = 0;
+        var timerId = null;
 
         if (!words.length) {
             return;
         }
 
+        wordEl.classList.add('hero_typewriter_active');
+        wordEl.textContent = words[0];
+
         wordEl.heroTypewriterCancelled = function () {
             cancelled = true;
+            if (timerId !== null) {
+                window.clearTimeout(timerId);
+                timerId = null;
+            }
         };
 
-        wordEl.classList.add('hero_typewriter_active');
+        function schedule(fn, delay) {
+            if (cancelled) {
+                return;
+            }
 
-        function deleteText(fullText) {
+            timerId = window.setTimeout(function () {
+                timerId = null;
+                if (!cancelled) {
+                    fn();
+                }
+            }, delay);
+        }
+
+        function holdFull() {
+            schedule(startDelete, HOLD_FULL_MS);
+        }
+
+        function startDelete() {
+            var fullText = words[wordIndex];
             var current = fullText;
 
             function deleteStep() {
-                if (cancelled || current.length === 0) {
-                    return Promise.resolve();
+                if (cancelled) {
+                    return;
+                }
+
+                if (current.length === 0) {
+                    schedule(startTypeNext, HOLD_EMPTY_MS);
+                    return;
                 }
 
                 current = current.slice(0, -1);
-                wordEl.textContent = current;
-
-                return sleep(DELETE_SPEED_MS).then(deleteStep);
+                /* Garde un caractère invisible quand vide pour ancrer le curseur sur la baseline. */
+                wordEl.textContent = current.length ? current : '\u200B';
+                schedule(deleteStep, DELETE_SPEED_MS);
             }
 
-            return deleteStep();
+            deleteStep();
         }
 
-        function typeText(fullText) {
+        function startTypeNext() {
+            wordIndex = (wordIndex + 1) % words.length;
+            var nextText = words[wordIndex];
             var current = '';
 
             function typeStep() {
                 if (cancelled) {
-                    return Promise.resolve();
+                    return;
                 }
 
-                if (current.length >= fullText.length) {
-                    return Promise.resolve();
+                if (current.length >= nextText.length) {
+                    holdFull();
+                    return;
                 }
 
-                current = fullText.slice(0, current.length + 1);
+                current = nextText.slice(0, current.length + 1);
                 wordEl.textContent = current;
-
-                return sleep(TYPE_SPEED_MS).then(typeStep);
+                schedule(typeStep, TYPE_SPEED_MS);
             }
 
-            return typeStep();
+            typeStep();
         }
 
-        function cycleLoop() {
-            if (cancelled) {
-                return Promise.resolve();
-            }
-
-            var fullText = words[wordIndex];
-
-            wordEl.textContent = fullText;
-
-            return sleep(HOLD_FULL_MS)
-                .then(function () {
-                    if (cancelled) {
-                        return;
-                    }
-
-                    return deleteText(fullText);
-                })
-                .then(function () {
-                    if (cancelled) {
-                        return;
-                    }
-
-                    return sleep(HOLD_EMPTY_MS);
-                })
-                .then(function () {
-                    if (cancelled) {
-                        return;
-                    }
-
-                    wordIndex = (wordIndex + 1) % words.length;
-                    var nextText = words[wordIndex];
-
-                    return typeText(nextText);
-                })
-                .then(function () {
-                    if (!cancelled) {
-                        return cycleLoop();
-                    }
-                });
-        }
-
-        cycleLoop();
+        holdFull();
     }
 
     function initTypewriter() {
@@ -183,6 +176,10 @@
         var words = getVisibleCycleTypewriterWords();
 
         words.forEach(function (wordEl) {
+            if (typeof wordEl.heroTypewriterCancelled === 'function') {
+                wordEl.heroTypewriterCancelled();
+            }
+
             runCycleTypewriterLoop(wordEl);
         });
     }

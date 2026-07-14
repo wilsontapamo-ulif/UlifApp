@@ -2191,8 +2191,6 @@ class Pages extends REST_Controller
 
         $this->load->view('templates/header', $data);
 
-        $this->load->view('templates/header');
-
         $this->load->view('templates/menu_principal');
 
         $this->load->view('pages/about');
@@ -2597,7 +2595,7 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
 
 
 
-    // Accès à la page Séminaires
+    // Accès à la page Séminaires (lien conservé dans le footer uniquement).
 
     public function events_get($page="events")
 
@@ -2669,35 +2667,15 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
 
 
 
-    // Accès à la page temoignanges
+    // Page témoignages publique désactivée — redirection vers l'accueil.
 
     public function testimony_get($page="testimony")
 
     {
 
-        $data["title"] = $page;
-
-        $data["testis"] = $this->admin_model->get_testimonies(0, 10);
-
-        $data["lg"] = $this->lg;
-
-        $data["footer"] = $this->footer;
-
-
-
-        $this->load->view('templates/header', $data);
-
-        $this->load->view('templates/menu_principal');
-
-        $this->load->view('pages/testimonies');
-
-        $this->load->view('templates/app_footer');
-
-        $this->load->view('templates/footer');
+        redirect(base_url() . $this->lg . '/');
 
         return;
-
-
 
     }
 
