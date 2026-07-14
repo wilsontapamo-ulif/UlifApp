@@ -1162,7 +1162,34 @@ $lang["category"] = "Services";
 
 $lang["some_numbers"] = "Some figures on your activity on ulif.app!";
 
-
+$lang["stats_page_subtitle"] = "See your progress, most followed modules and learning pace at a glance.";
+$lang["stats_kpi_avg_progress"] = "Average progress";
+$lang["stats_kpi_completed"] = "Completed modules";
+$lang["stats_chart_overall"] = "Overall goal";
+$lang["stats_goal_progress"] = "Share of your learning path already completed.";
+$lang["stats_goal_label"] = "Goal";
+$lang["stats_chart_modules"] = "Progress by module";
+$lang["stats_chart_modules_desc"] = "Clear comparison of each course progress.";
+$lang["stats_chart_watch"] = "Estimated watch progress";
+$lang["stats_chart_watch_desc"] = "Percentage of lessons completed across your modules.";
+$lang["stats_chart_notes"] = "Score trend";
+$lang["stats_lessons_done"] = "Lessons completed";
+$lang["stats_most_followed"] = "Most followed modules";
+$lang["stats_least_followed"] = "Least followed modules";
+$lang["stats_least_followed_desc"] = "Modules not opened for at least 2 days.";
+$lang["stats_least_followed_empty"] = "Great! No idle modules for 2 days.";
+$lang["stats_continue_reading"] = "Continue reading";
+$lang["stats_module_done"] = "Completed";
+$lang["stats_congrats_done"] = "Congratulations!";
+$lang["stats_follow_mix"] = "Module follow mix";
+$lang["stats_follow_mix_line1"] = "Module";
+$lang["stats_follow_mix_line2"] = "follow mix";
+$lang["stats_follow_mix_hint"] = "Black = most followed · Orange = least followed";
+$lang["stats_none"] = "None for now";
+$lang["stats_last_activity"] = "Last activity";
+$lang["stats_modules_ranking"] = "Detailed ranking of your current courses.";
+$lang["stats_empty_title"] = "No stats yet";
+$lang["stats_empty"] = "Start a module to unlock your progress charts.";
 
 $lang["cash_out"] = "Amount spent :";
 

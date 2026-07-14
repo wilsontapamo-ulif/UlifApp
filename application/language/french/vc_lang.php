@@ -1479,7 +1479,34 @@ $lang["category"] = "Catégorie";
 
 $lang["some_numbers"] = "Quelques chiffres sur votre activité sur ulif.app !";
 
-
+$lang["stats_page_subtitle"] = "Visualisez votre progression, vos modules les plus suivis et votre rythme d'apprentissage.";
+$lang["stats_kpi_avg_progress"] = "Progression moyenne";
+$lang["stats_kpi_completed"] = "Modules terminés";
+$lang["stats_chart_overall"] = "Objectif global";
+$lang["stats_goal_progress"] = "Part de votre parcours déjà accomplie.";
+$lang["stats_goal_label"] = "Objectif";
+$lang["stats_chart_modules"] = "Progression par module";
+$lang["stats_chart_modules_desc"] = "Comparaison claire de l'avancement de chaque formation.";
+$lang["stats_chart_watch"] = "Visionnage estimé";
+$lang["stats_chart_watch_desc"] = "Pourcentage de leçons parcourues sur l'ensemble de vos modules.";
+$lang["stats_chart_notes"] = "Évolution des notes";
+$lang["stats_lessons_done"] = "Leçons suivies";
+$lang["stats_most_followed"] = "Modules les plus suivis";
+$lang["stats_least_followed"] = "Modules les moins suivis";
+$lang["stats_least_followed_desc"] = "Modules non ouverts depuis au moins 2 jours.";
+$lang["stats_least_followed_empty"] = "Bravo ! Aucun module inactif depuis 2 jours.";
+$lang["stats_continue_reading"] = "Poursuivre la lecture";
+$lang["stats_module_done"] = "Terminé";
+$lang["stats_congrats_done"] = "Félicitations !";
+$lang["stats_follow_mix"] = "Suivi des modules";
+$lang["stats_follow_mix_line1"] = "Suivi des";
+$lang["stats_follow_mix_line2"] = "modules";
+$lang["stats_follow_mix_hint"] = "Noir = plus suivis · Orange = moins suivis";
+$lang["stats_none"] = "Aucun pour le moment";
+$lang["stats_last_activity"] = "Dernière activité";
+$lang["stats_modules_ranking"] = "Classement détaillé de vos formations en cours.";
+$lang["stats_empty_title"] = "Aucune statistique pour le moment";
+$lang["stats_empty"] = "Commencez un module pour voir apparaître vos diagrammes de progression.";
 
 $lang["cash_out"] = "Montant dépensé :";
 
