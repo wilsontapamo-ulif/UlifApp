@@ -100,7 +100,7 @@ $date_formatter = class_exists('IntlDateFormatter')
     : null;
 ?>
 
-<link rel="stylesheet" href="<?=import_url('css/dashboard.css')?>?v=20260714b">
+<link rel="stylesheet" href="<?=import_url('css/dashboard.css')?>?v=20260714c">
 
 <main class="ulif-dashboard offset-md-2 col-sm-12 col-md-10" aria-label="Mon espace d'apprentissage">
     <?php if (!empty($flash_message)): ?>

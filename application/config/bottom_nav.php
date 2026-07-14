@@ -16,32 +16,32 @@ $config['bottom_nav_profiles'] = array(
         array(
             'page'  => 'dashboard',
             'route' => 'u/dashboard',
-            'icon_svg' => 'home',
+            'icon_svg' => 'home-solid',
             'label' => 'my_space',
         ),
         array(
             'page'  => 'courses',
             'route' => 'u/courses',
-            'icon_svg' => 'courses',
+            'icon_svg' => 'courses-solid',
             'label' => 'cours',
         ),
         array(
             'page'  => 'stats',
             'route' => 'u/stats',
-            'icon_svg' => 'stats',
+            'icon_svg' => 'stats-solid',
             'label' => 'my_stats',
         ),
         array(
             'page'  => 'messages',
             'route' => 'u/messages',
-            'icon_svg' => 'messages',
+            'icon_svg' => 'messages-solid',
             'label' => 'Messages',
             'badge' => 'messages',
         ),
         array(
             'page'  => 'paiements',
             'route' => 'u/paiements',
-            'icon_svg' => 'wallet',
+            'icon_svg' => 'wallet-solid',
             'label' => 'Transactions',
         ),
         /* Profil retiré du bottom menu : déplacé dans le header mobile (icône à droite de la cloche). */

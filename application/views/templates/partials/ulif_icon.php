@@ -5,10 +5,15 @@ $icon_name = isset($icon_name) ? $icon_name : 'circle';
 $icon_class = isset($icon_class) ? $icon_class : '';
 $icon_paths = array(
     'home' => '<path d="M3 10.8 12 3l9 7.8"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-7h6v7"/>',
+    'home-solid' => '<path d="M12 2.3 2.5 10.5a1 1 0 0 0 .7 1.8H4v8.2A1.5 1.5 0 0 0 5.5 22H10v-6h4v6h4.5a1.5 1.5 0 0 0 1.5-1.5v-8.2h.8a1 1 0 0 0 .7-1.8L12 2.3Z"/>',
     'courses' => '<path d="m3 7 9-4 9 4-9 4-9-4Z"/><path d="M7 9v6c0 1.7 2.2 3 5 3s5-1.3 5-3V9"/><path d="M21 7v6"/>',
+    'courses-solid' => '<path d="m2.4 6.1 9-4a1.5 1.5 0 0 1 1.2 0l9 4a.7.7 0 0 1 0 1.3l-9 4a1.5 1.5 0 0 1-1.2 0l-9-4a.7.7 0 0 1 0-1.3Z"/><path d="M6 10.3v5.2C6 18 8.7 20 12 20s6-2 6-4.5v-5.2l-4.6 2a3.5 3.5 0 0 1-2.8 0l-4.6-2Z"/><path d="M20 8.6h2v6h-2z"/>',
     'stats' => '<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>',
+    'stats-solid' => '<path d="M3 10.5A1.5 1.5 0 0 1 4.5 9h2A1.5 1.5 0 0 1 8 10.5V21H3V10.5ZM10 4.5A1.5 1.5 0 0 1 11.5 3h2A1.5 1.5 0 0 1 15 4.5V21h-5V4.5ZM17 13.5a1.5 1.5 0 0 1 1.5-1.5h2a1.5 1.5 0 0 1 1.5 1.5V21h-5v-7.5Z"/>',
     'messages' => '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>',
+    'messages-solid' => '<path d="M5 4h14a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Z"/><path d="m4.5 7 7.5 5.5L19.5 7" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
     'wallet' => '<path d="M4 6.5h13a3 3 0 0 1 3 3V18H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h12"/><path d="M16 11h6v4h-6a2 2 0 0 1 0-4Z"/>',
+    'wallet-solid' => '<path d="M5 3h13a2 2 0 0 1 2 2v2H5a2 2 0 0 0 0 4h17v8a2 2 0 0 1-2 2H5a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Z"/><path d="M15 12h7v5h-7a2.5 2.5 0 0 1 0-5Z" fill="#fff"/><circle cx="16" cy="14.5" r="1"/>',
     'settings' => '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.6v-.2h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z"/>',
     'bell' => '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/>',
     'user' => '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
@@ -29,5 +34,6 @@ $icon_paths = array(
     'circle' => '<circle cx="12" cy="12" r="9"/>'
 );
 $icon_markup = isset($icon_paths[$icon_name]) ? $icon_paths[$icon_name] : $icon_paths['circle'];
+$icon_is_solid = substr($icon_name, -6) === '-solid';
 ?>
-<svg class="ulif-icon <?=htmlspecialchars($icon_class, ENT_QUOTES, 'UTF-8')?>" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><?=$icon_markup?></svg>
+<svg class="ulif-icon <?=htmlspecialchars($icon_class, ENT_QUOTES, 'UTF-8')?>" viewBox="0 0 24 24" fill="<?=$icon_is_solid ? 'currentColor' : 'none'?>" stroke="<?=$icon_is_solid ? 'none' : 'currentColor'?>" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><?=$icon_markup?></svg>

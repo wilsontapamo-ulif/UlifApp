@@ -11416,3 +11416,32 @@ body.ulif-page-home .section_cours.ulif-section-fit
     overflow-x: hidden;
 }
 
+/* Bottom navigation user : forme pilule continue sur tous les états. */
+@media only screen and (max-width: 767.98px)
+{
+    .ulif_bottom_nav_track
+    {
+        border-radius: 50px;
+    }
+
+    .ulif_bottom_nav_item,
+    .ulif_bottom_nav_item:hover,
+    .ulif_bottom_nav_item:focus,
+    .ulif_bottom_nav_item.is-active
+    {
+        border-radius: 50px;
+    }
+
+    .ulif_bottom_nav_item:hover,
+    .ulif_bottom_nav_item:focus
+    {
+        background-color: #FAF1DF;
+    }
+
+    .ulif_bottom_nav_item.is-active
+    {
+        background-color: #FFF0D5;
+        color: #B8650A;
+    }
+}
+
