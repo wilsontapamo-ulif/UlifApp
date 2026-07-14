@@ -11440,8 +11440,235 @@ body.ulif-page-home .section_cours.ulif-section-fit
 
     .ulif_bottom_nav_item.is-active
     {
-        background-color: #FFF0D5;
+        background-color: #E09724;
+        color: #FFFFFF;
+    }
+}
+
+/* Menus déroulants des actions du header utilisateur mobile. */
+@media only screen and (max-width: 767.98px)
+{
+    .ulif_mobile_header
+    {
+        overflow: visible;
+    }
+
+    .ulif_mobile_header_dropdown
+    {
+        position: relative;
+    }
+
+    button.ulif_mobile_header_icon_link
+    {
+        background: #F8F5EF;
+        border: 1px solid #EEE9DF;
+        cursor: pointer;
+        font-family: inherit;
+    }
+
+    .ulif_mobile_header_dropdown_menu
+    {
+        background: #FFFFFF;
+        border: 1px solid #EEE9DF;
+        border-radius: 14px;
+        box-shadow: 0 18px 45px rgba(39, 30, 14, .20);
+        color: #25241F;
+        min-width: 215px;
+        overflow: hidden;
+        position: absolute;
+        right: 0;
+        top: calc(100% + 10px);
+        z-index: 5100;
+    }
+
+    .ulif_mobile_header_dropdown_menu[hidden]
+    {
+        display: none !important;
+    }
+
+    .ulif_mobile_profile_menu
+    {
+        padding: 7px;
+    }
+
+    .ulif_mobile_profile_menu > a
+    {
+        align-items: center;
+        border-radius: 8px;
+        color: #34332D;
+        display: flex;
+        font-family: "Montserrat", "Segoe UI", sans-serif;
+        font-size: 10px;
+        font-weight: 650;
+        gap: 10px;
+        padding: 11px;
+        text-decoration: none;
+    }
+
+    .ulif_mobile_profile_menu > a:hover,
+    .ulif_mobile_profile_menu > a:focus
+    {
+        background: #FFF1DB;
+        color: #E09724;
+        outline: none;
+    }
+
+    .ulif_mobile_profile_menu > a .ulif-icon
+    {
+        height: 17px;
+        width: 17px;
+    }
+
+    .ulif_mobile_profile_menu > a.is-danger
+    {
+        border-top: 1px solid #EEE9DF;
+        border-top-left-radius: 0;
+        border-top-right-radius: 0;
+        color: #C5443D;
+        margin-top: 4px;
+    }
+
+    .ulif_mobile_notifications_menu
+    {
+        min-width: min(320px, calc(100vw - 24px));
+        right: -48px;
+    }
+
+    .ulif_mobile_dropdown_title
+    {
+        align-items: center;
+        border-bottom: 1px solid #EEE9DF;
+        display: flex;
+        justify-content: space-between;
+        padding: 14px;
+    }
+
+    .ulif_mobile_dropdown_title > div
+    {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .ulif_mobile_dropdown_title small
+    {
+        color: #77756E;
+        font-size: 8px;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+    }
+
+    .ulif_mobile_dropdown_title strong
+    {
+        font-size: 13px;
+        margin-top: 2px;
+    }
+
+    .ulif_mobile_dropdown_title > span
+    {
+        background: #FFF1DB;
+        border-radius: 50px;
         color: #B8650A;
+        font-size: 7px;
+        font-weight: 800;
+        padding: 5px 7px;
+    }
+
+    .ulif_mobile_notification_list
+    {
+        padding: 5px 7px;
+    }
+
+    .ulif_mobile_notification_item
+    {
+        align-items: center;
+        border-radius: 9px;
+        color: #34332D;
+        display: flex;
+        gap: 10px;
+        padding: 9px;
+        text-decoration: none;
+    }
+
+    .ulif_mobile_notification_item:hover,
+    .ulif_mobile_notification_item:focus
+    {
+        background: #FFF8ED;
+        color: #34332D;
+        outline: none;
+        text-decoration: none;
+    }
+
+    .ulif_mobile_notification_item > span
+    {
+        align-items: center;
+        background: #FFF1DB;
+        border-radius: 8px;
+        color: #E09724;
+        display: flex;
+        flex: 0 0 auto;
+        height: 32px;
+        justify-content: center;
+        width: 32px;
+    }
+
+    .ulif_mobile_notification_item > span .ulif-icon
+    {
+        height: 15px;
+        width: 15px;
+    }
+
+    .ulif_mobile_notification_item > div
+    {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    .ulif_mobile_notification_item strong
+    {
+        font-size: 8px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .ulif_mobile_notification_item small
+    {
+        color: #77756E;
+        font-size: 7px;
+        margin-top: 3px;
+    }
+
+    .ulif_mobile_notification_empty
+    {
+        color: #77756E;
+        font-size: 9px;
+        margin: 0;
+        padding: 20px 10px;
+        text-align: center;
+    }
+
+    .ulif_mobile_dropdown_all
+    {
+        align-items: center;
+        background: #FFF8ED;
+        color: #E09724;
+        display: flex;
+        font-size: 9px;
+        font-weight: 800;
+        gap: 7px;
+        justify-content: center;
+        padding: 11px;
+        text-decoration: none;
+    }
+
+    .ulif_mobile_dropdown_all:hover,
+    .ulif_mobile_dropdown_all:focus
+    {
+        background: #FFF1DB;
+        color: #B8650A;
+        outline: none;
+        text-decoration: none;
     }
 }
 

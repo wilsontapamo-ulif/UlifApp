@@ -4602,6 +4602,9 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
 
         // Badge sidebar : messages non lus (inclut les rappels de renouvellement in-app)
         $data["unread_messages_count"] = $this->admin_model->count_unread_user_messages($_SESSION["id_user"]);
+        // Apercu commun au header mobile : evite une redirection directe et
+        // alimente le menu de notifications sur toutes les pages utilisateur.
+        $data["header_notifications"] = $this->admin_model->get_user_messages($_SESSION["id_user"], 0, 3);
 
         // récupération des modules de l'utilisateur
 

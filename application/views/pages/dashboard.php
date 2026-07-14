@@ -100,7 +100,7 @@ $date_formatter = class_exists('IntlDateFormatter')
     : null;
 ?>
 
-<link rel="stylesheet" href="<?=import_url('css/dashboard.css')?>?v=20260714c">
+<link rel="stylesheet" href="<?=import_url('css/dashboard.css')?>?v=20260714d">
 
 <main class="ulif-dashboard offset-md-2 col-sm-12 col-md-10" aria-label="Mon espace d'apprentissage">
     <?php if (!empty($flash_message)): ?>
@@ -117,7 +117,7 @@ $date_formatter = class_exists('IntlDateFormatter')
         <div class="ulif-topbar-actions">
             <div class="ulif-topbar-dropdown">
                 <button type="button" class="ulif-icon-button ulif-dropdown-toggle" aria-label="Notifications" aria-haspopup="true" aria-expanded="false" aria-controls="dashboard-notifications-menu">
-                    <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'bell')); ?>
+                    <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'bell-solid')); ?>
                     <?php if (!empty($unread_messages_count)): ?><span class="ulif-notification-dot"><?=min(99, (int) $unread_messages_count)?></span><?php endif; ?>
                 </button>
                 <div id="dashboard-notifications-menu" class="ulif-dropdown-menu ulif-notifications-menu" role="menu" hidden>
