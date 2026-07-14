@@ -5753,7 +5753,7 @@ background-color: #E09620; /* suzy tache mobapp 45 — Orange charte CTA */
     position: fixed;
     z-index: 11000;
     top: 22px;
-    left: 22px;
+    right: 22px;
     width: min(430px, calc(100vw - 44px));
     pointer-events: none;
 }
@@ -5778,7 +5778,7 @@ background-color: #E09620; /* suzy tache mobapp 45 — Orange charte CTA */
     backdrop-filter: blur(22px) saturate(145%);
     -webkit-backdrop-filter: blur(22px) saturate(145%);
     opacity: 0;
-    transform: translateX(calc(-100% - 32px)) scale(.96);
+    transform: translateX(calc(100% + 32px)) scale(.96);
     transition: opacity .42s ease, transform .48s cubic-bezier(.2, .85, .25, 1);
     pointer-events: auto;
 }
@@ -5790,7 +5790,7 @@ background-color: #E09620; /* suzy tache mobapp 45 — Orange charte CTA */
 
 .ulif-auth-toast.is-leaving {
     opacity: 0;
-    transform: translateX(calc(-100% - 32px)) scale(.97);
+    transform: translateX(calc(100% + 32px)) scale(.97);
 }
 
 .ulif-auth-toast--success {
@@ -5892,7 +5892,7 @@ background-color: #E09620; /* suzy tache mobapp 45 — Orange charte CTA */
 @media (max-width: 575px) {
     .ulif-auth-toast-region {
         top: 12px;
-        left: 12px;
+        right: 12px;
         width: calc(100vw - 24px);
     }
 
@@ -11670,5 +11670,164 @@ body.ulif-page-home .section_cours.ulif-section-fit
         outline: none;
         text-decoration: none;
     }
+}
+
+/* Toast global : apparition depuis la droite, en haut de l'écran. */
+.ulif-app-toast-region
+{
+    pointer-events: none;
+    position: fixed;
+    right: 22px;
+    top: 22px;
+    width: min(430px, calc(100vw - 44px));
+    z-index: 12000;
+}
+
+.ulif-app-toast
+{
+    --ulif-app-toast-accent: #3478F6;
+    --ulif-app-toast-accent-rgb: 52, 120, 246;
+    align-items: center;
+    backdrop-filter: blur(22px) saturate(145%);
+    -webkit-backdrop-filter: blur(22px) saturate(145%);
+    background: linear-gradient(135deg, rgba(255,255,255,.94), rgba(255,255,255,.82));
+    border: 1px solid rgba(255,255,255,.88);
+    border-left: 4px solid var(--ulif-app-toast-accent);
+    border-radius: 14px;
+    box-shadow: 0 18px 50px rgba(16,28,44,.20), inset 0 1px 0 rgba(255,255,255,.72);
+    color: #172033;
+    display: grid;
+    gap: 12px;
+    grid-template-columns: 42px minmax(0, 1fr) 34px;
+    min-height: 84px;
+    opacity: 0;
+    overflow: hidden;
+    padding: 16px 14px 16px 16px;
+    pointer-events: auto;
+    position: relative;
+    transform: translateX(calc(100% + 32px)) scale(.96);
+    transition: opacity .42s ease, transform .48s cubic-bezier(.2,.85,.25,1);
+}
+
+.ulif-app-toast.is-visible
+{
+    opacity: 1;
+    transform: translateX(0) scale(1);
+}
+
+.ulif-app-toast.is-leaving
+{
+    opacity: 0;
+    transform: translateX(calc(100% + 32px)) scale(.97);
+}
+
+.ulif-app-toast--success { --ulif-app-toast-accent: #1F9D68; --ulif-app-toast-accent-rgb: 31,157,104; }
+.ulif-app-toast--warning { --ulif-app-toast-accent: #E09724; --ulif-app-toast-accent-rgb: 224,151,36; }
+.ulif-app-toast--error { --ulif-app-toast-accent: #D94A5A; --ulif-app-toast-accent-rgb: 217,74,90; }
+
+.ulif-app-toast__icon
+{
+    align-items: center;
+    background: rgba(var(--ulif-app-toast-accent-rgb),.12);
+    border: 1px solid rgba(var(--ulif-app-toast-accent-rgb),.2);
+    border-radius: 10px;
+    color: var(--ulif-app-toast-accent);
+    display: inline-flex;
+    font-size: 1.15rem;
+    height: 42px;
+    justify-content: center;
+    width: 42px;
+}
+
+.ulif-app-toast__content { min-width: 0; }
+.ulif-app-toast__content p
+{
+    color: #263247;
+    font-family: "Montserrat", "Segoe UI", sans-serif;
+    font-size: .86rem;
+    font-weight: 650;
+    line-height: 1.45;
+    margin: 0;
+}
+
+.ulif-app-toast__close
+{
+    align-items: center;
+    background: rgba(255,255,255,.55);
+    border: 1px solid rgba(112,126,147,.14);
+    border-radius: 50%;
+    color: #6E7889;
+    cursor: pointer;
+    display: inline-flex;
+    height: 32px;
+    justify-content: center;
+    padding: 0;
+    transition: color .2s ease, background .2s ease, transform .2s ease;
+    width: 32px;
+}
+
+.ulif-app-toast__close:hover,
+.ulif-app-toast__close:focus
+{
+    background: var(--ulif-app-toast-accent);
+    color: #FFFFFF;
+    outline: none;
+    transform: rotate(90deg);
+}
+
+.ulif-app-toast__progress
+{
+    background: linear-gradient(90deg, rgba(var(--ulif-app-toast-accent-rgb),.35), var(--ulif-app-toast-accent));
+    bottom: 0;
+    height: 3px;
+    left: 0;
+    position: absolute;
+    right: 0;
+    transform: scaleX(1);
+    transform-origin: left center;
+}
+
+.ulif-app-toast.is-visible .ulif-app-toast__progress
+{
+    animation: ulifAppToastProgress var(--ulif-app-toast-duration, 5s) linear forwards;
+}
+
+@keyframes ulifAppToastProgress
+{
+    to { transform: scaleX(0); }
+}
+
+@media (max-width: 767.98px)
+{
+    .ulif-app-toast-region
+    {
+        right: 12px;
+        top: 84px;
+        width: calc(100vw - 24px);
+    }
+
+    .ulif-app-toast
+    {
+        border-radius: 12px;
+        gap: 10px;
+        grid-template-columns: 38px minmax(0,1fr) 32px;
+        min-height: 76px;
+        padding: 13px 11px 13px 13px;
+    }
+
+    .ulif-app-toast__icon
+    {
+        height: 38px;
+        width: 38px;
+    }
+
+    .ulif-app-toast__content p { font-size: .8rem; }
+}
+
+@media (prefers-reduced-motion: reduce)
+{
+    .ulif-app-toast,
+    .ulif-app-toast__close { transition-duration: .01ms; }
+    .ulif-app-toast.is-visible .ulif-app-toast__progress { animation: none; }
 }
 

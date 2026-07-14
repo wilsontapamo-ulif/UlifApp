@@ -5095,7 +5095,15 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
 
 //        $this->load->view('templates/option_menu');
 
-        $this->load->view('pages/' . $page);
+        // Les messages utilisateur sont rendus dans un toast global. Le message
+        // est ensuite vide pour ne pas conserver les anciens bandeaux des pages.
+        if($page != "comptable" || $_SESSION["type_compte"] != "admin")
+        {
+            $this->load->view('templates/app_toast', $data);
+            $data["flash_message"] = "";
+        }
+
+        $this->load->view('pages/' . $page, $data);
 
         $this->load->view('templates/close_page');
 
@@ -5371,7 +5379,9 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
 
 //        $this->load->view('templates/option_menu');
 
-        $this->load->view('pages/' . $page);
+        $this->load->view('templates/app_toast', $data);
+        $data["flash_message"] = "";
+        $this->load->view('pages/' . $page, $data);
 
         $this->load->view('templates/close_page');
 
@@ -5489,7 +5499,9 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
 
 //        $this->load->view('templates/option_menu');
 
-        $this->load->view('pages/' . $page);
+        $this->load->view('templates/app_toast', $data);
+        $data["flash_message"] = "";
+        $this->load->view('pages/' . $page, $data);
 
         $this->load->view('templates/close_page');
 
