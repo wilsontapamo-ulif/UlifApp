@@ -69,7 +69,7 @@
 
             <li class="nav-item <?=($page == 'dashboard')?'active':''?>">
                 <a href="<?=site_url('u/dashboard')?>" class="dropdown-item">
-                    <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'home')); ?>
+                    <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'home-solid')); ?>
                     <span><?=t('my_space')?></span>
                 </a>
             </li>
@@ -85,7 +85,7 @@
             <li class="nav-item <?=($page == 'courses')?'active':''?>">
 
                 <a href="<?=site_url('u/courses')?>" class="nav-link">
-                    <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'courses')); ?>
+                    <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'courses-solid')); ?>
                     <span><?=t('cours')?></span>
                 </a>
 
@@ -104,7 +104,7 @@
             <li class="nav-item <?=($page == 'stats')?'active':''?>">
 
                 <a href="<?=site_url('u/stats')?>" class="nav-link">
-                    <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'stats')); ?>
+                    <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'stats-solid')); ?>
                     <span><?=t('my_stats')?></span>
                 </a>
             </li>
@@ -120,7 +120,7 @@
                     }
                 ?>
                 <a href="<?=site_url('u/messages')?>" class="nav-link">
-                    <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'messages')); ?>
+                    <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'messages-solid')); ?>
                     <span><?=t('Messages')?><?=$messages_badge?></span>
                 </a>
 
@@ -131,7 +131,7 @@
             <li class="nav-item <?=($page == 'paiements')?'active':''?>">
 
                 <a href="<?=site_url('u/paiements')?>" class="nav-link">
-                    <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'wallet')); ?>
+                    <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'wallet-solid')); ?>
                     <span><?=t('Transactions')?></span>
                 </a>
 
@@ -142,7 +142,7 @@
             <li class="nav-item <?=($page == 'settings')?'active':''?>">
 
                 <a href="<?=site_url('u/settings')?>" class="nav-link">
-                    <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'settings')); ?>
+                    <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'settings-solid')); ?>
                     <span><?=t('Paramètres')?></span>
                 </a>
             </li>
@@ -150,7 +150,7 @@
             <?php if(!empty($user->affiliated_code)): ?>
             <li class="nav-item <?=($page == 'affiliation')?'active':''?>">
                 <a href="<?=site_url('u/affiliation')?>" class="nav-link">
-                    <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'users')); ?>
+                    <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'users-solid')); ?>
                     <span><?=t('Mon Affiliation')?></span>
                 </a>
             </li>
@@ -165,7 +165,7 @@
             <li class="nav-item <?=($page == 'logout')?'active':''?>">
 
                 <a href="<?=site_url('deconnexion')?>" class="fixed-bottom position-relative nav-link">
-                    <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'logout')); ?>
+                    <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'logout-solid')); ?>
                     <span><?=t('Déconnexion')?></span>
                 </a>
 
