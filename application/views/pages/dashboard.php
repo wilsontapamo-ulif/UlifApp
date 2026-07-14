@@ -100,7 +100,7 @@ $date_formatter = class_exists('IntlDateFormatter')
     : null;
 ?>
 
-<link rel="stylesheet" href="<?=import_url('css/dashboard.css')?>?v=20260714a">
+<link rel="stylesheet" href="<?=import_url('css/dashboard.css')?>?v=20260714b">
 
 <main class="ulif-dashboard offset-md-2 col-sm-12 col-md-10" aria-label="Mon espace d'apprentissage">
     <?php if (!empty($flash_message)): ?>
@@ -115,14 +115,39 @@ $date_formatter = class_exists('IntlDateFormatter')
             <input type="hidden" name="web" value="1">
         </form>
         <div class="ulif-topbar-actions">
-            <a href="<?=site_url('u/messages')?>" class="ulif-icon-button" aria-label="Notifications">
-                <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'bell')); ?>
-                <?php if (!empty($unread_messages_count)): ?><span class="ulif-notification-dot"><?=min(99, (int) $unread_messages_count)?></span><?php endif; ?>
-            </a>
-            <a href="<?=site_url('u/settings')?>" class="ulif-profile-pill">
-                <span class="ulif-avatar"><?php if ($profile_photo !== ''): ?><img src="<?=htmlspecialchars($profile_photo, ENT_QUOTES, 'UTF-8')?>" alt=""><?php else: ?><?=htmlspecialchars($initials, ENT_QUOTES, 'UTF-8')?><?php endif; ?></span>
-                <span><strong><?=htmlspecialchars(trim($first_name . ' ' . $last_name), ENT_QUOTES, 'UTF-8')?></strong><small><?=htmlspecialchars($current_level['name'], ENT_QUOTES, 'UTF-8')?></small></span>
-            </a>
+            <div class="ulif-topbar-dropdown">
+                <button type="button" class="ulif-icon-button ulif-dropdown-toggle" aria-label="Notifications" aria-haspopup="true" aria-expanded="false" aria-controls="dashboard-notifications-menu">
+                    <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'bell')); ?>
+                    <?php if (!empty($unread_messages_count)): ?><span class="ulif-notification-dot"><?=min(99, (int) $unread_messages_count)?></span><?php endif; ?>
+                </button>
+                <div id="dashboard-notifications-menu" class="ulif-dropdown-menu ulif-notifications-menu" role="menu" hidden>
+                    <div class="ulif-dropdown-header"><div><small>Notifications</small><strong>Derniers messages</strong></div><?php if (!empty($unread_messages_count)): ?><span><?=$unread_messages_count?> non lu<?=$unread_messages_count > 1 ? 's' : ''?></span><?php endif; ?></div>
+                    <div class="ulif-dropdown-messages">
+                        <?php if (!empty($announcements)): foreach (array_slice($announcements, 0, 3) as $topbar_announcement): ?>
+                            <a href="<?=site_url('u/messages')?>" role="menuitem" class="ulif-dropdown-message">
+                                <span><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'messages')); ?></span>
+                                <div><strong><?=htmlspecialchars(localized_db_field($topbar_announcement, 'libelle'), ENT_QUOTES, 'UTF-8')?></strong><small><?=!empty($topbar_announcement->date_envoi) ? date('d/m/Y', strtotime($topbar_announcement->date_envoi)) : 'Ulif'?></small></div>
+                            </a>
+                        <?php endforeach; else: ?>
+                            <div class="ulif-dropdown-empty">Aucun nouveau message.</div>
+                        <?php endif; ?>
+                    </div>
+                    <a href="<?=site_url('u/messages')?>" role="menuitem" class="ulif-dropdown-footer">Tout voir <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'arrow')); ?></a>
+                </div>
+            </div>
+            <div class="ulif-topbar-dropdown">
+                <button type="button" class="ulif-profile-pill ulif-dropdown-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="dashboard-profile-menu">
+                    <span class="ulif-avatar"><?php if ($profile_photo !== ''): ?><img src="<?=htmlspecialchars($profile_photo, ENT_QUOTES, 'UTF-8')?>" alt=""><?php else: ?><?=htmlspecialchars($initials, ENT_QUOTES, 'UTF-8')?><?php endif; ?></span>
+                    <span class="ulif-profile-copy"><strong><?=htmlspecialchars(trim($first_name . ' ' . $last_name), ENT_QUOTES, 'UTF-8')?></strong><small><?=htmlspecialchars($current_level['name'], ENT_QUOTES, 'UTF-8')?></small></span>
+                    <span class="ulif-profile-chevron"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'arrow')); ?></span>
+                </button>
+                <div id="dashboard-profile-menu" class="ulif-dropdown-menu ulif-profile-menu" role="menu" hidden>
+                    <div class="ulif-dropdown-user"><span class="ulif-avatar"><?=htmlspecialchars($initials, ENT_QUOTES, 'UTF-8')?></span><div><strong><?=htmlspecialchars(trim($first_name . ' ' . $last_name), ENT_QUOTES, 'UTF-8')?></strong><small><?=htmlspecialchars($current_level['name'], ENT_QUOTES, 'UTF-8')?></small></div></div>
+                    <a href="<?=site_url('u/settings')?>" role="menuitem"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'user')); ?><span>Profil</span></a>
+                    <a href="<?=site_url('u/settings')?>#account-settings" role="menuitem"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'settings')); ?><span>Paramètres</span></a>
+                    <a href="<?=site_url('deconnexion')?>" role="menuitem" class="is-danger"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'logout')); ?><span>Déconnexion</span></a>
+                </div>
+            </div>
         </div>
     </header>
 
@@ -254,6 +279,46 @@ $date_formatter = class_exists('IntlDateFormatter')
         </article>
     </section>
 </main>
+
+<script>
+(function () {
+    var dropdowns = document.querySelectorAll('.ulif-topbar-dropdown');
+
+    function closeDropdown(dropdown) {
+        var toggle = dropdown.querySelector('.ulif-dropdown-toggle');
+        var menu = dropdown.querySelector('.ulif-dropdown-menu');
+        if (!toggle || !menu) { return; }
+        toggle.setAttribute('aria-expanded', 'false');
+        menu.hidden = true;
+        dropdown.classList.remove('is-open');
+    }
+
+    Array.prototype.forEach.call(dropdowns, function (dropdown) {
+        var toggle = dropdown.querySelector('.ulif-dropdown-toggle');
+        var menu = dropdown.querySelector('.ulif-dropdown-menu');
+        if (!toggle || !menu) { return; }
+        toggle.addEventListener('click', function (event) {
+            event.stopPropagation();
+            var willOpen = menu.hidden;
+            Array.prototype.forEach.call(dropdowns, closeDropdown);
+            if (willOpen) {
+                menu.hidden = false;
+                toggle.setAttribute('aria-expanded', 'true');
+                dropdown.classList.add('is-open');
+            }
+        });
+    });
+
+    document.addEventListener('click', function (event) {
+        Array.prototype.forEach.call(dropdowns, function (dropdown) {
+            if (!dropdown.contains(event.target)) { closeDropdown(dropdown); }
+        });
+    });
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') { Array.prototype.forEach.call(dropdowns, closeDropdown); }
+    });
+}());
+</script>
 
 <div class="modal fade" id="annuel" tabindex="-1" role="dialog" aria-labelledby="annualPlanTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered" role="document"><div class="modal-content ulif-plan-modal">

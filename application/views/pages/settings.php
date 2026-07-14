@@ -1,7 +1,7 @@
 <div class="offset-md-2 col-sm-12 col-md-9">
 
     <!--ULPHAZ2-69 -Violette, 09/10/2024-->
-    <div class="content_userspace w-100 h-100">
+    <div class="content_userspace w-100 h-100" id="account-settings">
 
         <?php if($flash_message !=""):?>
 
