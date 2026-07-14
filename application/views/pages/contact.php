@@ -1,4 +1,7 @@
-<link rel="stylesheet" href="<?=base_url().'importations/assets/css/contact.css'?>?v=20260713a">
+<link rel="stylesheet" href="<?=base_url().'importations/assets/css/contact.css'?>?v=20260714c">
+
+<div class="page-contact">
+    <div class="page-contact__grid" aria-hidden="true"></div>
 
 <!-- =========================================================
      EN-TÊTE
@@ -158,3 +161,5 @@
         </div>
     </div>
 </div>
+
+</div><!-- /.page-contact -->
