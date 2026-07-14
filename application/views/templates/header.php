@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 
 <?php
 
@@ -54,9 +54,9 @@ header('Content-type: text/html; charset=UTF-8');
 
     <META NAME="AUTHOR" CONTENT="ULiF">
 
-    <META NAME="DESCRIPTION" CONTENT="Une plateforme d'éducation financière, de croissance personnelle et de développement entrepreneurial">
+    <META NAME="DESCRIPTION" CONTENT="Une plateforme d'?ducation financi?re, de croissance personnelle et de d?veloppement entrepreneurial">
 
-    <META NAME="KEYWORDS" CONTENT="ULiF, finances, liberté, formation, épargne, dettes">
+    <META NAME="KEYWORDS" CONTENT="ULiF, finances, libert?, formation, ?pargne, dettes">
 
     <META NAME="OWNER" CONTENT="ULiF">
 
@@ -66,7 +66,7 @@ header('Content-type: text/html; charset=UTF-8');
 
     <meta property="og:image" content="https://ulif.app/importations/assets/img/logo2.png" />
 
-    <meta property="og:title" content="Une plateforme d'éducation financière, de croissance personnelle et de développement entrepreneurial" />
+    <meta property="og:title" content="Une plateforme d'?ducation financi?re, de croissance personnelle et de d?veloppement entrepreneurial" />
 
     <meta property="og:type" content="article" />
 
@@ -96,8 +96,8 @@ header('Content-type: text/html; charset=UTF-8');
 
     <link rel="stylesheet" type="text/css" href="<?=import_url('slick/slick-theme.css');?>">
 
-    <link rel="stylesheet" type="text/css" href="<?=import_url('css/style.css');?>?v=20260714e"/>
-    <link rel="stylesheet" type="text/css" href="<?=import_url('css/ulif-sections-v3.css');?>?v=20260713d"/>
+    <link rel="stylesheet" type="text/css" href="<?=import_url('css/style.css');?>?v=20260714z"/>
+    <link rel="stylesheet" type="text/css" href="<?=import_url('css/ulif-sections-v3.css');?>?v=20260714s"/>
 
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 

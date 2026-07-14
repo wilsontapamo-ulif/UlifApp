@@ -100,6 +100,24 @@
         mask.classList.remove('is-crumpling', 'is-exploding', 'is-active-mask');
     }
 
+    function resetEntrance() {
+        hasEntered = false;
+        stopAutoplay();
+        section.classList.remove('is-entrance-ready');
+        section.classList.add('is-entrance-pending');
+
+        var activeSlide = getActiveSlide();
+        var mask = getMask(activeSlide);
+        if (mask) {
+            resetMaskClasses(mask);
+        }
+
+        var words = section.querySelectorAll('.ulif_citation_word.is-visible');
+        for (var w = 0; w < words.length; w++) {
+            words[w].classList.remove('is-visible');
+        }
+    }
+
     function playEntrance() {
         if (hasEntered) {
             return;
@@ -111,6 +129,8 @@
         var activeSlide = getActiveSlide();
         var mask = getMask(activeSlide);
         if (mask) {
+            resetMaskClasses(mask);
+            void mask.offsetWidth;
             mask.classList.add('is-active-mask');
         }
         revealSlideText(activeSlide);
@@ -242,10 +262,11 @@
 
     var entranceObserver = new IntersectionObserver(function (entries) {
         for (var i = 0; i < entries.length; i++) {
-            if (entries[i].isIntersecting && entries[i].intersectionRatio >= 0.25) {
+            var entry = entries[i];
+            if (entry.isIntersecting && entry.intersectionRatio >= 0.25) {
                 playEntrance();
-                entranceObserver.disconnect();
-                break;
+            } else if (!entry.isIntersecting) {
+                resetEntrance();
             }
         }
     }, {
@@ -620,6 +641,319 @@
 
         for (var k = 0; k < sections.length; k++) { /* Observe chaque section */
             observer.observe(sections[k]); /* Bind observer */
+        }
+    })();
+
+    /* Partenaires : entrée rapide + défilement accéléré qui ralentit progressivement */
+    (function initPartnerReveal() {
+        var section = document.querySelector('[data-ulif-partner-reveal]');
+        if (!section) {
+            return;
+        }
+
+        var boostRaf = null;
+        var BOOST_START = 6.5;
+        var BOOST_HOLD_MS = 650;
+        var BOOST_DECEL_MS = 1800;
+        var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function cancelBoost() {
+            if (boostRaf) {
+                window.cancelAnimationFrame(boostRaf);
+                boostRaf = null;
+            }
+        }
+
+        function getTrackAnimations() {
+            var tracks = section.querySelectorAll('.ulif_partner_track');
+            var anims = [];
+            var i;
+            var trackAnims;
+
+            for (i = 0; i < tracks.length; i++) {
+                if (typeof tracks[i].getAnimations !== 'function') {
+                    continue;
+                }
+                trackAnims = tracks[i].getAnimations();
+                if (trackAnims.length) {
+                    anims.push(trackAnims[0]);
+                }
+            }
+
+            return anims;
+        }
+
+        function setPlaybackRate(rate) {
+            var anims = getTrackAnimations();
+            var i;
+            for (i = 0; i < anims.length; i++) {
+                anims[i].playbackRate = rate;
+            }
+        }
+
+        function restartTracks() {
+            var tracks = section.querySelectorAll('.ulif_partner_track');
+            var i;
+            for (i = 0; i < tracks.length; i++) {
+                tracks[i].style.animation = 'none';
+                void tracks[i].offsetWidth;
+                tracks[i].style.animation = '';
+            }
+        }
+
+        function easeOutCubic(t) {
+            return 1 - Math.pow(1 - t, 3);
+        }
+
+        function runBoostThenDecel() {
+            cancelBoost();
+            setPlaybackRate(BOOST_START);
+
+            var startAt = performance.now();
+
+            function tick(now) {
+                var elapsed = now - startAt;
+
+                if (elapsed < BOOST_HOLD_MS) {
+                    setPlaybackRate(BOOST_START);
+                    boostRaf = window.requestAnimationFrame(tick);
+                    return;
+                }
+
+                var progress = Math.min(1, (elapsed - BOOST_HOLD_MS) / BOOST_DECEL_MS);
+                var rate = BOOST_START - ((BOOST_START - 1) * easeOutCubic(progress));
+                setPlaybackRate(rate);
+
+                if (progress < 1) {
+                    boostRaf = window.requestAnimationFrame(tick);
+                    return;
+                }
+
+                setPlaybackRate(1);
+                boostRaf = null;
+            }
+
+            boostRaf = window.requestAnimationFrame(tick);
+        }
+
+        function setRevealed(visible) {
+            cancelBoost();
+
+            if (!visible) {
+                section.classList.add('is-reveal-reset');
+                section.classList.remove('is-revealed');
+                setPlaybackRate(1);
+                void section.offsetWidth;
+                section.classList.remove('is-reveal-reset');
+                return;
+            }
+
+            section.classList.remove('is-reveal-reset');
+            section.classList.add('is-revealed');
+            restartTracks();
+
+            if (reducedMotion) {
+                setPlaybackRate(1);
+                return;
+            }
+
+            /* Laisse le navigateur créer les animations CSS avant d'agir sur playbackRate */
+            window.requestAnimationFrame(function () {
+                window.requestAnimationFrame(runBoostThenDecel);
+            });
+        }
+
+        if (!('IntersectionObserver' in window)) {
+            setRevealed(true);
+            return;
+        }
+
+        var observer = new IntersectionObserver(function (entries) {
+            for (var i = 0; i < entries.length; i++) {
+                var entry = entries[i];
+                if (entry.isIntersecting && entry.intersectionRatio >= 0.22) {
+                    setRevealed(true);
+                } else if (!entry.isIntersecting) {
+                    setRevealed(false);
+                }
+            }
+        }, {
+            threshold: [0, 0.22, 0.45],
+            rootMargin: '0px 0px -6% 0px'
+        });
+
+        observer.observe(section);
+    })();
+
+    /* FAQ accueil + page FAQ : entrée slide + fondu, alternance gauche/droite */
+    (function initFaqReveal() {
+        var sections = document.querySelectorAll('[data-ulif-faq-reveal]');
+        if (!sections.length) {
+            return;
+        }
+
+        function applyStaggerDelays(section, fromBottom) {
+            var items = section.querySelectorAll('.ulif_faq_item');
+            var n = items.length;
+            var i;
+            var order;
+            var search = section.querySelector('.ulif_faq_page__search');
+            var more = section.querySelector('.ulif_faq_more_wrap');
+
+            for (i = 0; i < n; i++) {
+                /* En remontant : les items du bas apparaissent d'abord */
+                order = fromBottom ? (n - 1 - i) : i;
+                items[i].style.animationDelay = (0.12 + (order * 0.17)) + 's';
+            }
+
+            if (search) {
+                search.style.animationDelay = fromBottom
+                    ? (0.12 + (n * 0.17) + 0.05) + 's'
+                    : '0.1s';
+            }
+
+            if (more) {
+                more.style.animationDelay = fromBottom
+                    ? '0.08s'
+                    : (0.12 + (n * 0.17) + 0.08) + 's';
+            }
+        }
+
+        function bindReveal(section) {
+            var hasRevealed = false;
+
+            function setRevealed(visible) {
+                if (visible) {
+                    if (hasRevealed) {
+                        return;
+                    }
+                    hasRevealed = true;
+                    section.classList.remove('is-reveal-reset');
+
+                    /* top < 0 => on entre par le bas (titre déjà au-dessus du viewport) */
+                    var fromBottom = section.getBoundingClientRect().top < 0;
+                    applyStaggerDelays(section, fromBottom);
+
+                    requestAnimationFrame(function () {
+                        requestAnimationFrame(function () {
+                            section.classList.add('is-revealed');
+                        });
+                    });
+                    return;
+                }
+
+                if (!hasRevealed) {
+                    return;
+                }
+
+                hasRevealed = false;
+                section.classList.add('is-reveal-reset');
+                section.classList.remove('is-revealed');
+                void section.offsetWidth;
+                section.classList.remove('is-reveal-reset');
+            }
+
+            if (!('IntersectionObserver' in window)) {
+                setRevealed(true);
+                return;
+            }
+
+            /* Une seule observation sur la section entière :
+               - entrée dès qu'un pixel est visible (remontée ou descente)
+               - reset seulement quand toute la section a quitté le viewport */
+            var observer = new IntersectionObserver(function (entries) {
+                for (var i = 0; i < entries.length; i++) {
+                    if (entries[i].isIntersecting) {
+                        setRevealed(true);
+                    } else {
+                        setRevealed(false);
+                    }
+                }
+            }, {
+                threshold: 0,
+                rootMargin: '0px'
+            });
+
+            observer.observe(section);
+        }
+
+        for (var s = 0; s < sections.length; s++) {
+            bindReveal(sections[s]);
+        }
+    })();
+
+    /* Works + Témoignages : reveal bi-directionnel (descente et remontée) */
+    (function initHomeSectionReveal() {
+        var sections = document.querySelectorAll('[data-ulif-home-reveal]');
+        if (!sections.length) {
+            return;
+        }
+
+        function applyStaggerDelays(section, fromBottom) {
+            var items = section.querySelectorAll('[data-ulif-home-reveal-item]');
+            var n = items.length;
+            var i;
+            var order;
+
+            for (i = 0; i < n; i++) {
+                order = fromBottom ? (n - 1 - i) : i;
+                items[i].style.animationDelay = (0.08 + (order * 0.14)) + 's';
+            }
+        }
+
+        function bindReveal(section) {
+            var hasRevealed = false;
+
+            function setRevealed(visible) {
+                if (visible) {
+                    if (hasRevealed) {
+                        return;
+                    }
+                    hasRevealed = true;
+                    section.classList.remove('is-reveal-reset');
+                    applyStaggerDelays(section, section.getBoundingClientRect().top < 0);
+                    requestAnimationFrame(function () {
+                        requestAnimationFrame(function () {
+                            section.classList.add('is-revealed');
+                        });
+                    });
+                    return;
+                }
+
+                if (!hasRevealed) {
+                    return;
+                }
+
+                hasRevealed = false;
+                section.classList.add('is-reveal-reset');
+                section.classList.remove('is-revealed');
+                void section.offsetWidth;
+                section.classList.remove('is-reveal-reset');
+            }
+
+            if (!('IntersectionObserver' in window)) {
+                setRevealed(true);
+                return;
+            }
+
+            var observer = new IntersectionObserver(function (entries) {
+                for (var i = 0; i < entries.length; i++) {
+                    if (entries[i].isIntersecting) {
+                        setRevealed(true);
+                    } else {
+                        setRevealed(false);
+                    }
+                }
+            }, {
+                threshold: 0,
+                rootMargin: '0px'
+            });
+
+            observer.observe(section);
+        }
+
+        for (var s = 0; s < sections.length; s++) {
+            bindReveal(sections[s]);
         }
     })();
 })(jQuery);

@@ -6,7 +6,7 @@ $ulif_faq_search_placeholder = ($ulif_faq_lg === 'en') ? 'What is...' : 'Qu\'est
 $ulif_faq_no_results_text = ($ulif_faq_lg === 'en') ? 'No questions match your search.' : 'Aucune question ne correspond à votre recherche.';
 ?>
 <link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/faq.css' ?>?v=20260713f">
-<section class="ulif_faq_page section_faq_home section_faq_v2" aria-labelledby="ulif_faq_page_title">
+<section class="ulif_faq_page section_faq_home section_faq_v2" data-ulif-faq-reveal aria-labelledby="ulif_faq_page_title">
     <div class="ulif_faq_stars" aria-hidden="true">
         <i class="fa fa-star"></i>
         <i class="fa fa-star"></i>

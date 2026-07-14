@@ -524,7 +524,7 @@
 
     <script src="<?= import_url('slick/slick.js'); ?>"></script>
 
-    <script src="<?= import_url('js/ulif.js'); ?>"></script>
+    <script src="<?= import_url('js/ulif.js'); ?>?v=20260714m"></script>
 
     <!-- suzy tache mobapp 45 — Navbar scroll style Meriaz (transparente → fond solide). -->
     <script src="<?= import_url('js/navbar_scroll.js'); ?>"></script>
@@ -532,9 +532,9 @@
 
     <?php if (isset($title) && $title === 'home'): ?>
     <!-- suzy tache mobapp 45 — Animation intro accueil (navbar + hero). -->
-    <script src="<?= import_url('js/home_intro.js'); ?>?v=20260713d"></script>
+    <script src="<?= import_url('js/home_intro.js'); ?>?v=20260714g"></script>
     <!-- suzy tache mobapp 45 — Typewriter, compteurs stats et flottement hero. -->
-    <script src="<?= import_url('js/hero_animations.js'); ?>?v=20260713b"></script>
+    <script src="<?= import_url('js/hero_animations.js'); ?>?v=20260714a"></script>
     <?php endif; ?>
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>

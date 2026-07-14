@@ -31,7 +31,7 @@ if ($ulif_partner_total > 0) {
 }
 ?>
 <!-- suzy tache mobapp 45 — Partenaires : deux bandes défilantes (RTL + LTR). -->
-<div class="partner partner_v2 partner_v3">
+<div class="partner partner_v2 partner_v3" data-ulif-partner-reveal>
     <div class="container">
         <div class="ulif-coverflow-header ulif-coverflow-header--glass">
             <div class="ulif-coverflow-header__badge"><?= t('badge_partners') ?></div>

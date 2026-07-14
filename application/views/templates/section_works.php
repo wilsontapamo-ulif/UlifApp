@@ -8,11 +8,11 @@ $ulif_works_steps = [
 ];
 ?>
 <!-- suzy tache mobapp 45 — Section « Comment fonctionne » v3 : fond grillage, vidéo centrée, timeline icônes. -->
-<section class="section_works section_works_v2 section_works_v3" aria-labelledby="ulif_works_title">
+<section class="section_works section_works_v2 section_works_v3" data-ulif-home-reveal aria-labelledby="ulif_works_title">
     <div class="ulif_works_grid" aria-hidden="true"></div>
 
     <div class="container section_works_v2__inner">
-        <div class="ulif-coverflow-header ulif-coverflow-header--glass">
+        <div class="ulif-coverflow-header ulif-coverflow-header--glass" data-ulif-home-reveal-item>
             <div class="ulif-coverflow-header__badge"><?= t('titre_works') ?></div>
             <h2 id="ulif_works_title" class="ulif-coverflow-header__title ulif-coverflow-header__title--shimmer"><?= t('badge_works') ?></h2>
             <p class="ulif-coverflow-header__text"><?= t('description_works') ?></p>
@@ -23,7 +23,7 @@ $ulif_works_steps = [
             </div>
         </div>
 
-        <div class="ulif_works_video_block" data-aos="fade-up" data-aos-duration="800">
+        <div class="ulif_works_video_block" data-ulif-home-reveal-item>
             <div class="ulif_works_video_frame">
                 <iframe class="ulif_works_video"
                     data-ulif-works-video="rbR_hhP7QX4"
@@ -34,7 +34,7 @@ $ulif_works_steps = [
             </div>
         </div>
 
-        <div class="ulif_works_timeline" data-aos="fade-up" data-aos-duration="900" data-aos-delay="120">
+        <div class="ulif_works_timeline" data-ulif-home-reveal-item>
             <div class="ulif_works_timeline__track" aria-hidden="true"></div>
             <?php foreach ($ulif_works_steps as $ulif_step_index => $ulif_step) : ?>
             <article class="ulif_works_timeline__node ulif_works_timeline__node--<?= (int) ($ulif_step_index + 1) ?>">
@@ -46,7 +46,7 @@ $ulif_works_steps = [
             <?php endforeach; ?>
         </div>
 
-        <div class="row ulif_works_cta_row">
+        <div class="row ulif_works_cta_row" data-ulif-home-reveal-item>
             <div class="col-12 text-center">
                 <a href="<?= base_url() . $ulif_works_lg . '/inscription/' ?>" class="btn btn-lg btn_join_us ulif_works_btn_register"><?= t('btn_inscription') ?></a>
                 <a href="<?= base_url() . $ulif_works_lg . '/faq/' ?>" class="btn btn-lg ulif_works_btn_more"><?= t('works_see_more') ?></a>

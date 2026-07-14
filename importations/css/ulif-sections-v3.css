@@ -169,11 +169,11 @@ body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text
 /* ========== SECTION COURS — fond blanc pur (sans image décorative) ========== */
 .section_cours.ulif-courses-compact.ulif-section-fit {
     position: relative;
-    min-height: auto;
+    min-height: 0;
     height: auto;
     max-height: none;
-    padding-top: 0.65rem;
-    padding-bottom: 0.45rem;
+    padding-top: 32px;
+    padding-bottom: 32px;
     overflow: hidden;
     background: rgba(255, 255, 255, 0.88) !important;
     background-color: rgba(255, 255, 255, 0.88) !important;
@@ -196,26 +196,47 @@ body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text
 .section_cours.ulif-courses-compact .ulif-section-fit__inner {
     position: relative;
     z-index: 1;
+    height: auto;
+    justify-content: flex-start;
+    gap: 0;
+}
+
+.section_cours.ulif-courses-compact .ulif-section-fit__body {
+    flex: 0 0 auto;
+    min-height: 0;
+    overflow: visible;
 }
 
 .section_cours.ulif-courses-compact .ulif-coverflow-header__badge {
     background: rgba(224, 150, 32, 0.12);
     color: #c86e14;
     border-color: rgba(224, 150, 32, 0.22);
+    font-size: 12px;
+    margin-bottom: 10px;
+    padding: 6px 16px;
 }
 
 .section_cours.ulif-courses-compact .ulif-coverflow-header__title {
     color: #222222;
+    font-size: 24px;
+    margin: 0 0 10px;
 }
 
 .section_cours.ulif-courses-compact .ulif-coverflow-header__text {
     color: #555555;
     max-width: 36rem;
+    font-size: 14px;
+    margin: 0 auto 14px;
+}
+
+.section_cours.ulif-courses-compact .ulif-coverflow-header__separator {
+    margin-bottom: 6px;
 }
 
 .section_cours.ulif-courses-compact .ulif-coverflow-header__separator span {
     background: rgba(224, 150, 32, 0.45);
     opacity: 1;
+    width: 40px;
 }
 
 .section_cours.ulif-courses-compact .ulif-coverflow-header__separator i {
@@ -223,23 +244,34 @@ body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text
 }
 
 .section_cours.ulif-courses-compact .ulif-coverflow-header {
-    padding: 0.35rem 0.75rem 0;
+    padding: 4px 12px 0;
 }
 
+/* Conteneur fixe > slide livre ; overflow visible pour ne pas trancher les ombres */
 .section_cours.ulif-courses-compact .ulif-coverflow {
-    min-height: clamp(9rem, 32vh, 16rem);
-    margin-top: 0.6rem;
-    margin-bottom: 0.5rem;
+    height: 250px;
+    min-height: 250px;
+    max-height: 250px;
+    margin-top: 28px;
+    margin-bottom: 28px;
+    overflow: visible;
+}
+
+.section_cours.ulif-courses-compact .ulif-coverflow__stage {
+    height: 250px;
+    min-height: 250px;
+    overflow: visible;
 }
 
 .section_cours.ulif-courses-compact .ulif-coverflow--courses .ulif-coverflow__slide {
-    width: min(38vw, 13rem);
-    height: min(57vw, 19.5rem);
-    top: 56%;
+    top: 50%;
+    width: 140px;
+    height: 210px;
 }
 
 .section_cours.ulif-courses-compact .ulif-section-fit__footer {
-    padding: 0.15rem 0.75rem 0.25rem;
+    padding: 8px 12px;
+    margin-top: 0;
 }
 
 .section_cours.ulif-courses-compact .btn_consult_courses {
@@ -247,8 +279,10 @@ body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text
     color: #ffffff;
     border: none;
     font-weight: 600;
-    padding: 0.45rem 1.25rem;
-    font-size: 0.9rem;
+    padding: 10px 20px;
+    font-size: 14px;
+    margin-top: 0;
+    border-radius: 8px;
 }
 
 .section_cours.ulif-courses-compact .btn_consult_courses:hover {
@@ -258,6 +292,8 @@ body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text
 
 .section_cours.ulif-courses-compact .ulif-coverflow__card--book {
     position: relative;
+    width: 100%;
+    height: 100%;
     overflow: hidden;
     border-radius: 12px;
     padding: 3px;
@@ -292,6 +328,7 @@ body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text
     height: 100%;
     border-radius: 9px;
     z-index: 1;
+    object-fit: cover;
 }
 
 .section_cours.ulif-courses-compact .ulif-coverflow__slide.is-active .ulif-coverflow__card--book {
@@ -313,19 +350,144 @@ body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text
     70% { left: 130%; opacity: 0; }
 }
 
-@media only screen and (min-width: 992px) {
-    .section_cours.ulif-courses-compact.ulif-section-fit {
-        min-height: 58vh;
-        max-height: 68vh;
+/* ========== COURS — TABLETTE ========== */
+@media only screen and (min-width: 576px) {
+    .section_cours.ulif-courses-compact .ulif-coverflow {
+        height: 290px;
+        min-height: 290px;
+        max-height: 290px;
+        margin-top: 32px;
+        margin-bottom: 32px;
     }
 
-    .section_cours.ulif-courses-compact .ulif-coverflow {
-        min-height: clamp(8rem, 28vh, 14rem);
+    .section_cours.ulif-courses-compact .ulif-coverflow__stage {
+        height: 290px;
+        min-height: 290px;
     }
 
     .section_cours.ulif-courses-compact .ulif-coverflow--courses .ulif-coverflow__slide {
-        width: min(34vw, 12rem);
-        height: min(51vw, 18rem);
+        top: 50%;
+        width: 167px;
+        height: 250px;
+    }
+
+    .section_cours.ulif-courses-compact .ulif-coverflow-header__title {
+        font-size: 26px;
+    }
+}
+
+/* ========== COURS — DESKTOP ========== */
+@media only screen and (min-width: 992px) {
+    .section_cours.ulif-courses-compact.ulif-section-fit {
+        min-height: 0;
+        max-height: none;
+        height: auto;
+        padding-top: 40px;
+        padding-bottom: 40px;
+        overflow: hidden;
+    }
+
+    .section_cours.ulif-courses-compact .ulif-coverflow {
+        height: 340px;
+        min-height: 340px;
+        max-height: 340px;
+        margin-top: 32px;
+        margin-bottom: 32px;
+    }
+
+    .section_cours.ulif-courses-compact .ulif-coverflow__stage {
+        height: 340px;
+        min-height: 340px;
+    }
+
+    .section_cours.ulif-courses-compact .ulif-coverflow-header__badge {
+        font-size: 12px;
+        margin-bottom: 12px;
+    }
+
+    .section_cours.ulif-courses-compact .ulif-coverflow-header__title {
+        font-size: 28px;
+        margin: 0 0 12px;
+    }
+
+    .section_cours.ulif-courses-compact .ulif-coverflow-header__text {
+        font-size: 15px;
+        margin: 0 auto 16px;
+    }
+
+    .section_cours.ulif-courses-compact .ulif-coverflow--courses .ulif-coverflow__slide {
+        top: 50%;
+        width: 193px;
+        height: 290px;
+    }
+
+    .section_cours.ulif-courses-compact .btn_consult_courses {
+        padding: 11px 22px;
+        font-size: 15px;
+    }
+}
+
+@media only screen and (min-width: 1200px) {
+    .section_cours.ulif-courses-compact.ulif-section-fit {
+        padding-top: 44px;
+        padding-bottom: 44px;
+    }
+
+    .section_cours.ulif-courses-compact .ulif-coverflow {
+        height: 380px;
+        min-height: 380px;
+        max-height: 380px;
+        margin-top: 36px;
+        margin-bottom: 36px;
+    }
+
+    .section_cours.ulif-courses-compact .ulif-coverflow__stage {
+        height: 380px;
+        min-height: 380px;
+    }
+
+    .section_cours.ulif-courses-compact .ulif-coverflow--courses .ulif-coverflow__slide {
+        top: 50%;
+        width: 220px;
+        height: 330px;
+    }
+
+    .section_cours.ulif-courses-compact .ulif-coverflow-header__title {
+        font-size: 30px;
+    }
+}
+
+@media only screen and (max-width: 575.98px) {
+    .section_cours.ulif-courses-compact.ulif-section-fit {
+        padding-top: 28px;
+        padding-bottom: 28px;
+    }
+
+    .section_cours.ulif-courses-compact .ulif-coverflow {
+        height: 250px;
+        min-height: 250px;
+        max-height: 250px;
+        margin-top: 24px;
+        margin-bottom: 24px;
+    }
+
+    .section_cours.ulif-courses-compact .ulif-coverflow__stage {
+        height: 250px;
+        min-height: 250px;
+    }
+
+    .section_cours.ulif-courses-compact .ulif-coverflow--courses .ulif-coverflow__slide {
+        top: 50%;
+        width: 140px;
+        height: 210px;
+    }
+
+    .section_cours.ulif-courses-compact .ulif-coverflow-header__title {
+        font-size: 20px;
+    }
+
+    .section_cours.ulif-courses-compact .ulif-coverflow-header__text {
+        font-size: 13px;
     }
 }
 
@@ -722,11 +884,11 @@ body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text
 /* ========== CATÉGORIES PRO — fond noir dégradé orange + grille transparente ========== */
 .section_categories.ulif-categories-pro.ulif-section-fit {
     position: relative;
-    min-height: auto;
+    min-height: 0;
     height: auto;
     max-height: none;
-    padding-top: 0.75rem;
-    padding-bottom: 0.45rem;
+    padding-top: 32px;
+    padding-bottom: 32px;
     overflow: hidden;
     background-color: #0a0a0a !important;
     background-image:
@@ -766,22 +928,31 @@ body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text
     color: #E09620;
     border-color: rgba(224, 150, 32, 0.35);
     letter-spacing: 0.14em;
+    font-size: 12px;
+    margin-bottom: 10px;
+    padding: 6px 16px;
 }
 
 .section_categories.ulif-categories-pro .ulif-coverflow-header__title {
     color: #ffffff;
-    margin-bottom: 0.12rem;
+    font-size: 24px;
+    margin: 0 0 10px;
 }
 
 .section_categories.ulif-categories-pro .ulif-coverflow-header__text {
     color: rgba(255, 255, 255, 0.72);
-    margin-bottom: 0.12rem;
-    font-size: clamp(0.72rem, 1.2vw, 0.88rem);
+    font-size: 14px;
+    margin: 0 auto 14px;
+}
+
+.section_categories.ulif-categories-pro .ulif-coverflow-header__separator {
+    margin-bottom: 6px;
 }
 
 .section_categories.ulif-categories-pro .ulif-coverflow-header__separator span {
     background: rgba(224, 150, 32, 0.55);
     opacity: 1;
+    width: 40px;
 }
 
 .section_categories.ulif-categories-pro .ulif-coverflow__arrow {
@@ -797,45 +968,107 @@ body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text
 }
 
 .section_categories.ulif-categories-pro .ulif-coverflow-header {
-    padding: 0.35rem 0.75rem 0;
+    padding: 4px 12px 0;
 }
 
+/* Conteneur fixe > slide ; overflow visible pour ne pas trancher les ombres */
 .section_categories.ulif-categories-pro .ulif-coverflow {
-    min-height: clamp(10rem, 38vh, 20rem);
+    height: 250px;
+    min-height: 250px;
+    max-height: 250px;
+    margin-top: 28px;
+    margin-bottom: 28px;
+    overflow: visible;
+}
+
+.section_categories.ulif-categories-pro .ulif-coverflow__stage {
+    height: 250px;
+    min-height: 250px;
+    overflow: visible;
 }
 
 .section_categories.ulif-categories-pro .ulif-coverflow--categories .ulif-coverflow__slide {
-    width: min(58vw, 16rem);
-    height: min(58vw, 16rem);
+    top: 50%;
+    width: 210px;
+    height: 210px;
 }
 
 .section_categories.ulif-categories-pro .ulif-section-fit__footer {
-    padding: 0.15rem 0.75rem 0.2rem;
+    padding: 8px 12px;
 }
 
 .section_categories.ulif-categories-pro .ulif-coverflow__overlay-title {
     background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.55) 100%);
+    padding: 10px 12px;
+    font-size: 12px;
 }
 
-/* ========== CATÉGORIES PRO — DESKTOP UNIQUEMENT ========== */
-@media only screen and (min-width: 992px) {
-    .section_categories.ulif-categories-pro.ulif-section-fit {
-        min-height: 62vh;
-        max-height: 72vh;
+/* ========== CATÉGORIES PRO — TABLETTE ========== */
+@media only screen and (min-width: 576px) {
+    .section_categories.ulif-categories-pro .ulif-coverflow {
+        height: 290px;
+        min-height: 290px;
+        max-height: 290px;
+        margin-top: 32px;
+        margin-bottom: 32px;
     }
 
-    .section_categories.ulif-categories-pro .ulif-coverflow {
-        min-height: clamp(9rem, 34vh, 17rem);
+    .section_categories.ulif-categories-pro .ulif-coverflow__stage {
+        height: 290px;
+        min-height: 290px;
+    }
+
+    .section_categories.ulif-categories-pro .ulif-coverflow--categories .ulif-coverflow__slide {
+        top: 50%;
+        width: 250px;
+        height: 250px;
     }
 
     .section_categories.ulif-categories-pro .ulif-coverflow-header__title {
-        font-size: clamp(1.25rem, 2vw, 1.75rem);
+        font-size: 26px;
+    }
+}
+
+/* ========== CATÉGORIES PRO — DESKTOP ========== */
+@media only screen and (min-width: 992px) {
+    .section_categories.ulif-categories-pro.ulif-section-fit {
+        min-height: 0;
+        max-height: none;
+        height: auto;
+        padding-top: 40px;
+        padding-bottom: 40px;
+        overflow: hidden;
+    }
+
+    .section_categories.ulif-categories-pro .ulif-coverflow {
+        height: 340px;
+        min-height: 340px;
+        max-height: 340px;
+        margin-top: 32px;
+        margin-bottom: 32px;
+    }
+
+    .section_categories.ulif-categories-pro .ulif-coverflow__stage {
+        height: 340px;
+        min-height: 340px;
+    }
+
+    .section_categories.ulif-categories-pro .ulif-coverflow-header__badge {
+        font-size: 12px;
+        margin-bottom: 12px;
+    }
+
+    .section_categories.ulif-categories-pro .ulif-coverflow-header__title {
+        font-size: 28px;
+        margin: 0 0 12px;
         letter-spacing: 0.06em;
     }
 
     .section_categories.ulif-categories-pro .ulif-coverflow-header__text {
+        font-size: 15px;
         max-width: 42rem;
         line-height: 1.6;
+        margin: 0 auto 16px;
     }
 
     .section_categories.ulif-categories-pro .ulif-coverflow__card {
@@ -850,12 +1083,78 @@ body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text
         color: #ffffff;
         font-weight: 600;
         letter-spacing: 0.04em;
+        padding: 12px 14px;
+        font-size: 14px;
     }
 
     .section_categories.ulif-categories-pro .ulif-coverflow--categories .ulif-coverflow__slide {
-        top: 54%;
-        width: min(52vw, 14.5rem);
-        height: min(52vw, 14.5rem);
+        top: 50%;
+        width: 290px;
+        height: 290px;
+    }
+}
+
+@media only screen and (min-width: 1200px) {
+    .section_categories.ulif-categories-pro.ulif-section-fit {
+        padding-top: 44px;
+        padding-bottom: 44px;
+    }
+
+    .section_categories.ulif-categories-pro .ulif-coverflow {
+        height: 380px;
+        min-height: 380px;
+        max-height: 380px;
+        margin-top: 36px;
+        margin-bottom: 36px;
+    }
+
+    .section_categories.ulif-categories-pro .ulif-coverflow__stage {
+        height: 380px;
+        min-height: 380px;
+    }
+
+    .section_categories.ulif-categories-pro .ulif-coverflow--categories .ulif-coverflow__slide {
+        top: 50%;
+        width: 330px;
+        height: 330px;
+    }
+
+    .section_categories.ulif-categories-pro .ulif-coverflow-header__title {
+        font-size: 30px;
+    }
+}
+
+@media only screen and (max-width: 575.98px) {
+    .section_categories.ulif-categories-pro.ulif-section-fit {
+        padding-top: 28px;
+        padding-bottom: 28px;
+    }
+
+    .section_categories.ulif-categories-pro .ulif-coverflow {
+        height: 250px;
+        min-height: 250px;
+        max-height: 250px;
+        margin-top: 24px;
+        margin-bottom: 24px;
+    }
+
+    .section_categories.ulif-categories-pro .ulif-coverflow__stage {
+        height: 250px;
+        min-height: 250px;
+    }
+
+    .section_categories.ulif-categories-pro .ulif-coverflow--categories .ulif-coverflow__slide {
+        top: 50%;
+        width: 210px;
+        height: 210px;
+    }
+
+    .section_categories.ulif-categories-pro .ulif-coverflow-header__title {
+        font-size: 20px;
+    }
+
+    .section_categories.ulif-categories-pro .ulif-coverflow-header__text {
+        font-size: 13px;
     }
 }
 
@@ -893,6 +1192,36 @@ body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text
 
 .partner_v3 .ulif_partner_track--ltr {
     animation: ulif_partner_marquee_ltr 40s linear infinite;
+}
+
+/* Entrée section partenaires : fondu + burst de défilement puis vitesse normale */
+.partner_v3[data-ulif-partner-reveal] .ulif-coverflow-header,
+.partner_v3[data-ulif-partner-reveal] .ulif_partner_marquee {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+        opacity 0.16s ease,
+        transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.partner_v3[data-ulif-partner-reveal] .ulif_partner_marquee {
+    transition-delay: 0.02s;
+}
+
+.partner_v3[data-ulif-partner-reveal].is-revealed .ulif-coverflow-header,
+.partner_v3[data-ulif-partner-reveal].is-revealed .ulif_partner_marquee {
+    opacity: 1;
+    transform: none;
+}
+
+.partner_v3[data-ulif-partner-reveal]:not(.is-revealed) .ulif_partner_track--rtl,
+.partner_v3[data-ulif-partner-reveal]:not(.is-revealed) .ulif_partner_track--ltr {
+    animation-play-state: paused;
+}
+
+.partner_v3[data-ulif-partner-reveal].is-reveal-reset .ulif-coverflow-header,
+.partner_v3[data-ulif-partner-reveal].is-reveal-reset .ulif_partner_marquee {
+    transition: none;
 }
 
 .partner_v3 .ulif_partner_item {
@@ -948,6 +1277,13 @@ body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text
         flex-wrap: wrap;
         width: 100%;
         justify-content: center;
+    }
+
+    .partner_v3[data-ulif-partner-reveal] .ulif-coverflow-header,
+    .partner_v3[data-ulif-partner-reveal] .ulif_partner_marquee {
+        opacity: 1;
+        transform: none;
+        transition: none;
     }
 }
 
@@ -1188,6 +1524,132 @@ body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text
     }
 }
 
+/* ========== MODALE TÉMOIGNAGES — glassmorphism sombre + radius 18px ========== */
+.ulif_testi_modal .modal-dialog {
+    max-width: 540px;
+}
+
+.ulif_testi_modal__panel {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(224, 150, 32, 0.32);
+    border-radius: 18px;
+    background:
+        linear-gradient(145deg, rgba(32, 26, 20, 0.82) 0%, rgba(22, 18, 14, 0.74) 48%, rgba(16, 13, 10, 0.7) 100%);
+    backdrop-filter: blur(22px) saturate(145%);
+    -webkit-backdrop-filter: blur(22px) saturate(145%);
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+        0 18px 48px rgba(224, 150, 32, 0.2),
+        0 8px 28px rgba(0, 0, 0, 0.35),
+        0 0 60px rgba(224, 150, 32, 0.16);
+}
+
+.ulif_testi_modal__panel::before,
+.ulif_testi_modal__panel::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.ulif_testi_modal__panel::before {
+    top: -48px;
+    right: -36px;
+    width: 160px;
+    height: 160px;
+    background: radial-gradient(circle, rgba(224, 150, 32, 0.5) 0%, rgba(224, 150, 32, 0) 70%);
+    filter: blur(2px);
+}
+
+.ulif_testi_modal__panel::after {
+    bottom: -56px;
+    left: -40px;
+    width: 180px;
+    height: 180px;
+    background: radial-gradient(circle, rgba(200, 110, 20, 0.38) 0%, rgba(200, 110, 20, 0) 72%);
+    filter: blur(4px);
+}
+
+.ulif_testi_modal__header,
+.ulif_testi_modal__body {
+    position: relative;
+    z-index: 1;
+    background: transparent;
+}
+
+.ulif_testi_modal__header {
+    position: relative;
+    border-bottom: 0;
+    display: block;
+    padding: 1.15rem 1.35rem 0.35rem;
+}
+
+.ulif_testi_modal__title {
+    position: relative;
+    color: #E09620;
+    font-family: Candara, sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    padding-right: 1.75rem;
+    padding-bottom: 0;
+    margin-bottom: 0;
+}
+
+/* Filet d'accent sous le titre — même style + animation que .titre_footer::after du footer */
+.ulif_testi_modal__title::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 2px;
+    margin-top: 8px;
+    border-radius: 1px;
+    background: linear-gradient(90deg, transparent, #E09620, #ffd9a0, #E09620, transparent);
+    background-size: 200% 100%;
+    animation: ulif_footer_title_underline 3.5s linear infinite;
+    opacity: 0.9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ulif_testi_modal__title::after {
+        animation: none;
+        background: #E09620;
+        background-size: auto;
+        width: 32px;
+        opacity: 0.85;
+    }
+}
+
+.ulif_testi_modal__close {
+    position: absolute;
+    top: 0.85rem;
+    right: 1rem;
+    color: rgba(255, 255, 255, 0.75);
+    opacity: 0.85;
+    text-shadow: none;
+    transition: opacity 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.ulif_testi_modal__close:hover {
+    opacity: 1;
+    color: #E09620;
+    transform: scale(1.08);
+}
+
+.ulif_testi_modal__body {
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 0.95rem;
+    line-height: 1.75;
+    padding: 0.85rem 1.35rem 1.35rem;
+}
+
+.ulif_testi_modal__body p {
+    margin-bottom: 0;
+    color: inherit;
+}
+
 /* ========== FAQ V2 — design simple + étoiles décoratives ========== */
 .section_faq_v2 {
     position: relative;
@@ -1303,8 +1765,126 @@ body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text
     border-top: none !important;
 }
 
+/* Liens dans les réponses FAQ accueil — orange ULiF */
+.section_faq_v2 .ulif_faq_answer a,
+.section_faq_v2 .ulif_faq_answer a:link,
+.section_faq_v2 .ulif_faq_answer a:visited {
+    color: #E09620;
+    text-decoration: underline;
+}
+
+.section_faq_v2 .ulif_faq_answer a:hover,
+.section_faq_v2 .ulif_faq_answer a:focus {
+    color: #cc6414;
+}
+
 .section_faq_v2 .ulif_faq_more_btn {
     border-radius: 8px;
+}
+
+/* Entrée FAQ : slide + fondu alternés L→R / R→L */
+.section_faq_v2[data-ulif-faq-reveal] .ulif-coverflow-header,
+.section_faq_v2[data-ulif-faq-reveal] .ulif_faq_item,
+.section_faq_v2[data-ulif-faq-reveal] .ulif_faq_more_wrap,
+.section_faq_v2[data-ulif-faq-reveal] .ulif_faq_page__search {
+    opacity: 0;
+    will-change: opacity, transform;
+}
+
+.section_faq_v2[data-ulif-faq-reveal] .ulif-coverflow-header,
+.section_faq_v2[data-ulif-faq-reveal] .ulif_faq_page__search {
+    transform: translateY(24px);
+}
+
+.section_faq_v2[data-ulif-faq-reveal] .ulif_faq_item:nth-child(odd) {
+    transform: translateX(-56px);
+}
+
+.section_faq_v2[data-ulif-faq-reveal] .ulif_faq_item:nth-child(even) {
+    transform: translateX(56px);
+}
+
+.section_faq_v2[data-ulif-faq-reveal] .ulif_faq_more_wrap {
+    transform: translateY(20px);
+}
+
+.section_faq_v2[data-ulif-faq-reveal].is-revealed .ulif-coverflow-header,
+.section_faq_v2[data-ulif-faq-reveal].is-revealed .ulif_faq_page__search,
+.section_faq_v2[data-ulif-faq-reveal].is-revealed .ulif_faq_more_wrap {
+    animation: ulif_faq_fade_up 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.section_faq_v2[data-ulif-faq-reveal].is-revealed .ulif_faq_item:nth-child(odd) {
+    animation: ulif_faq_slide_left 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.section_faq_v2[data-ulif-faq-reveal].is-revealed .ulif_faq_item:nth-child(even) {
+    animation: ulif_faq_slide_right 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.section_faq_v2[data-ulif-faq-reveal].is-revealed .ulif_faq_item:nth-child(1) { animation-delay: 0.15s; }
+.section_faq_v2[data-ulif-faq-reveal].is-revealed .ulif_faq_item:nth-child(2) { animation-delay: 0.32s; }
+.section_faq_v2[data-ulif-faq-reveal].is-revealed .ulif_faq_item:nth-child(3) { animation-delay: 0.49s; }
+.section_faq_v2[data-ulif-faq-reveal].is-revealed .ulif_faq_item:nth-child(4) { animation-delay: 0.66s; }
+.section_faq_v2[data-ulif-faq-reveal].is-revealed .ulif_faq_item:nth-child(5) { animation-delay: 0.83s; }
+
+.section_faq_v2[data-ulif-faq-reveal].is-revealed .ulif_faq_page__search {
+    animation-delay: 0.1s;
+}
+
+.section_faq_v2[data-ulif-faq-reveal].is-revealed .ulif_faq_more_wrap {
+    animation-delay: 1s;
+}
+
+.section_faq_v2[data-ulif-faq-reveal].is-reveal-reset .ulif-coverflow-header,
+.section_faq_v2[data-ulif-faq-reveal].is-reveal-reset .ulif_faq_item,
+.section_faq_v2[data-ulif-faq-reveal].is-reveal-reset .ulif_faq_more_wrap,
+.section_faq_v2[data-ulif-faq-reveal].is-reveal-reset .ulif_faq_page__search {
+    animation: none !important;
+}
+
+@keyframes ulif_faq_fade_up {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes ulif_faq_slide_left {
+    from {
+        opacity: 0;
+        transform: translateX(-56px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes ulif_faq_slide_right {
+    from {
+        opacity: 0;
+        transform: translateX(56px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .section_faq_v2[data-ulif-faq-reveal] .ulif-coverflow-header,
+    .section_faq_v2[data-ulif-faq-reveal] .ulif_faq_item,
+    .section_faq_v2[data-ulif-faq-reveal] .ulif_faq_more_wrap,
+    .section_faq_v2[data-ulif-faq-reveal] .ulif_faq_page__search {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+    }
 }
 
 /* La variante slogan harmonise uniquement la typographie, jamais le fond. */
@@ -1315,4 +1895,76 @@ body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text
     line-height: 1.2;
     text-transform: none;
     margin-bottom: 0.65rem;
+}
+
+/* ========== WORKS + TÉMOIGNAGES — reveal bidirectionnel (descente / remontée) ========== */
+[data-ulif-home-reveal] [data-ulif-home-reveal-item] {
+    opacity: 0;
+    will-change: opacity, transform;
+    transform: translateY(28px);
+}
+
+[data-ulif-home-reveal] .ulif_testi_timeline__row--left[data-ulif-home-reveal-item] {
+    transform: translateX(-48px);
+}
+
+[data-ulif-home-reveal] .ulif_testi_timeline__row--right[data-ulif-home-reveal-item] {
+    transform: translateX(48px);
+}
+
+[data-ulif-home-reveal].is-revealed [data-ulif-home-reveal-item] {
+    animation: ulif_home_reveal_up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+[data-ulif-home-reveal].is-revealed .ulif_testi_timeline__row--left[data-ulif-home-reveal-item] {
+    animation-name: ulif_home_reveal_left;
+}
+
+[data-ulif-home-reveal].is-revealed .ulif_testi_timeline__row--right[data-ulif-home-reveal-item] {
+    animation-name: ulif_home_reveal_right;
+}
+
+[data-ulif-home-reveal].is-reveal-reset [data-ulif-home-reveal-item] {
+    animation: none !important;
+}
+
+@keyframes ulif_home_reveal_up {
+    from {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes ulif_home_reveal_left {
+    from {
+        opacity: 0;
+        transform: translateX(-48px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes ulif_home_reveal_right {
+    from {
+        opacity: 0;
+        transform: translateX(48px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-ulif-home-reveal] [data-ulif-home-reveal-item] {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+    }
 }

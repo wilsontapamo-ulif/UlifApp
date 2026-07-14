@@ -3,7 +3,7 @@ $ulif_home_faqs = isset($faqs) ? array_slice($faqs, 0, 5) : array();
 $ulif_faq_lg = isset($lg) ? $lg : 'fr';
 ?>
 <!-- suzy tache mobapp 45 — Section FAQ accueil : affiche les 5 premières questions/réponses de la base, accordéon Bootstrap. -->
-<section class="section_faq_home section_faq_v2" aria-labelledby="ulif_home_faq_title">
+<section class="section_faq_home section_faq_v2" data-ulif-faq-reveal aria-labelledby="ulif_home_faq_title">
     <div class="ulif_faq_stars" aria-hidden="true">
         <i class="fa fa-star"></i>
         <i class="fa fa-star"></i>

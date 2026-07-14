@@ -60,11 +60,22 @@ input[type="reset"]:disabled {
 
     padding-top: 12px;
 
-    padding-left: 20px;
+    padding-left: 48px !important;
 
-    padding-right: 20px;
+    padding-right: 48px !important;
 
     transition: background-color 0.35s ease, box-shadow 0.35s ease, padding 0.35s ease, backdrop-filter 0.35s ease;
+
+}
+
+
+
+/* Force le padding horizontal face à Bootstrap .navbar { padding: 0.5rem 1rem }. */
+.menu_principal nav.navbar.navbar-custom {
+
+    padding-left: 48px !important;
+
+    padding-right: 48px !important;
 
 }
 
@@ -151,6 +162,10 @@ body.ulif-page-home .navbar-custom.ulif-navbar-at-top {
     padding-bottom: 10px;
 
     padding-top: 10px;
+
+    padding-left: 48px !important;
+
+    padding-right: 48px !important;
 
 }
 
@@ -897,6 +912,16 @@ body.ulif-mobile-drawer-open {
         padding-right: 20px !important;
     }
 
+    .menu_principal nav.navbar.navbar-custom {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+
+    .navbar-custom.ulif-navbar-scrolled {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+
     .navbar-custom .navbar-collapse {
         display: none !important;
     }
@@ -1319,67 +1344,115 @@ body.ulif-mobile-drawer-open .menu_principal
 
 
 
+/* États de départ sans transition (évite le drop puis correction). */
 body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item
 
 {
 
-    position: relative;
-
+    /* Ne jamais forcer position: relative ici : ça casse le fixed de la navbar
+       et décale tout le hero jusqu'à la fin de l'intro. */
     z-index: 1055;
 
     opacity: 0;
 
-    transition: opacity 2.8s cubic-bezier(0.12, 1, 0.24, 1), transform 2.8s cubic-bezier(0.12, 1, 0.24, 1);
+    transition: none;
 
 }
 
 
 
-body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item--nav
+/* La navbar reste fixed pendant toute l'intro (pas de push du hero). */
+body.ulif-home-intro.ulif-home-intro-staggering .menu_principal nav.navbar.ulif_home_intro_item
 
 {
 
-    transition: opacity 2.8s cubic-bezier(0.12, 1, 0.24, 1), transform 2.8s cubic-bezier(0.12, 1, 0.24, 1);
+    position: fixed;
+
+    top: 0;
+
+    left: 0;
+
+    right: 0;
+
+    width: 100%;
 
 }
 
 
 
-body.ulif-home-intro.ulif-home-intro-staggering .menu_principal nav.navbar.ulif_home_intro_item--from-top
+body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item--from-top
 
 {
 
-    transform: translateY(-52px);
+    transform: translate3d(0, -20px, 0);
 
 }
 
 
 
-body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item--hero.ulif_home_intro_item--from-top
+/* Spécificité > .navbar-custom.ulif-navbar-at-top { transform: translateZ(0) }. */
+body.ulif-home-intro.ulif-home-intro-staggering .menu_principal nav.navbar.ulif_home_intro_item--from-top:not(.ulif_home_intro_item--visible)
 
 {
 
-    transform: translateY(-42px);
+    transform: translate3d(0, -24px, 0);
 
 }
 
 
 
-body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item--hero
+body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item--from-bottom
 
 {
 
-    transition: opacity 2.8s cubic-bezier(0.12, 1, 0.24, 1), transform 2.8s cubic-bezier(0.12, 1, 0.24, 1);
+    transform: translate3d(0, 16px, 0);
 
 }
 
 
 
-body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item--hero-video
+/* Transitions activées seulement après armement JS (reflow). */
+body.ulif-home-intro.ulif-home-intro-staggering.ulif-home-intro-armed .ulif_home_intro_item
 
 {
 
-    transition: opacity 2.8s cubic-bezier(0.12, 1, 0.24, 1), transform 2.8s cubic-bezier(0.12, 1, 0.24, 1);
+    transition: opacity 1.55s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+
+    will-change: opacity, transform;
+
+}
+
+
+
+body.ulif-home-intro.ulif-home-intro-staggering.ulif-home-intro-armed .ulif_home_intro_item--nav
+
+{
+
+    /* Remplace le transition du .navbar-custom (fond/padding) pour autoriser opacity+transform. */
+    transition: opacity 1.4s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.4s cubic-bezier(0.22, 0.61, 0.36, 1) !important;
+
+}
+
+
+
+body.ulif-home-intro.ulif-home-intro-staggering.ulif-home-intro-armed .ulif_home_intro_item--hero
+
+{
+
+    transition: opacity 1.5s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+
+}
+
+
+
+body.ulif-home-intro.ulif-home-intro-staggering.ulif-home-intro-armed .ulif_home_intro_item--hero-video,
+body.ulif-home-intro.ulif-home-intro-staggering.ulif-home-intro-armed .hero_enlango_subtitle.ulif_home_intro_item,
+body.ulif-home-intro.ulif-home-intro-staggering.ulif-home-intro-armed .hero_cta_wrap.ulif_home_intro_item,
+body.ulif-home-intro.ulif-home-intro-staggering.ulif-home-intro-armed .hero_stats_row.ulif_home_intro_item
+
+{
+
+    transition: opacity 1.7s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.7s cubic-bezier(0.22, 0.61, 0.36, 1);
 
 }
 
@@ -1481,7 +1554,7 @@ body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item.ulif_home_
 
     opacity: 1;
 
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
 
 }
 
@@ -1497,11 +1570,13 @@ body.ulif-home-intro.ulif-home-intro-staggering .menu_principal .navbar.fixed-to
 
 
 
-body.ulif-home-intro.ulif-home-intro-staggering .menu_principal .navbar.fixed-top.ulif_home_intro_item--visible
+body.ulif-home-intro.ulif-home-intro-staggering .menu_principal nav.navbar.ulif_home_intro_item.ulif_home_intro_item--visible
 
 {
 
-    transform: translateY(0);
+    opacity: 1;
+
+    transform: translate3d(0, 0, 0);
 
 }
 
@@ -1534,6 +1609,10 @@ body.ulif-home-intro-done .ulif_home_intro_item
     opacity: 1;
 
     transform: none;
+
+    transition: none;
+
+    will-change: auto;
 
 }
 
@@ -1574,7 +1653,13 @@ body.ulif-home-intro-done .ulif_home_intro_item
     }
 
     body.ulif-home-intro .hero_enlango_zone,
-    body.ulif-home-intro .hero_enlango_visual
+    body.ulif-home-intro .hero_enlango_visual,
+    body.ulif-home-intro .menu_principal nav.navbar,
+    body.ulif-home-intro .hero_enlango_title .ulif_home_intro_word,
+    body.ulif-home-intro .ulif_home_intro_avatars,
+    body.ulif-home-intro .hero_enlango_subtitle,
+    body.ulif-home-intro .hero_cta_wrap,
+    body.ulif-home-intro .hero_stats_row
     {
         opacity: 1 !important;
         transform: none !important;
@@ -1585,39 +1670,37 @@ body.ulif-home-intro-done .ulif_home_intro_item
 
 
 
-/* suzy tache mobapp 45 — Intro accueil séquentielle : zone texte (gauche→droite), visuel en fondu doux. */
-body.ulif-home-intro.ulif-home-intro-staggering .hero_enlango_zone
-{
-    transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-body.ulif-home-intro.ulif-home-intro-staggering .hero_enlango_visual
-{
-    transition: opacity 1.15s ease-out;
-}
-
-body.ulif-home-intro.ulif-home-intro-staggering .hero_enlango_zone.ulif_hero_reveal--pending
+/* Empêche le flash de contenu avant le démarrage de la séquence intro.
+   Navbar : une fois --visible, cette règle ne doit plus gagner (sinon snap en fin d'intro). */
+body.ulif-home-intro:not(.ulif-home-intro-done) .menu_principal nav.navbar:not(.ulif_home_intro_item--visible),
+body.ulif-home-intro:not(.ulif-home-intro-done) .hero_enlango_title .ulif_home_intro_word:not(.ulif_home_intro_item--visible),
+body.ulif-home-intro:not(.ulif-home-intro-done) .ulif_home_intro_avatars:not(.ulif_home_intro_item--visible),
+body.ulif-home-intro:not(.ulif-home-intro-done) .hero_enlango_subtitle:not(.ulif_home_intro_item--visible),
+body.ulif-home-intro:not(.ulif-home-intro-done) .hero_enlango_visual:not(.ulif_home_intro_item--visible),
+body.ulif-home-intro:not(.ulif-home-intro-done) .hero_cta_wrap:not(.ulif_home_intro_item--visible),
+body.ulif-home-intro:not(.ulif-home-intro-done) .hero_stats_row:not(.ulif_home_intro_item--visible)
 {
     opacity: 0;
-    transform: translateX(-56px);
 }
 
-body.ulif-home-intro.ulif-home-intro-staggering .hero_enlango_visual.ulif_hero_reveal--pending
-{
-    opacity: 0;
-    transform: none;
-}
-
-body.ulif-home-intro.ulif-home-intro-staggering .hero_enlango_zone.ulif_hero_reveal--visible
-{
-    opacity: 1;
-    transform: translateX(0);
-}
-
-body.ulif-home-intro.ulif-home-intro-staggering .hero_enlango_visual.ulif_hero_reveal--visible
+body.ulif-home-intro.ulif-home-intro-staggering .menu_principal nav.navbar.ulif_home_intro_item.ulif_home_intro_item--visible,
+body.ulif-home-intro.ulif-home-intro-staggering .ulif_home_intro_item.ulif_home_intro_item--visible,
+body.ulif-home-intro-done .menu_principal nav.navbar,
+body.ulif-home-intro-done .hero_enlango_title .ulif_home_intro_word,
+body.ulif-home-intro-done .ulif_home_intro_avatars,
+body.ulif-home-intro-done .hero_enlango_subtitle,
+body.ulif-home-intro-done .hero_enlango_visual,
+body.ulif-home-intro-done .hero_cta_wrap,
+body.ulif-home-intro-done .hero_stats_row
 {
     opacity: 1;
-    transform: none;
+}
+
+/* Intro accueil : animations granulaires gérées via .ulif_home_intro_item. */
+.hero_avatar_stack.ulif_home_intro_avatars
+{
+    display: inline-flex;
+    vertical-align: middle;
 }
 
 
@@ -1991,6 +2074,10 @@ body.ulif-home-intro.ulif-home-intro-staggering .hero_enlango_visual.ulif_hero_r
 
     flex-direction: column;
 
+    align-items: center;
+
+    text-align: center;
+
     min-width: 0;
 
 }
@@ -2001,6 +2088,10 @@ body.ulif-home-intro.ulif-home-intro-staggering .hero_enlango_visual.ulif_hero_r
 
 {
 
+    display: block;
+
+    width: 100%;
+
     font-size: 1.75rem;
 
     font-weight: 800;
@@ -2008,6 +2099,8 @@ body.ulif-home-intro.ulif-home-intro-staggering .hero_enlango_visual.ulif_hero_r
     line-height: 1.1;
 
     color: #1A1A1A;
+
+    text-align: center;
 
 }
 
@@ -2024,6 +2117,10 @@ body.ulif-home-intro.ulif-home-intro-staggering .hero_enlango_visual.ulif_hero_r
     color: #888888;
 
     line-height: 1.3;
+
+    white-space: nowrap;
+
+    text-align: center;
 
 }
 
@@ -7169,12 +7266,49 @@ html
 
 }
 
+/* Conteneur footer — atmosphère + support pour le glassmorphism */
+.ulif_site_footer {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse 90% 70% at 12% -8%, rgba(224, 150, 32, 0.28), transparent 52%),
+        radial-gradient(ellipse 75% 55% at 92% 108%, rgba(245, 192, 103, 0.14), transparent 48%),
+        radial-gradient(ellipse 60% 40% at 50% 40%, rgba(224, 150, 32, 0.06), transparent 70%),
+        linear-gradient(165deg, #1c1814 0%, #12100e 48%, #0a0a0a 100%);
+}
+
+.ulif_site_footer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(115deg, transparent 0%, rgba(255, 255, 255, 0.05) 42%, transparent 68%),
+        radial-gradient(circle at 70% 20%, rgba(255, 217, 160, 0.08), transparent 35%);
+    opacity: 0.85;
+}
+
 .app_footer
 
 {
 
-    background-color: #111111;
-
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(
+        165deg,
+        rgba(255, 255, 255, 0.07) 0%,
+        rgba(255, 255, 255, 0.04) 55%,
+        rgba(255, 255, 255, 0.05) 100%
+    );
+    backdrop-filter: blur(28px) saturate(85%);
+    -webkit-backdrop-filter: blur(28px) saturate(85%);
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        inset 0 -1px 0 rgba(224, 150, 32, 0.08),
+        0 -18px 48px rgba(0, 0, 0, 0.18);
     margin-bottom: 0;
 
     padding-bottom: 0;
@@ -7329,8 +7463,11 @@ html
 
 {
 
-    background-color: #0a0a0a;
-
+    position: relative;
+    z-index: 1;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(24px) saturate(80%);
+    -webkit-backdrop-filter: blur(24px) saturate(80%);
     color: rgba(255, 255, 255, 0.88);
 
     padding: 14px 20px;
@@ -7343,7 +7480,8 @@ html
 
     margin-bottom: 0;
 
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 
     text-align: center;
 
@@ -7463,9 +7601,9 @@ html
 
         padding-top: 10px;
 
-        padding-left: 20px;
+        padding-left: 48px !important;
 
-        padding-right: 20px;
+        padding-right: 48px !important;
 
         column-gap: 20px;
 
@@ -7476,6 +7614,10 @@ html
         padding-bottom: 8px;
 
         padding-top: 8px;
+
+        padding-left: 48px !important;
+
+        padding-right: 48px !important;
 
     }
 
@@ -7553,11 +7695,13 @@ html
 
         align-items: center !important;
 
+        display: flex !important;
+
         flex-direction: row;
 
         flex-wrap: nowrap;
 
-        gap: normal;
+        gap: 0;
 
         justify-content: center;
 
@@ -7572,6 +7716,13 @@ html
         padding: 0;
 
         white-space: normal;
+
+    }
+
+    /* Espacement desktop entre chaque lien — marge explicite (plus fiable que gap). */
+    .navbar-custom.navbar-expand-lg .navbar-nav > .nav-item + .nav-item {
+
+        margin-left: 15px;
 
     }
 
@@ -7615,7 +7766,7 @@ html
 
     }
 
-    .navbar-custom .nav-link {
+    .navbar-custom.navbar-expand-lg .navbar-nav .nav-link {
 
         background-color: transparent;
 
@@ -7627,7 +7778,7 @@ html
 
         margin: 0;
 
-        padding: 8px 16px;
+        padding: 8px 4px;
 
         text-transform: none;
 
@@ -7778,7 +7929,131 @@ html
 
         padding-right: 15px;
 
-        margin-bottom: 32px;
+        margin-bottom: 0;
+
+    }
+
+    /* Mobile : titre → sous-titre → vidéo → bouton → stats. */
+    .section_accueil_hero_v2 .hero_enlango_row {
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: stretch !important;
+
+        margin-left: 0;
+
+        margin-right: 0;
+
+    }
+
+    .section_accueil_hero_v2 .hero_enlango_content,
+    .section_accueil_hero_v2 .hero_enlango_zone {
+
+        display: contents;
+
+    }
+
+    .section_accueil_hero_v2 .hero_enlango_title {
+
+        order: 1;
+
+        width: 100%;
+
+        text-align: center;
+
+        font-size: clamp(1.95rem, 7vw, 2.35rem);
+
+        line-height: 1.18;
+
+    }
+
+    .section_accueil_hero_v2 .hero_enlango_subtitle {
+
+        order: 2;
+
+        width: 100%;
+
+        max-width: 100%;
+
+        text-align: center;
+
+        margin-left: auto;
+
+        margin-right: auto;
+
+    }
+
+    .section_accueil_hero_v2 .hero_enlango_visual {
+
+        order: 3;
+
+        width: 100%;
+
+        max-width: 100%;
+
+        flex: 0 0 auto;
+
+        margin-top: 8px;
+
+        margin-bottom: 28px;
+
+        padding-left: 0;
+
+        padding-right: 0;
+
+    }
+
+    .section_accueil_hero_v2 .hero_visual_wrapper {
+
+        max-width: 100%;
+
+        margin-left: auto;
+
+        margin-right: auto;
+
+    }
+
+    .section_accueil_hero_v2 .hero_cta_wrap {
+
+        order: 4;
+
+        width: 100%;
+
+        display: flex;
+
+        justify-content: center;
+
+        text-align: center;
+
+        margin-bottom: 20px;
+
+    }
+
+    .section_accueil_hero_v2 .hero_btn_cta {
+
+        min-width: 200px;
+
+        max-width: 280px;
+
+        padding: 11px 24px;
+
+        font-size: 0.9rem;
+
+        gap: 8px;
+
+    }
+
+    .section_accueil_hero_v2 .hero_stats_row {
+
+        order: 5;
+
+        width: 100%;
+
+        justify-content: space-between;
+
+        gap: 10px 12px;
 
     }
 
@@ -8160,7 +8435,7 @@ html
 
     .footer {
 
-        background-color: #0a0a0a;
+        background: rgba(255, 255, 255, 0.03);
 
         height: auto; /* Laisse le bandeau copyright s'adapter au texte sur mobile. */
 
@@ -8472,7 +8747,7 @@ html
     /* suzy tache mobapp 45 — Hero v2 petit écran : stats empilées, cartes flottantes masquées pour lisibilité. */
     .hero_enlango_title {
 
-        font-size: 1.55rem;
+        font-size: clamp(1.85rem, 7.5vw, 2.15rem);
 
     }
 
@@ -8514,9 +8789,15 @@ html
 
     .hero_btn_cta {
 
-        min-width: 100%;
+        min-width: 180px;
 
-        max-width: 320px;
+        max-width: 260px;
+
+        width: auto;
+
+        padding: 10px 22px;
+
+        font-size: 0.875rem;
 
     }
 
@@ -8706,7 +8987,7 @@ html
 
     {
 
-        background-color: #0a0a0a;
+        background: rgba(255, 255, 255, 0.03);
 
         float: none;
 
@@ -9277,9 +9558,9 @@ html
 
     padding-bottom: 10px;
 
-    padding-left: 20px;
+    padding-left: 30px;
 
-    padding-right: 20px;
+    padding-right: 30px;
 
     z-index: 5000;
 
@@ -10480,7 +10761,8 @@ html
 .ulif_footer_social_row { /* suzy tache mobapp 45 — Ligne réseaux sociaux sous les colonnes. */
     margin-top: 12px; /* suzy tache mobapp 45 — Sépare la zone sociale du bloc principal. */
     padding-top: 12px; /* suzy tache mobapp 45 — Respiration au-dessus de la barre sociale. */
-    border-top: 1px solid rgba(255, 255, 255, 0.12); /* suzy tache mobapp 45 — Séparateur discret. */
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 1px 0 rgba(224, 150, 32, 0.08);
     justify-content: center; /* suzy tache mobapp 45 — Centre la ligne sur toutes largeurs. */
     text-align: center;
 }
@@ -10714,6 +10996,101 @@ body
         radial-gradient(ellipse 55% 45% at 88% 78%, rgba(83, 137, 61, 0.14) 0%, rgba(83, 137, 61, 0) 65%),
         radial-gradient(ellipse 50% 40% at 70% 12%, rgba(220, 141, 0, 0.12) 0%, rgba(220, 141, 0, 0) 60%),
         linear-gradient(165deg, #ffffff 0%, #fff8ee 48%, #fff3e3 100%);
+    /* Contenu contenu dans la section — tailles fixes uniquement */
+    min-height: 0;
+    height: auto;
+    max-height: none;
+    overflow: hidden;
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+.section_categories.ulif-section-fit .ulif-section-fit__inner
+{
+    height: auto;
+    justify-content: flex-start;
+    gap: 0;
+    overflow: visible;
+}
+
+.section_categories.ulif-section-fit .ulif-section-fit__body
+{
+    flex: 0 0 auto;
+    overflow: visible;
+    min-height: 0;
+}
+
+.section_categories.ulif-section-fit .ulif-coverflow-header
+{
+    padding: 8px 12px 0;
+}
+
+.section_categories.ulif-section-fit .ulif-coverflow-header__badge
+{
+    font-size: 12px;
+    margin-bottom: 12px;
+    padding: 6px 16px;
+}
+
+.section_categories.ulif-section-fit .ulif-coverflow-header__title
+{
+    font-size: 26px;
+    margin: 0 0 12px;
+}
+
+.section_categories.ulif-section-fit .ulif-coverflow-header__text
+{
+    font-size: 15px;
+    margin: 0 auto 16px;
+}
+
+.section_categories.ulif-section-fit .ulif-coverflow-header__separator
+{
+    margin-bottom: 8px;
+}
+
+.section_categories.ulif-section-fit .ulif-coverflow-header__separator span
+{
+    width: 40px;
+}
+
+/*
+ * Conteneur un peu plus haut que le slide (ombre) ;
+ * slides centrés à 50% — restent dans la boîte, ne fuient pas la section.
+ */
+.section_categories.ulif-section-fit .ulif-coverflow
+{
+    height: 300px;
+    min-height: 300px;
+    max-height: 300px;
+    margin-top: 28px;
+    margin-bottom: 16px;
+    overflow: hidden;
+}
+
+.section_categories.ulif-section-fit .ulif-coverflow__stage
+{
+    height: 300px;
+    min-height: 300px;
+    overflow: hidden;
+}
+
+.section_categories.ulif-section-fit .ulif-coverflow__track
+{
+    overflow: visible;
+}
+
+.section_categories.ulif-section-fit .ulif-coverflow--categories .ulif-coverflow__slide
+{
+    top: 50%;
+    width: 240px;
+    height: 240px;
+}
+
+.section_categories.ulif-section-fit .ulif-coverflow__overlay-title
+{
+    padding: 12px 14px;
+    font-size: 13px;
 }
 
 .section_cours.ulif-section-fit
@@ -11064,12 +11441,6 @@ body
     top: 59%;
 }
 
-.section_categories.ulif-section-fit .ulif-coverflow
-{
-    margin-top: 1.6rem;
-    margin-bottom: 1.4rem;
-}
-
 @media (min-width: 576px)
 {
     .ulif-coverflow__slide
@@ -11083,10 +11454,32 @@ body
         height: min(60vw, 24.75rem);
     }
 
-    .ulif-coverflow--categories .ulif-coverflow__slide
+    /* Catégories : tailles fixes (pas de vw/min) */
+    .section_categories.ulif-section-fit .ulif-coverflow
     {
-        width: min(64vw, 26rem);
-        height: min(64vw, 26rem);
+        height: 360px;
+        min-height: 360px;
+        max-height: 360px;
+        margin-top: 32px;
+        margin-bottom: 20px;
+    }
+
+    .section_categories.ulif-section-fit .ulif-coverflow__stage
+    {
+        height: 360px;
+        min-height: 360px;
+    }
+
+    .section_categories.ulif-section-fit .ulif-coverflow--categories .ulif-coverflow__slide
+    {
+        top: 50%;
+        width: 300px;
+        height: 300px;
+    }
+
+    .section_categories.ulif-section-fit .ulif-coverflow-header__title
+    {
+        font-size: 28px;
     }
 }
 
@@ -11097,20 +11490,65 @@ body
     {
         height: auto;
         max-height: none;
-        overflow: visible;
         padding-bottom: 2rem;
+    }
+
+    .section_cours.ulif-section-fit
+    {
+        overflow: visible;
+    }
+
+    .section_categories.ulif-section-fit
+    {
+        padding-top: 48px;
+        padding-bottom: 48px;
+        overflow: hidden;
     }
 
     .section_categories.ulif-section-fit .ulif-coverflow
     {
-        min-height: 18rem;
-        margin-top: 1.55rem;
-        margin-bottom: 1.5rem;
+        height: 420px;
+        min-height: 420px;
+        max-height: 420px;
+        margin-top: 36px;
+        margin-bottom: 24px;
+    }
+
+    .section_categories.ulif-section-fit .ulif-coverflow__stage
+    {
+        height: 420px;
+        min-height: 420px;
+    }
+
+    .section_categories.ulif-section-fit .ulif-coverflow-header__badge
+    {
+        font-size: 13px;
+        margin-bottom: 14px;
+    }
+
+    .section_categories.ulif-section-fit .ulif-coverflow-header__title
+    {
+        font-size: 32px;
+        margin: 0 0 14px;
+    }
+
+    .section_categories.ulif-section-fit .ulif-coverflow-header__text
+    {
+        font-size: 16px;
+        margin: 0 auto 20px;
     }
 
     .section_categories.ulif-section-fit .ulif-coverflow--categories .ulif-coverflow__slide
     {
-        top: 59%;
+        top: 50%;
+        width: 340px;
+        height: 340px;
+    }
+
+    .section_categories.ulif-section-fit .ulif-coverflow__overlay-title
+    {
+        padding: 14px 16px;
+        font-size: 15px;
     }
 
     .section_cours.ulif-section-fit .ulif-coverflow
@@ -11156,18 +11594,6 @@ body
         height: min(52.5vw, 31.5rem);
     }
 
-    .ulif-coverflow--categories .ulif-coverflow__slide
-    {
-        width: min(58vw, 35rem);
-        height: min(58vw, 35rem);
-    }
-
-    .ulif-coverflow--categories .ulif-coverflow__card,
-    .ulif-coverflow--categories .ulif-coverflow__img
-    {
-        border-radius: 14px;
-    }
-
     .ulif-coverflow__card
     {
         border-radius: 14px;
@@ -11187,10 +11613,37 @@ body
         height: min(42vw, 34.5rem);
     }
 
-    .ulif-coverflow--categories .ulif-coverflow__slide
+    .section_categories.ulif-section-fit
     {
-        width: min(50vw, 40rem);
-        height: min(50vw, 40rem);
+        padding-top: 56px;
+        padding-bottom: 56px;
+    }
+
+    .section_categories.ulif-section-fit .ulif-coverflow
+    {
+        height: 460px;
+        min-height: 460px;
+        max-height: 460px;
+        margin-top: 40px;
+        margin-bottom: 28px;
+    }
+
+    .section_categories.ulif-section-fit .ulif-coverflow__stage
+    {
+        height: 460px;
+        min-height: 460px;
+    }
+
+    .section_categories.ulif-section-fit .ulif-coverflow--categories .ulif-coverflow__slide
+    {
+        top: 50%;
+        width: 380px;
+        height: 380px;
+    }
+
+    .section_categories.ulif-section-fit .ulif-coverflow-header__title
+    {
+        font-size: 34px;
     }
 }
 
@@ -11199,6 +11652,45 @@ body
     .ulif-coverflow
     {
         min-height: 16.75rem;
+    }
+
+    .section_categories.ulif-section-fit
+    {
+        padding-top: 32px;
+        padding-bottom: 36px;
+        overflow: hidden;
+    }
+
+    .section_categories.ulif-section-fit .ulif-coverflow
+    {
+        height: 300px;
+        min-height: 300px;
+        max-height: 300px;
+        margin-top: 24px;
+        margin-bottom: 12px;
+    }
+
+    .section_categories.ulif-section-fit .ulif-coverflow__stage
+    {
+        height: 300px;
+        min-height: 300px;
+    }
+
+    .section_categories.ulif-section-fit .ulif-coverflow--categories .ulif-coverflow__slide
+    {
+        top: 50%;
+        width: 240px;
+        height: 240px;
+    }
+
+    .section_categories.ulif-section-fit .ulif-coverflow-header__title
+    {
+        font-size: 22px;
+    }
+
+    .section_categories.ulif-section-fit .ulif-coverflow-header__text
+    {
+        font-size: 14px;
     }
 
     .section_cours.ulif-section-fit .ulif-coverflow
@@ -11296,6 +11788,27 @@ body
     {
         width: min(42vw, 16rem);
         height: min(42vw, 16rem);
+    }
+
+    /* Garde les tailles fixes catégories même en fenêtre basse */
+    .section_categories.ulif-section-fit .ulif-coverflow
+    {
+        height: 300px;
+        min-height: 300px;
+        max-height: 300px;
+    }
+
+    .section_categories.ulif-section-fit .ulif-coverflow__stage
+    {
+        height: 300px;
+        min-height: 300px;
+    }
+
+    .section_categories.ulif-section-fit .ulif-coverflow--categories .ulif-coverflow__slide
+    {
+        top: 50%;
+        width: 240px;
+        height: 240px;
     }
 
     .ulif-coverflow--courses .ulif-coverflow__slide
@@ -11404,16 +11917,20 @@ body
     }
 }
 
-/* Accueil : masque le debordement horizontal des slides coverflow catégories/cours */
+/* Accueil : masque le debordement horizontal des slides coverflow */
 body.ulif-page-home
 {
     overflow-x: hidden;
 }
 
-body.ulif-page-home .section_categories.ulif-section-fit,
 body.ulif-page-home .section_cours.ulif-section-fit
 {
-    overflow-x: hidden;
+    overflow: hidden;
+}
+
+body.ulif-page-home .section_categories.ulif-section-fit
+{
+    overflow: hidden;
 }
 
 /* Bottom navigation user : forme pilule continue sur tous les états. */
