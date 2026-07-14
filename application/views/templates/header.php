@@ -96,7 +96,7 @@ header('Content-type: text/html; charset=UTF-8');
 
     <link rel="stylesheet" type="text/css" href="<?=import_url('slick/slick-theme.css');?>">
 
-    <link rel="stylesheet" type="text/css" href="<?=import_url('css/style.css');?>?v=20260714z"/>
+    <link rel="stylesheet" type="text/css" href="<?=import_url('css/style.css');?>?v=20260714z1"/>
     <link rel="stylesheet" type="text/css" href="<?=import_url('css/ulif-sections-v3.css');?>?v=20260714s"/>
 
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">

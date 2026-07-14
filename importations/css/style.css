@@ -11957,8 +11957,8 @@ body.ulif-page-home .section_categories.ulif-section-fit
 
     .ulif_bottom_nav_item.is-active
     {
-        background-color: #E09724;
-        color: #FFFFFF;
+        background-color: #E097242E;
+        color: #E09724 !important;
     }
 }
 
