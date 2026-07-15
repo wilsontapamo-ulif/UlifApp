@@ -36,9 +36,13 @@ if ($mobile_header_title_space !== false) {
 ?>
 
 <?php if (!empty($mobile_header_profile)): ?>
+<?php if ($mobile_header_profile === 'user'): ?>
+<header class="ulif_mobile_header_bar ulif_mobile_header_bar--user" role="banner" aria-label="<?=htmlspecialchars($mobile_header_title_full, ENT_QUOTES, 'UTF-8')?>">
+<?php else: ?>
 <header class="ulif_mobile_header d-md-none<?=($mobile_header_modifier !== '') ? ' '.htmlspecialchars($mobile_header_modifier, ENT_QUOTES, 'UTF-8') : ''?>" role="banner" aria-label="<?=htmlspecialchars($mobile_header_title_full, ENT_QUOTES, 'UTF-8')?>">
     <?php if ($mobile_header_show_arc): ?><div class="ulif_mobile_header_arc" aria-hidden="true"></div><?php endif; ?>
     <div class="ulif_mobile_header_bar">
+<?php endif; ?>
         <div class="ulif_mobile_header_brand">
             <?php if ($mobile_header_show_logo): ?>
             <a href="<?=base_url().$lg.'/'?>" class="ulif_mobile_header_logo_link"><img src="<?=base_url().'importations/assets/img/logo.png'?>" alt="ULiF" class="ulif_mobile_header_logo"></a>
@@ -87,7 +91,9 @@ if ($mobile_header_title_space !== false) {
                 <?php endif; ?>
             <?php endforeach; ?>
         </div>
+<?php if ($mobile_header_profile !== 'user'): ?>
     </div>
+<?php endif; ?>
 </header>
 
 <?php if ($mobile_header_profile === 'user'): ?>

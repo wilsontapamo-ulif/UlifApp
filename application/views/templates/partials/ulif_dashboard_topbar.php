@@ -1,0 +1,106 @@
+<?php
+defined('BASEPATH') OR exit('No direct script access allowed');
+
+$topbar_first_name = !empty($user->prenom) ? $user->prenom : (!empty($_SESSION['prenom']) ? $_SESSION['prenom'] : 'Utilisateur');
+$topbar_last_name = !empty($user->nom) ? $user->nom : (!empty($_SESSION['nom']) ? $_SESSION['nom'] : '');
+$topbar_initials = strtoupper(substr($topbar_first_name, 0, 1) . substr($topbar_last_name, 0, 1));
+$topbar_profile_photo = '';
+foreach (array('photo', 'photo_profil', 'avatar', 'img_user') as $topbar_photo_field) {
+    if (!empty($user->{$topbar_photo_field})) {
+        $topbar_profile_photo = $user->{$topbar_photo_field};
+        break;
+    }
+}
+
+$topbar_membership_level = isset($_SESSION['niveau_adhesion']) ? (int) $_SESSION['niveau_adhesion'] : 1;
+$topbar_profile_label = $topbar_membership_level === 3
+    ? 'Membre annuel'
+    : ($topbar_membership_level === 2 ? 'Membre mensuel' : 'Membre Ulif');
+$topbar_unread = !empty($unread_messages_count) ? (int) $unread_messages_count : 0;
+$topbar_notifications = isset($header_notifications) && is_array($header_notifications)
+    ? $header_notifications
+    : (isset($dashboard_announcements) && is_array($dashboard_announcements) ? array_slice($dashboard_announcements, 0, 3) : array());
+?>
+
+<div class="ulif-dashboard-topbar-shell offset-md-2 col-sm-12 col-md-10">
+    <header class="ulif-dashboard-topbar">
+        <form class="ulif-global-search" action="<?=site_url('u/search')?>" method="post" role="search">
+            <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'search')); ?>
+            <label class="sr-only" for="ulif-global-search-input">Rechercher une formation</label>
+            <input id="ulif-global-search-input" name="cle" type="search" placeholder="Rechercher une formation, un module..." autocomplete="off">
+            <input type="hidden" name="web" value="1">
+        </form>
+        <div class="ulif-topbar-actions">
+            <div class="ulif-topbar-dropdown">
+                <button type="button" class="ulif-icon-button ulif-dropdown-toggle" aria-label="Notifications" aria-haspopup="true" aria-expanded="false" aria-controls="ulif-topbar-notifications-menu">
+                    <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'bell-solid')); ?>
+                    <?php if ($topbar_unread > 0): ?><span class="ulif-notification-dot"><?=min(99, $topbar_unread)?></span><?php endif; ?>
+                </button>
+                <div id="ulif-topbar-notifications-menu" class="ulif-dropdown-menu ulif-notifications-menu" role="menu" hidden>
+                    <div class="ulif-dropdown-header"><div><small>Notifications</small><strong>Derniers messages</strong></div><?php if ($topbar_unread > 0): ?><span><?=$topbar_unread?> non lu<?=$topbar_unread > 1 ? 's' : ''?></span><?php endif; ?></div>
+                    <div class="ulif-dropdown-messages">
+                        <?php if (!empty($topbar_notifications)): foreach ($topbar_notifications as $topbar_notification): ?>
+                            <a href="<?=site_url('u/messages')?>" role="menuitem" class="ulif-dropdown-message">
+                                <span><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'messages')); ?></span>
+                                <div><strong><?=htmlspecialchars(localized_db_field($topbar_notification, 'libelle'), ENT_QUOTES, 'UTF-8')?></strong><small><?=!empty($topbar_notification->date_envoi) ? date('d/m/Y', strtotime($topbar_notification->date_envoi)) : 'Ulif'?></small></div>
+                            </a>
+                        <?php endforeach; else: ?>
+                            <div class="ulif-dropdown-empty">Aucun nouveau message.</div>
+                        <?php endif; ?>
+                    </div>
+                    <a href="<?=site_url('u/messages')?>" role="menuitem" class="ulif-dropdown-footer">Tout voir <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'arrow')); ?></a>
+                </div>
+            </div>
+            <div class="ulif-topbar-dropdown">
+                <button type="button" class="ulif-profile-pill ulif-dropdown-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="ulif-topbar-profile-menu">
+                    <span class="ulif-avatar"><?php if ($topbar_profile_photo !== ''): ?><img src="<?=htmlspecialchars($topbar_profile_photo, ENT_QUOTES, 'UTF-8')?>" alt=""><?php else: ?><?=htmlspecialchars($topbar_initials, ENT_QUOTES, 'UTF-8')?><?php endif; ?></span>
+                    <span class="ulif-profile-copy"><strong><?=htmlspecialchars(trim($topbar_first_name . ' ' . $topbar_last_name), ENT_QUOTES, 'UTF-8')?></strong><small><?=htmlspecialchars($topbar_profile_label, ENT_QUOTES, 'UTF-8')?></small></span>
+                    <span class="ulif-profile-chevron"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'arrow')); ?></span>
+                </button>
+                <div id="ulif-topbar-profile-menu" class="ulif-dropdown-menu ulif-profile-menu" role="menu" hidden>
+                    <div class="ulif-dropdown-user"><span class="ulif-avatar"><?=htmlspecialchars($topbar_initials, ENT_QUOTES, 'UTF-8')?></span><div><strong><?=htmlspecialchars(trim($topbar_first_name . ' ' . $topbar_last_name), ENT_QUOTES, 'UTF-8')?></strong><small><?=htmlspecialchars($topbar_profile_label, ENT_QUOTES, 'UTF-8')?></small></div></div>
+                    <a href="<?=site_url('u/settings')?>" role="menuitem"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'user')); ?><span>Profil</span></a>
+                    <a href="<?=site_url('u/settings')?>#account-settings" role="menuitem"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'settings')); ?><span>Paramètres</span></a>
+                    <a href="<?=site_url('deconnexion')?>" role="menuitem" class="is-danger"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'logout')); ?><span>Déconnexion</span></a>
+                </div>
+            </div>
+        </div>
+    </header>
+</div>
+
+<script>
+(function () {
+    var dropdowns = document.querySelectorAll('.ulif-topbar-dropdown');
+    function closeDropdown(dropdown) {
+        var toggle = dropdown.querySelector('.ulif-dropdown-toggle');
+        var menu = dropdown.querySelector('.ulif-dropdown-menu');
+        if (!toggle || !menu) { return; }
+        toggle.setAttribute('aria-expanded', 'false');
+        menu.hidden = true;
+        dropdown.classList.remove('is-open');
+    }
+    Array.prototype.forEach.call(dropdowns, function (dropdown) {
+        var toggle = dropdown.querySelector('.ulif-dropdown-toggle');
+        var menu = dropdown.querySelector('.ulif-dropdown-menu');
+        if (!toggle || !menu) { return; }
+        toggle.addEventListener('click', function (event) {
+            event.stopPropagation();
+            var willOpen = menu.hidden;
+            Array.prototype.forEach.call(dropdowns, closeDropdown);
+            if (willOpen) {
+                menu.hidden = false;
+                toggle.setAttribute('aria-expanded', 'true');
+                dropdown.classList.add('is-open');
+            }
+        });
+    });
+    document.addEventListener('click', function (event) {
+        Array.prototype.forEach.call(dropdowns, function (dropdown) {
+            if (!dropdown.contains(event.target)) { closeDropdown(dropdown); }
+        });
+    });
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') { Array.prototype.forEach.call(dropdowns, closeDropdown); }
+    });
+}());
+</script>
