@@ -16,8 +16,11 @@ $aff_url = '';
 if ($has_affiliate && !empty($user->affiliated_code)) {
     $aff_url = base_url() . $lg . '/u/pay?affiliation_code=' . $user->affiliated_code;
 }
+$settings_target_lang = ($lg === 'en') ? 'fr' : 'en';
+$settings_lang_code = strtoupper($lg === 'en' ? 'en' : 'fr');
+$settings_lang_label = ($lg === 'en') ? t('settings_language_english') : t('settings_language_french');
 ?>
-<link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/settings.css' ?>?v=20260714b">
+<link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/settings.css' ?>?v=20260715c">
 
 <div class="col-12 col-md-10 offset-md-2">
     <div class="content_userspace w-100 h-100 ulif_settings_shell" id="account-settings">
@@ -43,7 +46,7 @@ if ($has_affiliate && !empty($user->affiliated_code)) {
                 <p class="ulif_settings_hero__text"><?= t('settings_page_subtitle') ?></p>
             </header>
 
-            <div class="ulif_settings_layout <?= $has_affiliate ? 'ulif_settings_layout--split' : 'ulif_settings_layout--solo' ?>">
+            <div class="ulif_settings_layout ulif_settings_layout--split">
 
                 <article class="ulif_settings_card ulif_settings_reveal" style="--ulif-settings-delay: 80ms;">
                     <div class="ulif_settings_card__head">
@@ -220,6 +223,46 @@ if ($has_affiliate && !empty($user->affiliated_code)) {
                             <?php endif; ?>
                         </form>
                     </article>
+
+                    <div class="ulif_settings_profile_chip ulif_settings_lang_chip">
+                        <span class="ulif_settings_avatar" aria-hidden="true">
+                            <i class="fa fa-globe"></i>
+                        </span>
+                        <div class="ulif_settings_lang_chip__text">
+                            <strong><?= t('menu_language') ?></strong>
+                            <small><?= htmlspecialchars($settings_lang_label, ENT_QUOTES, 'UTF-8') ?> · <?= htmlspecialchars($settings_lang_code, ENT_QUOTES, 'UTF-8') ?></small>
+                        </div>
+                        <a class="ulif_lang_toggle ulif_settings_lang_toggle <?= ($lg === 'en') ? 'is-en' : 'is-fr' ?>"
+                            href="<?= base_url() . $lg . '/change_language/' . $settings_target_lang ?>"
+                            aria-label="<?= t('menu_language') ?>">
+                            <span class="ulif_lang_toggle_track">
+                                <span class="ulif_lang_toggle_thumb" aria-hidden="true"></span>
+                                <span class="ulif_lang_toggle_label ulif_lang_toggle_label-fr">FR</span>
+                                <span class="ulif_lang_toggle_label ulif_lang_toggle_label-en">EN</span>
+                            </span>
+                        </a>
+                    </div>
+                </aside>
+                <?php else: ?>
+                <aside class="ulif_settings_side ulif_settings_side--lang-only ulif_settings_reveal" style="--ulif-settings-delay: 140ms;">
+                    <div class="ulif_settings_profile_chip ulif_settings_lang_chip">
+                        <span class="ulif_settings_avatar" aria-hidden="true">
+                            <i class="fa fa-globe"></i>
+                        </span>
+                        <div class="ulif_settings_lang_chip__text">
+                            <strong><?= t('menu_language') ?></strong>
+                            <small><?= htmlspecialchars($settings_lang_label, ENT_QUOTES, 'UTF-8') ?> · <?= htmlspecialchars($settings_lang_code, ENT_QUOTES, 'UTF-8') ?></small>
+                        </div>
+                        <a class="ulif_lang_toggle ulif_settings_lang_toggle <?= ($lg === 'en') ? 'is-en' : 'is-fr' ?>"
+                            href="<?= base_url() . $lg . '/change_language/' . $settings_target_lang ?>"
+                            aria-label="<?= t('menu_language') ?>">
+                            <span class="ulif_lang_toggle_track">
+                                <span class="ulif_lang_toggle_thumb" aria-hidden="true"></span>
+                                <span class="ulif_lang_toggle_label ulif_lang_toggle_label-fr">FR</span>
+                                <span class="ulif_lang_toggle_label ulif_lang_toggle_label-en">EN</span>
+                            </span>
+                        </a>
+                    </div>
                 </aside>
                 <?php endif; ?>
 

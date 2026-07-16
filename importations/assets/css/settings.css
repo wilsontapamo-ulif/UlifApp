@@ -135,6 +135,7 @@
 
 .ulif_settings_layout--split {
     grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.85fr);
+    align-items: stretch;
 }
 
 .ulif_settings_layout--solo {
@@ -143,10 +144,16 @@
     margin: 0 auto;
 }
 
+.ulif_settings_layout--split > .ulif_settings_card {
+    height: 100%;
+}
+
 .ulif_settings_side {
     display: flex;
     flex-direction: column;
     gap: 16px;
+    height: 100%;
+    min-height: 0;
 }
 
 .ulif_settings_profile_chip {
@@ -186,6 +193,39 @@
     font-size: 0.75rem;
 }
 
+.ulif_settings_lang_chip {
+    flex: 0 0 auto;
+    margin-top: auto;
+    justify-content: space-between;
+}
+
+.ulif_settings_lang_chip__text {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.ulif_settings_lang_chip .ulif_settings_avatar {
+    font-size: 1rem;
+}
+
+.ulif_settings_lang_toggle {
+    flex: 0 0 auto;
+    margin-left: 8px;
+    text-decoration: none;
+    border-bottom: none;
+}
+
+.ulif_settings_lang_toggle:hover,
+.ulif_settings_lang_toggle:focus {
+    text-decoration: none;
+    border-bottom: none;
+    opacity: 0.96;
+}
+
+.ulif_settings_side--lang-only {
+    justify-content: flex-end;
+}
+
 /* --- Cards --- */
 .ulif_settings_card {
     background: rgba(255, 255, 255, 0.92);
@@ -198,7 +238,25 @@
 }
 
 .ulif_settings_card--affiliate {
-    background: linear-gradient(180deg, #fff 0%, #fffaf3 100%);
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background:
+        radial-gradient(ellipse 120% 70% at 50% 100%, rgba(224, 150, 32, 0.1), transparent 55%),
+        linear-gradient(180deg, #fff 0%, #fffaf3 55%, #fff7eb 100%);
+}
+
+.ulif_settings_card--affiliate .ulif_settings_form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.ulif_settings_card--affiliate .ulif_settings_form > .ulif_settings_btn {
+    margin-top: auto;
 }
 
 .ulif_settings_card__head {
@@ -487,6 +545,29 @@ select.ulif_settings_input {
 
     .ulif_settings_layout--split {
         grid-template-columns: 1fr;
+        align-items: start;
+    }
+
+    .ulif_settings_layout--split > .ulif_settings_card,
+    .ulif_settings_side {
+        height: auto;
+    }
+
+    .ulif_settings_card--affiliate {
+        flex: none;
+    }
+
+    .ulif_settings_card--affiliate .ulif_settings_form > .ulif_settings_btn {
+        margin-top: 4px;
+    }
+
+    .ulif_settings_lang_chip,
+    .ulif_settings_side--lang-only {
+        margin-top: 0;
+    }
+
+    .ulif_settings_side--lang-only {
+        justify-content: flex-start;
     }
 
     .ulif_settings_hero {

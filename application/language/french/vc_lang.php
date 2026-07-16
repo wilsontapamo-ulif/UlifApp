@@ -1755,6 +1755,8 @@ $lang["settings_affiliate_choose_network"] = "Choisissez un réseau pour partage
 $lang["settings_affiliate_whatsapp_message"] = "Rejoignez ulif.app et profitez de services premium !";
 $lang["settings_affiliate_email_subject"] = "Rejoignez ulif.app";
 $lang["settings_affiliate_email_body"] = "Bonjour,\n\nRejoignez ulif.app en utilisant mon lien d'affiliation et accédez à nos modules de formation exclusifs :";
+$lang["settings_language_french"] = "Français";
+$lang["settings_language_english"] = "Anglais";
 
 // Legacy keys still used in views
 $lang["accueil"] = "Accueil";
