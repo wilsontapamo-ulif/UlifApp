@@ -1218,6 +1218,17 @@ $lang["score"] = "Score obtained";
 
 $lang["all_transactions"] = "All your transactions";
 
+$lang["paiements_page_subtitle"] = "Review the detailed history of your payments and subscriptions on ulif.app.";
+$lang["paiements_table_title"] = "Your transaction history";
+$lang["paiements_table_desc"] = "Detailed list of your completed payment operations.";
+$lang["paiements_kpi_total"] = "Transactions";
+$lang["paiements_kpi_success"] = "Successful";
+$lang["paiements_kpi_failed"] = "Failed";
+$lang["paiements_status_success"] = "Success";
+$lang["paiements_status_failed"] = "Failed";
+$lang["paiements_empty_title"] = "No transactions";
+$lang["paiements_empty"] = "You have not made any payments yet. Your transactions will appear here.";
+
 
 
 $lang["type_operation"] = "Operation Type";

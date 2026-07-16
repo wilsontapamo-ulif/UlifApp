@@ -20,9 +20,9 @@ $settings_target_lang = ($lg === 'en') ? 'fr' : 'en';
 $settings_lang_code = strtoupper($lg === 'en' ? 'en' : 'fr');
 $settings_lang_label = ($lg === 'en') ? t('settings_language_english') : t('settings_language_french');
 ?>
-<link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/settings.css' ?>?v=20260715c">
+<link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/settings.css' ?>?v=20260716b">
 
-<div class="col-12 col-md-10 offset-md-2">
+<div class="col-12 col-md-10 offset-md-2 ulif_settings_col">
     <div class="content_userspace w-100 h-100 ulif_settings_shell" id="account-settings">
 
         <?php if (!empty($flash_message)): ?>

@@ -39,14 +39,13 @@
     inset: 0;
     pointer-events: none;
     z-index: 0;
+    background-color: #ffffff;
     background-image:
-        linear-gradient(rgba(224, 150, 32, 0.08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(224, 150, 32, 0.08) 1px, transparent 1px),
-        radial-gradient(circle, rgba(224, 150, 32, 0.05) 1px, transparent 1px);
+        linear-gradient(rgba(224, 150, 32, 0.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(224, 150, 32, 0.12) 1px, transparent 1px),
+        radial-gradient(circle, rgba(224, 150, 32, 0.06) 1px, transparent 1px);
     background-size: 40px 40px, 40px 40px, 72px 72px;
     background-position: 0 0, 0 0, 24px 24px;
-    mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, #000 25%, transparent 88%);
-    -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, #000 25%, transparent 88%);
 }
 
 .ulif_settings_page > *:not(.ulif_settings_page__grid) {
@@ -527,20 +526,193 @@ select.ulif_settings_input {
 .ulif_settings_share_circle--facebook { background: #1877F2; }
 .ulif_settings_share_circle--email { background: var(--ulif-settings-orange); }
 
+/* Grillage plein écran derrière topbar — page settings (comme stats) */
+.user_space:has(.ulif_settings_page) {
+    position: relative;
+    background: transparent !important;
+}
+
+.user_space:has(.ulif_settings_page)::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-color: #ffffff !important;
+    background-image:
+        linear-gradient(rgba(224, 150, 32, 0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(224, 150, 32, 0.14) 1px, transparent 1px),
+        radial-gradient(circle, rgba(224, 150, 32, 0.08) 1px, transparent 1px) !important;
+    background-size: 40px 40px, 40px 40px, 72px 72px !important;
+    background-position: 0 0, 0 0, 24px 24px !important;
+}
+
+.user_space:has(.ulif_settings_page) > .container-fluid,
+.user_space:has(.ulif_settings_page) > .container-fluid > .row {
+    position: relative;
+    z-index: 1;
+    background: transparent !important;
+}
+
+.user_space:has(.ulif_settings_page) .ulif-dashboard-topbar-shell {
+    position: relative;
+    z-index: 2;
+    background: transparent !important;
+}
+
+.user_space:has(.ulif_settings_page) .ulif-global-search {
+    background: rgba(255, 255, 255, 0.42) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-color: rgba(224, 150, 32, 0.22) !important;
+    box-shadow: 0 4px 18px rgba(34, 28, 17, 0.06);
+}
+
+.user_space:has(.ulif_settings_page) .ulif-icon-button,
+.user_space:has(.ulif_settings_page) .ulif-profile-pill {
+    background: rgba(255, 255, 255, 0.42) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-color: rgba(224, 150, 32, 0.22) !important;
+    box-shadow: 0 4px 14px rgba(34, 28, 17, 0.05);
+}
+
+.user_space:has(.ulif_settings_page) .ulif_mobile_header_bar--user {
+    background: rgba(255, 255, 255, 0.4) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(224, 150, 32, 0.14) !important;
+    box-shadow: none !important;
+}
+
+.user_space:has(.ulif_settings_page) .ulif_mobile_header_bar--user .ulif_mobile_header_icon_link {
+    background: rgba(255, 255, 255, 0.4) !important;
+    border-color: rgba(224, 150, 32, 0.18) !important;
+}
+
+/* Desktop : grillage sur toute la page settings */
+@media (min-width: 992px) {
+    .ulif_settings_col {
+        display: flex;
+        flex-direction: column;
+        min-height: calc(100vh - 24px);
+        position: relative;
+        z-index: 1;
+        background: transparent !important;
+    }
+
+    .content_userspace.ulif_settings_shell {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-height: 100%;
+        background: transparent !important;
+    }
+
+    .ulif_settings_page {
+        flex: 1 0 auto;
+        min-height: calc(100vh - 40px);
+        border-radius: 16px;
+        background: transparent !important;
+        overflow: hidden;
+    }
+
+    .ulif_settings_page__grid {
+        display: none !important;
+    }
+}
+
 /* --- Responsive --- */
 @media (max-width: 991.98px) {
+    .user_space:has(.ulif_settings_page) {
+        position: relative;
+        background: transparent !important;
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding-bottom: 0 !important;
+        padding-top: 72px !important;
+    }
+
+    .user_space:has(.ulif_settings_page)::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background-color: #ffffff !important;
+        background-image:
+            linear-gradient(rgba(224, 150, 32, 0.14) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(224, 150, 32, 0.14) 1px, transparent 1px),
+            radial-gradient(circle, rgba(224, 150, 32, 0.08) 1px, transparent 1px) !important;
+        background-size: 40px 40px, 40px 40px, 72px 72px !important;
+        background-position: 0 0, 0 0, 24px 24px !important;
+    }
+
+    .user_space:has(.ulif_settings_page) > .container-fluid,
+    .user_space:has(.ulif_settings_page) > .container-fluid > .row {
+        position: relative;
+        z-index: 1;
+        min-height: calc(100vh - 72px);
+        min-height: calc(100dvh - 72px);
+        background: transparent !important;
+    }
+
+    .user_space:has(.ulif_settings_page) .ulif_bottom_nav {
+        z-index: 5001;
+    }
+
+    .user_space:has(.ulif_settings_page) .ulif_bottom_nav_track {
+        background-color: rgba(255, 255, 255, 0.58) !important;
+        backdrop-filter: blur(14px) saturate(1.1);
+        -webkit-backdrop-filter: blur(14px) saturate(1.1);
+        border: 1px solid rgba(224, 150, 32, 0.18) !important;
+        box-shadow: 0 8px 28px rgba(34, 28, 17, 0.12) !important;
+    }
+
+    .ulif_settings_col {
+        flex: 0 0 100%;
+        max-width: 100%;
+        margin-left: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        display: flex;
+        flex-direction: column;
+        min-height: calc(100vh - 72px);
+        min-height: calc(100dvh - 72px);
+        background: transparent !important;
+    }
+
     .content_userspace.ulif_settings_shell {
         padding: 0 !important;
         margin: 0 !important;
         width: 100%;
         max-width: 100%;
+        background: transparent !important;
+        position: relative;
+        z-index: 1;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-height: 100%;
     }
 
     .ulif_settings_page {
-        padding: 12px 10px 88px;
+        padding: 12px 10px 120px;
         border-radius: 0;
-        min-height: auto;
+        flex: 1 0 auto;
+        min-height: calc(100vh - 72px);
+        min-height: calc(100dvh - 72px);
+        width: 100%;
+        max-width: 100%;
         overflow-x: hidden;
+        overflow-y: visible;
+        background: transparent !important;
+        position: relative;
+        z-index: 1;
+    }
+
+    .ulif_settings_page__grid {
+        display: none !important;
     }
 
     .ulif_settings_layout--split {

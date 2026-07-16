@@ -1,0 +1,777 @@
+/* ==========================================================================
+   paiements.css — Transactions (aligné Stats / Paramètres)
+   ========================================================================== */
+
+:root {
+    --ulif-paiements-orange: #E09620;
+    --ulif-paiements-orange-dark: #c86e14;
+    --ulif-paiements-black: #111111;
+    --ulif-paiements-text: #1a1a1a;
+    --ulif-paiements-muted: #6b6b6b;
+    --ulif-paiements-bg: #ffffff;
+    --ulif-paiements-soft: #f7f7f7;
+    --ulif-paiements-radius: 18px;
+    --ulif-paiements-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+}
+
+.content_userspace.ulif_paiements_shell {
+    background: transparent;
+    padding: 0;
+    width: 100%;
+    max-width: none;
+}
+
+.ulif_paiements_page {
+    position: relative;
+    padding: 16px 12px 48px;
+    overflow: hidden;
+    background: var(--ulif-paiements-bg);
+    border-radius: 16px;
+    min-height: 70vh;
+    width: 100%;
+    color: var(--ulif-paiements-text);
+    font-family: "Montserrat", "Segoe UI", sans-serif;
+}
+
+.ulif_paiements_page__grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-color: #ffffff;
+    background-image:
+        linear-gradient(rgba(224, 150, 32, 0.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(224, 150, 32, 0.12) 1px, transparent 1px),
+        radial-gradient(circle, rgba(224, 150, 32, 0.06) 1px, transparent 1px);
+    background-size: 40px 40px, 40px 40px, 72px 72px;
+    background-position: 0 0, 0 0, 24px 24px;
+}
+
+.ulif_paiements_page > *:not(.ulif_paiements_page__grid) {
+    position: relative;
+    z-index: 1;
+}
+
+.ulif_paiements_reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+        opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: var(--ulif-paiements-delay, 0ms);
+}
+
+.ulif_paiements_page.is-ready .ulif_paiements_reveal {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ulif_paiements_reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+.ulif_paiements_flash {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: rgba(224, 150, 32, 0.12);
+    color: var(--ulif-paiements-black);
+    font-weight: 600;
+}
+
+/* --- Hero --- */
+.ulif_paiements_hero {
+    text-align: center;
+    padding: 18px 12px 28px;
+}
+
+.ulif_paiements_hero__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(224, 150, 32, 0.12);
+    color: var(--ulif-paiements-orange-dark);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.ulif_paiements_hero__title {
+    margin: 14px 0 8px;
+    font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+    font-weight: 800;
+    color: var(--ulif-paiements-text);
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+}
+
+.ulif_paiements_hero__text {
+    margin: 0 auto;
+    max-width: 560px;
+    color: var(--ulif-paiements-muted);
+    font-size: 0.92rem;
+}
+
+/* --- KPIs --- */
+.ulif_paiements_kpis {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+    padding: 0 4px;
+}
+
+.ulif_paiements_kpi {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 18px;
+    border-radius: var(--ulif-paiements-radius);
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(17, 17, 17, 0.06);
+    box-shadow: var(--ulif-paiements-shadow);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    min-height: 100px;
+}
+
+.ulif_paiements_kpi:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 22px 44px rgba(224, 150, 32, 0.16);
+}
+
+.ulif_paiements_kpi__icon {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    color: #fff;
+}
+
+.ulif_paiements_kpi__icon--orange {
+    background: linear-gradient(135deg, #E09620 0%, #c86e14 100%);
+    box-shadow: 0 10px 20px rgba(224, 150, 32, 0.35);
+}
+
+.ulif_paiements_kpi__icon--dark {
+    background: linear-gradient(135deg, #1a1a1a 0%, #333333 100%);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+}
+
+.ulif_paiements_kpi__label {
+    margin: 0 0 4px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--ulif-paiements-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.ulif_paiements_kpi__value {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--ulif-paiements-black);
+    line-height: 1.1;
+}
+
+/* --- Ranking table (identique à Stats) --- */
+.ulif_stats_card {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(17, 17, 17, 0.06);
+    border-radius: var(--ulif-paiements-radius);
+    box-shadow: var(--ulif-paiements-shadow);
+    padding: 22px 20px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    width: 100%;
+}
+
+.ulif_stats_card--ranking {
+    margin: 0 4px 8px;
+}
+
+.ulif_stats_card__head {
+    margin-bottom: 14px;
+}
+
+.ulif_stats_card__head h2 {
+    margin: 0 0 4px;
+    font-size: 1rem;
+    font-weight: 750;
+    color: var(--ulif-paiements-black);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ulif_stats_card__head h2 .fa {
+    color: var(--ulif-paiements-orange);
+}
+
+.ulif_stats_card__head p {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--ulif-paiements-muted);
+}
+
+.ulif_stats_ranking_title {
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.ulif_stats_ranking_table_wrap {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 16px;
+    border: 1px solid rgba(17, 17, 17, 0.06);
+    background: #fff;
+}
+
+.ulif_stats_ranking_table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 0;
+}
+
+.ulif_stats_ranking_table thead th {
+    background: linear-gradient(135deg, #111111 0%, #2a2a2a 100%);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 16px 14px;
+    border: none;
+    white-space: nowrap;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.ulif_stats_ranking_table thead th:first-child {
+    border-radius: 16px 0 0 0;
+}
+
+.ulif_stats_ranking_table thead th:last-child {
+    border-radius: 0 16px 0 0;
+}
+
+.ulif_stats_ranking_table tbody td {
+    padding: 16px 14px;
+    vertical-align: middle;
+    border-bottom: 1px solid rgba(17, 17, 17, 0.06);
+    font-size: 0.88rem;
+    color: #333;
+    background: #fff;
+}
+
+.ulif_stats_ranking_table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.ulif_stats_ranking_table tbody tr:hover td {
+    background: rgba(224, 150, 32, 0.06);
+}
+
+.ulif_stats_rank_badge {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    background: #111;
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 800;
+}
+
+.ulif_stats_ranking_title_cell {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    max-width: 320px;
+}
+
+.ulif_stats_ranking_title_cell .fa {
+    margin-top: 3px;
+    color: #E09620;
+}
+
+.ulif_stats_ranking_title_cell strong {
+    font-size: 0.9rem;
+    color: #1a1a1a;
+    line-height: 1.35;
+}
+
+.ulif_stats_ranking_date {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #666;
+    white-space: nowrap;
+    font-size: 0.8rem;
+}
+
+.ulif_stats_ranking_date .fa {
+    color: #E09620;
+}
+
+.ulif_stats_score_pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 42px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(17, 17, 17, 0.06);
+    color: #1a1a1a;
+    font-weight: 800;
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+.ulif_paiements_status--ok {
+    background: rgba(224, 150, 32, 0.16);
+    color: #c86e14;
+}
+
+.ulif_paiements_status--ko {
+    background: rgba(17, 17, 17, 0.08);
+    color: #444;
+}
+
+.ulif_paiements_code {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #333;
+    word-break: break-all;
+}
+
+.ulif_paiements_code .fa {
+    color: #E09620;
+    flex-shrink: 0;
+}
+
+.ulif_stats_ranking_mobile {
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ulif_stats_ranking_mobile_card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 14px;
+    background: #f7f7f7;
+    border: 1px solid rgba(17, 17, 17, 0.06);
+}
+
+.ulif_stats_ranking_mobile_card__top {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.ulif_stats_ranking_mobile_card__top strong {
+    font-size: 0.9rem;
+    color: #1a1a1a;
+    line-height: 1.35;
+}
+
+.ulif_stats_ranking_mobile_card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    font-size: 0.75rem;
+    color: #666;
+}
+
+.ulif_stats_ranking_mobile_card__meta .fa {
+    color: #E09620;
+    margin-right: 3px;
+}
+
+/* --- Pagination --- */
+.ulif_paiements_pagination {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+    padding-top: 4px;
+}
+
+.ulif_paiements_pagination a,
+.ulif_paiements_pagination strong {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none !important;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.ulif_paiements_pagination a {
+    background: #111;
+    color: #fff !important;
+}
+
+.ulif_paiements_pagination a:hover,
+.ulif_paiements_pagination a:focus {
+    background: #E09620;
+    color: #111 !important;
+    transform: translateY(-1px);
+}
+
+.ulif_paiements_pagination strong {
+    background: #E09620;
+    color: #111;
+}
+
+/* --- Empty --- */
+.ulif_paiements_empty {
+    text-align: center;
+    padding: 48px 20px;
+    border-radius: 18px;
+    background: rgba(224, 150, 32, 0.06);
+    border: 1px dashed rgba(224, 150, 32, 0.35);
+    margin: 8px 4px;
+}
+
+.ulif_paiements_empty__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 14px;
+    border-radius: 18px;
+    background: #111;
+    color: #E09620;
+    font-size: 1.6rem;
+}
+
+.ulif_paiements_empty h2 {
+    margin: 0 0 8px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #111;
+}
+
+.ulif_paiements_empty p {
+    margin: 0 auto;
+    max-width: 420px;
+    color: #666;
+    font-size: 0.92rem;
+}
+
+/* Grillage plein écran */
+.user_space:has(.ulif_paiements_page) {
+    position: relative;
+    background: transparent !important;
+}
+
+.user_space:has(.ulif_paiements_page)::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-color: #ffffff !important;
+    background-image:
+        linear-gradient(rgba(224, 150, 32, 0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(224, 150, 32, 0.14) 1px, transparent 1px),
+        radial-gradient(circle, rgba(224, 150, 32, 0.08) 1px, transparent 1px) !important;
+    background-size: 40px 40px, 40px 40px, 72px 72px !important;
+    background-position: 0 0, 0 0, 24px 24px !important;
+}
+
+.user_space:has(.ulif_paiements_page) > .container-fluid,
+.user_space:has(.ulif_paiements_page) > .container-fluid > .row {
+    position: relative;
+    z-index: 1;
+    background: transparent !important;
+}
+
+.user_space:has(.ulif_paiements_page) .ulif-dashboard-topbar-shell {
+    position: relative;
+    z-index: 2;
+    background: transparent !important;
+}
+
+.user_space:has(.ulif_paiements_page) .ulif-global-search {
+    background: rgba(255, 255, 255, 0.42) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-color: rgba(224, 150, 32, 0.22) !important;
+    box-shadow: 0 4px 18px rgba(34, 28, 17, 0.06);
+}
+
+.user_space:has(.ulif_paiements_page) .ulif-icon-button,
+.user_space:has(.ulif_paiements_page) .ulif-profile-pill {
+    background: rgba(255, 255, 255, 0.42) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-color: rgba(224, 150, 32, 0.22) !important;
+    box-shadow: 0 4px 14px rgba(34, 28, 17, 0.05);
+}
+
+.user_space:has(.ulif_paiements_page) .ulif_mobile_header_bar--user {
+    background: rgba(255, 255, 255, 0.4) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(224, 150, 32, 0.14) !important;
+    box-shadow: none !important;
+}
+
+.user_space:has(.ulif_paiements_page) .ulif_mobile_header_bar--user .ulif_mobile_header_icon_link {
+    background: rgba(255, 255, 255, 0.4) !important;
+    border-color: rgba(224, 150, 32, 0.18) !important;
+}
+
+@media (min-width: 992px) {
+    .ulif_paiements_col {
+        display: flex;
+        flex-direction: column;
+        min-height: calc(100vh - 24px);
+        position: relative;
+        z-index: 1;
+        background: transparent !important;
+    }
+
+    .content_userspace.ulif_paiements_shell {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-height: 100%;
+        background: transparent !important;
+    }
+
+    .ulif_paiements_page {
+        flex: 1 0 auto;
+        min-height: calc(100vh - 40px);
+        border-radius: 16px;
+        background: transparent !important;
+        overflow: hidden;
+    }
+
+    .ulif_paiements_page__grid {
+        display: none !important;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .user_space:has(.ulif_paiements_page) {
+        position: relative;
+        background: transparent !important;
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding-bottom: 0 !important;
+        padding-top: 72px !important;
+    }
+
+    .user_space:has(.ulif_paiements_page)::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background-color: #ffffff !important;
+        background-image:
+            linear-gradient(rgba(224, 150, 32, 0.14) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(224, 150, 32, 0.14) 1px, transparent 1px),
+            radial-gradient(circle, rgba(224, 150, 32, 0.08) 1px, transparent 1px) !important;
+        background-size: 40px 40px, 40px 40px, 72px 72px !important;
+        background-position: 0 0, 0 0, 24px 24px !important;
+    }
+
+    .user_space:has(.ulif_paiements_page) > .container-fluid,
+    .user_space:has(.ulif_paiements_page) > .container-fluid > .row {
+        position: relative;
+        z-index: 1;
+        min-height: calc(100vh - 72px);
+        min-height: calc(100dvh - 72px);
+        background: transparent !important;
+    }
+
+    .user_space:has(.ulif_paiements_page) .ulif_bottom_nav {
+        z-index: 5001;
+    }
+
+    .user_space:has(.ulif_paiements_page) .ulif_bottom_nav_track {
+        background-color: rgba(255, 255, 255, 0.58) !important;
+        backdrop-filter: blur(14px) saturate(1.1);
+        -webkit-backdrop-filter: blur(14px) saturate(1.1);
+        border: 1px solid rgba(224, 150, 32, 0.18) !important;
+        box-shadow: 0 8px 28px rgba(34, 28, 17, 0.12) !important;
+    }
+
+    .ulif_paiements_col {
+        flex: 0 0 100%;
+        max-width: 100%;
+        margin-left: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        display: flex;
+        flex-direction: column;
+        min-height: calc(100vh - 72px);
+        min-height: calc(100dvh - 72px);
+        background: transparent !important;
+    }
+
+    .content_userspace.ulif_paiements_shell {
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100%;
+        max-width: 100%;
+        background: transparent !important;
+        position: relative;
+        z-index: 1;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-height: 100%;
+    }
+
+    .ulif_paiements_page {
+        padding: 12px 12px 120px;
+        border-radius: 0;
+        flex: 1 0 auto;
+        min-height: calc(100vh - 72px);
+        min-height: calc(100dvh - 72px);
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+        overflow-y: visible;
+        background: transparent !important;
+        position: relative;
+        z-index: 1;
+    }
+
+    .ulif_paiements_page__grid {
+        display: none !important;
+    }
+
+    .ulif_paiements_hero {
+        padding: 10px 4px 18px;
+    }
+
+    .ulif_paiements_hero__title {
+        font-size: 1.5rem;
+        line-height: 1.3;
+    }
+
+    .ulif_paiements_hero__text {
+        font-size: 0.84rem;
+        padding: 0 4px;
+    }
+
+    .ulif_paiements_kpis {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 0;
+        margin-bottom: 16px;
+    }
+
+    .ulif_paiements_kpi {
+        min-height: 84px;
+        padding: 12px 10px;
+        gap: 10px;
+    }
+
+    .ulif_paiements_kpi__icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        font-size: 1rem;
+    }
+
+    .ulif_paiements_kpi__value {
+        font-size: 1.05rem;
+    }
+
+    .ulif_paiements_kpi__label {
+        font-size: 0.62rem;
+    }
+
+    .ulif_stats_card {
+        padding: 12px 10px;
+        border-radius: 14px;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+
+    .ulif_stats_card--ranking {
+        min-height: 0;
+        margin-left: 0;
+        margin-right: 0;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .ulif_stats_card__head h2 {
+        font-size: 0.95rem;
+        line-height: 1.3;
+    }
+
+    .ulif_stats_card__head p {
+        font-size: 0.78rem;
+    }
+
+    .ulif_stats_ranking_table_wrap {
+        display: none;
+    }
+
+    .ulif_stats_ranking_mobile {
+        display: flex;
+    }
+
+    .ulif_paiements_empty {
+        margin: 8px 0;
+        padding: 36px 16px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .ulif_paiements_page {
+        padding: 10px 10px 120px;
+    }
+
+    .ulif_paiements_hero__title {
+        font-size: 1.45rem;
+    }
+
+    .ulif_paiements_kpi {
+        width: 100%;
+    }
+}
