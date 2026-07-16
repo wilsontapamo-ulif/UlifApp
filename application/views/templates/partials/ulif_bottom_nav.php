@@ -26,7 +26,7 @@ $bottom_nav_aria_label = (isset($bottom_nav_aria_labels[$bottom_nav_profile]))
 
 <?php if (!empty($bottom_nav_items)): ?>
 <!-- Menu bottom mobile modulaire (profil : <?=$bottom_nav_profile?>). -->
-<nav class="ulif_bottom_nav d-md-none" aria-label="<?=htmlspecialchars($bottom_nav_aria_label, ENT_QUOTES, 'UTF-8')?>">
+<nav class="ulif_bottom_nav ulif_bottom_nav--<?=htmlspecialchars($bottom_nav_profile, ENT_QUOTES, 'UTF-8')?> d-md-none" aria-label="<?=htmlspecialchars($bottom_nav_aria_label, ENT_QUOTES, 'UTF-8')?>">
     <div class="ulif_bottom_nav_track">
         <?php foreach ($bottom_nav_items as $bottom_nav_item): ?>
             <?php

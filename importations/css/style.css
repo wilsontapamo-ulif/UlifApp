@@ -11936,9 +11936,23 @@ body.ulif-page-home .section_categories.ulif-section-fit
 /* Bottom navigation user : forme pilule continue sur tous les états. */
 @media only screen and (max-width: 767.98px)
 {
-    .ulif_bottom_nav_track
+    .ulif_bottom_nav--user
     {
-        border-radius: 50px;
+        bottom: 0;
+        left: 0;
+        right: 0;
+    }
+
+    .ulif_bottom_nav--user .ulif_bottom_nav_track
+    {
+        -webkit-backdrop-filter: blur(18px) saturate(125%);
+        backdrop-filter: blur(18px) saturate(125%);
+        background-color: rgba(255, 255, 255, 0.64);
+        border: 1px solid rgba(255, 255, 255, 0.72);
+        border-bottom: 0;
+        border-radius: 20px 20px 0 0;
+        box-shadow: 0 -8px 28px rgba(34, 28, 17, 0.12);
+        padding-bottom: calc(6px + env(safe-area-inset-bottom));
     }
 
     .ulif_bottom_nav_item,

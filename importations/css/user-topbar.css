@@ -15,6 +15,7 @@
 }
 
 .ulif-dashboard-topbar { align-items: center; display: flex; gap: 24px; justify-content: space-between; margin-bottom: 34px; }
+.ulif-dashboard-topbar-shell.is-searchless .ulif-dashboard-topbar { justify-content: flex-end; }
 .ulif-global-search { align-items: center; background: #fff; border: 1px solid var(--ulif-line); border-radius: 16px; display: flex; max-width: 560px; padding: 0 17px; width: 48%; }
 .ulif-global-search .ulif-icon { color: #8a877f; flex: 0 0 auto; }
 .ulif-global-search input { background: transparent; border: 0; color: var(--ulif-ink); font: inherit; height: 50px; outline: 0; padding: 0 11px; width: 100%; }
@@ -90,6 +91,7 @@
     }
 
     .ulif-dashboard-topbar { margin-bottom: 20px; }
+    .ulif-dashboard-topbar-shell.is-searchless .ulif-dashboard-topbar { min-height: 45px; }
     .ulif-global-search { width: 100%; }
     .ulif-global-search input { height: 45px; }
     .ulif-topbar-actions { display: none; }

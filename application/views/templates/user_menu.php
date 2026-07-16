@@ -1,5 +1,5 @@
     <?php // Header mobile modulaire (profil user) : affiché uniquement sur petit écran. ?>
-    <link rel="stylesheet" href="<?=import_url('css/user-topbar.css')?>?v=20260715a">
+    <link rel="stylesheet" href="<?=import_url('css/user-topbar.css')?>?v=20260716a">
     <link rel="stylesheet" href="<?=import_url('css/user-sidebar.css')?>?v=20260716a">
     <?php $this->load->view('templates/partials/ulif_mobile_header', array('mobile_header_profile' => 'user')); ?>
     <?php if (!in_array($page, array('dashboard', 'follow'), true)) { $this->load->view('templates/partials/ulif_dashboard_topbar'); } ?>

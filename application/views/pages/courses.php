@@ -38,7 +38,7 @@ $courses_has_server_empty_state = $courses_search_was_run && $courses_count === 
 unset($_SESSION['resultat_c'], $_SESSION['resultat_c_count'], $_SESSION['resultat_c_query'], $_SESSION['message_prive']);
 ?>
 
-<link rel="stylesheet" href="<?=import_url('css/dashboard.css')?>?v=20260716b">
+<link rel="stylesheet" href="<?=import_url('css/dashboard.css')?>?v=20260716c">
 <link rel="stylesheet" href="<?=import_url('css/learning-pages.css')?>?v=20260716b">
 
 <main class="ulif-courses-page offset-md-2 col-sm-12 col-md-10" aria-labelledby="courses-library-title">

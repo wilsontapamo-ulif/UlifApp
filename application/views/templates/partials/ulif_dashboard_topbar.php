@@ -20,16 +20,19 @@ $topbar_unread = !empty($unread_messages_count) ? (int) $unread_messages_count :
 $topbar_notifications = isset($header_notifications) && is_array($header_notifications)
     ? $header_notifications
     : (isset($dashboard_announcements) && is_array($dashboard_announcements) ? array_slice($dashboard_announcements, 0, 3) : array());
+$topbar_show_course_search = !in_array(isset($page) ? $page : '', array('stats', 'messages', 'settings', 'paiements'), true);
 ?>
 
-<div class="ulif-dashboard-topbar-shell offset-md-2 col-sm-12 col-md-10">
+<div class="ulif-dashboard-topbar-shell<?=$topbar_show_course_search ? '' : ' is-searchless'?> offset-md-2 col-sm-12 col-md-10">
     <header class="ulif-dashboard-topbar">
+        <?php if ($topbar_show_course_search): ?>
         <form class="ulif-global-search" action="<?=site_url('u/search')?>" method="post" role="search">
             <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'search')); ?>
             <label class="sr-only" for="ulif-global-search-input"><?=htmlspecialchars(t('topbar_search_label'), ENT_QUOTES, 'UTF-8')?></label>
             <input id="ulif-global-search-input" name="cle" type="search" placeholder="<?=htmlspecialchars(t('topbar_search_placeholder'), ENT_QUOTES, 'UTF-8')?>" autocomplete="off" required>
             <input type="hidden" name="web" value="1">
         </form>
+        <?php endif; ?>
         <div class="ulif-topbar-actions">
             <div class="ulif-topbar-dropdown">
                 <button type="button" class="ulif-icon-button ulif-dropdown-toggle" aria-label="<?=htmlspecialchars(t('topbar_notifications'), ENT_QUOTES, 'UTF-8')?>" aria-haspopup="true" aria-expanded="false" aria-controls="ulif-topbar-notifications-menu">

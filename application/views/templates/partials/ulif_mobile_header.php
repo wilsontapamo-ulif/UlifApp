@@ -83,6 +83,9 @@ if ($mobile_header_title_space !== false) {
                     <div id="mobile-profile-menu" class="ulif_mobile_header_dropdown_menu ulif_mobile_profile_menu" role="menu" hidden>
                         <a href="<?=site_url('u/settings')?>" role="menuitem"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'user-solid')); ?><span><?=htmlspecialchars(t('profil'), ENT_QUOTES, 'UTF-8')?></span></a>
                         <a href="<?=site_url('u/settings')?>#account-settings" role="menuitem"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'settings')); ?><span><?=htmlspecialchars(t('settings_page_badge'), ENT_QUOTES, 'UTF-8')?></span></a>
+                        <?php if (isset($user) && !empty($user->affiliated_code)): ?>
+                        <a href="<?=site_url('u/affiliation')?>" role="menuitem"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'users-solid')); ?><span><?=htmlspecialchars(t('Mon Affiliation'), ENT_QUOTES, 'UTF-8')?></span></a>
+                        <?php endif; ?>
                         <a href="<?=site_url('deconnexion')?>" role="menuitem" class="is-danger"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'logout')); ?><span><?=htmlspecialchars(t('Déconnexion'), ENT_QUOTES, 'UTF-8')?></span></a>
                     </div>
                 </div>

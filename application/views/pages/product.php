@@ -124,7 +124,7 @@ $product_formats = array(
 );
 ?>
 
-<link rel="stylesheet" href="<?=import_url('css/dashboard.css')?>?v=20260716b">
+<link rel="stylesheet" href="<?=import_url('css/dashboard.css')?>?v=20260716c">
 <link rel="stylesheet" href="<?=import_url('css/learning-pages.css')?>?v=20260716b">
 
 <main class="ulif-product-page<?=$product_is_account_layout ? ' is-account-layout offset-md-2 col-sm-12 col-md-10' : ''?>" aria-labelledby="product-title">
