@@ -74,6 +74,55 @@ if(!function_exists('img_upload'))
  	}	
 }
 
+/**
+ * Résout une URL média (module/gadget/etc.) pour éviter les hosts instables
+ * (ex. test.ulif.app → ERR_CONNECTION_RESET) et privilégier les fichiers locaux.
+ */
+if (!function_exists('media_url'))
+{
+	function media_url($url, $placeholder = null)
+	{
+		$placeholder = $placeholder ?: base_url('importations/assets/img/ulif/service.png');
+
+		if ($url === null || trim((string) $url) === '') {
+			return $placeholder;
+		}
+
+		$url = trim((string) $url);
+		$relative = null;
+
+		if (preg_match('~(?:https?://[^/\s]+/)?(uploads/[^\s?#]+)~i', $url, $matches)) {
+			$relative = $matches[1];
+		} elseif (preg_match('~^/?uploads/~i', $url)) {
+			$relative = ltrim($url, '/');
+		}
+
+		if ($relative !== null) {
+			$localPath = FCPATH . str_replace('/', DIRECTORY_SEPARATOR, $relative);
+			if (is_file($localPath) && filesize($localPath) > 0) {
+				return base_url($relative);
+			}
+
+			$host = parse_url(base_url(), PHP_URL_HOST);
+			$isLocalHost = $host && preg_match('/^(localhost|127\.0\.0\.1)$/i', $host);
+			if (!$isLocalHost) {
+				return rtrim(base_url(), '/') . '/' . $relative;
+			}
+
+			// En local sans fichier : CDN prod (stable) plutôt que test.ulif.app
+			return 'https://ulif.app/' . $relative;
+		}
+
+		$rewritten = preg_replace(
+			'#^https?://(www\.)?(test\.ulif\.app|ulif\.sc2lhng6673\.universe\.wf)/#i',
+			'https://ulif.app/',
+			$url
+		);
+
+		return $rewritten ?: $placeholder;
+	}
+}
+
 if(!function_exists('ltext'))
 {
     function ltext($key='', $data=[], $lg='fr')

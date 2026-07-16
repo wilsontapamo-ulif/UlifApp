@@ -1,0 +1,536 @@
+/* ==========================================================================
+   shop.css — Boutique ULiF (modules coverflow + merch marketplace)
+   ========================================================================== */
+
+:root {
+    --ulif-shop-orange: #E09620;
+    --ulif-shop-orange-dark: #c86e14;
+    --ulif-shop-black: #111111;
+    --ulif-shop-ink: #1a1a1a;
+    --ulif-shop-muted: #6b6b6b;
+    --ulif-shop-line: #ebe7de;
+    --ulif-shop-paper: #ffffff;
+}
+
+.shop.ulif_shop {
+    position: relative;
+    overflow-x: hidden;
+    overflow-y: visible;
+    min-height: 70vh;
+    background: #ffffff;
+    padding-bottom: 72px;
+}
+
+.ulif_shop__grid {
+    display: none !important;
+}
+
+.ulif_shop_section,
+.ulif_shop_inner {
+    position: relative;
+    z-index: 1;
+}
+
+.ulif_shop_section--modules {
+    padding: 40px 0 56px;
+}
+
+.ulif_shop_header {
+    position: relative;
+    z-index: 3;
+    margin: 0 auto 12px;
+    max-width: 760px;
+    padding: 8px 12px 4px;
+}
+
+.ulif_shop_header .ulif-coverflow-header__text {
+    position: relative;
+    z-index: 3;
+    margin-bottom: 0;
+}
+
+.ulif_shop_header .ulif-coverflow-header__separator {
+    margin-top: 14px;
+    margin-bottom: 0;
+}
+
+/* Typewriter titre modules */
+.ulif_shop_typewriter {
+    min-height: 1.35em;
+}
+
+.ulif_shop_typewriter__cursor {
+    display: inline-block;
+    width: 2px;
+    height: 0.9em;
+    margin-left: 3px;
+    background: var(--ulif-shop-orange);
+    vertical-align: -0.08em;
+    opacity: 0;
+}
+
+.ulif_shop_typewriter.is-typing .ulif_shop_typewriter__cursor {
+    opacity: 1;
+    animation: ulifShopCursor 0.85s step-end infinite;
+}
+
+.ulif_shop_typewriter.is-typed .ulif_shop_typewriter__cursor {
+    opacity: 0;
+}
+
+@keyframes ulifShopCursor {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Reveal bas → haut */
+[data-ulif-shop-reveal] {
+    opacity: 0;
+    transform: translateY(36px);
+    transition:
+        opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+}
+
+[data-ulif-shop-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Zone carrousel bien sous le texte */
+.ulif_shop_coverflow_wrap {
+    position: relative;
+    z-index: 1;
+    margin-top: 72px;
+    padding: 20px 0 28px;
+    width: 100%;
+    height: clamp(22rem, 58vh, 34rem);
+    min-height: 22rem;
+    overflow: visible;
+}
+
+.ulif_shop_coverflow_wrap .ulif-coverflow {
+    height: 100%;
+    min-height: 100%;
+}
+
+.ulif_shop_coverflow_wrap .ulif-coverflow__stage,
+.ulif_shop_coverflow_wrap .ulif-coverflow__track {
+    min-height: 100%;
+}
+
+.ulif_shop_book_ribbon {
+    position: absolute;
+    left: 10px;
+    bottom: 12px;
+    z-index: 2;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(17, 17, 17, 0.82);
+    color: #fff;
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    pointer-events: none;
+}
+
+.ulif_shop .ulif-coverflow__card--book {
+    position: relative;
+    overflow: hidden;
+}
+
+/* --- Merch marketplace --- */
+.ulif_shop_section--merch {
+    padding: 48px 0 40px;
+    border-top: 1px solid rgba(17, 17, 17, 0.06);
+    background: #ffffff;
+}
+
+.ulif_shop_merch_header {
+    position: relative;
+    text-align: center;
+    margin: 0 auto 28px;
+    max-width: 720px;
+    padding: 18px 12px 8px;
+}
+
+.ulif_shop_merch_header__float {
+    position: absolute;
+    font-size: 1.5rem;
+    opacity: 0.85;
+    animation: ulifShopFloat 4.2s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.ulif_shop_merch_header__float--1 {
+    top: 8px;
+    left: 8%;
+    animation-delay: 0s;
+}
+
+.ulif_shop_merch_header__float--2 {
+    top: 0;
+    right: 12%;
+    animation-delay: 0.8s;
+}
+
+.ulif_shop_merch_header__float--3 {
+    bottom: 4px;
+    left: 46%;
+    animation-delay: 1.5s;
+}
+
+@keyframes ulifShopFloat {
+    0%, 100% { transform: translateY(0) rotate(-4deg); }
+    50% { transform: translateY(-10px) rotate(4deg); }
+}
+
+.ulif_shop_merch_header__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: #111;
+    color: #E09620;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.ulif_shop_merch_header__title {
+    margin: 0 0 10px;
+    font-size: clamp(1.35rem, 2.6vw, 2rem);
+    font-weight: 800;
+    color: var(--ulif-shop-ink);
+    line-height: 1.25;
+}
+
+.ulif_shop_merch_header__text {
+    margin: 0 auto 18px;
+    max-width: 540px;
+    color: var(--ulif-shop-muted);
+    font-size: 0.92rem;
+}
+
+.ulif_shop_merch_perks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.ulif_shop_merch_perks li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(224, 150, 32, 0.2);
+    color: #333;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.ulif_shop_merch_perks .fa {
+    color: var(--ulif-shop-orange);
+}
+
+.ulif_shop_marketplace {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.ulif_shop_product {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(17, 17, 17, 0.06);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 14px 34px rgba(34, 28, 17, 0.08);
+    transition:
+        transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: ulifShopCardFloat 7.5s ease-in-out infinite;
+    animation-delay: var(--ulif-float-delay, 0s);
+}
+
+@keyframes ulifShopCardFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+}
+
+.ulif_shop_product:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(34, 28, 17, 0.1);
+    animation-play-state: paused;
+}
+
+.ulif_shop_product__media {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    background: linear-gradient(160deg, #f7f4ee, #fff);
+    overflow: hidden;
+    transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ulif_shop_product:hover .ulif_shop_product__media {
+    transform: translateY(-2px);
+}
+
+.ulif_shop_product__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1);
+    transition: transform 4.8s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+.ulif_shop_product.is-zooming .ulif_shop_product__media img {
+    transform: scale(1.05);
+}
+
+.ulif_shop_product:hover .ulif_shop_product__media img {
+    transform: scale(1.04);
+    transition-duration: 1.6s;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ulif_shop_product__glow {
+    position: absolute;
+    inset: auto -20% -30% auto;
+    width: 55%;
+    height: 55%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(224, 150, 32, 0.35), transparent 70%);
+    pointer-events: none;
+}
+
+.ulif_shop_product__badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: #111;
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 800;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+.ulif_shop_product__body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 14px 16px;
+    flex: 1;
+    transition:
+        transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.95s ease;
+}
+
+.ulif_shop_product:hover .ulif_shop_product__body {
+    transform: translateY(-3px);
+}
+
+.ulif_shop_product__type {
+    margin: 0;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--ulif-shop-orange-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.ulif_shop_product__type .fa {
+    margin-right: 3px;
+}
+
+.ulif_shop_product__title {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--ulif-shop-ink);
+    line-height: 1.3;
+    min-height: 2.5em;
+}
+
+.ulif_shop_product__desc {
+    margin: 0;
+    font-size: 0.78rem;
+    color: var(--ulif-shop-muted);
+    line-height: 1.45;
+    flex: 1;
+}
+
+.ulif_shop_product__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.ulif_shop_product__price {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.ulif_shop_product__price strong {
+    font-size: 1.05rem;
+    color: #111;
+    line-height: 1.1;
+}
+
+.ulif_shop_product__price small {
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.ulif_shop_product__price span {
+    font-size: 0.72rem;
+    color: var(--ulif-shop-muted);
+}
+
+.ulif_shop_product__rating {
+    color: #E09620;
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+}
+
+.ulif_shop_product__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 8px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+    color: #fff !important;
+    font-size: 0.82rem;
+    font-weight: 800;
+    text-decoration: none !important;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.ulif_shop_product__cta:hover,
+.ulif_shop_product__cta:focus {
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+    color: #fff !important;
+}
+
+.ulif_shop_empty,
+.ulif_shop_empty_box {
+    text-align: center;
+    padding: 28px 16px;
+    border-radius: 16px;
+    background: rgba(224, 150, 32, 0.08);
+    color: #555;
+}
+
+.ulif_shop_empty_box .fa {
+    color: #E09620;
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+}
+
+@media (max-width: 1199.98px) {
+    .ulif_shop_marketplace {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 991.98px) {
+    .ulif_shop_marketplace {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .ulif_shop_section--modules {
+        padding: 28px 0 36px;
+    }
+
+    .ulif_shop_header {
+        margin-bottom: 20px;
+    }
+
+    .ulif_shop_coverflow_wrap {
+        margin-top: 56px;
+        height: clamp(20rem, 52vh, 28rem);
+        min-height: 20rem;
+        padding-top: 12px;
+        padding-bottom: 20px;
+    }
+
+    .ulif_shop_merch_perks li {
+        font-size: 0.66rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .shop.ulif_shop {
+        padding-bottom: 96px;
+    }
+
+    .ulif_shop_section--modules {
+        padding-top: 18px;
+        padding-bottom: 28px;
+    }
+
+    .ulif_shop_coverflow_wrap {
+        height: 21rem;
+        min-height: 21rem;
+        margin-top: 48px;
+    }
+
+    .ulif_shop_section--merch {
+        padding-top: 32px;
+    }
+
+    .ulif_shop_marketplace {
+        grid-template-columns: 1fr;
+    }
+
+    .ulif_shop_product {
+        animation: none;
+    }
+
+    .ulif_shop_merch_header__float {
+        font-size: 1.15rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ulif_shop_product,
+    .ulif_shop_merch_header__float,
+    .ulif_shop_typewriter__cursor {
+        animation: none;
+    }
+
+    [data-ulif-shop-reveal] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .ulif_shop_product__media img {
+        transition: none;
+    }
+}

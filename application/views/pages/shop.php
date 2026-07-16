@@ -1,312 +1,173 @@
-<div class="shop">
-
-    <div class="container">
-
-        <div class="row">
-
-            <h2 class="col-sm-12 text-center titre_section_shop"><?=t("discover_all_modules")?></h2>
-
-            <div class="col-sm-12">
-
-                <hr class="">
-
-            </div>
-
-            <p class="col-sm-12 text-center">
-
-                <?=t("choose_module_fit")?>
-
-            </p>
-
-        </div>
-
-        <div class="row">
-
-            <div class="temoignages w-100">
-
-                <?php $i = 1; foreach ($modules as $module):?>
-
-                <div class="col pb-3" align="center">
-
-                    <a href="<?=base_url().$lg.'/product/'.$module->data_id?>" class="lien_categorie">
-
-                        <div class="card ombre carte_cours d-none d-md-block" style="width: 19rem; position: relative">
-
-                            <img class="card-img-top img_cours" src="<?=$module->img_module?>" alt="Card image cap">
-
-                            <span class="etiquette_cours d-none"><?=$module->libelle_cat?></span>
-
-                            <div class="card-body">
-
-                                <h5 class="card-title titre_cours text-truncate">
-
-                                    <?= (strlen($module->titre_module) <= 52)?$module->titre_module:substr($module->titre_module, 0, 53).'...'?>
-
-                                </h5>
-
-                                <p class="card-text auteur">T. G. SONFFO</p>
-
-                                <p class="d-none card-text text-left text-break">
-
-                                    <?= substr($module->description_module, 0, 73)."..."?>
-
-                                </p>
-
-                                <p class="card-text titre_cours text-uppercase text-md-left">
-
-                                    <?php if($module->prix == 0):?>
-
-                                    <?=t("access_free")?>
-
-                                    <?php else:?>
-
-                                    <?=t("access_pay")?>
-
-                                    <?php endif;?>
-
-                                </p>
-
-                            </div>
-
-                            <div class="card-footer d-none">
-
-                                <a href="<?=base_url().$lg.'/product/'.$module->data_id?>"
-                                    class="text-left btn_cours card-link"><?=t("know_more")?></a>
-
-                                <a href="<?=base_url().$lg.'/f/'.$module->id_module?>"
-                                    class="buy_course text-right btn_cours card-link"><?=t("follow_direct")?></a>
-
-                            </div>
-
-                        </div>
-
-                    </a>
-
-                    <a href="<?=base_url().$lg.'/product/'.$module->data_id?>" class="lien_categorie">
-
-                        <div class="card ombre carte_cours d-sm-block d-md-none"
-                            style="width: 17rem; position: relative">
-
-                            <img class="card-img-top img_cours" src="<?=$module->img_module?>" alt="Card image cap">
-
-                            <span class="etiquette_cours d-none"><?=$module->libelle_cat?></span>
-
-                            <div class="card-body">
-
-                                <h5 class="card-title titre_cours text-truncate">
-
-                                    <?= (strlen($module->titre_module) <= 52)?$module->titre_module:substr($module->titre_module, 0, 53).'...'?>
-
-                                </h5>
-
-                                <p class="card-text auteur">T. G. SONFFO</p>
-
-                                <p class="d-none card-text text-left text-break">
-
-                                    <?= substr($module->description_module, 0, 73)."..."?>
-
-                                </p>
-
-                                <p class="card-text titre_cours text-uppercase text-md-left">
-
-                                    <?php if($module->prix == 0):?>
-
-                                    <?=t("access_free")?>
-
-                                    <?php else:?>
-
-                                    <?=t("access_pay")?>
-
-                                    <?php endif;?>
-
-                                </p>
-
-                            </div>
-
-                            <div class="card-footer d-none">
-
-                                <a href="<?=base_url().$lg.'/product/'.$module->data_id?>"
-                                    class="text-left btn_cours card-link"><?=t("know_more")?></a>
-
-                                <a href="<?=base_url().$lg.'/f/'.$module->id_module?>"
-                                    class="buy_course text-right btn_cours card-link"><?=t("follow_direct")?></a>
-
-                            </div>
-
-                        </div>
-
-                    </a>
-
-                </div>
-
-
-
-                <?php endforeach;?>
-
-            </div>
-
-        </div>
-
-
-
-    </div>
-
-
-
-    <div class="container">
-
-        <div class="row">
-
-            <h2 class="col-sm-12 text-center titre_section_shop"><?=t("discover_gadgets")?></h2>
-
-            <div class="col-sm-12">
-
-                <hr class="">
-
-            </div>
-
-            <p class="col-sm-12 text-center">
-
-                <?=t("click_buy")?>
-
-            </p>
-
-        </div>
-
-        <div class="row">
-
-            <?php if(count($gadgets) > 0):?>
-
-            <div class="temoignages w-100">
-
-                <?php $i = 1; foreach ($gadgets as $module):?>
-
-                <div class="col pb-3" align="center">
-
-                    <div class="card ombre carte_cours d-none d-md-block" style="width: 19rem; position: relative">
-
-                        <img class="card-img-top img_cours" src="<?=$module->img?>" alt="Card image cap">
-
-                        <span class="etiquette_cours d-none"><?=$module->type?></span>
-
-                        <div class="card-body">
-
-                            <h5 class="card-title titre_cours text-truncate">
-
-                                <?= substr($module->libelle, 0, 53)."..."?>
-
-                            </h5>
-
-                            <p class="card-text text-left">
-
-                                <?= substr($module->description, 0, 73)."..."?>
-
-                            </p>
-
-                            <p class="card-text prix_cours">
-
-                                <?php if($module->prix == 0):?>
-
-                                <?=t("free")?>
-
-                                <?php else:?>
-
-                                <?=$module->prix.' FCFA / $'.$module->prix_promo?>
-
-                                <?php endif;?>
-
-                            </p>
-
-                        </div>
-
-                        <div class="card-footer">
-
-                            <a href="<?='https://wa.me/237690462829?text='.urlencode("J'aimerais acheter cet article : $module->libelle")?>"
-                                class="text-center btn_cours card-link"><?=t("buy")?></a>
-
-                        </div>
-
-                    </div>
-
-                    <div class="card ombre carte_cours d-sm-block d-md-none" style="width: 14rem; position: relative">
-
-                        <img class="card-img-top img_cours" src="<?=$module->img?>" alt="Card image cap">
-
-                        <span class="etiquette_cours d-none"><?=$module->type?></span>
-
-                        <div class="card-body">
-
-                            <h5 class="card-title titre_cours text-truncate">
-
-                                <?= substr($module->libelle, 0, 53)."..."?>
-
-                            </h5>
-
-                            <p class="card-text text-left">
-
-                                <?= substr($module->description, 0, 73)."..."?>
-
-                            </p>
-
-                            <p class="card-text prix_cours">
-
-                                <?php if($module->prix == 0):?>
-
-                                <?=t("free")?>
-
-                                <?php else:?>
-
-                                <?=$module->prix.' FCFA / $'.$module->prix_promo?>
-
-                                <?php endif;?>
-
-                            </p>
-
-                        </div>
-
-                        <div class="card-footer">
-
-                            <a href="<?='https://wa.me/237690462829?text='.urlencode("J'aimerais acheter cet article : $module->libelle")?>"
-                                class="text-center btn_cours card-link"><?=t("buy")?></a>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-
-                <?php endforeach;?>
-
-            </div>
-
-            <?php else:?>
-
-            <div class="mt-3 p-3 text-center bg-info text-white col-sm-12" style="font-size: medium;">
-
-                <p>
-
-                    <span class="text-center">
-
-                        <i class="fa fa-exclamation-circle" aria-hidden="true"></i>
-
-                    </span>
-
-                    <?=t("no_gadget")?>
-
-                </p>
-
-            </div>
-
-            <?php endif;?>
-
-        </div>
-
-    </div>
-
-
-
-    <br> <br>
-
+<?php
+$ulif_shop_lg = isset($lg) ? $lg : 'fr';
+$ulif_shop_modules = isset($modules) && is_array($modules) ? $modules : [];
+$ulif_shop_gadgets = isset($gadgets) && is_array($gadgets) ? $gadgets : [];
+?>
+<link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/shop.css' ?>?v=20260716e">
+
+<div class="shop ulif_shop" data-ulif-shop>
+
+    <!-- ========== Section 1 : Modules (coverflow type accueil) ========== -->
+    <section class="ulif_shop_section ulif_shop_section--modules">
+        <div class="container ulif_shop_inner">
+            <header class="ulif-coverflow-header ulif-coverflow-header--glass ulif_shop_header">
+                <div class="ulif-coverflow-header__badge" data-ulif-shop-reveal>
+                    <i class="fa fa-book" aria-hidden="true"></i>
+                    <?= t('check_courses') ?>
+                </div>
+                <?php $ulif_shop_modules_title = t('discover_all_modules'); ?>
+                <h1
+                    class="ulif-coverflow-header__title ulif_shop_typewriter"
+                    data-ulif-shop-typewriter="<?= htmlspecialchars($ulif_shop_modules_title, ENT_QUOTES, 'UTF-8') ?>"
+                    aria-label="<?= htmlspecialchars($ulif_shop_modules_title, ENT_QUOTES, 'UTF-8') ?>"
+                ><span class="ulif_shop_typewriter__text"></span><span class="ulif_shop_typewriter__cursor" aria-hidden="true"></span></h1>
+                <p class="ulif-coverflow-header__text" data-ulif-shop-reveal><?= t('choose_module_fit') ?></p>
+                <div class="ulif-coverflow-header__separator" aria-hidden="true" data-ulif-shop-reveal>
+                    <span></span>
+                    <i class="fa fa-star"></i>
+                    <span></span>
+                </div>
+            </header>
+
+            <?php if (count($ulif_shop_modules) > 0): ?>
+            <div class="ulif_shop_coverflow_wrap" data-ulif-shop-reveal>
+                <div class="ulif-coverflow ulif-coverflow--courses" data-ulif-coverflow="courses" data-ulif-coverflow-visible="5">
+                    <button type="button" class="ulif-coverflow__arrow ulif-coverflow__arrow--prev" aria-label="Precedent" data-ulif-coverflow-prev>
+                        <i class="fa fa-chevron-left" aria-hidden="true"></i>
+                        <span class="ulif-coverflow__arrow-dot" aria-hidden="true"></span>
+                    </button>
+
+                    <div class="ulif-coverflow__stage">
+                        <div class="ulif-coverflow__track">
+                            <?php $ulif_coverflow_i = 0; foreach ($ulif_shop_modules as $module): ?>
+                            <div class="ulif-coverflow__slide" data-ulif-coverflow-slide="<?= $ulif_coverflow_i ?>">
+                                <a
+                                    href="<?= base_url() . $ulif_shop_lg . '/product/' . $module->data_id ?>"
+                                    class="lien_categorie ulif-coverflow__card ulif-coverflow__card--book"
+                                    aria-label="<?= htmlspecialchars($module->titre_module, ENT_QUOTES, 'UTF-8') ?>"
+                                >
+                                    <img
+                                        src="<?= htmlspecialchars(media_url($module->img_module), ENT_QUOTES, 'UTF-8') ?>"
+                                        alt="<?= htmlspecialchars($module->titre_module, ENT_QUOTES, 'UTF-8') ?>"
+                                        class="ulif-coverflow__img ulif-coverflow__img--book"
+                                        loading="lazy"
+                                        onerror="this.onerror=null;this.src='<?= htmlspecialchars(base_url('importations/assets/img/ulif/service.png'), ENT_QUOTES, 'UTF-8') ?>';"
+                                    >
+                                    <span class="ulif_shop_book_ribbon">
+                                        <?php if ((float) $module->prix == 0): ?>
+                                            <?= t('access_free') ?>
+                                        <?php else: ?>
+                                            <?= t('access_pay') ?>
+                                        <?php endif; ?>
+                                    </span>
+                                </a>
+                            </div>
+                            <?php $ulif_coverflow_i++; endforeach; ?>
+                        </div>
+                    </div>
+
+                    <button type="button" class="ulif-coverflow__arrow ulif-coverflow__arrow--next" aria-label="Suivant" data-ulif-coverflow-next>
+                        <i class="fa fa-chevron-right" aria-hidden="true"></i>
+                        <span class="ulif-coverflow__arrow-dot" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </div>
+            <?php else: ?>
+            <p class="ulif_shop_empty"><?= t('no_gadget') ?></p>
+            <?php endif; ?>
+        </div>
+    </section>
+
+    <!-- ========== Section 2 : Merch marketplace (style boutique) ========== -->
+    <section class="ulif_shop_section ulif_shop_section--merch">
+        <div class="container ulif_shop_inner">
+            <header class="ulif_shop_merch_header" data-ulif-shop-reveal>
+                <span class="ulif_shop_merch_header__float ulif_shop_merch_header__float--1" aria-hidden="true">🛍️</span>
+                <span class="ulif_shop_merch_header__float ulif_shop_merch_header__float--2" aria-hidden="true">✨</span>
+                <span class="ulif_shop_merch_header__float ulif_shop_merch_header__float--3" aria-hidden="true">🔥</span>
+
+                <div class="ulif_shop_merch_header__badge">
+                    <i class="fa fa-shopping-bag" aria-hidden="true"></i>
+                    Boutique officielle
+                </div>
+                <h2 class="ulif_shop_merch_header__title">
+                    <?= t('discover_gadgets') ?>
+                </h2>
+                <p class="ulif_shop_merch_header__text"><?= t('click_buy') ?></p>
+
+                <ul class="ulif_shop_merch_perks" aria-hidden="true">
+                    <li><i class="fa fa-truck"></i> Livraison</li>
+                    <li><i class="fa fa-shield"></i> Qualité ULiF</li>
+                    <li><i class="fa fa-whatsapp"></i> Commande WhatsApp</li>
+                    <li><i class="fa fa-star"></i> Best sellers</li>
+                </ul>
+            </header>
+
+            <?php if (count($ulif_shop_gadgets) > 0): ?>
+            <div class="ulif_shop_marketplace">
+                <?php foreach ($ulif_shop_gadgets as $idx => $item): ?>
+                <?php
+                    $title = isset($item->libelle) ? (string) $item->libelle : '';
+                    $desc = isset($item->description) ? (string) $item->description : '';
+                    $title_short = strlen($title) > 48 ? substr($title, 0, 48) . '…' : $title;
+                    $desc_short = strlen($desc) > 90 ? substr($desc, 0, 90) . '…' : $desc;
+                    $wa = 'https://wa.me/237690462829?text=' . rawurlencode("J'aimerais acheter cet article : " . $title);
+                    $is_free = ((float) $item->prix == 0);
+                    $badge_pool = ['🔥 Hot', '⭐ Top', '🆕 New', '💎 Premium'];
+                    $badge = $badge_pool[$idx % count($badge_pool)];
+                ?>
+                <article class="ulif_shop_product" style="--ulif-float-delay: <?= ($idx % 5) * 0.35 ?>s;" data-ulif-shop-reveal data-ulif-shop-zoom>
+                    <div class="ulif_shop_product__media">
+                        <span class="ulif_shop_product__badge"><?= $badge ?></span>
+                        <img
+                            src="<?= htmlspecialchars(media_url($item->img), ENT_QUOTES, 'UTF-8') ?>"
+                            alt="<?= htmlspecialchars($title, ENT_QUOTES, 'UTF-8') ?>"
+                            loading="lazy"
+                            onerror="this.onerror=null;this.src='<?= htmlspecialchars(base_url('importations/assets/img/ulif/service.png'), ENT_QUOTES, 'UTF-8') ?>';"
+                        >
+                        <span class="ulif_shop_product__glow" aria-hidden="true"></span>
+                    </div>
+                    <div class="ulif_shop_product__body">
+                        <p class="ulif_shop_product__type">
+                            <i class="fa fa-tag" aria-hidden="true"></i>
+                            <?= htmlspecialchars((string) $item->type, ENT_QUOTES, 'UTF-8') ?>
+                        </p>
+                        <h3 class="ulif_shop_product__title"><?= htmlspecialchars($title_short, ENT_QUOTES, 'UTF-8') ?></h3>
+                        <p class="ulif_shop_product__desc"><?= htmlspecialchars($desc_short, ENT_QUOTES, 'UTF-8') ?></p>
+                        <div class="ulif_shop_product__meta">
+                            <div class="ulif_shop_product__price">
+                                <?php if ($is_free): ?>
+                                    <strong><?= t('free') ?></strong>
+                                <?php else: ?>
+                                    <strong><?= htmlspecialchars((string) $item->prix, ENT_QUOTES, 'UTF-8') ?> <small>FCFA</small></strong>
+                                    <span>/ $<?= htmlspecialchars((string) $item->prix_promo, ENT_QUOTES, 'UTF-8') ?></span>
+                                <?php endif; ?>
+                            </div>
+                            <div class="ulif_shop_product__rating" aria-hidden="true">
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star-half-o"></i>
+                            </div>
+                        </div>
+                        <a href="<?= htmlspecialchars($wa, ENT_QUOTES, 'UTF-8') ?>" class="ulif_shop_product__cta" target="_blank" rel="noopener noreferrer">
+                            <i class="fa fa-whatsapp" aria-hidden="true"></i>
+                            <?= t('buy') ?>
+                            <span aria-hidden="true">🛒</span>
+                        </a>
+                    </div>
+                </article>
+                <?php endforeach; ?>
+            </div>
+            <?php else: ?>
+            <div class="ulif_shop_empty_box">
+                <i class="fa fa-exclamation-circle" aria-hidden="true"></i>
+                <p><?= t('no_gadget') ?></p>
+            </div>
+            <?php endif; ?>
+        </div>
+    </section>
 </div>
+
+<script src="<?= base_url() . 'importations/assets/js/shop.js' ?>?v=20260716d"></script>
