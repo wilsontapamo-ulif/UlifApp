@@ -523,7 +523,7 @@ body.ulif-page-home .navbar-custom.ulif-navbar-at-top .navbar-nav > .active
     display: flex;
     flex-direction: column;
     padding: 14px 12px 12px;
-    border-radius: 22px;
+    border-radius: 8px;
     background: linear-gradient(
         165deg,
         rgba(255, 255, 255, 0.88) 0%,
