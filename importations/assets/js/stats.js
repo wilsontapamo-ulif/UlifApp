@@ -153,8 +153,10 @@
         }
 
         var isMobile = window.matchMedia('(max-width: 991.98px)').matches;
-        var labels = data.labels.map(function (label) {
-            return truncateLabel(label, isMobile ? 8 : 22);
+        var rawLabels = data.labels.slice();
+        /* Sur mobile : labels vides sur l'axe (titres masqués), conservés pour le tooltip. */
+        var labels = rawLabels.map(function (label) {
+            return isMobile ? '' : truncateLabel(label, 22);
         });
         var progress = (data.progress || []).map(function (value) {
             return Number(value) || 0;
@@ -164,9 +166,17 @@
         var watch = Math.max(0, Math.min(100, Number(data.watch) || 0));
         var tickFont = isMobile ? 9 : 11;
 
+        function axisTooltipTitle(items) {
+            if (!items || !items.length) {
+                return '';
+            }
+            var index = items[0].dataIndex;
+            return rawLabels[index] ? String(rawLabels[index]) : '';
+        }
+
         if (!window.Chart) {
-            renderFallbackBars('ulif_stats_chart_bars_wrap', labels, progress, true);
-            renderFallbackBars('ulif_stats_chart_notes_wrap', labels, notes, false);
+            renderFallbackBars('ulif_stats_chart_bars_wrap', isMobile ? progress.map(function () { return ''; }) : labels, progress, true);
+            renderFallbackBars('ulif_stats_chart_notes_wrap', isMobile ? notes.map(function () { return ''; }) : labels, notes, false);
             return false;
         }
 
@@ -216,8 +226,10 @@
                         backgroundColor: progress.map(function (value, index) {
                             return index % 2 === 0 ? '#E09620' : '#1a1a1a';
                         }),
-                        borderRadius: isMobile ? 6 : 10,
-                        maxBarThickness: isMobile ? 18 : 48
+                        borderRadius: isMobile ? 4 : 10,
+                        maxBarThickness: isMobile ? 12 : 48,
+                        categoryPercentage: isMobile ? 0.45 : 0.8,
+                        barPercentage: isMobile ? 0.5 : 0.9
                     }]
                 },
                 options: {
@@ -225,7 +237,7 @@
                     maintainAspectRatio: false,
                     layout: {
                         padding: isMobile
-                            ? { top: 4, right: 4, bottom: 2, left: 2 }
+                            ? { top: 4, right: 6, bottom: 0, left: 2 }
                             : { top: 8, right: 8, bottom: 4, left: 4 }
                     },
                     animation: {
@@ -257,7 +269,12 @@
                         }
                     },
                     plugins: {
-                        legend: { display: false }
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                title: axisTooltipTitle
+                            }
+                        }
                     }
                 }
             });
@@ -288,7 +305,7 @@
                     maintainAspectRatio: false,
                     layout: {
                         padding: isMobile
-                            ? { top: 4, right: 4, bottom: 2, left: 2 }
+                            ? { top: 4, right: 6, bottom: 0, left: 2 }
                             : { top: 8, right: 8, bottom: 4, left: 4 }
                     },
                     animation: {
@@ -311,7 +328,12 @@
                         }
                     },
                     plugins: {
-                        legend: { display: false }
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                title: axisTooltipTitle
+                            }
+                        }
                     }
                 }
             });

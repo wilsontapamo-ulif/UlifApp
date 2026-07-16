@@ -66,7 +66,7 @@ usort($ulif_stats_least, function ($a, $b) {
 });
 $ulif_stats_least = array_slice($ulif_stats_least, 0, 5);
 ?>
-<link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/stats.css' ?>?v=20260716f">
+<link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/stats.css' ?>?v=20260716h">
 
 <div class="col-12 col-md-10 offset-md-2 ulif_stats_col">
     <div class="content_userspace w-100 h-100 ulif_stats_shell">
@@ -395,6 +395,6 @@ $ulif_stats_least = array_slice($ulif_stats_least, 0, 5);
             ], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS)
         ?></script>
         <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-        <script src="<?= base_url() . 'importations/assets/js/stats.js' ?>?v=20260716a"></script>
+        <script src="<?= base_url() . 'importations/assets/js/stats.js' ?>?v=20260716b"></script>
     </div>
 </div>

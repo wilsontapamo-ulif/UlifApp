@@ -36,14 +36,13 @@
     inset: 0;
     pointer-events: none;
     z-index: 0;
+    background-color: #ffffff;
     background-image:
-        linear-gradient(rgba(224, 150, 32, 0.08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(224, 150, 32, 0.08) 1px, transparent 1px),
-        radial-gradient(circle, rgba(224, 150, 32, 0.05) 1px, transparent 1px);
+        linear-gradient(rgba(224, 150, 32, 0.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(224, 150, 32, 0.12) 1px, transparent 1px),
+        radial-gradient(circle, rgba(224, 150, 32, 0.06) 1px, transparent 1px);
     background-size: 40px 40px, 40px 40px, 72px 72px;
     background-position: 0 0, 0 0, 24px 24px;
-    mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, #000 25%, transparent 88%);
-    -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, #000 25%, transparent 88%);
 }
 
 .ulif_stats_page > *:not(.ulif_stats_page__grid) {
@@ -931,6 +930,104 @@
 .ulif_stats_empty__cta:focus {
     background: #111;
     color: #fff !important;
+}
+
+/* Grillage plein écran derrière topbar (recherche / notifs / profil) — page stats */
+.user_space:has(.ulif_stats_page) {
+    position: relative;
+    background: transparent !important;
+}
+
+.user_space:has(.ulif_stats_page)::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-color: #ffffff !important;
+    background-image:
+        linear-gradient(rgba(224, 150, 32, 0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(224, 150, 32, 0.14) 1px, transparent 1px),
+        radial-gradient(circle, rgba(224, 150, 32, 0.08) 1px, transparent 1px) !important;
+    background-size: 40px 40px, 40px 40px, 72px 72px !important;
+    background-position: 0 0, 0 0, 24px 24px !important;
+}
+
+.user_space:has(.ulif_stats_page) > .container-fluid,
+.user_space:has(.ulif_stats_page) > .container-fluid > .row {
+    position: relative;
+    z-index: 1;
+    background: transparent !important;
+}
+
+/* Topbar semi-transparente pour laisser voir le grillage derrière */
+.user_space:has(.ulif_stats_page) .ulif-dashboard-topbar-shell {
+    position: relative;
+    z-index: 2;
+    background: transparent !important;
+}
+
+.user_space:has(.ulif_stats_page) .ulif-global-search {
+    background: rgba(255, 255, 255, 0.42) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-color: rgba(224, 150, 32, 0.22) !important;
+    box-shadow: 0 4px 18px rgba(34, 28, 17, 0.06);
+}
+
+.user_space:has(.ulif_stats_page) .ulif-icon-button,
+.user_space:has(.ulif_stats_page) .ulif-profile-pill {
+    background: rgba(255, 255, 255, 0.42) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-color: rgba(224, 150, 32, 0.22) !important;
+    box-shadow: 0 4px 14px rgba(34, 28, 17, 0.05);
+}
+
+.user_space:has(.ulif_stats_page) .ulif_mobile_header_bar--user {
+    background: rgba(255, 255, 255, 0.4) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(224, 150, 32, 0.14) !important;
+    box-shadow: none !important;
+}
+
+.user_space:has(.ulif_stats_page) .ulif_mobile_header_bar--user .ulif_mobile_header_icon_link {
+    background: rgba(255, 255, 255, 0.4) !important;
+    border-color: rgba(224, 150, 32, 0.18) !important;
+}
+
+/* Desktop / web : grillage sur toute la page stats (comme mobile) */
+@media (min-width: 992px) {
+    .ulif_stats_col {
+        display: flex;
+        flex-direction: column;
+        min-height: calc(100vh - 24px);
+        position: relative;
+        z-index: 1;
+        background: transparent !important;
+    }
+
+    .content_userspace.ulif_stats_shell {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-height: 100%;
+        background: transparent !important;
+    }
+
+    .ulif_stats_page {
+        flex: 1 0 auto;
+        min-height: calc(100vh - 40px);
+        border-radius: 16px;
+        background: transparent !important;
+        overflow: hidden;
+    }
+
+    /* Grille interne désactivée : le ::before fixe couvre déjà tout l'écran. */
+    .ulif_stats_page__grid {
+        display: none !important;
+    }
 }
 
 /* --- Responsive --- */
