@@ -4,6 +4,7 @@
     var reader = document.getElementById('course-reader');
     if (!reader) { return; }
     document.body.classList.add('ulif-reader-active');
+    var mediaProxyUrl = reader.getAttribute('data-media-proxy-url') || '';
 
     var tabs = Array.prototype.slice.call(reader.querySelectorAll('[data-reader-format]'));
     var outlineToggles = Array.prototype.slice.call(reader.querySelectorAll('[data-reader-outline-toggle]'));
@@ -112,9 +113,19 @@
         return queryMatch ? queryMatch[1] : '';
     }
 
+    function driveResourceKey(url) {
+        var match = url.match(/[?&]resourcekey=([A-Za-z0-9_-]+)/i);
+        return match ? match[1] : '';
+    }
+
     function driveMediaUrl(url) {
         var fileId = driveFileId(url);
-        return fileId ? 'https://drive.usercontent.google.com/download?id=' + encodeURIComponent(fileId) + '&export=download&confirm=t' : '';
+        if (!fileId) { return ''; }
+        var resourceKey = driveResourceKey(url);
+        if (mediaProxyUrl) {
+            return mediaProxyUrl + (mediaProxyUrl.indexOf('?') === -1 ? '?' : '&') + 'id=' + encodeURIComponent(fileId) + (resourceKey ? '&resourcekey=' + encodeURIComponent(resourceKey) : '');
+        }
+        return 'https://drive.google.com/uc?export=download&confirm=t&id=' + encodeURIComponent(fileId) + (resourceKey ? '&resourcekey=' + encodeURIComponent(resourceKey) : '');
     }
 
     function youtubeEmbed(url) {
@@ -149,6 +160,7 @@
     function resetMedia() {
         if (video) {
             video.pause();
+            video.onerror = null;
             video.removeAttribute('src');
             video.load();
             updateVideoProgress();
@@ -156,6 +168,7 @@
         }
         if (audio) {
             audio.pause();
+            audio.onerror = null;
             audio.removeAttribute('src');
             audio.load();
         }
@@ -191,15 +204,39 @@
             stage.classList.add('is-empty');
             return;
         }
-        var directVideoUrl = type === 'video' ? (driveMediaUrl(url) || (directExtension(url, ['.mp4', '.webm', '.ogg', '.m4v']) ? url : '')) : '';
+        var driveVideoUrl = type === 'video' ? driveMediaUrl(url) : '';
+        var directVideoUrl = type === 'video' ? (driveVideoUrl || (directExtension(url, ['.mp4', '.webm', '.ogg', '.m4v']) ? url : '')) : '';
         if (directVideoUrl) {
+            if (driveVideoUrl) {
+                video.onerror = function () {
+                    video.onerror = null;
+                    video.pause();
+                    video.removeAttribute('src');
+                    video.load();
+                    frame.src = buildFrameUrl(url, 'video');
+                    stage.className = 'ulif-reader-media-stage is-frame is-video-fallback';
+                    updateVideoProgress();
+                    updateVideoButtons();
+                };
+            }
             video.src = directVideoUrl;
             video.load();
             stage.classList.add('is-video');
             return;
         }
-        var directAudioUrl = type === 'audio' ? (driveMediaUrl(url) || (directExtension(url, ['.mp3', '.wav', '.ogg', '.m4a', '.aac']) ? url : '')) : '';
+        var driveAudioUrl = type === 'audio' ? driveMediaUrl(url) : '';
+        var directAudioUrl = type === 'audio' ? (driveAudioUrl || (directExtension(url, ['.mp3', '.wav', '.ogg', '.m4a', '.aac']) ? url : '')) : '';
         if (directAudioUrl) {
+            if (driveAudioUrl) {
+                audio.onerror = function () {
+                    audio.onerror = null;
+                    audio.pause();
+                    audio.removeAttribute('src');
+                    audio.load();
+                    frame.src = buildFrameUrl(url, 'audio');
+                    stage.className = 'ulif-reader-media-stage is-frame is-audio-fallback';
+                };
+            }
             audio.src = directAudioUrl;
             audio.load();
             stage.classList.add('is-audio');
