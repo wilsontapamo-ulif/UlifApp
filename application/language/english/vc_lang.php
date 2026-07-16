@@ -1196,6 +1196,7 @@ $lang["cash_out"] = "Amount spent :";
 
 
 $lang["followed_courses"] = "Number of courses taken:";
+$lang["stats_courses_followed_mobile"] = "Courses followed";
 
 
 

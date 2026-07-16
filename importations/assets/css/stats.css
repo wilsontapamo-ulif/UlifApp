@@ -364,6 +364,10 @@
     line-height: 1.25;
 }
 
+.ulif_stats_gauge__label--mobile {
+    display: none;
+}
+
 @keyframes ulifStatsSpin {
     from { transform: rotate(0deg); }
     to { transform: rotate(360deg); }
@@ -943,18 +947,96 @@
 }
 
 @media (max-width: 991.98px) {
+    /* Grillage plein écran (y compris derrière le bottom nav), page stats uniquement */
+    .user_space:has(.ulif_stats_page) {
+        position: relative;
+        background: transparent !important;
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding-bottom: 0 !important;
+        padding-top: 72px !important;
+    }
+
+    .user_space:has(.ulif_stats_page)::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background-color: #ffffff !important;
+        background-image:
+            linear-gradient(rgba(224, 150, 32, 0.14) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(224, 150, 32, 0.14) 1px, transparent 1px),
+            radial-gradient(circle, rgba(224, 150, 32, 0.08) 1px, transparent 1px) !important;
+        background-size: 40px 40px, 40px 40px, 72px 72px !important;
+        background-position: 0 0, 0 0, 24px 24px !important;
+    }
+
+    .user_space:has(.ulif_stats_page) > .container-fluid,
+    .user_space:has(.ulif_stats_page) > .container-fluid > .row {
+        position: relative;
+        z-index: 1;
+        min-height: calc(100vh - 72px);
+        min-height: calc(100dvh - 72px);
+        background: transparent !important;
+    }
+
+    .user_space:has(.ulif_stats_page) .ulif_bottom_nav {
+        z-index: 5001;
+    }
+
+    .user_space:has(.ulif_stats_page) .ulif_bottom_nav_track {
+        background-color: rgba(255, 255, 255, 0.58) !important;
+        backdrop-filter: blur(14px) saturate(1.1);
+        -webkit-backdrop-filter: blur(14px) saturate(1.1);
+        border: 1px solid rgba(224, 150, 32, 0.18) !important;
+        box-shadow: 0 8px 28px rgba(34, 28, 17, 0.12) !important;
+    }
+
+    .ulif_stats_col {
+        flex: 0 0 100%;
+        max-width: 100%;
+        margin-left: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        display: flex;
+        flex-direction: column;
+        min-height: calc(100vh - 72px);
+        min-height: calc(100dvh - 72px);
+        background: transparent !important;
+    }
+
     .content_userspace.ulif_stats_shell {
         padding: 0 !important;
         margin: 0 !important;
         width: 100%;
         max-width: 100%;
+        background: transparent !important;
+        position: relative;
+        z-index: 1;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-height: 100%;
     }
 
     .ulif_stats_page {
-        padding: 12px 10px 88px;
+        padding: 12px 12px 120px;
         border-radius: 0;
-        min-height: auto;
+        flex: 1 0 auto;
+        min-height: calc(100vh - 72px);
+        min-height: calc(100dvh - 72px);
+        width: 100%;
+        max-width: 100%;
         overflow-x: hidden;
+        overflow-y: visible;
+        background: transparent !important;
+        position: relative;
+        z-index: 1;
+    }
+
+    .ulif_stats_page__grid {
+        display: none !important;
     }
 
     .ulif_stats_hero {
@@ -962,8 +1044,8 @@
     }
 
     .ulif_stats_hero__title {
-        font-size: 1.35rem;
-        line-height: 1.25;
+        font-size: 1.5rem;
+        line-height: 1.3;
     }
 
     .ulif_stats_hero__text {
@@ -998,12 +1080,34 @@
     }
 
     .ulif_stats_gauge__value {
-        font-size: 1.15rem;
+        font-size: 0.95rem;
+    }
+
+    .ulif_stats_gauge__center .fa {
+        font-size: 0.85rem;
+        margin-bottom: 2px;
     }
 
     .ulif_stats_gauge__center span {
-        font-size: 0.62rem;
-        max-width: 90px;
+        font-size: 0.52rem;
+        max-width: 78px;
+        line-height: 1.15;
+    }
+
+    .ulif_stats_gauge--mix .ulif_stats_gauge_mix__label > span {
+        font-size: 0.5rem;
+        letter-spacing: 0.01em;
+    }
+
+    .ulif_stats_gauge__label--desktop {
+        display: none;
+    }
+
+    .ulif_stats_gauge__label--mobile {
+        display: block;
+        max-width: 80px;
+        text-transform: none;
+        font-size: 0.52rem;
     }
 
     .ulif_stats_kpis {
@@ -1077,11 +1181,11 @@
     .ulif_stats_chart_wrap,
     .ulif_stats_chart_wrap--tall {
         width: 100%;
-        max-width: min(100%, 320px);
-        height: 200px;
-        min-height: 200px;
-        margin-left: auto;
-        margin-right: auto;
+        max-width: 100%;
+        height: 220px;
+        min-height: 220px;
+        margin-left: 0;
+        margin-right: 0;
         overflow: hidden;
         box-sizing: border-box;
     }
@@ -1118,6 +1222,10 @@
         gap: 8px;
     }
 
+    .ulif_stats_fallback_bars__label {
+        display: none;
+    }
+
     .ulif_stats_empty {
         margin: 8px 0;
         padding: 36px 16px;
@@ -1135,11 +1243,17 @@
     }
 
     .ulif_stats_page {
-        padding: 8px 8px 96px;
+        padding: 10px 10px 120px;
+        min-height: calc(100vh - 72px);
+        min-height: calc(100dvh - 72px);
+    }
+
+    .ulif_stats_hero__title {
+        font-size: 1.45rem;
     }
 
     .ulif_stats_gauge {
-        min-height: 158px;
+        min-height: 148px;
         padding: 8px 6px;
     }
 
@@ -1148,12 +1262,34 @@
         height: 112px;
     }
 
-    .ulif_stats_gauge__svg {
+    .ulif_stats_gauge__svg,
+    .ulif_stats_gauge_mix__chart {
         width: min(82%, 104px);
     }
 
     .ulif_stats_gauge__value {
-        font-size: 1rem;
+        font-size: 0.88rem;
+    }
+
+    .ulif_stats_gauge__center .fa {
+        font-size: 0.75rem;
+    }
+
+    .ulif_stats_gauge__center span,
+    .ulif_stats_gauge--mix .ulif_stats_gauge_mix__label > span {
+        font-size: 0.46rem;
+        max-width: 70px;
+    }
+
+    .ulif_stats_gauge__label--desktop {
+        display: none;
+    }
+
+    .ulif_stats_gauge__label--mobile {
+        display: block;
+        max-width: 72px;
+        text-transform: none;
+        font-size: 0.5rem;
     }
 
     .ulif_stats_kpi {
@@ -1189,9 +1325,9 @@
 
     .ulif_stats_chart_wrap,
     .ulif_stats_chart_wrap--tall {
-        max-width: min(100%, 280px);
-        height: 180px;
-        min-height: 180px;
+        max-width: 100%;
+        height: 200px;
+        min-height: 200px;
     }
 
     .ulif_stats_fallback_bars__row {

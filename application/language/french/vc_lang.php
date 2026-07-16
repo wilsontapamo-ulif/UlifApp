@@ -1513,6 +1513,7 @@ $lang["cash_out"] = "Montant dépensé :";
 
 
 $lang["followed_courses"] = "Nombre de cours suivis : ";
+$lang["stats_courses_followed_mobile"] = "Cours suivi";
 
 
 

@@ -66,9 +66,9 @@ usort($ulif_stats_least, function ($a, $b) {
 });
 $ulif_stats_least = array_slice($ulif_stats_least, 0, 5);
 ?>
-<link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/stats.css' ?>?v=20260714p">
+<link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/stats.css' ?>?v=20260716f">
 
-<div class="col-12 col-md-10 offset-md-2">
+<div class="col-12 col-md-10 offset-md-2 ulif_stats_col">
     <div class="content_userspace w-100 h-100 ulif_stats_shell">
 
         <?php if (isset($flash_message) && $flash_message !== ''): ?>
@@ -123,6 +123,7 @@ $ulif_stats_least = array_slice($ulif_stats_least, 0, 5);
                 [
                     'value' => min(100, (int) round($ulif_stats_nbre > 0 ? min(100, $ulif_stats_nbre * 10) : 0)),
                     'label' => t('followed_courses'),
+                    'label_mobile' => t('stats_courses_followed_mobile'),
                     'icon' => 'fa-graduation-cap',
                     'tone' => 'dark',
                     'display' => (string) $ulif_stats_nbre,
@@ -165,7 +166,12 @@ $ulif_stats_least = array_slice($ulif_stats_least, 0, 5);
                     <div class="ulif_stats_gauge__center">
                         <i class="fa <?= htmlspecialchars($g['icon'], ENT_QUOTES, 'UTF-8') ?>" aria-hidden="true"></i>
                         <strong class="ulif_stats_gauge__value" data-ulif-count="<?= htmlspecialchars($g_display, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($g_display, ENT_QUOTES, 'UTF-8') ?></strong>
+                        <?php if (!empty($g['label_mobile'])): ?>
+                        <span class="ulif_stats_gauge__label ulif_stats_gauge__label--desktop"><?= htmlspecialchars($g['label'], ENT_QUOTES, 'UTF-8') ?></span>
+                        <span class="ulif_stats_gauge__label ulif_stats_gauge__label--mobile"><?= htmlspecialchars($g['label_mobile'], ENT_QUOTES, 'UTF-8') ?></span>
+                        <?php else: ?>
                         <span><?= htmlspecialchars($g['label'], ENT_QUOTES, 'UTF-8') ?></span>
+                        <?php endif; ?>
                     </div>
                 </article>
                 <?php endforeach; ?>
@@ -389,6 +395,6 @@ $ulif_stats_least = array_slice($ulif_stats_least, 0, 5);
             ], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS)
         ?></script>
         <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-        <script src="<?= base_url() . 'importations/assets/js/stats.js' ?>?v=20260714i"></script>
+        <script src="<?= base_url() . 'importations/assets/js/stats.js' ?>?v=20260716a"></script>
     </div>
 </div>

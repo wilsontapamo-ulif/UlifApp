@@ -152,8 +152,9 @@
             return false;
         }
 
+        var isMobile = window.matchMedia('(max-width: 991.98px)').matches;
         var labels = data.labels.map(function (label) {
-            return truncateLabel(label, 22);
+            return truncateLabel(label, isMobile ? 8 : 22);
         });
         var progress = (data.progress || []).map(function (value) {
             return Number(value) || 0;
@@ -161,6 +162,7 @@
         var notes = normalizeNotes(data.notes);
         var goal = Math.max(0, Math.min(100, Number(data.goal) || 0));
         var watch = Math.max(0, Math.min(100, Number(data.watch) || 0));
+        var tickFont = isMobile ? 9 : 11;
 
         if (!window.Chart) {
             renderFallbackBars('ulif_stats_chart_bars_wrap', labels, progress, true);
@@ -214,13 +216,18 @@
                         backgroundColor: progress.map(function (value, index) {
                             return index % 2 === 0 ? '#E09620' : '#1a1a1a';
                         }),
-                        borderRadius: 10,
-                        maxBarThickness: 48
+                        borderRadius: isMobile ? 6 : 10,
+                        maxBarThickness: isMobile ? 18 : 48
                     }]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
+                    layout: {
+                        padding: isMobile
+                            ? { top: 4, right: 4, bottom: 2, left: 2 }
+                            : { top: 8, right: 8, bottom: 4, left: 4 }
+                    },
                     animation: {
                         duration: 1400,
                         easing: 'easeOutQuart'
@@ -228,8 +235,9 @@
                     scales: {
                         x: {
                             ticks: {
+                                display: !isMobile,
                                 color: '#6b6b6b',
-                                font: { size: 11 },
+                                font: { size: tickFont },
                                 maxRotation: 35,
                                 minRotation: 0
                             },
@@ -240,6 +248,7 @@
                             suggestedMax: 100,
                             ticks: {
                                 color: '#6b6b6b',
+                                font: { size: tickFont },
                                 callback: function (value) {
                                     return value + '%';
                                 }
@@ -270,25 +279,34 @@
                         fill: true,
                         tension: 0.35,
                         pointBackgroundColor: '#1a1a1a',
-                        pointRadius: 4,
-                        borderWidth: 3
+                        pointRadius: isMobile ? 3 : 4,
+                        borderWidth: isMobile ? 2 : 3
                     }]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
+                    layout: {
+                        padding: isMobile
+                            ? { top: 4, right: 4, bottom: 2, left: 2 }
+                            : { top: 8, right: 8, bottom: 4, left: 4 }
+                    },
                     animation: {
                         duration: 1400,
                         easing: 'easeOutQuart'
                     },
                     scales: {
                         x: {
-                            ticks: { color: '#6b6b6b', font: { size: 11 } },
+                            ticks: {
+                                display: !isMobile,
+                                color: '#6b6b6b',
+                                font: { size: tickFont }
+                            },
                             grid: { display: false }
                         },
                         y: {
                             beginAtZero: true,
-                            ticks: { color: '#6b6b6b', font: { size: 11 } },
+                            ticks: { color: '#6b6b6b', font: { size: tickFont } },
                             grid: { color: 'rgba(0,0,0,0.05)' }
                         }
                     },
