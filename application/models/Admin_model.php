@@ -207,9 +207,13 @@ class Admin_model extends CI_Model
 
             ->join("module m", "m.id_module=r.id_module")
 
+            ->group_start()
+
             ->like("titre_module", $cle)
 
             ->or_like("description_module", $cle)
+
+            ->group_end()
 
             ->get();
 
@@ -2127,6 +2131,8 @@ class Admin_model extends CI_Model
 
             ->where('m.is_deleted', 0)
 
+            ->where('c.deleted', 0)
+
             ->get();
 
         return $module->row();
@@ -2581,6 +2587,8 @@ class Admin_model extends CI_Model
         $result = $this->db->select("*")
 
             ->where("id_module", $id_module)
+
+            ->order_by("position", "ASC")
 
             ->get("leçon");
 

@@ -13,7 +13,7 @@
         <li class="nav-item <?=($page == 'acategories')?'active':''?>"><?=anchor('a/acategories', '<i class="fa fa-list"></i> '.t('admin_menu_categories'), ['class'=> "nav-link"]);?></li>
         <li class="nav-item <?=($page == 'atesti')?'active':''?>"><?=anchor('a/atesti', '<i class="fa fa-quote-left"></i> '.t('admin_menu_testimonials'), ['class'=> "nav-link"]);?></li>
         <li class="nav-item <?=($page == 'apartner')?'active':''?>"><?=anchor('a/apartner', '<i class="fa fa-user"></i> '.t('admin_menu_partners'), ['class'=> "nav-link"]);?></li>
-        <li class="nav-item <?=($page == 'acourses')?'active':''?>"><?=anchor('a/acourses', '<i class="fa fa-graduation-cap"></i> '.t('cours'), ['class'=> "nav-link"]);?></li>
+        <li class="nav-item <?=(in_array($page, array('acourses', 'product'), true))?'active':''?>"><?=anchor('a/acourses', '<i class="fa fa-graduation-cap"></i> '.t('cours'), ['class'=> "nav-link"]);?></li>
         <li class="nav-item <?=($page == 'aeval')?'active':''?>"><?=anchor('a/aeval', '<i class="fa fa-bar-chart"></i> '.t('admin_menu_evaluations'), ['class'=> "nav-link"]);?></li>
         <li class="nav-item <?=($page == 'agadgets')?'active':''?>"><?=anchor('a/agadgets', '<i class="fa fa-certificate"></i> '.t('admin_menu_gadgets'), ['class'=> "nav-link"]);?></li>
         <li class="nav-item <?=($page == 'aseminars')?'active':''?>"><?=anchor('a/aseminars', '<i class="fa fa-calendar"></i> '.t('admin_menu_seminars'), ['class'=> "nav-link"]);?></li>

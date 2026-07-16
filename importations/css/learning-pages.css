@@ -1,0 +1,1744 @@
+:root {
+    --ulif-ink: #171712;
+    --ulif-muted: #77756e;
+    --ulif-line: #ebe7de;
+    --ulif-paper: #fff;
+    --ulif-canvas: #f7f4ee;
+    --ulif-orange: #e59618;
+    --ulif-orange-dark: #b8650a;
+    --ulif-orange-contrast: #9d4e08;
+    --ulif-orange-soft: #fff0d5;
+    --ulif-green: #2c8d5b;
+    --ulif-shadow: 0 18px 55px rgba(57, 43, 18, .07);
+}
+
+.ulif-courses-page,
+.ulif-product-page {
+    box-sizing: border-box;
+    color: var(--ulif-ink);
+    font-family: "Montserrat", "Segoe UI", sans-serif;
+    min-width: 0;
+}
+
+.ulif-courses-page *,
+.ulif-courses-page *::before,
+.ulif-courses-page *::after,
+.ulif-product-page *,
+.ulif-product-page *::before,
+.ulif-product-page *::after {
+    box-sizing: border-box;
+}
+
+.ulif-courses-page a,
+.ulif-product-page a {
+    color: inherit;
+}
+
+.ulif-courses-page a:focus-visible,
+.ulif-courses-page button:focus-visible,
+.ulif-product-page a:focus-visible,
+.ulif-product-page button:focus-visible {
+    outline: 3px solid rgba(229, 150, 24, .34);
+    outline-offset: 3px;
+}
+
+.ulif-learning-eyebrow {
+    color: #625e57;
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    margin: 0 0 9px;
+    text-transform: uppercase;
+}
+
+.ulif-learning-pill {
+    align-items: center;
+    background: var(--ulif-orange-soft);
+    border-radius: 999px;
+    color: var(--ulif-orange-contrast);
+    display: inline-flex;
+    font-size: 10px;
+    font-weight: 800;
+    gap: 7px;
+    padding: 7px 11px;
+}
+
+.ulif-learning-primary,
+.ulif-learning-secondary,
+.ulif-learning-icon-button {
+    align-items: center;
+    border: 0;
+    cursor: pointer;
+    display: inline-flex;
+    font-family: inherit;
+    font-weight: 800;
+    justify-content: center;
+    text-decoration: none !important;
+    transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+}
+
+.ulif-learning-primary,
+.ulif-learning-secondary {
+    border-radius: 10px;
+    font-size: 11px;
+    gap: 9px;
+    min-height: 46px;
+    padding: 0 20px;
+}
+
+.ulif-learning-primary {
+    background: var(--ulif-orange-contrast);
+    box-shadow: 0 10px 24px rgba(229, 150, 24, .22);
+    color: #fff !important;
+}
+
+.ulif-learning-primary:hover {
+    background: #793904;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.ulif-learning-secondary {
+    background: #fff;
+    border: 1px solid var(--ulif-line);
+    color: var(--ulif-ink) !important;
+}
+
+.ulif-learning-secondary:hover {
+    border-color: var(--ulif-orange);
+    color: var(--ulif-orange-dark) !important;
+    transform: translateY(-2px);
+}
+
+.ulif-learning-icon-button {
+    background: #fff;
+    border: 1px solid var(--ulif-line);
+    border-radius: 50%;
+    color: var(--ulif-ink);
+    flex: 0 0 auto;
+    height: 48px;
+    width: 48px;
+}
+
+.ulif-learning-icon-button:hover,
+.ulif-learning-icon-button.is-active {
+    background: var(--ulif-orange-soft);
+    border-color: #efc77e;
+    color: var(--ulif-orange-dark);
+    transform: translateY(-2px);
+}
+
+.ulif-learning-icon-button.is-active .fa-heart-o::before {
+    content: "\f004";
+}
+
+/* Courses library */
+.ulif-courses-page {
+    padding: 26px 34px 120px;
+}
+
+.ulif-courses-heading {
+    align-items: flex-end;
+    display: flex;
+    gap: 26px;
+    justify-content: space-between;
+    margin: 5px 0 28px;
+}
+
+.ulif-courses-heading h1 {
+    font-size: clamp(34px, 4vw, 58px);
+    font-weight: 800;
+    letter-spacing: -.055em;
+    line-height: .98;
+    margin: 0;
+    max-width: 780px;
+}
+
+.ulif-courses-heading h1 span {
+    color: var(--ulif-orange);
+}
+
+.ulif-courses-heading p {
+    color: var(--ulif-muted);
+    font-size: 12px;
+    line-height: 1.65;
+    margin: 13px 0 0;
+    max-width: 680px;
+}
+
+.ulif-courses-counter {
+    align-items: center;
+    background: #fff;
+    border: 1px solid var(--ulif-line);
+    border-radius: 19px;
+    display: flex;
+    flex: 0 0 auto;
+    gap: 12px;
+    min-width: 178px;
+    padding: 13px 16px;
+}
+
+.ulif-courses-counter > span:first-child {
+    align-items: center;
+    background: var(--ulif-orange-soft);
+    border-radius: 13px;
+    color: var(--ulif-orange-dark);
+    display: flex;
+    height: 42px;
+    justify-content: center;
+    width: 42px;
+}
+
+.ulif-courses-counter > span:last-child {
+    display: flex;
+    flex-direction: column;
+}
+
+.ulif-courses-counter strong {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.ulif-courses-counter small {
+    color: var(--ulif-muted);
+    font-size: 8px;
+    margin-top: 5px;
+    text-transform: uppercase;
+}
+
+.ulif-courses-notice {
+    align-items: center;
+    background: #eaf7f0;
+    border: 1px solid #c6e7d4;
+    border-radius: 15px;
+    color: #246f4a;
+    display: flex;
+    font-size: 11px;
+    gap: 10px;
+    margin: 0 0 18px;
+    padding: 12px 15px;
+}
+
+.ulif-courses-notice a {
+    font-weight: 800;
+    margin-left: auto;
+    text-decoration: underline;
+}
+
+.ulif-courses-toolbar {
+    align-items: center;
+    background: rgba(255, 255, 255, .92);
+    border: 1px solid var(--ulif-line);
+    border-radius: 22px;
+    box-shadow: 0 12px 35px rgba(57, 43, 18, .045);
+    display: flex;
+    gap: 18px;
+    justify-content: space-between;
+    margin-bottom: 23px;
+    padding: 13px 15px;
+}
+
+.ulif-courses-filter-label {
+    color: var(--ulif-muted);
+    flex: 0 0 auto;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .09em;
+    padding-left: 4px;
+    text-transform: uppercase;
+}
+
+.ulif-courses-filters {
+    display: flex;
+    flex: 1;
+    gap: 7px;
+    min-width: 0;
+    overflow-x: auto;
+    padding: 2px;
+    scrollbar-width: none;
+}
+
+.ulif-courses-filters::-webkit-scrollbar {
+    display: none;
+}
+
+.ulif-courses-filter {
+    background: #faf8f3;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    color: #6f6c64;
+    cursor: pointer;
+    flex: 0 0 auto;
+    font-family: inherit;
+    font-size: 9px;
+    font-weight: 700;
+    min-height: 38px;
+    padding: 0 14px;
+    transition: .2s ease;
+}
+
+.ulif-courses-filter:hover {
+    border-color: #efd39f;
+    color: var(--ulif-orange-dark);
+}
+
+.ulif-courses-filter.is-active {
+    background: var(--ulif-ink);
+    color: #fff;
+}
+
+.ulif-courses-grid {
+    display: grid;
+    gap: 22px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ulif-course-card {
+    background: #fff;
+    border: 1px solid var(--ulif-line);
+    border-radius: 24px;
+    box-shadow: 0 12px 40px rgba(57, 43, 18, .045);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    padding: 12px;
+    transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+
+.ulif-course-card:hover {
+    border-color: #e8c98e;
+    box-shadow: var(--ulif-shadow);
+    transform: translateY(-6px);
+}
+
+.ulif-course-card[hidden] {
+    display: none;
+}
+
+.ulif-course-card-cover {
+    aspect-ratio: 4 / 5;
+    background: linear-gradient(145deg, #eee9df, #fbf8f1);
+    border-radius: 17px;
+    display: block;
+    overflow: hidden;
+    position: relative;
+}
+
+.ulif-course-card-cover::after {
+    background: linear-gradient(180deg, rgba(0, 0, 0, .03), rgba(0, 0, 0, .25));
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+}
+
+.ulif-course-card-cover img {
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s ease;
+    width: 100%;
+}
+
+.ulif-course-card:hover .ulif-course-card-cover img {
+    transform: scale(1.035);
+}
+
+.ulif-course-card-badges {
+    align-items: flex-start;
+    display: flex;
+    gap: 7px;
+    justify-content: space-between;
+    left: 11px;
+    position: absolute;
+    right: 11px;
+    top: 11px;
+    z-index: 1;
+}
+
+.ulif-course-card-badge {
+    backdrop-filter: blur(8px);
+    background: rgba(255, 255, 255, .91);
+    border: 1px solid rgba(255, 255, 255, .8);
+    border-radius: 999px;
+    color: #4a473f;
+    font-size: 8px;
+    font-weight: 800;
+    line-height: 1.2;
+    max-width: 68%;
+    overflow: hidden;
+    padding: 7px 9px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ulif-course-card-badge--access {
+    background: rgba(229, 150, 24, .94);
+    color: var(--ulif-ink);
+    flex: 0 0 auto;
+}
+
+.ulif-course-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 16px 7px 7px;
+}
+
+.ulif-course-card-meta {
+    align-items: center;
+    color: var(--ulif-muted);
+    display: flex;
+    font-size: 8px;
+    gap: 8px;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.ulif-course-card-meta span {
+    align-items: center;
+    display: inline-flex;
+    gap: 5px;
+}
+
+.ulif-course-card h2 {
+    display: -webkit-box;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -.025em;
+    line-height: 1.35;
+    margin: 0;
+    min-height: 41px;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.ulif-course-card-title:hover {
+    color: var(--ulif-orange-dark);
+    text-decoration: none;
+}
+
+.ulif-course-card-author {
+    color: var(--ulif-muted);
+    font-size: 9px;
+    margin: 7px 0 15px;
+}
+
+.ulif-course-card-actions {
+    align-items: center;
+    border-top: 1px solid var(--ulif-line);
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.ulif-course-card-actions .ulif-learning-primary {
+    flex: 1;
+    min-height: 44px;
+    padding: 0 12px;
+}
+
+.ulif-course-card-more {
+    align-items: center;
+    border-radius: 10px;
+    color: var(--ulif-muted) !important;
+    display: inline-flex;
+    flex: 0 0 auto;
+    font-size: 9px;
+    font-weight: 800;
+    min-height: 44px;
+    padding: 0 9px;
+    text-decoration: none !important;
+}
+
+.ulif-course-card-more:hover {
+    background: #faf8f3;
+    color: var(--ulif-orange-dark) !important;
+}
+
+.ulif-courses-empty {
+    align-items: center;
+    background: #fff;
+    border: 1px dashed #dcd5c9;
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    grid-column: 1 / -1;
+    min-height: 320px;
+    padding: 40px 24px;
+    text-align: center;
+}
+
+.ulif-courses-empty[hidden] {
+    display: none;
+}
+
+.ulif-courses-empty > span {
+    align-items: center;
+    background: var(--ulif-orange-soft);
+    border-radius: 50%;
+    color: var(--ulif-orange-dark);
+    display: flex;
+    height: 58px;
+    justify-content: center;
+    margin-bottom: 16px;
+    width: 58px;
+}
+
+.ulif-courses-empty h2 {
+    font-size: 18px;
+    margin: 0 0 7px;
+}
+
+.ulif-courses-empty p {
+    color: var(--ulif-muted);
+    font-size: 11px;
+    line-height: 1.6;
+    margin: 0 0 18px;
+    max-width: 440px;
+}
+
+/* Product detail */
+.ulif-product-page {
+    background: var(--ulif-canvas);
+    padding: 25px 34px 145px;
+}
+
+.ulif-product-shell {
+    margin: 0 auto;
+    max-width: 1280px;
+    width: 100%;
+}
+
+.ulif-product-breadcrumb {
+    align-items: center;
+    color: var(--ulif-muted) !important;
+    display: inline-flex;
+    font-size: 9px;
+    font-weight: 700;
+    gap: 8px;
+    min-height: 44px;
+    margin: 3px 0 18px;
+    padding: 0 8px;
+    text-decoration: none !important;
+}
+
+.ulif-product-breadcrumb:hover {
+    color: var(--ulif-orange-dark) !important;
+}
+
+.ulif-product-hero {
+    background: #fff;
+    border: 1px solid var(--ulif-line);
+    border-radius: 28px;
+    box-shadow: var(--ulif-shadow);
+    display: grid;
+    grid-template-columns: minmax(300px, .76fr) minmax(0, 1.24fr);
+    min-height: 570px;
+    overflow: hidden;
+}
+
+.ulif-product-cover-stage {
+    align-items: center;
+    background:
+        radial-gradient(circle at 54% 38%, rgba(255, 255, 255, .98) 0, rgba(255, 247, 229, .92) 31%, rgba(239, 225, 195, .82) 66%, #e8ddc6 100%);
+    display: flex;
+    justify-content: center;
+    min-height: 570px;
+    overflow: hidden;
+    padding: 50px 42px;
+    position: relative;
+}
+
+.ulif-product-cover-stage::before,
+.ulif-product-cover-stage::after {
+    border: 1px solid rgba(184, 101, 10, .12);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+    position: absolute;
+}
+
+.ulif-product-cover-stage::before {
+    height: 330px;
+    left: -180px;
+    top: -160px;
+    width: 330px;
+}
+
+.ulif-product-cover-stage::after {
+    bottom: -160px;
+    height: 360px;
+    right: -190px;
+    width: 360px;
+}
+
+.ulif-product-cover-frame {
+    position: relative;
+    transform: rotate(-1.4deg);
+    z-index: 1;
+}
+
+.ulif-product-cover-frame::after {
+    background: rgba(54, 38, 12, .22);
+    border-radius: 50%;
+    bottom: -23px;
+    content: "";
+    filter: blur(17px);
+    height: 28px;
+    left: 8%;
+    position: absolute;
+    width: 84%;
+    z-index: -1;
+}
+
+.ulif-product-cover {
+    aspect-ratio: 288 / 410;
+    background: #eee9df;
+    border-radius: 4px 11px 11px 4px;
+    box-shadow: -9px 14px 28px rgba(44, 31, 10, .25), 16px 22px 45px rgba(44, 31, 10, .18);
+    display: block;
+    height: auto;
+    max-width: 100%;
+    object-fit: cover;
+    width: 288px;
+}
+
+.ulif-product-cover-frame::before {
+    background: linear-gradient(90deg, rgba(255, 255, 255, .32), transparent 42%);
+    border-radius: 4px 0 0 4px;
+    content: "";
+    inset: 0 auto 0 0;
+    pointer-events: none;
+    position: absolute;
+    width: 9px;
+    z-index: 1;
+}
+
+.ulif-product-hero-content {
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: 56px clamp(34px, 5vw, 76px);
+}
+
+.ulif-product-category {
+    margin-bottom: 19px;
+}
+
+.ulif-product-hero h1 {
+    font-size: clamp(34px, 4.3vw, 59px);
+    font-weight: 800;
+    letter-spacing: -.055em;
+    line-height: 1.02;
+    margin: 0;
+    max-width: 790px;
+    overflow-wrap: anywhere;
+}
+
+.ulif-product-author {
+    align-items: center;
+    color: #4d4b44;
+    display: flex;
+    font-size: 10px;
+    gap: 9px;
+    margin: 18px 0 0;
+}
+
+.ulif-product-author > span {
+    align-items: center;
+    background: var(--ulif-ink);
+    border-radius: 50%;
+    color: #fff;
+    display: flex;
+    font-size: 8px;
+    font-weight: 800;
+    height: 29px;
+    justify-content: center;
+    width: 29px;
+}
+
+.ulif-product-summary {
+    color: var(--ulif-muted);
+    display: -webkit-box;
+    font-size: 12px;
+    line-height: 1.75;
+    margin: 24px 0 0;
+    max-width: 710px;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+}
+
+.ulif-product-actions {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+.ulif-product-actions .ulif-learning-primary {
+    min-width: 180px;
+}
+
+.ulif-product-action-label {
+    margin-left: 3px;
+}
+
+.ulif-product-quick-stats {
+    border-top: 1px solid var(--ulif-line);
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 31px;
+    padding-top: 20px;
+    width: 100%;
+}
+
+.ulif-product-quick-stat {
+    align-items: center;
+    display: flex;
+    gap: 10px;
+    min-width: 0;
+}
+
+.ulif-product-quick-stat > span:first-child {
+    align-items: center;
+    background: #faf6ee;
+    border-radius: 11px;
+    color: var(--ulif-orange-dark);
+    display: flex;
+    flex: 0 0 auto;
+    height: 37px;
+    justify-content: center;
+    width: 37px;
+}
+
+.ulif-product-quick-stat > span:last-child {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.ulif-product-quick-stat strong {
+    font-size: 10px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ulif-product-quick-stat small {
+    color: var(--ulif-muted);
+    font-size: 8px;
+    margin-top: 3px;
+}
+
+.ulif-product-content-grid {
+    display: grid;
+    gap: 22px;
+    grid-template-columns: minmax(0, 1.5fr) minmax(290px, .7fr);
+    margin-top: 22px;
+}
+
+.ulif-product-main-column,
+.ulif-product-side-column {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-width: 0;
+}
+
+.ulif-product-card {
+    background: #fff;
+    border: 1px solid var(--ulif-line);
+    border-radius: 24px;
+    box-shadow: 0 12px 40px rgba(57, 43, 18, .04);
+    padding: 27px;
+}
+
+.ulif-product-card-header {
+    align-items: flex-start;
+    display: flex;
+    gap: 18px;
+    justify-content: space-between;
+    margin-bottom: 21px;
+}
+
+.ulif-product-card-header h2,
+.ulif-product-related-header h2 {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -.03em;
+    margin: 0;
+}
+
+.ulif-product-card-header p,
+.ulif-product-related-header p {
+    color: var(--ulif-muted);
+    font-size: 9px;
+    line-height: 1.55;
+    margin: 5px 0 0;
+}
+
+.ulif-product-description {
+    color: #4e4c45;
+    font-size: 11px;
+    line-height: 1.85;
+    margin: 0;
+    white-space: pre-line;
+}
+
+.ulif-product-lessons {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.ulif-product-lesson {
+    align-items: center;
+    background: #faf8f3;
+    border: 1px solid transparent;
+    border-radius: 16px;
+    display: grid;
+    gap: 12px;
+    grid-template-columns: 38px minmax(0, 1fr) auto;
+    min-height: 64px;
+    padding: 9px 11px;
+    transition: .2s ease;
+}
+
+.ulif-product-lesson:hover {
+    background: #fffaf0;
+    border-color: #f0d7aa;
+}
+
+.ulif-product-lesson-number {
+    align-items: center;
+    background: #fff;
+    border: 1px solid var(--ulif-line);
+    border-radius: 11px;
+    color: var(--ulif-orange-dark);
+    display: flex;
+    font-size: 10px;
+    font-weight: 800;
+    height: 38px;
+    justify-content: center;
+    width: 38px;
+}
+
+.ulif-product-lesson-copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.ulif-product-lesson-copy strong {
+    font-size: 10px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ulif-product-lesson-copy small {
+    color: var(--ulif-muted);
+    font-size: 8px;
+    margin-top: 4px;
+}
+
+.ulif-product-lesson-action {
+    align-items: center;
+    background: #fff;
+    border: 1px solid var(--ulif-line);
+    border-radius: 50%;
+    color: var(--ulif-orange-dark);
+    cursor: pointer;
+    display: flex;
+    height: 38px;
+    justify-content: center;
+    width: 38px;
+}
+
+.ulif-product-lesson-action:hover {
+    background: var(--ulif-orange-contrast);
+    border-color: var(--ulif-orange-contrast);
+    color: #fff;
+}
+
+.ulif-product-lesson-action.is-locked {
+    color: #8c8982;
+}
+
+.ulif-product-facts {
+    display: grid;
+    gap: 0;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.ulif-product-fact {
+    align-items: center;
+    border-bottom: 1px solid var(--ulif-line);
+    display: grid;
+    gap: 12px;
+    grid-template-columns: 38px minmax(0, 1fr);
+    padding: 13px 0;
+}
+
+.ulif-product-fact:first-child {
+    padding-top: 0;
+}
+
+.ulif-product-fact:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.ulif-product-fact-icon {
+    align-items: center;
+    background: var(--ulif-orange-soft);
+    border-radius: 11px;
+    color: var(--ulif-orange-dark);
+    display: flex;
+    height: 38px;
+    justify-content: center;
+    width: 38px;
+}
+
+.ulif-product-fact-copy {
+    display: flex;
+    flex-direction: column;
+}
+
+.ulif-product-fact-copy small {
+    color: var(--ulif-muted);
+    font-size: 8px;
+    font-weight: 600;
+}
+
+.ulif-product-fact-copy strong {
+    font-size: 10px;
+    font-weight: 800;
+    margin: 3px 0 0;
+}
+
+.ulif-product-formats {
+    display: grid;
+    gap: 8px;
+    grid-template-columns: 1fr 1fr;
+}
+
+.ulif-product-format {
+    align-items: center;
+    background: #faf8f3;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    color: var(--ulif-ink) !important;
+    cursor: pointer;
+    display: flex;
+    font-family: inherit;
+    gap: 10px;
+    min-height: 56px;
+    padding: 9px;
+    text-align: left;
+    text-decoration: none !important;
+    transition: .2s ease;
+    width: 100%;
+}
+
+.ulif-product-format:hover {
+    background: #fff7e8;
+    border-color: #efd39f;
+    transform: translateY(-2px);
+}
+
+.ulif-product-format.is-disabled {
+    cursor: default;
+    opacity: .45;
+    pointer-events: none;
+}
+
+.ulif-product-format > span:first-child {
+    align-items: center;
+    background: #fff;
+    border-radius: 10px;
+    color: var(--ulif-orange-dark);
+    display: flex;
+    flex: 0 0 auto;
+    height: 34px;
+    justify-content: center;
+    width: 34px;
+}
+
+.ulif-product-format > span:last-child {
+    display: flex;
+    flex-direction: column;
+}
+
+.ulif-product-format strong {
+    font-size: 9px;
+}
+
+.ulif-product-format small {
+    color: var(--ulif-muted);
+    font-size: 7px;
+    margin-top: 3px;
+}
+
+.ulif-product-related {
+    background: #fff;
+    border: 1px solid var(--ulif-line);
+    border-radius: 26px;
+    box-shadow: 0 12px 40px rgba(57, 43, 18, .04);
+    margin-top: 22px;
+    padding: 27px;
+}
+
+.ulif-product-related-header {
+    align-items: flex-end;
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.ulif-product-related-grid {
+    display: grid;
+    gap: 15px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.ulif-related-card {
+    background: #faf8f3;
+    border: 1px solid transparent;
+    border-radius: 17px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    padding: 8px;
+    text-decoration: none !important;
+    transition: .2s ease;
+}
+
+.ulif-related-card:hover {
+    background: #fff;
+    border-color: #ecd09a;
+    box-shadow: 0 13px 30px rgba(57, 43, 18, .08);
+    transform: translateY(-4px);
+}
+
+.ulif-related-card img {
+    aspect-ratio: 4 / 5;
+    border-radius: 12px;
+    object-fit: cover;
+    width: 100%;
+}
+
+.ulif-related-card-copy {
+    display: flex;
+    flex-direction: column;
+    padding: 11px 6px 7px;
+}
+
+.ulif-related-card-copy small {
+    color: var(--ulif-orange-dark);
+    font-size: 7px;
+    font-weight: 800;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.ulif-related-card-copy strong {
+    display: -webkit-box;
+    font-size: 9px;
+    line-height: 1.4;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.ulif-product-mobile-actions {
+    display: none;
+}
+
+.ulif-product-share-layer {
+    inset: 0;
+    position: fixed;
+    z-index: 6200;
+}
+
+.ulif-product-share-layer[hidden] {
+    display: none;
+}
+
+.ulif-product-share-backdrop {
+    background: rgba(23, 23, 18, .3);
+    border: 0;
+    inset: 0;
+    position: absolute;
+    width: 100%;
+}
+
+.ulif-product-share-panel {
+    background: #fff;
+    border: 1px solid var(--ulif-line);
+    border-radius: 24px;
+    bottom: 28px;
+    box-shadow: 0 24px 80px rgba(23, 23, 18, .22);
+    max-width: calc(100% - 32px);
+    padding: 23px;
+    position: absolute;
+    right: 28px;
+    width: 390px;
+}
+
+.ulif-product-share-panel-header {
+    align-items: flex-start;
+    display: flex;
+    gap: 15px;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.ulif-product-share-preview {
+    align-items: center;
+    display: flex;
+    gap: 12px;
+    min-width: 0;
+}
+
+.ulif-product-share-preview img {
+    border-radius: 7px;
+    flex: 0 0 auto;
+    height: 58px;
+    object-fit: cover;
+    width: 44px;
+}
+
+.ulif-product-share-preview > div {
+    min-width: 0;
+}
+
+.ulif-product-share-panel h2 {
+    font-size: 17px;
+    margin: 0;
+}
+
+.ulif-product-share-panel p {
+    color: var(--ulif-muted);
+    font-size: 9px;
+    line-height: 1.5;
+    margin: 5px 0 0;
+}
+
+.ulif-product-share-close {
+    align-items: center;
+    background: #faf8f3;
+    border: 0;
+    border-radius: 50%;
+    color: var(--ulif-ink);
+    cursor: pointer;
+    display: flex;
+    flex: 0 0 auto;
+    height: 34px;
+    justify-content: center;
+    width: 34px;
+}
+
+.ulif-product-share-grid {
+    display: grid;
+    gap: 9px;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.ulif-product-share-option {
+    align-items: center;
+    background: #faf8f3;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    color: var(--ulif-ink) !important;
+    display: flex;
+    flex-direction: column;
+    font-size: 7px;
+    font-weight: 700;
+    gap: 7px;
+    justify-content: center;
+    min-height: 76px;
+    padding: 8px 4px;
+    text-decoration: none !important;
+}
+
+.ulif-product-share-option:hover {
+    border-color: #efd39f;
+}
+
+.ulif-product-share-option > span {
+    align-items: center;
+    background: #fff;
+    border-radius: 50%;
+    color: var(--ulif-orange-dark);
+    display: flex;
+    font-size: 14px;
+    height: 34px;
+    justify-content: center;
+    width: 34px;
+}
+
+.ulif-product-toast {
+    align-items: center;
+    background: var(--ulif-ink);
+    border-radius: 12px;
+    bottom: 25px;
+    box-shadow: 0 15px 50px rgba(23, 23, 18, .24);
+    color: #fff;
+    display: flex;
+    font-size: 10px;
+    font-weight: 700;
+    gap: 8px;
+    left: 50%;
+    max-width: calc(100% - 30px);
+    padding: 12px 16px;
+    position: fixed;
+    transform: translate(-50%, 20px);
+    transition: .25s ease;
+    visibility: hidden;
+    z-index: 6500;
+}
+
+.ulif-product-toast.is-visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    visibility: visible;
+}
+
+.ulif-product-toast:not(.is-visible) {
+    opacity: 0;
+}
+
+.ulif-product-preview-modal {
+    border: 0;
+    border-radius: 22px;
+    overflow: hidden;
+}
+
+/* Le shell mobile ULiF vit au-dessus du z-index Bootstrap par défaut. */
+.modal-backdrop {
+    z-index: 6800 !important;
+}
+
+.ulif-product-lesson-modal,
+#product-format-preview {
+    z-index: 6900 !important;
+}
+
+.ulif-product-preview-modal .modal-header,
+.ulif-product-preview-modal .modal-footer {
+    border-color: var(--ulif-line);
+}
+
+.ulif-product-preview-modal .modal-title {
+    font-family: "Montserrat", "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.ulif-product-preview-body {
+    background: #111;
+    height: min(62vh, 540px);
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+}
+
+.ulif-product-preview-frame,
+.ulif-product-video-player,
+.ulif-product-audio-player {
+    border: 0;
+    display: none;
+    inset: 0;
+    position: absolute;
+}
+
+.ulif-product-preview-frame,
+.ulif-product-video-player {
+    height: 100%;
+    object-fit: contain;
+    width: 100%;
+}
+
+.ulif-product-audio-player {
+    display: none;
+    height: 54px;
+    left: 24px;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: calc(100% - 48px);
+}
+
+.ulif-product-preview-body.is-frame .ulif-product-preview-frame,
+.ulif-product-preview-body.is-video .ulif-product-video-player,
+.ulif-product-preview-body.is-audio .ulif-product-audio-player {
+    display: block;
+}
+
+.ulif-product-preview-body.is-video.is-fallback .ulif-product-video-player,
+.ulif-product-preview-body.is-audio.is-fallback .ulif-product-audio-player {
+    display: none;
+}
+
+.ulif-product-preview-body.is-video.is-fallback .ulif-product-preview-frame,
+.ulif-product-preview-body.is-audio.is-fallback .ulif-product-preview-frame {
+    display: block;
+}
+
+.ulif-product-locked-copy {
+    color: var(--ulif-muted);
+    font-family: "Montserrat", "Segoe UI", sans-serif;
+    font-size: 11px;
+    line-height: 1.7;
+    margin: 0;
+    padding: 14px 4px;
+    text-align: center;
+}
+
+@media (min-width: 1440px) {
+    .ulif-courses-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1199.98px) {
+    .ulif-courses-page,
+    .ulif-product-page {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    .ulif-product-hero {
+        grid-template-columns: minmax(270px, .68fr) minmax(0, 1.32fr);
+    }
+
+    .ulif-product-cover-stage {
+        padding-left: 28px;
+        padding-right: 28px;
+    }
+
+    .ulif-product-cover {
+        width: 255px;
+    }
+
+    .ulif-product-hero-content {
+        padding-left: 36px;
+        padding-right: 36px;
+    }
+
+    .ulif-product-related-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 991.98px) and (min-width: 768px) {
+    .ulif-courses-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ulif-product-hero {
+        grid-template-columns: minmax(245px, .65fr) minmax(0, 1.35fr);
+    }
+
+    .ulif-product-cover {
+        width: 225px;
+    }
+
+    .ulif-product-content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ulif-product-side-column {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .ulif-courses-page,
+    .ulif-product-page {
+        padding: 15px 14px 175px;
+    }
+
+    .ulif-courses-heading {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 16px;
+        margin-bottom: 20px;
+    }
+
+    .ulif-courses-heading h1 {
+        font-size: 38px;
+    }
+
+    .ulif-courses-heading p {
+        font-size: 10px;
+        line-height: 1.65;
+    }
+
+    .ulif-courses-counter {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .ulif-courses-toolbar {
+        align-items: stretch;
+        border-radius: 18px;
+        flex-direction: column;
+        gap: 9px;
+        margin-bottom: 15px;
+        padding: 11px;
+        position: sticky;
+        top: 74px;
+        z-index: 50;
+    }
+
+    .ulif-courses-filter-label {
+        padding-left: 3px;
+    }
+
+    .ulif-courses-filter {
+        min-height: 44px;
+    }
+
+    .ulif-courses-grid {
+        gap: 12px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ulif-course-card {
+        border-radius: 19px;
+        padding: 7px;
+    }
+
+    .ulif-course-card-cover {
+        border-radius: 14px;
+    }
+
+    .ulif-course-card-badges {
+        left: 7px;
+        right: 7px;
+        top: 7px;
+    }
+
+    .ulif-course-card-badge {
+        font-size: 9px;
+        max-width: 64%;
+        padding: 5px 6px;
+    }
+
+    .ulif-course-card-body {
+        padding: 11px 4px 4px;
+    }
+
+    .ulif-course-card-meta {
+        font-size: 9px;
+    }
+
+    .ulif-course-card h2 {
+        font-size: 13px;
+        min-height: 36px;
+    }
+
+    .ulif-course-card-author {
+        font-size: 9px;
+        margin-bottom: 10px;
+    }
+
+    .ulif-course-card-actions {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 3px;
+        padding-top: 8px;
+    }
+
+    .ulif-course-card-actions .ulif-learning-primary,
+    .ulif-course-card-more {
+        font-size: 10px;
+        min-height: 46px;
+        width: 100%;
+    }
+
+    .ulif-course-card-more {
+        justify-content: center;
+    }
+
+    .ulif-product-breadcrumb {
+        margin-bottom: 12px;
+    }
+
+    .ulif-product-hero {
+        border-radius: 23px;
+        grid-template-columns: 1fr;
+        min-height: 0;
+    }
+
+    .ulif-product-cover-stage {
+        min-height: 315px;
+        padding: 29px 28px 34px;
+    }
+
+    .ulif-product-cover {
+        width: 175px;
+    }
+
+    .ulif-product-hero-content {
+        padding: 27px 21px 30px;
+    }
+
+    .ulif-product-category {
+        margin-bottom: 13px;
+    }
+
+    .ulif-product-hero h1 {
+        font-size: 29px;
+        line-height: 1.06;
+    }
+
+    .ulif-product-summary {
+        font-size: 11px;
+        line-height: 1.7;
+        margin-top: 19px;
+        -webkit-line-clamp: 5;
+    }
+
+    .ulif-product-actions {
+        display: none;
+    }
+
+    .ulif-product-quick-stats {
+        gap: 9px;
+        margin-top: 22px;
+        padding-top: 17px;
+    }
+
+    .ulif-product-quick-stat {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .ulif-product-quick-stat > span:first-child {
+        height: 32px;
+        width: 32px;
+    }
+
+    .ulif-product-quick-stat strong {
+        font-size: 10px;
+    }
+
+    .ulif-product-quick-stat small {
+        font-size: 9px;
+    }
+
+    .ulif-product-content-grid {
+        gap: 14px;
+        grid-template-columns: 1fr;
+        margin-top: 14px;
+    }
+
+    .ulif-product-main-column,
+    .ulif-product-side-column {
+        gap: 14px;
+    }
+
+    .ulif-product-card,
+    .ulif-product-related {
+        border-radius: 21px;
+        padding: 19px;
+    }
+
+    .ulif-product-card-header {
+        margin-bottom: 16px;
+    }
+
+    .ulif-product-card-header h2,
+    .ulif-product-related-header h2 {
+        font-size: 17px;
+    }
+
+    .ulif-product-description {
+        font-size: 11px;
+        line-height: 1.8;
+    }
+
+    .ulif-product-lesson {
+        grid-template-columns: 44px minmax(0, 1fr) 44px;
+        padding: 8px;
+    }
+
+    .ulif-product-lesson-number,
+    .ulif-product-lesson-action {
+        height: 44px;
+        width: 44px;
+    }
+
+    .ulif-product-lesson-copy strong {
+        font-size: 11px;
+    }
+
+    .ulif-product-lesson-copy small {
+        font-size: 9px;
+    }
+
+    .ulif-product-related {
+        margin-top: 14px;
+    }
+
+    .ulif-product-related-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .ulif-product-related-grid {
+        gap: 9px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ulif-product-mobile-actions {
+        align-items: center;
+        backdrop-filter: blur(13px);
+        background: rgba(255, 255, 255, .94);
+        border: 1px solid var(--ulif-line);
+        border-radius: 19px;
+        bottom: 12px;
+        box-shadow: 0 14px 45px rgba(34, 28, 17, .2);
+        display: flex;
+        gap: 7px;
+        left: 10px;
+        padding: 7px;
+        position: fixed;
+        right: 10px;
+        z-index: 1050;
+    }
+
+    .ulif-product-page.is-account-layout .ulif-product-mobile-actions {
+        bottom: 82px;
+    }
+
+    .ulif-product-mobile-actions .ulif-learning-primary {
+        flex: 1;
+        min-height: 49px;
+        padding: 0 13px;
+    }
+
+    .ulif-product-mobile-actions .ulif-learning-icon-button {
+        height: 49px;
+        width: 49px;
+    }
+
+    .ulif-product-share-panel {
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+        bottom: 0;
+        left: 0;
+        max-width: none;
+        padding: 22px 16px calc(22px + env(safe-area-inset-bottom));
+        right: 0;
+        width: 100%;
+    }
+
+    .ulif-product-share-grid {
+        gap: 7px;
+    }
+
+    .ulif-product-toast {
+        bottom: 145px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .ulif-courses-page,
+    .ulif-product-page {
+        padding-left: 11px;
+        padding-right: 11px;
+    }
+
+    .ulif-courses-heading h1 {
+        font-size: 34px;
+    }
+
+    .ulif-product-hero h1 {
+        font-size: 27px;
+    }
+
+    .ulif-courses-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ulif-course-card {
+        padding: 10px;
+    }
+
+    .ulif-course-card h2 {
+        font-size: 15px;
+        min-height: 41px;
+    }
+
+    .ulif-course-card-author,
+    .ulif-course-card-meta {
+        font-size: 10px;
+    }
+
+    .ulif-course-card-actions {
+        align-items: center;
+        flex-direction: row;
+        gap: 6px;
+    }
+
+    .ulif-course-card-actions .ulif-learning-primary {
+        flex: 1;
+        width: auto;
+    }
+
+    .ulif-course-card-more {
+        flex: 0 0 auto;
+        width: auto;
+    }
+
+    .ulif-product-cover-stage {
+        min-height: 280px;
+    }
+
+    .ulif-product-cover {
+        width: 158px;
+    }
+
+    .ulif-product-formats {
+        grid-template-columns: 1fr;
+    }
+
+    .ulif-product-share-option {
+        font-size: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ulif-course-card,
+    .ulif-course-card-cover img,
+    .ulif-learning-primary,
+    .ulif-learning-secondary,
+    .ulif-learning-icon-button,
+    .ulif-related-card,
+    .ulif-product-toast {
+        scroll-behavior: auto;
+        transition: none;
+    }
+}

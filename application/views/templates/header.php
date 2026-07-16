@@ -4,13 +4,28 @@
 
 header('Content-type: text/html; charset=UTF-8');
 
+$ulif_document_language = $this->config->item('language_abbr');
+$ulif_document_language = in_array($ulif_document_language, array('fr', 'en'), true) ? $ulif_document_language : 'fr';
+
 //header("Content-Security-Policy: script-src 'self' https://apis.google.com");
 
 ?>
 
-<html lang="fr">
+<html lang="<?=htmlspecialchars($ulif_document_language, ENT_QUOTES, 'UTF-8')?>">
 
 <head>
+
+    <?php
+    $ulif_meta_title = !empty($og_title) ? trim((string) $og_title) : 'ULiF';
+    $ulif_meta_description = !empty($og_description)
+        ? trim((string) $og_description)
+        : ($ulif_document_language === 'en'
+            ? 'A financial education, personal growth and entrepreneurial development platform'
+            : "Une plateforme d'éducation financière, de croissance personnelle et de développement entrepreneurial");
+    $ulif_meta_image = !empty($og_image) ? trim((string) $og_image) : base_url() . 'importations/assets/img/logo2.png';
+    $ulif_meta_url = !empty($og_url) ? trim((string) $og_url) : current_url();
+    $ulif_meta_type = !empty($og_type) ? trim((string) $og_type) : 'website';
+    ?>
 
     <!-- Google Analytics -->
 
@@ -50,11 +65,11 @@ header('Content-type: text/html; charset=UTF-8');
 
     <meta name="google-site-verification" content="gVVVuZJB7f0qqNFhhdFjuH-YLB9Z4oMizlw4WURdCwo" />
 
-    <META NAME="TITLE" CONTENT="ULiF">
+    <meta name="title" content="<?=htmlspecialchars($ulif_meta_title, ENT_QUOTES, 'UTF-8')?>">
 
     <META NAME="AUTHOR" CONTENT="ULiF">
 
-    <META NAME="DESCRIPTION" CONTENT="Une plateforme d'?ducation financi?re, de croissance personnelle et de d?veloppement entrepreneurial">
+    <meta name="description" content="<?=htmlspecialchars($ulif_meta_description, ENT_QUOTES, 'UTF-8')?>">
 
     <META NAME="KEYWORDS" CONTENT="ULiF, finances, libert?, formation, ?pargne, dettes">
 
@@ -64,13 +79,18 @@ header('Content-type: text/html; charset=UTF-8');
 
     <META NAME="REVISIT-AFTER" CONTENT="15">
 
-    <meta property="og:image" content="https://ulif.app/importations/assets/img/logo2.png" />
-
-    <meta property="og:title" content="Une plateforme d'?ducation financi?re, de croissance personnelle et de d?veloppement entrepreneurial" />
-
-    <meta property="og:type" content="article" />
-
-    <meta property="og:url" content="<?=site_url()?>" />
+    <meta property="og:site_name" content="ULiF" />
+    <meta property="og:image" content="<?=htmlspecialchars($ulif_meta_image, ENT_QUOTES, 'UTF-8')?>" />
+    <meta property="og:image:alt" content="<?=htmlspecialchars($ulif_meta_title, ENT_QUOTES, 'UTF-8')?>" />
+    <meta property="og:title" content="<?=htmlspecialchars($ulif_meta_title, ENT_QUOTES, 'UTF-8')?>" />
+    <meta property="og:description" content="<?=htmlspecialchars($ulif_meta_description, ENT_QUOTES, 'UTF-8')?>" />
+    <meta property="og:type" content="<?=htmlspecialchars($ulif_meta_type, ENT_QUOTES, 'UTF-8')?>" />
+    <meta property="og:url" content="<?=htmlspecialchars($ulif_meta_url, ENT_QUOTES, 'UTF-8')?>" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="<?=htmlspecialchars($ulif_meta_title, ENT_QUOTES, 'UTF-8')?>" />
+    <meta name="twitter:description" content="<?=htmlspecialchars($ulif_meta_description, ENT_QUOTES, 'UTF-8')?>" />
+    <meta name="twitter:image" content="<?=htmlspecialchars($ulif_meta_image, ENT_QUOTES, 'UTF-8')?>" />
+    <link rel="canonical" href="<?=htmlspecialchars($ulif_meta_url, ENT_QUOTES, 'UTF-8')?>" />
 
 
 
@@ -105,7 +125,7 @@ header('Content-type: text/html; charset=UTF-8');
 
 
 
-    <title><?='ULiF';?></title>
+    <title><?=htmlspecialchars($ulif_meta_title === 'ULiF' ? 'ULiF' : $ulif_meta_title . ' · ULiF', ENT_QUOTES, 'UTF-8')?></title>
 
 <!--    <meta name="google-site-verification" content="eQA2ecPvDSN--JXmpSdVEFdtqwhTk8IrkxUayIsbTbY" />-->
 

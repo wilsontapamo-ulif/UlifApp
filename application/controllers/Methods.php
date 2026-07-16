@@ -935,7 +935,37 @@ class Methods extends REST_Controller
 
         {
 
-            $cle = $data["cle"];
+            $cle = isset($data["cle"]) ? trim((string) $data["cle"]) : "";
+
+            if ($cle === "")
+
+            {
+
+                if ($web)
+
+                {
+
+                    $_SESSION["message_prive"] = t("no_data");
+
+                    redirect("u/courses");
+
+                    return;
+
+                }
+
+                $this->reponse->body = t('no_data');
+
+                $this->reponse->code = "104";
+
+                $this->reponse->status = "failed";
+
+                $this->response($this->reponse, REST_Controller::HTTP_OK);
+
+                return;
+
+            }
+
+            $_SESSION["resultat_c_query"] = $cle;
 
             $retour = $this->admin_model->search_module($cle);
 
@@ -966,6 +996,8 @@ class Methods extends REST_Controller
             {
 
                 $_SESSION["resultat_c"] = false;
+
+                unset($_SESSION["resultat_c_count"]);
 
             }
 

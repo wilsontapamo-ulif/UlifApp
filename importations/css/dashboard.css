@@ -1,3 +1,35 @@
+@font-face {
+    font-display: swap;
+    font-family: "Montserrat";
+    font-style: normal;
+    font-weight: 400;
+    src: url("font/montserrat/Montserrat-Regular.otf") format("opentype");
+}
+
+@font-face {
+    font-display: swap;
+    font-family: "Montserrat";
+    font-style: normal;
+    font-weight: 600;
+    src: url("font/montserrat/Montserrat-SemiBold.otf") format("opentype");
+}
+
+@font-face {
+    font-display: swap;
+    font-family: "Montserrat";
+    font-style: normal;
+    font-weight: 700;
+    src: url("font/montserrat/Montserrat-Bold.otf") format("opentype");
+}
+
+@font-face {
+    font-display: swap;
+    font-family: "Montserrat";
+    font-style: normal;
+    font-weight: 800;
+    src: url("font/montserrat/Montserrat-ExtraBold.otf") format("opentype");
+}
+
 :root {
     --ulif-ink: #171712;
     --ulif-muted: #77756e;
@@ -181,6 +213,15 @@
 .ulif-empty-compact strong { font-size: 10px; }
 .ulif-empty-compact small { color: var(--ulif-muted); font-size: 8px; margin-top: 3px; }
 
+.ulif-dashboard-favorites-list { display: flex; flex-direction: column; gap: 8px; }
+.ulif-dashboard-favorites-list[hidden] { display: none; }
+.ulif-dashboard-favorites-list a { align-items: center; background: #faf8f3; border-radius: 14px; display: grid; gap: 10px; grid-template-columns: 48px minmax(0, 1fr); padding: 8px; text-decoration: none; }
+.ulif-dashboard-favorites-list a:hover { background: var(--ulif-orange-soft); text-decoration: none; }
+.ulif-dashboard-favorites-list img { background: #eeeae2; border-radius: 9px; height: 56px; object-fit: cover; width: 48px; }
+.ulif-dashboard-favorites-list span { display: flex; flex-direction: column; min-width: 0; }
+.ulif-dashboard-favorites-list strong { display: -webkit-box; font-size: 9px; line-height: 1.35; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.ulif-dashboard-favorites-list small { color: var(--ulif-orange-dark); font-size: 7px; font-weight: 800; margin-top: 4px; text-transform: uppercase; }
+
 .ulif-mini-courses { display: grid; gap: 10px; grid-template-columns: repeat(3, 1fr); }
 .ulif-mini-courses a { align-items: center; background: #faf8f3; border-radius: 15px; display: grid; gap: 10px; grid-template-columns: 48px minmax(0, 1fr) 15px; padding: 8px; text-decoration: none; }
 .ulif-mini-courses img { border-radius: 10px; height: 48px; object-fit: cover; width: 48px; }
@@ -208,7 +249,7 @@
 #menu_user a .ulif-icon { flex: 0 0 auto; font-size: 18px; }
 #menu_user a:hover { background: rgba(255,255,255,.07)!important; color: #fff!important; text-decoration: none; }
 #menu_user > .active { background: transparent!important; }
-#menu_user > .active > a { background: var(--ulif-orange)!important; color: #fff!important; box-shadow: 0 8px 20px rgba(229,150,24,.24); }
+#menu_user > .active > a { background: var(--ulif-orange)!important; color: var(--ulif-ink)!important; box-shadow: 0 8px 20px rgba(229,150,24,.24); }
 
 @media (max-width: 1199.98px) {
     .ulif-dashboard { padding-left: 24px; padding-right: 24px; }

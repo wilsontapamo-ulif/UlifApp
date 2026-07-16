@@ -12,6 +12,7 @@ $config['mobile_header_profiles'] = array(
     'user' => array(
         'dashboard'   => array('label' => 'my_space'),
         'courses'     => array('label' => 'cours'),
+        'product'     => array('label' => 'product_mobile_title'),
         'stats'       => array('label' => 'my_stats'),
         'messages'    => array('label' => 'Messages'),
         'paiements'   => array('label' => 'Transactions'),
@@ -26,6 +27,7 @@ $config['mobile_header_profiles'] = array(
     'admin' => array(
         'adashboard'  => array('label' => 'admin_menu_home'), /* Accueil admin. */
         'acourses'    => array('label' => 'cours'), /* Cours. */
+        'product'     => array('label' => 'product_mobile_title'), /* Fiche cours. */
         'amore'       => array('label' => 'admin_menu_more'), /* Page hub « + ». */
         'apaiements'  => array('label' => 'Transactions'), /* Transactions. */
         'comptable'   => array('label' => 'comptable_menu_label'), /* Comptabilité. */

@@ -2800,15 +2800,29 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
 
         $module = $this->admin_model->get_module_data_id($id);
 
+        if (!$module)
+
+        {
+
+            show_404();
+
+            return;
+
+        }
+
         $data['module'] = $module;
 
         $data['lessons'] = $this->admin_model->get_module_lessons($module->id_module);
 
 //        $data["modules"] = $this->admin_model->get_modules(0, 10);
 
-        $rel_cat = $this->admin_model->get_module_cat($module->id_module);
+        $module_category_id = !empty($module->id_cat) ? (int) $module->id_cat : 0;
 
-        $data["modules"] = $this->admin_model->get_modules_by_cat_id($rel_cat->id_cat, 0, 100);
+        $data["modules"] = $module_category_id > 0
+
+            ? $this->admin_model->get_modules_by_cat_id($module_category_id, 0, 100)
+
+            : $this->admin_model->get_modules(0, 4);
 
         $data["students"] = $this->admin_model->count_users_module($module->id_module);
 
@@ -2818,15 +2832,127 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
 
         $data["footer"] = $this->footer;
 
+        $product_description_source = !empty($module->description_module)
+
+            ? $module->description_module
+
+            : (!empty($module->resume_module) ? $module->resume_module : '');
+
+        $product_description = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags((string) $product_description_source), ENT_QUOTES, 'UTF-8')));
+
+        if (function_exists('mb_strlen') && mb_strlen($product_description, 'UTF-8') > 220)
+
+        {
+
+            $product_description = rtrim(mb_substr($product_description, 0, 217, 'UTF-8')) . '...';
+
+        }
+
+        elseif (strlen($product_description) > 220)
+
+        {
+
+            $product_description = rtrim(substr($product_description, 0, 217)) . '...';
+
+        }
+
+        $product_image = !empty($module->img_module) ? trim((string) $module->img_module) : base_url() . 'applogo.jpg';
+
+        if (!preg_match('#^(?:https?:)?//#i', $product_image) && strpos($product_image, 'data:') !== 0)
+
+        {
+
+            $product_image = base_url() . ltrim($product_image, '/');
+
+        }
+
+        $data["product_share_url"] = base_url() . $this->lg . '/product/' . rawurlencode((string) $module->data_id);
+
+        $data["og_title"] = $module->titre_module;
+
+        $data["og_description"] = $product_description;
+
+        $data["og_image"] = $product_image;
+
+        $data["og_url"] = $data["product_share_url"];
+
+        $data["og_type"] = 'article';
+
+        $data["product_in_account_layout"] = isset($_SESSION["id_user"]);
+
+        if ($data["product_in_account_layout"])
+
+        {
+
+            $data["page"] = "product";
+
+            $data["user"] = $this->admin_model->get_user($_SESSION["id_user"]);
+
+            $data["unread_messages_count"] = $this->admin_model->count_unread_user_messages($_SESSION["id_user"]);
+
+            $data["header_notifications"] = $this->admin_model->get_user_messages($_SESSION["id_user"], 0, 3);
+
+            $data["admin_space"] = (!empty($_SESSION["type_compte"]) && $_SESSION["type_compte"] === "admin") ? 1 : 0;
+
+        }
+
 
 
         $this->load->view('templates/header', $data);
 
-        $this->load->view('templates/menu_principal');
+
+
+        if ($data["product_in_account_layout"])
+
+        {
+
+            $this->load->view('templates/base_page');
+
+            if (!empty($_SESSION["type_compte"]) && $_SESSION["type_compte"] === "admin")
+
+            {
+
+                $this->load->view('templates/admin_menu');
+
+            }
+
+            else
+
+            {
+
+                $this->load->view('templates/user_menu');
+
+            }
+
+        }
+
+        else
+
+        {
+
+            $this->load->view('templates/menu_principal');
+
+        }
 
         $this->load->view('pages/product');
 
-        $this->load->view('templates/app_footer');
+
+
+        if ($data["product_in_account_layout"])
+
+        {
+
+            $this->load->view('templates/close_page');
+
+        }
+
+        else
+
+        {
+
+            $this->load->view('templates/app_footer');
+
+        }
 
         $this->load->view('templates/footer');
 

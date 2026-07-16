@@ -10,8 +10,7 @@ test.describe('Smoke Test : Modules et lecons', () => {
     await page.locator('a[href*="/u/courses"]').first().click({ noWaitAfter: true });
 
     const freeModuleLinks = page
-      .locator('tr')
-      .filter({ hasText: 'Accessible gratuitement' })
+      .locator('[data-testid="course-card"][data-access="free"]')
       .getByRole('link', { name: 'Suivre directement' });
 
     await expect(freeModuleLinks.first()).toBeVisible({ timeout: 60000 });

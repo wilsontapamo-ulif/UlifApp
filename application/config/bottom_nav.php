@@ -91,3 +91,13 @@ $config['bottom_nav_aria_labels'] = array(
     'user'  => 'Navigation espace utilisateur', /* aria-label profil user. */
     'admin' => 'Navigation espace administrateur', /* aria-label profil admin. */
 );
+
+/* Pages de détail qui conservent l'onglet parent actif. */
+$config['bottom_nav_page_aliases'] = array(
+    'user' => array(
+        'product' => 'courses',
+    ),
+    'admin' => array(
+        'product' => 'acourses',
+    ),
+);

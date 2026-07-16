@@ -84,7 +84,7 @@
 
 
 
-            <li class="nav-item <?=($page == 'courses')?'active':''?>">
+            <li class="nav-item <?=(in_array($page, array('courses', 'product'), true))?'active':''?>">
 
                 <a href="<?=site_url('u/courses')?>" class="nav-link">
                     <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'courses-solid')); ?>

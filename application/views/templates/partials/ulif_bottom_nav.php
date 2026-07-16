@@ -11,6 +11,10 @@ $bottom_nav_items = (isset($bottom_nav_profiles[$bottom_nav_profile]))
     : array();
 
 $bottom_nav_current_page = isset($page) ? $page : '';
+$bottom_nav_page_aliases = $this->config->item('bottom_nav_page_aliases', 'bottom_nav');
+if (isset($bottom_nav_page_aliases[$bottom_nav_profile][$bottom_nav_current_page])) {
+    $bottom_nav_current_page = $bottom_nav_page_aliases[$bottom_nav_profile][$bottom_nav_current_page];
+}
 $bottom_nav_unread = isset($unread_messages_count) ? (int) $unread_messages_count : 0;
 
 // Libellé aria-label selon le profil (accessibilité).

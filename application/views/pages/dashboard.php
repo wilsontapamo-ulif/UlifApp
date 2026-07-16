@@ -100,7 +100,7 @@ $date_formatter = class_exists('IntlDateFormatter')
     : null;
 ?>
 
-<link rel="stylesheet" href="<?=import_url('css/dashboard.css')?>?v=20260714e">
+<link rel="stylesheet" href="<?=import_url('css/dashboard.css')?>?v=20260716b">
 
 <main class="ulif-dashboard offset-md-2 col-sm-12 col-md-10" aria-label="Mon espace d'apprentissage">
     <?php if (!empty($flash_message)): ?>
@@ -267,7 +267,10 @@ $date_formatter = class_exists('IntlDateFormatter')
     <section class="ulif-dashboard-grid ulif-dashboard-grid--footer">
         <article class="ulif-favorites-card ulif-card">
             <div class="ulif-section-header"><div><span class="ulif-section-kicker">À garder près de soi</span><h2>Mes favoris</h2></div></div>
-            <div class="ulif-empty-compact"><span><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'heart')); ?></span><p><strong>Aucun favori pour le moment</strong><small>La sauvegarde des favoris sera bientôt disponible.</small></p></div>
+            <div id="ulif-dashboard-favorites" data-storage-key="ulif:favorites:v1:user-<?=(int) $_SESSION['id_user']?>">
+                <div class="ulif-empty-compact" data-favorites-empty><span><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'heart')); ?></span><p><strong>Aucun favori pour le moment</strong><small>Ajoutez un livre depuis sa fiche pour le retrouver ici.</small></p></div>
+                <div class="ulif-dashboard-favorites-list" data-favorites-list hidden></div>
+            </div>
         </article>
         <article class="ulif-discover-card ulif-card">
             <div class="ulif-section-header"><div><span class="ulif-section-kicker">Pour aller plus loin</span><h2>À découvrir</h2></div><a href="<?=site_url('u/courses')?>">Voir les cours</a></div>
@@ -283,6 +286,63 @@ $date_formatter = class_exists('IntlDateFormatter')
 <script>
 (function () {
     var dropdowns = document.querySelectorAll('.ulif-topbar-dropdown');
+    var favoritesHost = document.getElementById('ulif-dashboard-favorites');
+
+    if (favoritesHost) {
+        var favorites = [];
+        var favoritesStorageKey = favoritesHost.getAttribute('data-storage-key');
+        try {
+            favorites = JSON.parse(window.localStorage.getItem(favoritesStorageKey) || '[]');
+            if (!Array.isArray(favorites)) { favorites = []; }
+            var guestFavorites = JSON.parse(window.localStorage.getItem('ulif:favorites:v1:guest') || '[]');
+            if (Array.isArray(guestFavorites) && guestFavorites.length > 0) {
+                guestFavorites.forEach(function (guestFavorite) {
+                    var alreadySaved = favorites.some(function (favorite) { return String(favorite.id) === String(guestFavorite.id); });
+                    if (!alreadySaved) { favorites.push(guestFavorite); }
+                });
+                window.localStorage.setItem(favoritesStorageKey, JSON.stringify(favorites));
+                window.localStorage.removeItem('ulif:favorites:v1:guest');
+            }
+        } catch (error) {
+            favorites = [];
+        }
+
+        if (favorites.length > 0) {
+            var favoritesEmpty = favoritesHost.querySelector('[data-favorites-empty]');
+            var favoritesList = favoritesHost.querySelector('[data-favorites-list]');
+            if (favoritesEmpty) { favoritesEmpty.hidden = true; }
+            if (favoritesList) {
+                favoritesList.hidden = false;
+                favorites.slice(-3).reverse().forEach(function (favorite) {
+                    var link = document.createElement('a');
+                    var image = document.createElement('img');
+                    var copyNode = document.createElement('span');
+                    var titleNode = document.createElement('strong');
+                    var metaNode = document.createElement('small');
+                    try {
+                        var href = new URL(favorite.url || '', window.location.origin);
+                        link.href = /^https?:$/.test(href.protocol) ? href.href : '#';
+                    } catch (error) {
+                        link.href = '#';
+                    }
+                    try {
+                        var imageUrl = new URL(favorite.image || '', window.location.origin);
+                        if (/^https?:$/.test(imageUrl.protocol)) { image.src = imageUrl.href; }
+                    } catch (error) {
+                        image.removeAttribute('src');
+                    }
+                    image.alt = '';
+                    titleNode.textContent = favorite.title || 'Formation Ulif';
+                    metaNode.textContent = 'Favori';
+                    copyNode.appendChild(titleNode);
+                    copyNode.appendChild(metaNode);
+                    link.appendChild(image);
+                    link.appendChild(copyNode);
+                    favoritesList.appendChild(link);
+                });
+            }
+        }
+    }
 
     function closeDropdown(dropdown) {
         var toggle = dropdown.querySelector('.ulif-dropdown-toggle');

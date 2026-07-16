@@ -53,11 +53,11 @@ if ($mobile_header_title_space !== false) {
         <div class="ulif_mobile_header_actions">
             <?php if ($mobile_header_profile === 'user'): ?>
             <div class="ulif_mobile_header_dropdown">
-                <button type="button" class="ulif_mobile_header_action ulif_mobile_header_icon_link ulif_mobile_header_dropdown_toggle" aria-label="Notifications" aria-haspopup="true" aria-expanded="false" aria-controls="mobile-notifications-menu">
+                <button type="button" class="ulif_mobile_header_action ulif_mobile_header_icon_link ulif_mobile_header_dropdown_toggle" aria-label="<?=htmlspecialchars(t('topbar_notifications'), ENT_QUOTES, 'UTF-8')?>" aria-haspopup="true" aria-expanded="false" aria-controls="mobile-notifications-menu">
                     <span class="ulif_mobile_header_icon_wrap"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'bell-solid')); ?><?php if ($mobile_header_unread > 0): ?><span class="ulif_mobile_header_badge"><?=$mobile_header_unread?></span><?php endif; ?></span>
                 </button>
                 <div id="mobile-notifications-menu" class="ulif_mobile_header_dropdown_menu ulif_mobile_notifications_menu" role="menu" hidden>
-                    <div class="ulif_mobile_dropdown_title"><div><small>Notifications</small><strong>Derniers messages</strong></div><?php if ($mobile_header_unread > 0): ?><span><?=$mobile_header_unread?> non lu<?=$mobile_header_unread > 1 ? 's' : ''?></span><?php endif; ?></div>
+                    <div class="ulif_mobile_dropdown_title"><div><small><?=htmlspecialchars(t('topbar_notifications'), ENT_QUOTES, 'UTF-8')?></small><strong><?=htmlspecialchars(t('topbar_latest_messages'), ENT_QUOTES, 'UTF-8')?></strong></div><?php if ($mobile_header_unread > 0): ?><span><?=$mobile_header_unread?> <?=htmlspecialchars($mobile_header_unread > 1 ? t('topbar_unread_plural') : t('topbar_unread_singular'), ENT_QUOTES, 'UTF-8')?></span><?php endif; ?></div>
                     <div class="ulif_mobile_notification_list">
                         <?php if (!empty($mobile_header_notifications)): foreach ($mobile_header_notifications as $mobile_notification): ?>
                         <a href="<?=site_url($mobile_header_messages_route)?>" role="menuitem" class="ulif_mobile_notification_item">
@@ -65,10 +65,10 @@ if ($mobile_header_title_space !== false) {
                             <div><strong><?=htmlspecialchars(localized_db_field($mobile_notification, 'libelle'), ENT_QUOTES, 'UTF-8')?></strong><small><?=!empty($mobile_notification->date_envoi) ? date('d/m/Y', strtotime($mobile_notification->date_envoi)) : 'Ulif'?></small></div>
                         </a>
                         <?php endforeach; else: ?>
-                        <p class="ulif_mobile_notification_empty">Aucun nouveau message.</p>
+                        <p class="ulif_mobile_notification_empty"><?=htmlspecialchars(t('topbar_no_messages'), ENT_QUOTES, 'UTF-8')?></p>
                         <?php endif; ?>
                     </div>
-                    <a href="<?=site_url($mobile_header_messages_route)?>" role="menuitem" class="ulif_mobile_dropdown_all">Tout voir <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'arrow')); ?></a>
+                    <a href="<?=site_url($mobile_header_messages_route)?>" role="menuitem" class="ulif_mobile_dropdown_all"><?=htmlspecialchars(t('topbar_view_all'), ENT_QUOTES, 'UTF-8')?> <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'arrow')); ?></a>
                 </div>
             </div>
             <?php else: ?>
@@ -79,11 +79,11 @@ if ($mobile_header_title_space !== false) {
                 <?php $mobile_header_action_is_active = ($mobile_header_current_page === $mobile_header_action_item['page']); ?>
                 <?php if ($mobile_header_profile === 'user' && $mobile_header_action_item['route'] === 'u/settings'): ?>
                 <div class="ulif_mobile_header_dropdown">
-                    <button type="button" class="ulif_mobile_header_action ulif_mobile_header_icon_link ulif_mobile_header_dropdown_toggle<?=$mobile_header_action_is_active ? ' is-active' : ''?>" aria-label="Profil" aria-haspopup="true" aria-expanded="false" aria-controls="mobile-profile-menu"><span class="ulif_mobile_header_icon_wrap"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'user-solid')); ?></span></button>
+                    <button type="button" class="ulif_mobile_header_action ulif_mobile_header_icon_link ulif_mobile_header_dropdown_toggle<?=$mobile_header_action_is_active ? ' is-active' : ''?>" aria-label="<?=htmlspecialchars(t('profil'), ENT_QUOTES, 'UTF-8')?>" aria-haspopup="true" aria-expanded="false" aria-controls="mobile-profile-menu"><span class="ulif_mobile_header_icon_wrap"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'user-solid')); ?></span></button>
                     <div id="mobile-profile-menu" class="ulif_mobile_header_dropdown_menu ulif_mobile_profile_menu" role="menu" hidden>
-                        <a href="<?=site_url('u/settings')?>" role="menuitem"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'user-solid')); ?><span>Profil</span></a>
-                        <a href="<?=site_url('u/settings')?>#account-settings" role="menuitem"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'settings')); ?><span>Paramètres</span></a>
-                        <a href="<?=site_url('deconnexion')?>" role="menuitem" class="is-danger"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'logout')); ?><span>Déconnexion</span></a>
+                        <a href="<?=site_url('u/settings')?>" role="menuitem"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'user-solid')); ?><span><?=htmlspecialchars(t('profil'), ENT_QUOTES, 'UTF-8')?></span></a>
+                        <a href="<?=site_url('u/settings')?>#account-settings" role="menuitem"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'settings')); ?><span><?=htmlspecialchars(t('settings_page_badge'), ENT_QUOTES, 'UTF-8')?></span></a>
+                        <a href="<?=site_url('deconnexion')?>" role="menuitem" class="is-danger"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'logout')); ?><span><?=htmlspecialchars(t('Déconnexion'), ENT_QUOTES, 'UTF-8')?></span></a>
                     </div>
                 </div>
                 <?php else: ?>
