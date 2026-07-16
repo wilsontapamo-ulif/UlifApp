@@ -73,7 +73,7 @@ if ($reader_initials === '') { $reader_initials = 'U'; }
 $reader_initials = strtoupper($reader_initials);
 ?>
 
-<link rel="stylesheet" href="<?=import_url('css/course-reader.css')?>?v=20260716d">
+<link rel="stylesheet" href="<?=import_url('css/course-reader.css')?>?v=20260716e">
 
 <main class="ulif-reader-page offset-md-2 col-sm-12 col-md-10" id="course-reader" data-initial-format="<?=htmlspecialchars($reader_initial_format, ENT_QUOTES, 'UTF-8')?>">
     <div class="ulif-reader-mobile-toolbar d-md-none">

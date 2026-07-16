@@ -71,14 +71,14 @@ body.ulif-reader-active *::-webkit-scrollbar-thumb:hover { background: rgba(224,
 .ulif-reader-complete { align-items: center; background: var(--reader-orange); border: 0; border-radius: 10px; color: #24251f; cursor: pointer; display: inline-flex; font-size: 9px; font-weight: 800; gap: 7px; padding: 10px 14px; }
 .ulif-reader-complete:hover { background: #d68b16; }
 
-.ulif-reader-player { background: #fff; border: 1px solid var(--reader-line); border-radius: 20px; box-shadow: 0 15px 45px rgba(50,45,32,.08); display: flex; flex-direction: column; max-height: 80vh; max-height: 80dvh; overflow: hidden; }
+.ulif-reader-player { background: #fff; border: 1px solid var(--reader-line); border-radius: 20px; box-shadow: 0 15px 45px rgba(50,45,32,.08); box-sizing: border-box; display: flex; flex-direction: column; max-height: 70vh; max-height: 70dvh; overflow: hidden; }
 .ulif-reader-player-heading { align-items: center; display: flex; justify-content: space-between; padding: 13px 16px; }
 .ulif-reader-player-heading > div { display: flex; flex-direction: column; min-width: 0; }
 .ulif-reader-player-heading small { color: var(--reader-orange); font-size: 7px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
 .ulif-reader-player-heading strong { color: var(--reader-ink); font-size: 10px; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ulif-reader-fullscreen { align-items: center; background: var(--reader-soft); border: 0; border-radius: 9px; color: var(--reader-ink); cursor: pointer; display: flex; height: 34px; justify-content: center; width: 34px; }
 .ulif-reader-fullscreen:hover { background: var(--reader-orange-soft); color: #9b5c08; }
-.ulif-reader-media-stage { align-items: center; background: #111815; display: flex; height: clamp(400px, 58vw, 680px); justify-content: center; max-height: calc(80vh - 61px); max-height: calc(80dvh - 61px); overflow: hidden; position: relative; }
+.ulif-reader-media-stage { align-items: center; background: #111815; display: flex; height: clamp(400px, 58vw, 680px); justify-content: center; max-height: calc(70vh - 61px); max-height: calc(70dvh - 61px); overflow: hidden; position: relative; }
 .ulif-reader-media-stage iframe, .ulif-reader-media-stage video, .ulif-reader-epub { border: 0; display: none; height: 100%; width: 100%; }
 .ulif-reader-media-stage video { background: #080a09; object-fit: contain; }
 .ulif-reader-video-controls { display: none; }
@@ -170,7 +170,7 @@ body.ulif-reader-active .ulif_site_footer { display: none; }
     .ulif-reader-player { border-radius: 14px; }
     .ulif-reader-player-heading { padding: 11px 12px; }
     .ulif-reader-media-stage { height: clamp(300px, 118vw, 560px); }
-    .ulif-reader-player[data-format="video"] .ulif-reader-media-stage { height: min(58vw, 360px); min-height: 230px; }
+    .ulif-reader-player[data-format="video"] .ulif-reader-media-stage { height: min(58vw, 360px); min-height: min(230px, calc(70vh - 61px)); min-height: min(230px, calc(70dvh - 61px)); }
     .ulif-reader-media-stage.is-video .ulif-reader-video-controls:not([hidden]) {
         align-items: center;
         backdrop-filter: blur(12px);
