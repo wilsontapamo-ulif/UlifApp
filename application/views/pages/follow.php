@@ -62,7 +62,7 @@ if ($reader_initials === '') { $reader_initials = 'U'; }
 $reader_initials = strtoupper($reader_initials);
 ?>
 
-<link rel="stylesheet" href="<?=import_url('css/course-reader.css')?>?v=20260716b">
+<link rel="stylesheet" href="<?=import_url('css/course-reader.css')?>?v=20260716c">
 
 <main class="ulif-reader-page offset-md-2 col-sm-12 col-md-10" id="course-reader" data-initial-format="<?=htmlspecialchars($reader_initial_format, ENT_QUOTES, 'UTF-8')?>">
     <div class="ulif-reader-mobile-toolbar d-md-none">
@@ -147,6 +147,14 @@ $reader_initials = strtoupper($reader_initials);
                 <div class="ulif-reader-media-stage" id="reader-media-stage">
                     <iframe id="reader-frame" title="Support de cours" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
                     <video id="reader-video" controls controlsList="nodownload" playsinline preload="metadata"></video>
+                    <div class="ulif-reader-video-controls" id="reader-video-controls" role="group" aria-label="Contrôles vidéo" hidden>
+                        <button type="button" id="reader-video-play" aria-label="Lire la vidéo"><i class="fa fa-play" aria-hidden="true"></i></button>
+                        <span class="ulif-reader-video-time" id="reader-video-current">0:00</span>
+                        <input id="reader-video-progress" type="range" min="0" max="1000" value="0" step="1" aria-label="Progression de la vidéo">
+                        <span class="ulif-reader-video-time" id="reader-video-duration">0:00</span>
+                        <button type="button" id="reader-video-mute" aria-label="Couper le son"><i class="fa fa-volume-up" aria-hidden="true"></i></button>
+                        <button type="button" id="reader-video-fullscreen" aria-label="Afficher en plein écran"><i class="fa fa-expand" aria-hidden="true"></i></button>
+                    </div>
                     <div class="ulif-reader-audio-visual" id="reader-audio-visual" aria-hidden="true"><span><i class="fa fa-headphones"></i></span><p>Version audio de la leçon</p></div>
                     <audio id="reader-audio" controls controlsList="nodownload" preload="metadata"></audio>
                     <div id="reader-epub" class="ulif-reader-epub"></div>
@@ -173,4 +181,4 @@ $reader_initials = strtoupper($reader_initials);
 
 <script src="<?=base_url()?>importations/js/jszip.min.js"></script>
 <script src="<?=base_url()?>importations/js/epub.min.js"></script>
-<script src="<?=import_url('js/course-reader.js')?>?v=20260716a"></script>
+<script src="<?=import_url('js/course-reader.js')?>?v=20260716b"></script>

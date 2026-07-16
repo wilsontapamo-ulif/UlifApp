@@ -11,6 +11,14 @@
     var player = reader.querySelector('[data-reader-player]');
     var frame = document.getElementById('reader-frame');
     var video = document.getElementById('reader-video');
+    var videoControls = document.getElementById('reader-video-controls');
+    var videoPlayButton = document.getElementById('reader-video-play');
+    var videoProgress = document.getElementById('reader-video-progress');
+    var videoCurrent = document.getElementById('reader-video-current');
+    var videoDuration = document.getElementById('reader-video-duration');
+    var videoMuteButton = document.getElementById('reader-video-mute');
+    var videoFullscreenButton = document.getElementById('reader-video-fullscreen');
+    var mobileVideoQuery = window.matchMedia('(max-width: 767.98px)');
     var audio = document.getElementById('reader-audio');
     var epubTarget = document.getElementById('reader-epub');
     var fullscreenButton = document.getElementById('reader-fullscreen');
@@ -18,6 +26,70 @@
     var epubBook = null;
     var epubRendition = null;
     var currentType = '';
+
+    function formatVideoTime(seconds) {
+        if (!isFinite(seconds) || seconds < 0) { return '0:00'; }
+        var minutes = Math.floor(seconds / 60);
+        var remainingSeconds = Math.floor(seconds % 60);
+        return minutes + ':' + (remainingSeconds < 10 ? '0' : '') + remainingSeconds;
+    }
+
+    function updateVideoProgress() {
+        if (!video || !videoProgress) { return; }
+        var duration = isFinite(video.duration) ? video.duration : 0;
+        videoProgress.value = duration > 0 ? Math.round((video.currentTime / duration) * 1000) : 0;
+        videoProgress.style.setProperty('--reader-video-progress', videoProgress.value / 10 + '%');
+        videoCurrent.textContent = formatVideoTime(video.currentTime);
+        videoDuration.textContent = formatVideoTime(duration);
+    }
+
+    function updateVideoButtons() {
+        if (!video || !videoPlayButton || !videoMuteButton) { return; }
+        videoPlayButton.innerHTML = '<i class="fa ' + (video.paused ? 'fa-play' : 'fa-pause') + '" aria-hidden="true"></i>';
+        videoPlayButton.setAttribute('aria-label', video.paused ? 'Lire la vidéo' : 'Mettre la vidéo en pause');
+        videoMuteButton.innerHTML = '<i class="fa ' + (video.muted || video.volume === 0 ? 'fa-volume-off' : 'fa-volume-up') + '" aria-hidden="true"></i>';
+        videoMuteButton.setAttribute('aria-label', video.muted || video.volume === 0 ? 'Réactiver le son' : 'Couper le son');
+    }
+
+    function syncVideoControlMode() {
+        if (!video || !videoControls) { return; }
+        var useCompactControls = mobileVideoQuery.matches;
+        video.controls = !useCompactControls;
+        videoControls.hidden = !useCompactControls;
+    }
+
+    if (video && videoControls) {
+        syncVideoControlMode();
+        if (typeof mobileVideoQuery.addEventListener === 'function') {
+            mobileVideoQuery.addEventListener('change', syncVideoControlMode);
+        } else if (typeof mobileVideoQuery.addListener === 'function') {
+            mobileVideoQuery.addListener(syncVideoControlMode);
+        }
+        video.addEventListener('loadedmetadata', updateVideoProgress);
+        video.addEventListener('durationchange', updateVideoProgress);
+        video.addEventListener('timeupdate', updateVideoProgress);
+        video.addEventListener('play', updateVideoButtons);
+        video.addEventListener('pause', updateVideoButtons);
+        video.addEventListener('ended', updateVideoButtons);
+        video.addEventListener('volumechange', updateVideoButtons);
+        videoPlayButton.addEventListener('click', function () {
+            if (video.paused) {
+                var playRequest = video.play();
+                if (playRequest && typeof playRequest.catch === 'function') { playRequest.catch(function () {}); }
+            } else {
+                video.pause();
+            }
+        });
+        videoProgress.addEventListener('input', function () {
+            if (isFinite(video.duration) && video.duration > 0) {
+                video.currentTime = (parseInt(videoProgress.value, 10) / 1000) * video.duration;
+                updateVideoProgress();
+            }
+        });
+        videoMuteButton.addEventListener('click', function () { video.muted = !video.muted; });
+        updateVideoProgress();
+        updateVideoButtons();
+    }
 
     function cleanUrl(url) {
         return String(url || '').trim().replace(/&amp;/g, '&');
@@ -67,6 +139,8 @@
             video.pause();
             video.removeAttribute('src');
             video.load();
+            updateVideoProgress();
+            updateVideoButtons();
         }
         if (audio) {
             audio.pause();
@@ -172,9 +246,13 @@
         var active = !!fullscreenElement();
         fullscreenButton.innerHTML = '<i class="fa ' + (active ? 'fa-compress' : 'fa-expand') + '" aria-hidden="true"></i>';
         fullscreenButton.setAttribute('aria-label', active ? 'Quitter le plein écran' : 'Afficher en plein écran');
+        if (videoFullscreenButton) {
+            videoFullscreenButton.innerHTML = '<i class="fa ' + (active ? 'fa-compress' : 'fa-expand') + '" aria-hidden="true"></i>';
+            videoFullscreenButton.setAttribute('aria-label', active ? 'Quitter le plein écran' : 'Afficher en plein écran');
+        }
     }
 
-    fullscreenButton.addEventListener('click', function () {
+    function toggleFullscreen() {
         if (fullscreenElement()) {
             var exit = document.exitFullscreen || document.webkitExitFullscreen;
             if (exit) { exit.call(document); }
@@ -186,7 +264,10 @@
         }
         var request = stage.requestFullscreen || stage.webkitRequestFullscreen;
         if (request) { request.call(stage); }
-    });
+    }
+
+    fullscreenButton.addEventListener('click', toggleFullscreen);
+    if (videoFullscreenButton) { videoFullscreenButton.addEventListener('click', toggleFullscreen); }
     document.addEventListener('fullscreenchange', updateFullscreenButton);
     document.addEventListener('webkitfullscreenchange', updateFullscreenButton);
 

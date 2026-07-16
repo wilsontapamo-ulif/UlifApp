@@ -71,6 +71,7 @@ body.ulif-reader-active .user_space { background: #f5f4f0; }
 .ulif-reader-media-stage { align-items: center; background: #111815; display: flex; height: clamp(400px, 58vw, 680px); justify-content: center; overflow: hidden; position: relative; }
 .ulif-reader-media-stage iframe, .ulif-reader-media-stage video, .ulif-reader-epub { border: 0; display: none; height: 100%; width: 100%; }
 .ulif-reader-media-stage video { background: #080a09; object-fit: contain; }
+.ulif-reader-video-controls { display: none; }
 .ulif-reader-media-stage.is-frame iframe, .ulif-reader-media-stage.is-video video, .ulif-reader-media-stage.is-epub .ulif-reader-epub { display: block; }
 .ulif-reader-audio-visual { align-items: center; background: radial-gradient(circle at 50% 35%, #55431f 0, #26291f 28%, #111815 65%); bottom: 0; color: #fff; display: none; flex-direction: column; justify-content: center; left: 0; position: absolute; right: 0; top: 0; }
 .ulif-reader-audio-visual > span { align-items: center; background: rgba(224,150,32,.16); border: 1px solid rgba(224,150,32,.45); border-radius: 50%; display: flex; height: 100px; justify-content: center; position: relative; width: 100px; }
@@ -149,16 +150,51 @@ body.ulif-reader-active .ulif_site_footer { display: none; }
     .ulif-reader-player-heading { padding: 11px 12px; }
     .ulif-reader-media-stage { height: clamp(300px, 118vw, 560px); }
     .ulif-reader-player[data-format="video"] .ulif-reader-media-stage { height: min(58vw, 360px); min-height: 230px; }
-    #reader-video::-webkit-media-controls-enclosure,
-    #reader-video::-webkit-media-controls-panel { max-height: 38px; }
-    #reader-video::-webkit-media-controls-panel { padding: 0 4px; }
-    #reader-video::-webkit-media-controls-play-button,
-    #reader-video::-webkit-media-controls-mute-button,
-    #reader-video::-webkit-media-controls-fullscreen-button,
-    #reader-video::-webkit-media-controls-overflow-button { transform: scale(.72); }
-    #reader-video::-webkit-media-controls-current-time-display,
-    #reader-video::-webkit-media-controls-time-remaining-display { font-size: 10px; }
-    #reader-video::-webkit-media-controls-timeline { margin-left: 2px; margin-right: 2px; }
+    .ulif-reader-media-stage.is-video .ulif-reader-video-controls:not([hidden]) {
+        align-items: center;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        background: rgba(15, 17, 15, .82);
+        border: 1px solid rgba(255, 255, 255, .14);
+        border-radius: 10px;
+        bottom: 8px;
+        color: #fff;
+        display: grid;
+        gap: 5px;
+        grid-template-columns: 30px 30px minmax(50px, 1fr) 30px 30px 30px;
+        left: 8px;
+        padding: 4px 5px;
+        position: absolute;
+        right: 8px;
+        z-index: 5;
+    }
+    .ulif-reader-video-controls button {
+        align-items: center;
+        background: transparent;
+        border: 0;
+        border-radius: 7px;
+        color: #fff;
+        display: flex;
+        font-size: 12px;
+        height: 30px;
+        justify-content: center;
+        padding: 0;
+        width: 30px;
+    }
+    .ulif-reader-video-controls button:focus { background: rgba(255,255,255,.14); outline: 2px solid var(--reader-orange); outline-offset: 1px; }
+    .ulif-reader-video-time { font-size: 8px; font-variant-numeric: tabular-nums; text-align: center; white-space: nowrap; }
+    .ulif-reader-video-controls input[type="range"] {
+        -webkit-appearance: none;
+        appearance: none;
+        background: linear-gradient(to right, var(--reader-orange) 0 var(--reader-video-progress, 0%), rgba(255,255,255,.3) var(--reader-video-progress, 0%) 100%);
+        border-radius: 999px;
+        height: 3px;
+        margin: 0;
+        min-width: 0;
+        width: 100%;
+    }
+    .ulif-reader-video-controls input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; background: #fff; border: 2px solid var(--reader-orange); border-radius: 50%; height: 13px; width: 13px; }
+    .ulif-reader-video-controls input[type="range"]::-moz-range-thumb { background: #fff; border: 2px solid var(--reader-orange); border-radius: 50%; height: 10px; width: 10px; }
     .ulif-reader-comments { border-radius: 14px; margin-top: 13px; padding: 15px; }
     .ulif-reader-comment-form .ulif-reader-comment-avatar { display: none; }
 }
