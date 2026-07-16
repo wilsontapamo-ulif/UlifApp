@@ -61,6 +61,9 @@ $topbar_notifications = isset($header_notifications) && is_array($header_notific
                     <div class="ulif-dropdown-user"><span class="ulif-avatar"><?=htmlspecialchars($topbar_initials, ENT_QUOTES, 'UTF-8')?></span><div><strong><?=htmlspecialchars(trim($topbar_first_name . ' ' . $topbar_last_name), ENT_QUOTES, 'UTF-8')?></strong><small><?=htmlspecialchars($topbar_profile_label, ENT_QUOTES, 'UTF-8')?></small></div></div>
                     <a href="<?=site_url('u/settings')?>" role="menuitem"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'user')); ?><span><?=htmlspecialchars(t('profil'), ENT_QUOTES, 'UTF-8')?></span></a>
                     <a href="<?=site_url('u/settings')?>#account-settings" role="menuitem"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'settings')); ?><span><?=htmlspecialchars(t('settings_page_badge'), ENT_QUOTES, 'UTF-8')?></span></a>
+                    <?php if (!empty($user->affiliated_code)): ?>
+                        <a href="<?=site_url('u/affiliation')?>" role="menuitem"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'users-solid')); ?><span><?=htmlspecialchars(t('Mon Affiliation'), ENT_QUOTES, 'UTF-8')?></span></a>
+                    <?php endif; ?>
                     <a href="<?=site_url('deconnexion')?>" role="menuitem" class="is-danger"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'logout')); ?><span><?=htmlspecialchars(t('Déconnexion'), ENT_QUOTES, 'UTF-8')?></span></a>
                 </div>
             </div>

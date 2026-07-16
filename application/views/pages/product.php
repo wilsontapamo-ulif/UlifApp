@@ -211,20 +211,19 @@ $product_formats = array(
                             <?php foreach ($product_lessons as $lesson_index => $product_lesson): ?>
                                 <?php
                                 $lesson_number = $lesson_index + 1;
+                                $lesson_position = !empty($product_lesson->position) ? (int) $product_lesson->position : $lesson_number;
                                 $lesson_title = !empty($product_lesson->titre) ? trim((string) $product_lesson->titre) : t('product_lesson') . ' ' . $lesson_number;
-                                $lesson_preview_url = !empty($product_lesson->t_pdf) ? $product_safe_content_url($product_lesson->t_pdf) : '';
-                                $lesson_has_preview = $lesson_number <= 2 && $lesson_preview_url !== '';
-                                $lesson_modal_id = 'product-lesson-modal-' . $lesson_number;
+                                $lesson_follow_url = base_url() . $lg . '/f/' . rawurlencode((string) $module->id_module) . '/' . rawurlencode((string) $lesson_position) . '/1';
                                 ?>
-                                <li class="ulif-product-lesson">
+                                <li>
+                                    <a class="ulif-product-lesson" href="<?=htmlspecialchars($lesson_follow_url, ENT_QUOTES, 'UTF-8')?>" aria-label="<?=htmlspecialchars(t('product_open_lesson') . ' : ' . $lesson_title, ENT_QUOTES, 'UTF-8')?>">
                                     <span class="ulif-product-lesson-number"><?=str_pad((string) $lesson_number, 2, '0', STR_PAD_LEFT)?></span>
                                     <span class="ulif-product-lesson-copy">
                                         <strong><?=htmlspecialchars($lesson_title, ENT_QUOTES, 'UTF-8')?></strong>
-                                        <small><?=htmlspecialchars($lesson_has_preview ? t('product_preview_available') : t('product_preview_locked'), ENT_QUOTES, 'UTF-8')?></small>
+                                        <small><?=htmlspecialchars(t('product_open_lesson'), ENT_QUOTES, 'UTF-8')?></small>
                                     </span>
-                                    <button type="button" class="ulif-product-lesson-action<?=$lesson_has_preview ? '' : ' is-locked'?>" data-toggle="modal" data-target="#<?=htmlspecialchars($lesson_modal_id, ENT_QUOTES, 'UTF-8')?>" <?=$lesson_has_preview ? 'data-lesson-preview-url="' . htmlspecialchars($lesson_preview_url, ENT_QUOTES, 'UTF-8') . '"' : ''?> aria-label="<?=htmlspecialchars($lesson_has_preview ? t('product_preview') : t('product_locked'), ENT_QUOTES, 'UTF-8')?>">
-                                        <i class="fa <?=$lesson_has_preview ? 'fa-play' : 'fa-lock'?>" aria-hidden="true"></i>
-                                    </button>
+                                    <span class="ulif-product-lesson-action" aria-hidden="true"><i class="fa fa-play"></i></span>
+                                    </a>
                                 </li>
                             <?php endforeach; ?>
                         </ol>
@@ -344,39 +343,6 @@ $product_formats = array(
         <button type="button" class="ulif-learning-icon-button" data-share-button aria-label="<?=htmlspecialchars(t('product_share'), ENT_QUOTES, 'UTF-8')?>"><i class="fa fa-share-alt" aria-hidden="true"></i></button>
     </div>
 </main>
-
-<?php foreach ($product_lessons as $lesson_index => $product_lesson): ?>
-    <?php
-    $lesson_number = $lesson_index + 1;
-    $lesson_title = !empty($product_lesson->titre) ? trim((string) $product_lesson->titre) : t('product_lesson') . ' ' . $lesson_number;
-    $lesson_preview_url = !empty($product_lesson->t_pdf) ? $product_safe_content_url($product_lesson->t_pdf) : '';
-    $lesson_has_preview = $lesson_number <= 2 && $lesson_preview_url !== '';
-    $lesson_modal_id = 'product-lesson-modal-' . $lesson_number;
-    ?>
-    <div class="modal fade ulif-product-lesson-modal" id="<?=htmlspecialchars($lesson_modal_id, ENT_QUOTES, 'UTF-8')?>" tabindex="-1" role="dialog" aria-labelledby="<?=htmlspecialchars($lesson_modal_id, ENT_QUOTES, 'UTF-8')?>-title" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
-            <div class="modal-content ulif-product-preview-modal">
-                <div class="modal-header">
-                    <h2 class="modal-title" id="<?=htmlspecialchars($lesson_modal_id, ENT_QUOTES, 'UTF-8')?>-title"><?=htmlspecialchars($lesson_title, ENT_QUOTES, 'UTF-8')?></h2>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="<?=htmlspecialchars(t('close'), ENT_QUOTES, 'UTF-8')?>"><span aria-hidden="true">&times;</span></button>
-                </div>
-                <div class="modal-body">
-                    <?php if ($lesson_has_preview): ?>
-                        <div class="ulif-product-preview-body is-frame">
-                            <iframe class="ulif-product-preview-frame" title="<?=htmlspecialchars($lesson_title, ENT_QUOTES, 'UTF-8')?>" data-lesson-frame sandbox="allow-scripts allow-forms allow-popups allow-presentation" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen" loading="lazy"></iframe>
-                        </div>
-                    <?php else: ?>
-                        <p class="ulif-product-locked-copy"><i class="fa fa-lock" aria-hidden="true"></i><br><?=htmlspecialchars(t('product_locked_copy'), ENT_QUOTES, 'UTF-8')?></p>
-                    <?php endif; ?>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="ulif-learning-secondary" data-dismiss="modal"><?=htmlspecialchars(t('close'), ENT_QUOTES, 'UTF-8')?></button>
-                    <a class="ulif-learning-primary" href="<?=htmlspecialchars($product_follow_url, ENT_QUOTES, 'UTF-8')?>"><?=htmlspecialchars(t('product_start'), ENT_QUOTES, 'UTF-8')?></a>
-                </div>
-            </div>
-        </div>
-    </div>
-<?php endforeach; ?>
 
 <div class="modal fade" id="product-format-preview" tabindex="-1" role="dialog" aria-labelledby="product-format-preview-title" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
@@ -726,15 +692,6 @@ $product_formats = array(
         button.addEventListener('click', function () { prepareFormatPreview(button); });
     });
     Array.prototype.forEach.call(document.querySelectorAll('[data-format-preview-close]'), function (button) { button.addEventListener('click', resetFormatPreview); });
-    Array.prototype.forEach.call(document.querySelectorAll('[data-lesson-preview-url]'), function (button) {
-        button.addEventListener('click', function () {
-            var modalSelector = button.getAttribute('data-target');
-            var modal = modalSelector ? document.querySelector(modalSelector) : null;
-            var frame = modal ? modal.querySelector('[data-lesson-frame]') : null;
-            if (frame && !frame.getAttribute('src')) { frame.src = normalizeDrivePreviewUrl(button.getAttribute('data-lesson-preview-url')); }
-        });
-    });
-
     window.addEventListener('load', function () {
         if (window.jQuery) {
             window.jQuery('#product-format-preview').on('hidden.bs.modal', resetFormatPreview);

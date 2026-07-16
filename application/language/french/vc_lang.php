@@ -1999,6 +1999,7 @@ $lang['product_back_shop'] = 'Retour aux formations';
 $lang['product_overview'] = 'Présentation de la formation';
 $lang['product_actions'] = 'Actions de la formation';
 $lang['product_start'] = 'Commencer le cours';
+$lang['product_open_lesson'] = 'Ouvrir la leçon';
 $lang['product_add_favorite'] = 'Ajouter aux favoris';
 $lang['product_remove_favorite'] = 'Retirer des favoris';
 $lang['product_share'] = 'Partager cette formation';

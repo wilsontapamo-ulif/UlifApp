@@ -11,6 +11,10 @@ test.describe('Fiche formation redesignée', () => {
     await expect(page.locator('#product-title')).toBeVisible();
     await expect(page.locator('.ulif-product-cover')).toBeVisible();
 
+    const firstLesson = page.locator('#product-program .ulif-product-lesson').first();
+    await expect(firstLesson).toHaveAttribute('href', /\/fr\/f\/[^/]+\/[^/]+\/1$/);
+    await expect(page.locator('.ulif-product-lesson-modal')).toHaveCount(0);
+
     const metaImage = await page.locator('meta[property="og:image"]').getAttribute('content');
     const coverImage = await page.locator('.ulif-product-cover').getAttribute('src');
     expect(metaImage).toBeTruthy();
@@ -19,7 +23,9 @@ test.describe('Fiche formation redesignée', () => {
 
     const mobileActions = page.locator('.ulif-product-mobile-actions');
     await expect(mobileActions).toBeVisible();
-    await expect(mobileActions.getByRole('link', { name: 'Commencer le cours' })).toBeVisible();
+    const startButton = mobileActions.getByRole('link', { name: 'Commencer le cours' });
+    await expect(startButton).toBeVisible();
+    await expect(startButton).toHaveCSS('background-color', 'rgb(224, 150, 32)');
 
     const favoriteButton = mobileActions.getByRole('button', { name: 'Ajouter aux favoris' });
     await expect(favoriteButton).toHaveAttribute('aria-pressed', 'false');

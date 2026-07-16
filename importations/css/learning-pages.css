@@ -88,13 +88,13 @@
 }
 
 .ulif-learning-primary {
-    background: var(--ulif-orange-contrast);
+    background: #e09620;
     box-shadow: 0 10px 24px rgba(229, 150, 24, .22);
     color: #fff !important;
 }
 
 .ulif-learning-primary:hover {
-    background: #793904;
+    background: #c27d13;
     color: #fff;
     transform: translateY(-2px);
 }
@@ -813,12 +813,14 @@
     grid-template-columns: 38px minmax(0, 1fr) auto;
     min-height: 64px;
     padding: 9px 11px;
+    text-decoration: none !important;
     transition: .2s ease;
 }
 
 .ulif-product-lesson:hover {
     background: #fffaf0;
     border-color: #f0d7aa;
+    color: inherit;
 }
 
 .ulif-product-lesson-number {
@@ -868,13 +870,9 @@
 }
 
 .ulif-product-lesson-action:hover {
-    background: var(--ulif-orange-contrast);
-    border-color: var(--ulif-orange-contrast);
+    background: #e09620;
+    border-color: #e09620;
     color: #fff;
-}
-
-.ulif-product-lesson-action.is-locked {
-    color: #8c8982;
 }
 
 .ulif-product-facts {

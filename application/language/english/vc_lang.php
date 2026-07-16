@@ -2005,6 +2005,7 @@ $lang['product_back_shop'] = 'Back to courses';
 $lang['product_overview'] = 'Course overview';
 $lang['product_actions'] = 'Course actions';
 $lang['product_start'] = 'Start the course';
+$lang['product_open_lesson'] = 'Open lesson';
 $lang['product_add_favorite'] = 'Add to favorites';
 $lang['product_remove_favorite'] = 'Remove from favorites';
 $lang['product_share'] = 'Share this course';
