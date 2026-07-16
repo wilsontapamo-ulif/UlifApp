@@ -1,0 +1,177 @@
+:root {
+    --ulif-sidebar-width: 16.666667%;
+    --ulif-sidebar-collapsed-width: 82px;
+}
+
+.ulif-user-sidebar {
+    background: #161813 !important;
+    border-right: 1px solid rgba(255, 255, 255, .06);
+    bottom: 0;
+    flex-direction: column;
+    left: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 20px 14px !important;
+    position: fixed;
+    top: 0;
+    transition: width .28s ease, padding .28s ease;
+    width: var(--ulif-sidebar-width);
+    z-index: 5000;
+}
+
+.ulif-user-sidebar::-webkit-scrollbar { width: 0; }
+
+.ulif-user-sidebar .logo_user_space {
+    height: auto !important;
+    margin: 0 0 22px 10px;
+    max-height: 58px;
+    object-fit: contain;
+    width: 76px !important;
+}
+
+.ulif-user-sidebar #menu_user {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.ulif-user-sidebar #menu_user > li {
+    border-radius: 13px !important;
+    border-right: 0 !important;
+    overflow: hidden;
+}
+
+.ulif-user-sidebar #menu_user a {
+    align-items: center;
+    border-radius: 13px !important;
+    color: #bdbfb8 !important;
+    display: flex;
+    font-family: "Montserrat", "Segoe UI", sans-serif !important;
+    font-size: 11px;
+    font-weight: 600;
+    gap: 12px;
+    padding: 12px 14px !important;
+}
+
+.ulif-user-sidebar #menu_user a .ulif-icon {
+    flex: 0 0 auto;
+    font-size: 18px;
+}
+
+.ulif-user-sidebar #menu_user a:hover,
+.ulif-user-sidebar #menu_user a:focus {
+    background: rgba(255, 255, 255, .07) !important;
+    color: #fff !important;
+    outline: none;
+    text-decoration: none;
+}
+
+.ulif-user-sidebar #menu_user > .active { background: transparent !important; }
+
+.ulif-user-sidebar #menu_user > .active > a {
+    background: #e59618 !important;
+    box-shadow: 0 8px 20px rgba(229, 150, 24, .24);
+    color: #171712 !important;
+}
+
+.ulif-user-sidebar-brand {
+    align-items: center;
+    display: flex;
+    min-height: 74px;
+    padding-right: 34px;
+}
+
+.ulif-user-sidebar-brand a {
+    display: inline-flex;
+}
+
+.ulif-sidebar-toggle {
+    align-items: center;
+    background: #ffffff;
+    border: 4px solid #161813;
+    border-radius: 50%;
+    color: #161813;
+    cursor: pointer;
+    display: flex;
+    height: 34px;
+    justify-content: center;
+    padding: 0;
+    position: absolute;
+    right: -1px;
+    top: 35px;
+    transition: background .2s ease, color .2s ease, transform .2s ease;
+    width: 34px;
+    z-index: 2;
+}
+
+.ulif-sidebar-toggle:hover,
+.ulif-sidebar-toggle:focus {
+    background: #e09620;
+    color: #161813;
+    outline: none;
+    transform: scale(1.06);
+}
+
+.ulif-sidebar-toggle .fa {
+    font-size: 11px;
+}
+
+@media (min-width: 768px) {
+    body.ulif-sidebar-collapsed .ulif-user-sidebar {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+        width: var(--ulif-sidebar-collapsed-width);
+    }
+
+    body.ulif-sidebar-collapsed .ulif-user-sidebar-brand {
+        justify-content: center;
+        padding-right: 0;
+    }
+
+    body.ulif-sidebar-collapsed .ulif-user-sidebar .logo_user_space {
+        margin-left: 0 !important;
+        max-width: 52px;
+    }
+
+    body.ulif-sidebar-collapsed .ulif-user-sidebar #menu_user a {
+        gap: 0;
+        justify-content: center;
+        min-height: 46px;
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+    }
+
+    body.ulif-sidebar-collapsed .ulif-user-sidebar #menu_user a > span:not(.ulif-icon) {
+        display: none;
+    }
+
+    body.ulif-sidebar-collapsed .ulif-user-sidebar #menu_user a .ulif-icon {
+        height: 21px;
+        width: 21px;
+    }
+
+    body.ulif-sidebar-collapsed .ulif-user-sidebar .ulif-sidebar-toggle {
+        right: 7px;
+        top: 69px;
+    }
+
+    body.ulif-sidebar-collapsed .user_space > .container-fluid > .row > [class*="offset-md-2"],
+    body.ulif-sidebar-collapsed .ulif-dashboard-topbar-shell.offset-md-2 {
+        margin-left: var(--ulif-sidebar-collapsed-width) !important;
+    }
+
+    body.ulif-sidebar-collapsed .user_space > .container-fluid > .row > [class*="col-md-10"],
+    body.ulif-sidebar-collapsed .user_space > .container-fluid > .row > [class*="col-md-9"],
+    body.ulif-sidebar-collapsed .ulif-dashboard-topbar-shell.col-md-10 {
+        flex-basis: auto;
+        max-width: none;
+        width: calc(100% - var(--ulif-sidebar-collapsed-width)) !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ulif-user-sidebar,
+    .ulif-sidebar-toggle {
+        transition: none;
+    }
+}

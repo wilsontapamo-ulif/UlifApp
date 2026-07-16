@@ -23,8 +23,11 @@ test.describe('Smoke Test : Modules et lecons', () => {
       await freeModuleLinks.nth(i).click({ noWaitAfter: true });
 
       await expect.poll(() => page.url(), { timeout: 60000 }).toMatch(/\/fr\/f\//i);
-      await expect(page.getByRole('heading', { name: /module|contenu/i }).first()).toBeVisible({ timeout: 60000 });
-      await expect(page.getByRole('button', { name: /VIDEO|PDF|EPUB|AUDIO|PPTX/i }).first()).toBeVisible({ timeout: 60000 });
+      await expect(page.locator('#course-reader')).toBeVisible({ timeout: 60000 });
+      await expect(page.locator('#course-outline')).toBeVisible({ timeout: 60000 });
+      await expect(page.locator('[data-reader-format]').first()).toBeVisible({ timeout: 60000 });
+      await expect(page.locator('[data-reader-player]')).toBeVisible({ timeout: 60000 });
+      await expect(page.getByRole('button', { name: /J'ai terminé/i })).toBeVisible({ timeout: 60000 });
     }
   });
 });

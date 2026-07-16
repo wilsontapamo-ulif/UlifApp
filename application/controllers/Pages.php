@@ -5501,7 +5501,9 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
 
         $this->load->view('templates/base_page');
 
-        $this->load->view('templates/course_menu');
+        // Le lecteur conserve la navigation utilisateur globale. Le sommaire
+        // du cours est désormais rendu dans la page de lecture, juste à côté.
+        $this->load->view('templates/user_menu');
 
 //        $this->load->view('templates/option_menu');
 

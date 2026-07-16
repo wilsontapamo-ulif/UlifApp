@@ -1,7 +1,8 @@
     <?php // Header mobile modulaire (profil user) : affiché uniquement sur petit écran. ?>
     <link rel="stylesheet" href="<?=import_url('css/user-topbar.css')?>?v=20260715a">
+    <link rel="stylesheet" href="<?=import_url('css/user-sidebar.css')?>?v=20260716a">
     <?php $this->load->view('templates/partials/ulif_mobile_header', array('mobile_header_profile' => 'user')); ?>
-    <?php if ($page !== 'dashboard') { $this->load->view('templates/partials/ulif_dashboard_topbar'); } ?>
+    <?php if (!in_array($page, array('dashboard', 'follow'), true)) { $this->load->view('templates/partials/ulif_dashboard_topbar'); } ?>
 
     <style>
 
@@ -35,13 +36,11 @@
 
 
 
-    <div class="menu_droite d-none d-md-block col-sm-12 col-md-2"
-
-        style="position: fixed; overflow-y: scroll; top: 0; bottom: 0;">
+    <aside class="menu_droite ulif-user-sidebar d-none d-md-flex" id="ulif-user-sidebar">
 
 
 
-        <div class="mx-auto">
+        <div class="ulif-user-sidebar-brand">
 
 
 
@@ -58,6 +57,11 @@
 
 
         </div>
+
+        <button type="button" class="ulif-sidebar-toggle" id="ulif-sidebar-toggle" aria-controls="ulif-user-sidebar" aria-expanded="true" title="Réduire le menu">
+            <i class="fa fa-chevron-left" aria-hidden="true"></i>
+            <span class="sr-only">Réduire le menu</span>
+        </button>
 
 
 
@@ -84,7 +88,7 @@
 
 
 
-            <li class="nav-item <?=(in_array($page, array('courses', 'product'), true))?'active':''?>">
+            <li class="nav-item <?=(in_array($page, array('courses', 'product', 'follow'), true))?'active':''?>">
 
                 <a href="<?=site_url('u/courses')?>" class="nav-link">
                     <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'courses-solid')); ?>
@@ -179,7 +183,40 @@
 
 
 
-    </div>
+    </aside>
+
+    <script>
+    (function () {
+        var storageKey = 'ulif-user-sidebar-collapsed';
+        var sidebar = document.getElementById('ulif-user-sidebar');
+        var toggle = document.getElementById('ulif-sidebar-toggle');
+        if (!sidebar || !toggle) { return; }
+
+        function setCollapsed(collapsed, persist) {
+            document.body.classList.toggle('ulif-sidebar-collapsed', collapsed);
+            sidebar.classList.toggle('is-collapsed', collapsed);
+            toggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+            toggle.setAttribute('title', collapsed ? 'Agrandir le menu' : 'Réduire le menu');
+            var accessibleLabel = toggle.querySelector('.sr-only');
+            if (accessibleLabel) { accessibleLabel.textContent = collapsed ? 'Agrandir le menu' : 'Réduire le menu'; }
+            var icon = toggle.querySelector('.fa');
+            if (icon) {
+                icon.classList.toggle('fa-chevron-left', !collapsed);
+                icon.classList.toggle('fa-chevron-right', collapsed);
+            }
+            if (persist) {
+                try { window.localStorage.setItem(storageKey, collapsed ? '1' : '0'); } catch (error) {}
+            }
+        }
+
+        var initialState = false;
+        try { initialState = window.localStorage.getItem(storageKey) === '1'; } catch (error) {}
+        setCollapsed(initialState, false);
+        toggle.addEventListener('click', function () {
+            setCollapsed(!document.body.classList.contains('ulif-sidebar-collapsed'), true);
+        });
+    }());
+    </script>
 
 
 

@@ -165,6 +165,12 @@
 .ulif-course-label { background: var(--ulif-orange-soft); border-radius: 999px; color: var(--ulif-orange-dark); font-size: 8px; font-weight: 800; letter-spacing: .1em; padding: 6px 10px; text-transform: uppercase; }
 .ulif-current-course h3 { display: -webkit-box; font-size: 20px; font-weight: 800; letter-spacing: -.03em; line-height: 1.25; margin: 12px 0 5px; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .ulif-trainer { color: var(--ulif-muted); font-size: 10px; margin: 0 0 15px; }
+.ulif-current-course-copy.is-completed { align-content: center; }
+.ulif-course-complete-message { align-items: flex-start; background: #f4f8e9; border: 1px solid #dce9b8; border-radius: 16px; display: flex; gap: 11px; margin: 10px 0 14px; padding: 12px 14px; }
+.ulif-course-complete-icon { align-items: center; background: #dfeeb5; border-radius: 50%; color: #55751d; display: flex; flex: 0 0 34px; height: 34px; justify-content: center; }
+.ulif-course-complete-icon .ulif-icon { height: 18px; width: 18px; }
+.ulif-course-complete-message strong { color: #314710; display: block; font-size: 12px; }
+.ulif-course-complete-message p { color: #627146; font-size: 9px; line-height: 1.55; margin: 3px 0 0; }
 .ulif-module-now { align-items: center; color: #4f4d47; display: flex; font-size: 10px; gap: 7px; margin: 0 0 auto; }
 .ulif-module-now .ulif-icon { color: var(--ulif-orange-dark); }
 .ulif-progress-line { color: var(--ulif-muted); display: flex; font-size: 8px; justify-content: space-between; margin: 18px 0 7px; width: 100%; }

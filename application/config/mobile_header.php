@@ -13,6 +13,7 @@ $config['mobile_header_profiles'] = array(
         'dashboard'   => array('label' => 'my_space'),
         'courses'     => array('label' => 'cours'),
         'product'     => array('label' => 'product_mobile_title'),
+        'follow'      => array('label' => 'course_content'),
         'stats'       => array('label' => 'my_stats'),
         'messages'    => array('label' => 'Messages'),
         'paiements'   => array('label' => 'Transactions'),

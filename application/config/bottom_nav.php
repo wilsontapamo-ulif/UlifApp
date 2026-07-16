@@ -96,6 +96,7 @@ $config['bottom_nav_aria_labels'] = array(
 $config['bottom_nav_page_aliases'] = array(
     'user' => array(
         'product' => 'courses',
+        'follow' => 'courses',
     ),
     'admin' => array(
         'product' => 'acourses',

@@ -208,14 +208,22 @@ $date_formatter = class_exists('IntlDateFormatter')
                         <img src="<?=htmlspecialchars($current_module->img_module, ENT_QUOTES, 'UTF-8')?>" alt="">
                         <span><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'play')); ?></span>
                     </a>
-                    <div class="ulif-current-course-copy">
-                        <span class="ulif-course-label">En cours</span>
+                    <div class="ulif-current-course-copy<?=$current_progress >= 100 ? ' is-completed' : ''?>">
+                        <span class="ulif-course-label"><?=$current_progress >= 100 ? 'Terminée' : 'En cours'?></span>
                         <h3><?=htmlspecialchars($current_module->titre_module, ENT_QUOTES, 'UTF-8')?></h3>
                         <p class="ulif-trainer">Dr T.G SONFFO</p>
-                        <p class="ulif-module-now"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'book')); ?> <?=htmlspecialchars($current_lesson_title, ENT_QUOTES, 'UTF-8')?></p>
-                        <div class="ulif-progress-line"><span><strong><?=$current_progress?>%</strong> terminé</span><span>Dernière activité : <?=date('d/m/Y', strtotime($current_module->date_achat))?></span></div>
-                        <div class="ulif-progress"><span style="width: <?=$current_progress?>%"></span></div>
-                        <a href="<?=base_url().$lg.'/f/'.$current_module->id_module?>" class="ulif-button ulif-button--dark">Continuer <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'arrow')); ?></a>
+                        <?php if ($current_progress >= 100): ?>
+                            <div class="ulif-course-complete-message" role="status">
+                                <span class="ulif-course-complete-icon"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'award')); ?></span>
+                                <div><strong>Félicitations !</strong><p>Vous avez terminé cette formation à 100 %. Continuez sur cette belle lancée avec un nouveau parcours.</p></div>
+                            </div>
+                            <a href="<?=site_url('u/courses')?>" class="ulif-button ulif-button--dark">Suivre une autre formation <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'arrow')); ?></a>
+                        <?php else: ?>
+                            <p class="ulif-module-now"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'book')); ?> <?=htmlspecialchars($current_lesson_title, ENT_QUOTES, 'UTF-8')?></p>
+                            <div class="ulif-progress-line"><span><strong><?=$current_progress?>%</strong> terminé</span><span>Dernière activité : <?=date('d/m/Y', strtotime($current_module->date_achat))?></span></div>
+                            <div class="ulif-progress"><span style="width: <?=$current_progress?>%"></span></div>
+                            <a href="<?=base_url().$lg.'/f/'.$current_module->id_module?>" class="ulif-button ulif-button--dark">Continuer <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'arrow')); ?></a>
+                        <?php endif; ?>
                     </div>
                 </div>
             <?php else: ?>
