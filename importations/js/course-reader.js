@@ -105,6 +105,18 @@
         return url.replace(/\/view(?:\?.*)?$/i, '/preview').replace(/\/edit(?:\?.*)?$/i, '/preview');
     }
 
+    function driveFileId(url) {
+        var pathMatch = url.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/i);
+        if (pathMatch) { return pathMatch[1]; }
+        var queryMatch = url.match(/[?&]id=([A-Za-z0-9_-]+)/i);
+        return queryMatch ? queryMatch[1] : '';
+    }
+
+    function driveMediaUrl(url) {
+        var fileId = driveFileId(url);
+        return fileId ? 'https://drive.usercontent.google.com/download?id=' + encodeURIComponent(fileId) + '&export=download&confirm=t' : '';
+    }
+
     function youtubeEmbed(url) {
         var match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/i);
         return match ? 'https://www.youtube.com/embed/' + match[1] + '?rel=0' : '';
@@ -179,14 +191,16 @@
             stage.classList.add('is-empty');
             return;
         }
-        if (type === 'video' && directExtension(url, ['.mp4', '.webm', '.ogg', '.m4v'])) {
-            video.src = url;
+        var directVideoUrl = type === 'video' ? (driveMediaUrl(url) || (directExtension(url, ['.mp4', '.webm', '.ogg', '.m4v']) ? url : '')) : '';
+        if (directVideoUrl) {
+            video.src = directVideoUrl;
             video.load();
             stage.classList.add('is-video');
             return;
         }
-        if (type === 'audio' && directExtension(url, ['.mp3', '.wav', '.ogg', '.m4a', '.aac'])) {
-            audio.src = url;
+        var directAudioUrl = type === 'audio' ? (driveMediaUrl(url) || (directExtension(url, ['.mp3', '.wav', '.ogg', '.m4a', '.aac']) ? url : '')) : '';
+        if (directAudioUrl) {
+            audio.src = directAudioUrl;
             audio.load();
             stage.classList.add('is-audio');
             return;

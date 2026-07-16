@@ -4,6 +4,17 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 $reader_lessons = isset($lessons) && is_array($lessons) ? array_values($lessons) : array();
 $reader_lesson_count = count($reader_lessons);
 $reader_position = isset($lesson->position) ? (int) $lesson->position : 1;
+$reader_previous_lesson = null;
+$reader_next_lesson = null;
+foreach ($reader_lessons as $reader_lesson_index => $reader_lesson_candidate) {
+    if ((int) $reader_lesson_candidate->position !== $reader_position) { continue; }
+    if ($reader_lesson_index > 0) { $reader_previous_lesson = $reader_lessons[$reader_lesson_index - 1]; }
+    if ($reader_lesson_index + 1 < $reader_lesson_count) { $reader_next_lesson = $reader_lessons[$reader_lesson_index + 1]; }
+    break;
+}
+$reader_lesson_url = function ($reader_lesson_item) use ($module) {
+    return base_url() . 'l/' . rawurlencode((string) $module->id_module) . '/' . rawurlencode((string) $reader_lesson_item->position) . '/1';
+};
 $reader_progress = $reader_lesson_count > 0
     ? min(100, (int) round(($reader_position / $reader_lesson_count) * 100))
     : 0;
@@ -62,7 +73,7 @@ if ($reader_initials === '') { $reader_initials = 'U'; }
 $reader_initials = strtoupper($reader_initials);
 ?>
 
-<link rel="stylesheet" href="<?=import_url('css/course-reader.css')?>?v=20260716c">
+<link rel="stylesheet" href="<?=import_url('css/course-reader.css')?>?v=20260716d">
 
 <main class="ulif-reader-page offset-md-2 col-sm-12 col-md-10" id="course-reader" data-initial-format="<?=htmlspecialchars($reader_initial_format, ENT_QUOTES, 'UTF-8')?>">
     <div class="ulif-reader-mobile-toolbar d-md-none">
@@ -162,6 +173,28 @@ $reader_initials = strtoupper($reader_initials);
                 </div>
             </div>
 
+            <nav class="ulif-reader-lesson-navigation" aria-label="Navigation entre les leçons">
+                <?php if ($reader_previous_lesson): ?>
+                <a href="<?=htmlspecialchars($reader_lesson_url($reader_previous_lesson), ENT_QUOTES, 'UTF-8')?>" class="ulif-reader-lesson-navigation__button ulif-reader-lesson-navigation__button--previous">
+                    <i class="fa fa-arrow-left" aria-hidden="true"></i><span><small>Précédent</small><strong><?=htmlspecialchars($reader_previous_lesson->titre, ENT_QUOTES, 'UTF-8')?></strong></span>
+                </a>
+                <?php else: ?>
+                <span class="ulif-reader-lesson-navigation__button ulif-reader-lesson-navigation__button--previous is-disabled" aria-disabled="true">
+                    <i class="fa fa-arrow-left" aria-hidden="true"></i><span><small>Précédent</small><strong>Première leçon</strong></span>
+                </span>
+                <?php endif; ?>
+
+                <?php if ($reader_next_lesson): ?>
+                <a href="<?=htmlspecialchars($reader_lesson_url($reader_next_lesson), ENT_QUOTES, 'UTF-8')?>" class="ulif-reader-lesson-navigation__button ulif-reader-lesson-navigation__button--next">
+                    <span><small>Suivant</small><strong><?=htmlspecialchars($reader_next_lesson->titre, ENT_QUOTES, 'UTF-8')?></strong></span><i class="fa fa-arrow-right" aria-hidden="true"></i>
+                </a>
+                <?php else: ?>
+                <span class="ulif-reader-lesson-navigation__button ulif-reader-lesson-navigation__button--next is-disabled" aria-disabled="true">
+                    <span><small>Suivant</small><strong>Dernière leçon</strong></span><i class="fa fa-arrow-right" aria-hidden="true"></i>
+                </span>
+                <?php endif; ?>
+            </nav>
+
             <section class="ulif-reader-comments" aria-labelledby="reader-comments-title">
                 <div class="ulif-reader-comments-heading"><div><span>Discussion</span><h2 id="reader-comments-title">Commentaires</h2></div><span class="ulif-reader-comment-count">2 messages</span></div>
                 <div class="ulif-reader-comment-list">
@@ -181,4 +214,4 @@ $reader_initials = strtoupper($reader_initials);
 
 <script src="<?=base_url()?>importations/js/jszip.min.js"></script>
 <script src="<?=base_url()?>importations/js/epub.min.js"></script>
-<script src="<?=import_url('js/course-reader.js')?>?v=20260716b"></script>
+<script src="<?=import_url('js/course-reader.js')?>?v=20260716c"></script>
