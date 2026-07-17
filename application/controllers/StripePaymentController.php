@@ -5,13 +5,18 @@ class StripePaymentController extends CI_Controller {
 
     public $footer;
     
-    // 💡 CONSEIL : Vérifie dans ton tableau de bord Stripe (Dashboard > Products > Prices) 
-    // si ces deux identifiants de prix correspondent bien à ton compte actuel.
+    const PRICE_ID_ANNUEL_PRODUCTION = "price_1N6gf6BWqXCqQdZ27hqrg62z";
+    const PRICE_ID_ANNUEL_HORS_PRODUCTION = "price_1Tu2wsBWqXCqQdZ2dJr9hRJV";
+
     public $price_id_mensuel = "price_1N6eOqBWqXCqQdZ2sEMBYhuc";
-    public $price_id_annuel = "price_1N6gf6BWqXCqQdZ27hqrg62z";
+    public $price_id_annuel;
 
     public function __construct() {
         parent::__construct();
+        $this->price_id_annuel = (
+            defined('ENVIRONMENT') && ENVIRONMENT === 'production'
+        ) ? self::PRICE_ID_ANNUEL_PRODUCTION : self::PRICE_ID_ANNUEL_HORS_PRODUCTION;
+
         $lg = $this->config->item("language");
         $lga = $this->config->item("language_abbr");
         $this->lg = $lga;
