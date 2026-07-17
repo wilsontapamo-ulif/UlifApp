@@ -45,12 +45,10 @@ class StripePaymentController extends CI_Controller {
     }
 
     // Procédure de paiement avec Stripe !
-    public function collect_paiement($price_id="price_1N6KCqBWqXCqQdZ254CVuinh", $success="stripe_succcess", $cancel="cancel")
+    public function collect_paiement($price_id, $payment_id, $user_id)
     {
         require_once('application/libraries/stripe-php/init.php');
         \Stripe\Stripe::setApiKey($this->config->item('stripe_secret'));
-        header('Content-Type: application/json');
-
         $YOUR_DOMAIN = base_url();
 
         try {
@@ -60,8 +58,13 @@ class StripePaymentController extends CI_Controller {
                     'quantity' => 1,
                 ]],
                 'mode' => 'payment',
-                'success_url' => $YOUR_DOMAIN . $success,
-                'cancel_url' => $YOUR_DOMAIN . $cancel,
+                'success_url' => $YOUR_DOMAIN . 'stripe_success?session_id={CHECKOUT_SESSION_ID}',
+                'cancel_url' => $YOUR_DOMAIN . 'stripe_cancel',
+                'client_reference_id' => (string) $payment_id,
+                'metadata' => [
+                    'payment_id' => (string) $payment_id,
+                    'user_id' => (string) $user_id,
+                ],
                 // ✔️ Désactivation du calcul automatique des taxes incompatibles avec la devise locale
                 'automatic_tax' => [
                     'enabled' => false,
@@ -110,12 +113,16 @@ class StripePaymentController extends CI_Controller {
                 $data_new["id_user"] = $_SESSION["id_user"];
                 $data_new["id_module"] = $data["id_module"] ?? null;
                 $data_new["prix_achat"] = $data["prix"];
-                $data_new["type"] = $data["type"] ?? 'Abonnement';
-                $data_new["version"] = $data["version"] ?? 'Mensuel';
+                // Ces valeurs sont imposées côté serveur : elles déterminent la
+                // durée accordée après confirmation Stripe.
+                $data_new["type"] = 'Abonnement';
+                $data_new["version"] = 'Mensuel';
                 $data_new["code_transaction"] = $reference;
                 $data_new["uuid"] = $reference;
                 $data_new["operator"] = "Stripe";
                 $data_new["date_transaction"] = date("Y-m-d H:i:s");
+                $data_new["affiliated_code"] = $data["affiliated_code"]
+                    ?? ($_SESSION["affiliated_code"] ?? null);
                 
                 $_SESSION["id_paiement"] = $this->admin_model->add_paiement($data_new);
 
@@ -142,7 +149,11 @@ class StripePaymentController extends CI_Controller {
                 $data["title"] = $page;
                 
                 // Redirection Stripe Checkout
-                $this->collect_paiement($this->price_id_mensuel, "stripe_success", "stripe_cancel");
+                $this->collect_paiement(
+                    $this->price_id_mensuel,
+                    $_SESSION["id_paiement"],
+                    $_SESSION["id_user"]
+                );
             }else
             {
                 $this->session->set_flashdata('message',"Les administrateurs n'ont pas besoin d'effectuer des achats !");
@@ -182,12 +193,16 @@ class StripePaymentController extends CI_Controller {
                 $data_new["id_user"] = $_SESSION["id_user"];
                 $data_new["id_module"] = $data["id_module"] ?? null;
                 $data_new["prix_achat"] = $data["prix"];
-                $data_new["type"] = $data["type"] ?? 'Abonnement';
-                $data_new["version"] = $data["version"] ?? 'Annuel';
+                // Ne jamais faire confiance aux champs cachés du formulaire pour
+                // choisir le niveau d'abonnement crédité.
+                $data_new["type"] = 'Abonnement';
+                $data_new["version"] = 'Annuel';
                 $data_new["code_transaction"] = $reference;
                 $data_new["uuid"] = $reference;
                 $data_new["operator"] = "Stripe";
                 $data_new["date_transaction"] = date("Y-m-d H:i:s");
+                $data_new["affiliated_code"] = $data["affiliated_code"]
+                    ?? ($_SESSION["affiliated_code"] ?? null);
                 
                 $_SESSION["id_paiement"] = $this->admin_model->add_paiement($data_new);
 
@@ -214,7 +229,11 @@ class StripePaymentController extends CI_Controller {
                 $data["title"] = $page;
                 
                 // Redirection Stripe Checkout
-                $this->collect_paiement($this->price_id_annuel, "stripe_success", "stripe_cancel");
+                $this->collect_paiement(
+                    $this->price_id_annuel,
+                    $_SESSION["id_paiement"],
+                    $_SESSION["id_user"]
+                );
             }else
             {
                 $this->session->set_flashdata('message',"Les administrateurs n'ont pas besoin d'effectuer des achats !");
@@ -222,5 +241,301 @@ class StripePaymentController extends CI_Controller {
                 return;
             }
         }
+    }
+
+    /**
+     * Retour du navigateur après Stripe Checkout.
+     * La session est vérifiée auprès de Stripe et non depuis la session PHP.
+     */
+    public function success()
+    {
+        $session_id = trim((string) $this->input->get('session_id', TRUE));
+
+        if ($session_id === '') {
+            $this->session->set_flashdata('message', "Impossible de vérifier le paiement Stripe.");
+            redirect(isset($_SESSION["id_user"]) ? 'u/dashboard' : 'connexion');
+            return;
+        }
+
+        try {
+            require_once('application/libraries/stripe-php/init.php');
+            \Stripe\Stripe::setApiKey($this->config->item('stripe_secret'));
+            $checkout_session = \Stripe\Checkout\Session::retrieve($session_id);
+
+            if ($checkout_session->payment_status === 'paid'
+                && $this->finalize_checkout_session($checkout_session)) {
+                $this->session->set_flashdata(
+                    'message',
+                    "Paiement confirmé. Votre abonnement est maintenant actif."
+                );
+            } else {
+                $this->session->set_flashdata(
+                    'message',
+                    "Votre paiement est encore en cours de confirmation. L'abonnement sera activé automatiquement."
+                );
+            }
+        } catch (Exception $e) {
+            log_message('error', 'Stripe success verification error: ' . $e->getMessage());
+            $this->session->set_flashdata(
+                'message',
+                "Le paiement n'a pas pu être vérifié immédiatement. La confirmation automatique reste en cours."
+            );
+        }
+
+        redirect(isset($_SESSION["id_user"]) ? 'u/dashboard' : 'connexion');
+    }
+
+    /**
+     * Confirmation serveur : le paiement peut être lancé sur PC et validé
+     * sur téléphone sans dépendre du retour navigateur ni du cookie du PC.
+     */
+    public function webhook()
+    {
+        require_once('application/libraries/stripe-php/init.php');
+
+        $webhook_secret = (string) $this->config->item('stripe_webhook_secret');
+        if ($webhook_secret === '') {
+            log_message('error', 'STRIPE_WEBHOOK_SECRET is not configured.');
+            return $this->webhook_response(500, 'Webhook not configured');
+        }
+
+        $payload = file_get_contents('php://input');
+        $signature = isset($_SERVER['HTTP_STRIPE_SIGNATURE'])
+            ? $_SERVER['HTTP_STRIPE_SIGNATURE']
+            : '';
+
+        try {
+            $event = \Stripe\Webhook::constructEvent(
+                $payload,
+                $signature,
+                $webhook_secret
+            );
+        } catch (\UnexpectedValueException $e) {
+            log_message('error', 'Invalid Stripe webhook payload: ' . $e->getMessage());
+            return $this->webhook_response(400, 'Invalid payload');
+        } catch (\Stripe\Exception\SignatureVerificationException $e) {
+            log_message('error', 'Invalid Stripe webhook signature: ' . $e->getMessage());
+            return $this->webhook_response(400, 'Invalid signature');
+        }
+
+        if ($event->type === 'checkout.session.completed'
+            || $event->type === 'checkout.session.async_payment_succeeded') {
+            $checkout_session = $event->data->object;
+
+            if ($checkout_session->payment_status === 'paid'
+                && !$this->finalize_checkout_session($checkout_session)) {
+                return $this->webhook_response(500, 'Payment activation failed');
+            }
+        }
+
+        return $this->webhook_response(200, 'ok');
+    }
+
+    /**
+     * Active une seule fois le paiement associé à une session Checkout payée.
+     */
+    private function finalize_checkout_session($checkout_session)
+    {
+        $payment_id = 0;
+        $metadata_user_id = 0;
+
+        if (isset($checkout_session->metadata->payment_id)) {
+            $payment_id = (int) $checkout_session->metadata->payment_id;
+        } elseif (!empty($checkout_session->client_reference_id)) {
+            $payment_id = (int) $checkout_session->client_reference_id;
+        }
+
+        if (isset($checkout_session->metadata->user_id)) {
+            $metadata_user_id = (int) $checkout_session->metadata->user_id;
+        }
+
+        if ($payment_id <= 0 || $checkout_session->payment_status !== 'paid') {
+            log_message('error', 'Stripe checkout session has no valid paid payment reference.');
+            return false;
+        }
+
+        $paiement = $this->admin_model->get_paiement_id($payment_id);
+        if (!$paiement) {
+            log_message('error', 'Stripe payment not found: ' . $payment_id);
+            return false;
+        }
+
+        if ($metadata_user_id <= 0 || (int) $paiement->id_user !== $metadata_user_id) {
+            log_message('error', 'Stripe payment/user metadata mismatch for payment ' . $payment_id);
+            return false;
+        }
+
+        if ((int) $paiement->etat === 1) {
+            $this->refresh_subscription_session($paiement->id_user);
+            return true;
+        }
+
+        $user = $this->admin_model->get_user($paiement->id_user);
+        if (!$user) {
+            log_message('error', 'Stripe payment user not found: ' . $paiement->id_user);
+            return false;
+        }
+
+        $is_annual = (strcasecmp((string) $paiement->version, 'Annuel') === 0);
+        $membership_level = $is_annual ? 3 : 2;
+        // La date stockée inclut la période de grâce déjà utilisée par l'application.
+        $extension_days = $is_annual ? (365 + 30) : (30 + 7);
+        $now = time();
+        $current_end = !empty($user->date_fin_abonnement)
+            ? strtotime($user->date_fin_abonnement)
+            : false;
+        $extension_start = ($current_end !== false && $current_end > $now)
+            ? $current_end
+            : $now;
+
+        $user_data = [
+            'niveau_adhesion' => $membership_level,
+            'etat' => 1,
+            'date_fin_abonnement' => date(
+                'Y-m-d H:i:s',
+                strtotime('+' . $extension_days . ' days', $extension_start)
+            ),
+        ];
+        if (empty($user->date_abonnement)) {
+            $user_data['date_abonnement'] = date('Y-m-d H:i:s');
+        }
+
+        $this->db->trans_begin();
+
+        // Réservation atomique : évite un double crédit webhook/retour PC.
+        if (!$this->admin_model->claim_pending_paiement($payment_id)) {
+            $this->db->trans_rollback();
+            $latest = $this->admin_model->get_paiement_id($payment_id);
+            return $latest && (int) $latest->etat === 1;
+        }
+
+        $user_updated = $this->admin_model->update_user($user_data, $paiement->id_user);
+        $payment_updated = $this->admin_model->update_paiement(
+            $payment_id,
+            ['etat' => 1]
+        );
+
+        if (!$user_updated || !$payment_updated || $this->db->trans_status() === false) {
+            $this->db->trans_rollback();
+            log_message('error', 'Stripe activation transaction failed for payment ' . $payment_id);
+            return false;
+        }
+
+        $this->db->trans_commit();
+        $this->refresh_subscription_session($paiement->id_user);
+        $this->send_payment_confirmation($paiement, $user);
+        $this->record_affiliation($paiement, $user);
+
+        return true;
+    }
+
+    private function refresh_subscription_session($user_id)
+    {
+        if (isset($_SESSION['id_user']) && (int) $_SESSION['id_user'] === (int) $user_id) {
+            $user = $this->admin_model->get_user($user_id);
+            if ($user) {
+                $_SESSION['niveau_adhesion'] = $user->niveau_adhesion;
+                $_SESSION['date_fin_abonnement'] = $user->date_fin_abonnement;
+            }
+        }
+    }
+
+    private function send_payment_confirmation($paiement, $user)
+    {
+        try {
+            $mail_data = [
+                'nom' => trim($user->nom . ' ' . $user->prenom),
+                'message' => t('paiement_message_adh'),
+            ];
+            $this->mailer->sendMail_paiement(
+                $user->email,
+                t('paiement_state'),
+                $mail_data,
+                'paiement'
+            );
+        } catch (Exception $e) {
+            log_message('error', 'Stripe confirmation email error: ' . $e->getMessage());
+        }
+
+        try {
+            $this->load->library('facebookcapi');
+            $this->facebookcapi->send_event(
+                'Purchase',
+                [
+                    'email' => $user->email ?? '',
+                    'phone' => $user->telephone ?? '',
+                    'first_name' => $user->prenom ?? '',
+                    'last_name' => $user->nom ?? '',
+                ],
+                [
+                    'value' => (float) ($paiement->prix_achat ?? 0),
+                    'currency' => 'XAF',
+                    'content_name' => $paiement->type ?? $paiement->version ?? 'Adhesion',
+                ]
+            );
+        } catch (Exception $e) {
+            log_message('error', 'FB CAPI Stripe Purchase error: ' . $e->getMessage());
+        }
+    }
+
+    private function record_affiliation($paiement, $user)
+    {
+        $affiliated_code = isset($paiement->affiliated_code)
+            ? trim((string) $paiement->affiliated_code)
+            : '';
+        if ($affiliated_code === '') {
+            return;
+        }
+
+        try {
+            $affiliate = $this->admin_model->get_affiliate_user($affiliated_code);
+            if (!$affiliate || (int) $affiliate->id_user === (int) $paiement->id_user) {
+                return;
+            }
+
+            $plan = $this->admin_model->get_first_subscription_plan();
+            $commission_rate = !empty($plan->commission_percentage)
+                ? ((float) $plan->commission_percentage / 100)
+                : 0.20;
+            $commission = round((float) $paiement->prix_achat * $commission_rate, 2);
+
+            $this->admin_model->add_affiliate([
+                'affiliated_user_id' => $affiliate->id_user,
+                'affiliated_code' => $affiliated_code,
+                'subscriber_id' => $paiement->id_user,
+                'is_regularized' => false,
+                'subscription_date' => date('Y-m-d H:i:s'),
+                'paid_out_amount' => $commission,
+                'paid_out_date' => date('Y-m-d H:i:s'),
+            ]);
+
+            $this->load->library('Mailer');
+            @$this->mailer->sendMailMessage(
+                $affiliate->email,
+                "Nouveau Parrainage Réussi - Commission: " . $commission . " XAF - ULiF",
+                [
+                    'username' => trim($affiliate->prenom . ' ' . $affiliate->nom),
+                    'referred_name' => trim($user->prenom . ' ' . $user->nom),
+                    'commission_amount' => $commission,
+                    'dashboard_url' => base_url() . 'fr/u/dashboard',
+                ],
+                'affiliation_used'
+            );
+
+            if (isset($_SESSION['affiliated_code'])
+                && $_SESSION['affiliated_code'] === $affiliated_code) {
+                unset($_SESSION['affiliated_code']);
+            }
+        } catch (Exception $e) {
+            log_message('error', 'Stripe affiliation error: ' . $e->getMessage());
+        }
+    }
+
+    private function webhook_response($status, $message)
+    {
+        $this->output
+            ->set_status_header($status)
+            ->set_content_type('text/plain', 'utf-8')
+            ->set_output($message);
     }
 }

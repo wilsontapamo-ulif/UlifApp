@@ -120,9 +120,16 @@ $route['(\w{2})?/?(:any)/connexion'] = 'Pages/connexion';
 
 
 
-$route['(\w{2})?/?stripe_succcess'] = 'Pages/stripe_succcess';
+$route['(\w{2})?/?stripe_success'] = 'StripePaymentController/success';
 
-$route['(\w{2})?/?(:any)/stripe_succcess'] = 'Pages/stripe_succcess';
+$route['(\w{2})?/?(:any)/stripe_success'] = 'StripePaymentController/success';
+
+// Compatibilité avec l'ancienne URL mal orthographiée.
+$route['(\w{2})?/?stripe_succcess'] = 'StripePaymentController/success';
+
+$route['(\w{2})?/?(:any)/stripe_succcess'] = 'StripePaymentController/success';
+
+$route['stripe/webhook'] = 'StripePaymentController/webhook';
 
 $route['(\w{2})?/?(:any)/stripe_cancel'] = 'Pages/stripe_cancel';
 

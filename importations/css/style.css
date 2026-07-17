@@ -10202,7 +10202,7 @@ html
 
         justify-content: space-between;
 
-        padding: 6px 4px;
+        padding: 6px 4px calc(20px + env(safe-area-inset-bottom));
 
     }
 
@@ -10210,7 +10210,7 @@ html
 
         align-items: center;
 
-        color: #333333;
+        color: #282821;
 
         display: flex;
 
@@ -10238,7 +10238,7 @@ html
 
     .ulif_bottom_nav_item:focus {
 
-        color: #E09620;
+        color: #282821;
 
         outline: none;
 
@@ -10248,7 +10248,7 @@ html
 
     .ulif_bottom_nav_item.is-active {
 
-        color: #E09620;
+        color: #282821;
 
         font-weight: bold;
 
@@ -11952,7 +11952,7 @@ body.ulif-page-home .section_categories.ulif-section-fit
         border-bottom: 0;
         border-radius: 20px 20px 0 0;
         box-shadow: 0 -8px 28px rgba(34, 28, 17, 0.12);
-        padding-bottom: calc(6px + env(safe-area-inset-bottom));
+        padding-bottom: calc(20px + env(safe-area-inset-bottom));
     }
 
     .ulif_bottom_nav_item,
@@ -11972,7 +11972,7 @@ body.ulif-page-home .section_categories.ulif-section-fit
     .ulif_bottom_nav_item.is-active
     {
         background-color: #E097242E;
-        color: #E09724 !important;
+        color: #282821 !important;
     }
 }
 

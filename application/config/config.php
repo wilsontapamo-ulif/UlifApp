@@ -1133,6 +1133,8 @@ $config['stripe_key'] = getenv('STRIPE_PUBLISHABLE_KEY') ?: '';
 
 $config['stripe_secret'] = getenv('STRIPE_SECRET_KEY') ?: '';
 
+$config['stripe_webhook_secret'] = getenv('STRIPE_WEBHOOK_SECRET') ?: '';
+
 #--------------------------------------------------------------------
 # Facebook Pixel & Conversions API (CAPI)
 #--------------------------------------------------------------------

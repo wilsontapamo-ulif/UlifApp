@@ -599,6 +599,18 @@ class Admin_model extends CI_Model
 
     }
 
+    /**
+     * Réserve atomiquement un paiement en attente pour son traitement.
+     */
+    function claim_pending_paiement($id_paiement=0)
+    {
+        $this->db->where('id_paiement', $id_paiement);
+        $this->db->where('etat', 0);
+        $this->db->update('paiement', ['etat' => 2]);
+
+        return $this->db->affected_rows() === 1;
+    }
+
 
 
 //    changement du mot de passe d'un user à partir de token

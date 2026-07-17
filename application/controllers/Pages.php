@@ -2281,6 +2281,15 @@ class Pages extends REST_Controller
 
     {
 
+        // Ancien callback non vérifié : désactivé pour empêcher l'activation
+        // d'un abonnement à partir d'une simple session PHP.
+        $this->session->set_flashdata(
+            'message',
+            "Ce lien de confirmation Stripe a expiré. Le paiement sera vérifié automatiquement."
+        );
+        redirect(isset($_SESSION["id_user"]) ? "u/dashboard" : "connexion");
+        return;
+
         $data["title"] = $page;
 
         $data["lg"] = $this->lg;
