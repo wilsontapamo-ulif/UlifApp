@@ -1649,36 +1649,106 @@ class Admin_model extends CI_Model
 
      */
 
-    public function get_message($id_p=0)
-
+    /**
+     * Récupère les IDs des messages non lus pour un utilisateur
+     */
+    public function get_unread_message_ids($id_user)
     {
-
-        $result = $this->db->select("*")
-
-            ->where("id_message", $id_p)
-
-//            ->where("show_admin", 1)
-
-            ->get("message");
-
-
-
-        $rubrique = $result->row();
-
-        return $rubrique;
-
+        $result = $this->db->select('id_message')
+            ->from('message')
+            ->where('show_user', 1)
+            ->group_start()
+                ->where('id_user', (int) $id_user)
+                ->or_where('show_admin', 1)
+            ->group_end()
+            ->where('is_read_user', 0)
+            ->get()
+            ->result();
+        
+        $ids = [];
+        foreach ($result as $row) {
+            $ids[] = $row->id_message;
+        }
+        return $ids;
     }
 
-
+    /**
+     * Archive/Désarchive un message pour un utilisateur
+     * Note: utilise une table message_archive si elle existe, sinon marque avec un flag
+     */
+    public function toggle_archive_message($id_message, $id_user)
+    {
+        $check = $this->db->select('id')
+            ->from('message_archive')
+            ->where('id_message', (int) $id_message)
+            ->where('id_user', (int) $id_user)
+            ->get()
+            ->row();
+        
+        if ($check) {
+            $this->db->where('id', $check->id)->delete('message_archive');
+            return ['success' => true, 'archived' => false];
+        } else {
+            $this->db->insert('message_archive', [
+                'id_message' => (int) $id_message,
+                'id_user' => (int) $id_user,
+                'date_archive' => date('Y-m-d H:i:s')
+            ]);
+            return ['success' => true, 'archived' => true];
+        }
+    }
 
     /**
-
-     * @param int $id_question
-
-     * @return object question
-
+     * Vérifie si un message est archivé pour un utilisateur
      */
+    public function is_message_archived($id_message, $id_user)
+    {
+        $result = $this->db->select('id')
+            ->from('message_archive')
+            ->where('id_message', (int) $id_message)
+            ->where('id_user', (int) $id_user)
+            ->get()
+            ->row();
+        return $result ? true : false;
+    }
 
+    /**
+     * Récupère tous les messages archivés d'un utilisateur
+     */
+    public function get_archived_message_ids($id_user)
+    {
+        $result = $this->db->select('id_message')
+            ->from('message_archive')
+            ->where('id_user', (int) $id_user)
+            ->get()
+            ->result();
+        
+        $ids = [];
+        foreach ($result as $row) {
+            $ids[] = $row->id_message;
+        }
+        return $ids;
+    }
+
+    /**
+     * Compte le nombre de nouveaux messages depuis une date donnée
+     */
+    public function count_new_messages_since($id_user, $since_date)
+    {
+        return (int) $this->db->from('message')
+            ->where('show_user', 1)
+            ->group_start()
+                ->where('id_user', (int) $id_user)
+                ->or_where('show_admin', 1)
+            ->group_end()
+            ->where('date_envoi >', $since_date)
+            ->count_all_results();
+    }
+
+    /**
+     * @param int $id_question
+     * @return object question
+     */
     public function get_question($id_q=0)
 
     {
@@ -3306,5 +3376,188 @@ class Admin_model extends CI_Model
 
         return (int) $message->show_admin === 1;
     }
+
+    
+
+// -------------------------------------------------------------------
+// Recherche d'utilisateurs pour le sélecteur de destinataire (admin)
+// -------------------------------------------------------------------
+public function search_users($query, $limit = 10)
+{
+    $this->db->select('id_user, nom, prenom, email');
+    $this->db->from('users');
+    $this->db->where('type_compte', 'user');
+    $this->db->group_start();
+        $this->db->like('nom', $query);
+        $this->db->or_like('prenom', $query);
+        $this->db->or_like('email', $query);
+    $this->db->group_end();
+    $this->db->limit($limit);
+    return $this->db->get()->result();
+}
+
+// -------------------------------------------------------------------
+// Nom lisible du destinataire d'un message (pour l'affichage admin)
+// -------------------------------------------------------------------
+public function get_message_recipient_label($message)
+{
+    if (empty($message->id_user)) {
+        return t('recipient_all_users'); // ex: "Tous les utilisateurs"
+    }
+    $user = $this->db->select('nom, prenom')
+                      ->where('id_user', $message->id_user)
+                      ->get('users')
+                      ->row();
+    return $user ? trim($user->prenom . ' ' . $user->nom) : t('recipient_unknown');
+}
+
+// -------------------------------------------------------------------
+// Messages visibles par un utilisateur donné (diffusés + ciblés),
+// avec leur statut lu / archivé fusionné depuis message_reads.
+// Exclut les messages que CET utilisateur a supprimés (soft delete).
+// // -------------------------------------------------------------------
+// public function get_user_messages($id_user, $limit = null, $offset = 0)
+// {
+//     $this->db->select('messages.*, 
+//                         IFNULL(message_reads.lu, 0) as is_read_user,
+//                         IFNULL(message_reads.archive, 0) as is_archived_user');
+//     $this->db->from('messages');
+//     $this->db->join(
+//         'message_reads',
+//         "message_reads.id_message = messages.id_message AND message_reads.id_user = " . (int)$id_user,
+//         'left'
+//     );
+//     $this->db->group_start();
+//         $this->db->where('messages.id_user', $id_user);
+//         $this->db->or_where('messages.id_user IS NULL', null, false);
+//     $this->db->group_end();
+//     $this->db->group_start();
+//         $this->db->where('message_reads.supprime IS NULL');
+//         $this->db->or_where('message_reads.supprime', 0);
+//     $this->db->group_end();
+//     $this->db->order_by('messages.date_envoi', 'DESC');
+//     if ($limit) {
+//         $this->db->limit($limit, $offset);
+//     }
+//     return $this->db->get()->result();
+// }
+
+// // -------------------------------------------------------------------
+// // IDs des messages archivés par cet utilisateur (utilisé par messages.php
+// // via la variable $archived_message_ids déjà attendue par la vue)
+// // ----------------------------------------------------------------/---
+
+// public function get_archived_message_ids($id_user)
+// {
+//     $rows = $this->db->select('id_message')
+//                       ->where('id_user', $id_user)
+//                       ->where('archive', 1)
+//                       ->get('message_reads')
+//                       ->result();
+//     return array_map(function ($r) { return $r->id_message; }, $rows);
+// }
+
+// -------------------------------------------------------------------
+// Compteur de messages non lus (badge façon WhatsApp dans le menu)
+// -------------------------------------------------------------------
+public function count_unread_messages($id_user)
+{
+    // Messages visibles par l'utilisateur (diffusés + ciblés) sans ligne
+    // message_reads, ou avec lu = 0, et non supprimés par lui.
+    $sql = "SELECT COUNT(*) as total
+            FROM messages m
+            LEFT JOIN message_reads mr
+                ON mr.id_message = m.id_message AND mr.id_user = ?
+            WHERE (m.id_user = ? OR m.id_user IS NULL)
+              AND (mr.supprime IS NULL OR mr.supprime = 0)
+              AND (mr.lu IS NULL OR mr.lu = 0)";
+    $query = $this->db->query($sql, [$id_user, $id_user]);
+    $row = $query->row();
+    return $row ? (int)$row->total : 0;
+}
+
+// -------------------------------------------------------------------
+// Marquer un message comme lu pour un utilisateur donné
+// -------------------------------------------------------------------
+public function mark_message_read($id_message, $id_user)
+{
+    $existing = $this->db->where('id_message', $id_message)
+                          ->where('id_user', $id_user)
+                          ->get('message_reads')
+                          ->row();
+    if ($existing) {
+        return $this->db->where('id', $existing->id)
+                         ->update('message_reads', ['lu' => 1, 'date_lu' => date('Y-m-d H:i:s')]);
+    }
+    return $this->db->insert('message_reads', [
+        'id_message' => $id_message,
+        'id_user'    => $id_user,
+        'lu'         => 1,
+        'date_lu'    => date('Y-m-d H:i:s'),
+    ]);
+}
+
+// -------------------------------------------------------------------
+// Basculer archivé / non archivé pour un utilisateur donné.
+// Retourne le nouvel état (true = archivé).
+// -------------------------------------------------------------------
+public function toggle_message_archive($id_message, $id_user)
+{
+    $existing = $this->db->where('id_message', $id_message)
+                          ->where('id_user', $id_user)
+                          ->get('message_reads')
+                          ->row();
+    if ($existing) {
+        $new_state = $existing->archive ? 0 : 1;
+        $this->db->where('id', $existing->id)->update('message_reads', ['archive' => $new_state]);
+        return (bool)$new_state;
+    }
+    $this->db->insert('message_reads', [
+        'id_message' => $id_message,
+        'id_user'    => $id_user,
+        'lu'         => 1, // on considère qu'on l'a vu puisqu'on l'archive
+        'date_lu'    => date('Y-m-d H:i:s'),
+        'archive'    => 1,
+    ]);
+    return true;
+}
+
+// -------------------------------------------------------------------
+// Suppression côté utilisateur uniquement (soft delete). Ne supprime
+// jamais le message pour les autres destinataires d'une diffusion.
+// -------------------------------------------------------------------
+public function delete_user_message($id_message, $id_user)
+{
+    $existing = $this->db->where('id_message', $id_message)
+                          ->where('id_user', $id_user)
+                          ->get('message_reads')
+                          ->row();
+    if ($existing) {
+        return $this->db->where('id', $existing->id)->update('message_reads', ['supprime' => 1]);
+    }
+    return $this->db->insert('message_reads', [
+        'id_message' => $id_message,
+        'id_user'    => $id_user,
+        'lu'         => 1,
+        'supprime'   => 1,
+    ]);
+}
+
+// -------------------------------------------------------------------
+// Liste des emails/noms des destinataires d'un message, pour l'envoi
+// des notifications (un seul utilisateur si ciblé, tous sinon).
+// -------------------------------------------------------------------
+public function get_message_recipients($message)
+{
+    if (!empty($message->id_user)) {
+        $user = $this->db->where('id_user', $message->id_user)->get('users')->row();
+        return $user ? [$user] : [];
+    }
+    return $this->db->select('id_user, nom, prenom, email')
+                     ->where('type_compte', 'user')
+                     ->get('users')
+                     ->result();
+}
+
 
 }

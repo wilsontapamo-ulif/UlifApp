@@ -58,4 +58,6 @@ class Plan_model extends CI_Model
         $this->db->where("id_plan", $id_plan);
         return $this->db->update($this->table_name, $data);
     }
+
+    
 }

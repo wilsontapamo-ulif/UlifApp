@@ -1513,7 +1513,6 @@ $lang["cash_out"] = "Montant dépensé :";
 
 
 $lang["followed_courses"] = "Nombre de cours suivis : ";
-$lang["stats_courses_followed_mobile"] = "Cours suivi";
 
 
 
@@ -2056,3 +2055,37 @@ $lang['product_favorite_removed'] = 'Retiré de vos favoris';
 $lang['cta_badge'] = 'Prêt à commencer ?';
 $lang['cta_about_titre'] = 'Rejoignez la révolution de l\'éducation financière';
 $lang['cta_about_texte'] = 'Commencez dès aujourd\'hui votre parcours vers la liberté financière. Des milliers de personnes ont déjà transformé leur vie grâce à nos formations.';
+
+// ============================================================
+// Messages / Messagerie (messages.php, amessages.php)
+// ============================================================
+$lang["group_today"] = "Aujourd'hui";
+$lang["group_this_week"] = "Cette semaine";
+$lang["group_older"] = "Plus anciens";
+$lang["new_singular"] = "nouveau";
+$lang["new_plural"] = "nouveaux";
+$lang["all_messages_short"] = "Tous";
+$lang["unread"] = "Non lus";
+$lang["read"] = "Lus";
+$lang["archived"] = "Archivés";
+$lang["search_message_placeholder"] = "Rechercher un message...";
+$lang["show"] = "Afficher";
+$lang["reply"] = "Répondre";
+$lang["forward"] = "Transférer";
+$lang["connected"] = "Connecté";
+$lang["no_messages_description"] = "Vous recevrez des notifications lorsque de nouveaux messages vous seront envoyés.";
+$lang["today"] = "Aujourd'hui";
+$lang["this_week"] = "Cette semaine";
+$lang["this_month"] = "Ce mois";
+$lang["search_admin_placeholder"] = "Rechercher par titre, destinataire...";
+$lang["all"] = "Tous";
+$lang["confirm_delete"] = "Confirmer la suppression";
+$lang["delete"] = "Supprimer";
+$lang["message_title"] = "Titre du message";
+$lang["message_content_placeholder"] = "Rédigez votre message ici...";
+$lang["targeting"] = "Ciblage";
+$lang["all_users"] = "Tous les utilisateurs";
+$lang["students"] = "Étudiants";
+$lang["teachers"] = "Enseignants";
+$lang["administrators"] = "Administrateurs";
+$lang["scheduling_optional"] = "Planification (optionnel)";

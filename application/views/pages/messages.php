@@ -26,6 +26,12 @@
             return 'À l\'instant';
         }
 
+        // Récupération des IDs archivés
+        $archived_ids = [];
+        if (isset($archived_message_ids) && is_array($archived_message_ids)) {
+            $archived_ids = $archived_message_ids;
+        }
+
         // Traitement des messages
         $groupes = [
             'aujourdhui'    => [],
@@ -33,7 +39,6 @@
             'plus_ancien'   => [],
         ];
         $nb_non_lus = 0;
-        $messages_non_lus = [];
 
         if (count($messages) > 0) {
             $aujourdhui = date('Y-m-d');
@@ -42,13 +47,12 @@
             foreach ($messages as $message) {
                 $date_msg = date('Y-m-d', strtotime($message->date_envoi));
                 
-                // Gestion du statut de lecture (ajoutez ces champs dans votre table si nécessaire)
-                $message->est_non_lu = isset($message->lu) ? !$message->lu : true;
-                $message->est_archive = isset($message->archive) ? $message->archive : false;
+                // Statut de lecture réel depuis is_read_user
+                $message->est_non_lu = !(int)$message->is_read_user;
+                $message->est_archive = in_array($message->id_message, $archived_ids);
                 
                 if ($message->est_non_lu) {
                     $nb_non_lus++;
-                    $messages_non_lus[] = $message->id_message;
                 }
 
                 // Date relative
@@ -65,33 +69,30 @@
         }
 
         $labels_groupes = [
-            'aujourdhui'    => t("group_today"),
-            'cette_semaine' => t("group_this_week"),
-            'plus_ancien'   => t("group_older"),
+            'aujourdhui'    => "Aujourd'hui",
+            'cette_semaine' => 'Cette semaine',
+            'plus_ancien'   => 'Plus ancien',
         ];
         ?>
 
-        <!-- EN-TÊTE MODERNE -->
+        <!-- EN-TÊTE -->
         <div class="messages-header">
             <div class="messages-header-left">
                 <div class="messages-header-icon">
                     <i class="fa fa-envelope"></i>
                 </div>
                 <div>
-                    <h5 class="messages-header-title"><?=t("all_messages")?></h5>
-                    <p class="messages-header-subtitle"><?=t("consult_messages")?></p>
+                    <h5 class="messages-header-title">Mes messages</h5>
+                    <p class="messages-header-subtitle">Consultez vos notifications et annonces</p>
                 </div>
             </div>
             <div class="messages-header-right">
                 <?php if ($nb_non_lus > 0): ?>
                 <span class="msg-badge-count">
                     <i class="fa fa-bell"></i>
-                    <?=$nb_non_lus?> <?=($nb_non_lus > 1 ? t("new_plural") : t("new_singular"))?>
+                    <?=$nb_non_lus?> nouveau<?=$nb_non_lus > 1 ? 'x' : ''?>
                 </span>
                 <?php endif; ?>
-                <button class="msg-theme-toggle" onclick="toggleTheme()" title="Mode sombre/clair">
-                    <i class="fa fa-moon-o"></i>
-                </button>
             </div>
         </div>
 
@@ -119,17 +120,10 @@
                 <i class="fa fa-search"></i>
                 <input type="text" id="msg_search_input" placeholder="Rechercher un message..." onkeyup="searchMessages()">
             </div>
-            
-            <div class="msg-per-page">
-                <label>Afficher :</label>
-                <select onchange="changePerPage(this.value)">
-                    <option value="10">10</option>
-                    <option value="25" selected>25</option>
-                    <option value="50">50</option>
-                    <option value="100">100</option>
-                </select>
-            </div>
         </div>
+
+        <!-- TOAST CONTAINER -->
+        <div class="msg-toast-container" id="msgToastContainer"></div>
 
         <!-- LISTE DES MESSAGES -->
         <?php if (count($messages) > 0): ?>
@@ -138,15 +132,17 @@
                     <?php if (count($liste_messages) > 0): ?>
                         <p class="msg-date-group-label" data-group="<?=$cle?>"><?=$labels_groupes[$cle]?></p>
                         <?php foreach ($liste_messages as $message):
-                            $libelle = localized_db_field($message, 'libelle');
-                            $description = strip_tags(localized_db_field($message, 'description'));
+                            $libelle = isset($message->libelle) ? $message->libelle : 'Sans titre';
+                            $description = strip_tags(isset($message->description) ? $message->description : '');
                             $preview = (strlen($description) > 110) ? substr($description, 0, 110) . '...' : $description;
                             
                             $status_class = '';
                             $status_icon = 'fa-circle-o';
+                            $status_color = '#ccc';
                             if ($message->est_non_lu) {
                                 $status_class = 'msg-card-unread';
                                 $status_icon = 'fa-circle';
+                                $status_color = 'var(--msg-primary)';
                             } elseif ($message->est_archive) {
                                 $status_class = 'msg-card-archived';
                                 $status_icon = 'fa-archive';
@@ -159,7 +155,7 @@
                             
                             <div class="msg-card-top">
                                 <div class="msg-card-status">
-                                    <i class="fa <?=$status_icon?>" style="color: <?=$message->est_non_lu ? 'var(--msg-primary)' : '#ccc'?>;"></i>
+                                    <i class="fa <?=$status_icon?>" style="color: <?=$status_color?>;"></i>
                                 </div>
                                 <div class="msg-card-avatar">
                                     <i class="fa <?=$message->est_non_lu ? 'fa-bell' : 'fa-envelope-open-o'?>"></i>
@@ -173,12 +169,15 @@
                                 </div>
                                 <div class="msg-card-actions">
                                     <?php if($message->est_non_lu): ?>
-                                    <button class="msg-action-btn msg-action-mark-read" onclick="event.stopPropagation(); markAsRead(<?=$message->id_message?>)">
+                                    <button class="msg-action-btn msg-action-mark-read" onclick="event.stopPropagation(); markAsRead(<?=$message->id_message?>)" title="Marquer comme lu">
                                         <i class="fa fa-check"></i>
                                     </button>
                                     <?php endif; ?>
-                                    <button class="msg-action-btn msg-action-archive" onclick="event.stopPropagation(); toggleArchive(<?=$message->id_message?>)">
+                                    <button class="msg-action-btn msg-action-archive" onclick="event.stopPropagation(); toggleArchive(<?=$message->id_message?>)" title="<?=$message->est_archive ? 'Désarchiver' : 'Archiver'?>">
                                         <i class="fa <?=$message->est_archive ? 'fa-undo' : 'fa-archive'?>"></i>
+                                    </button>
+                                    <button class="msg-action-btn msg-action-delete" onclick="event.stopPropagation(); deleteUserMessage(<?=$message->id_message?>)" title="Supprimer">
+                                        <i class="fa fa-trash"></i>
                                     </button>
                                 </div>
                             </div>
@@ -188,48 +187,21 @@
                                 <div class="msg-card-expanded-content">
                                     <?=nl2br(html_escape($description))?>
                                 </div>
-                                <div class="msg-card-expanded-actions">
-                                    <button class="msg-btn msg-btn-secondary" onclick="event.stopPropagation(); replyMessage(<?=$message->id_message?>)">
-                                        <i class="fa fa-reply"></i> Répondre
-                                    </button>
-                                    <button class="msg-btn msg-btn-secondary" onclick="event.stopPropagation(); forwardMessage(<?=$message->id_message?>)">
-                                        <i class="fa fa-share"></i> Transférer
-                                    </button>
-                                </div>
                             </div>
                         </div>
                         <?php endforeach; ?>
                     <?php endif; ?>
                 <?php endforeach; ?>
             </div>
-            
-            <!-- CHARGEMENT INFINI / PAGINATION -->
-            <div class="msg-infinite-scroll" id="infiniteScroll">
-                <div class="msg-loader" style="display: none;">
-                    <i class="fa fa-spinner fa-spin"></i> Chargement...
-                </div>
-                <?php if (isset($links)): ?>
-                <div class="msg-pagination" align="center">
-                    <?=$links?>
-                </div>
-                <?php endif; ?>
-            </div>
         <?php else: ?>
             <div class="msg-empty">
                 <div class="msg-empty-icon">
                     <i class="fa fa-envelope-o"></i>
                 </div>
-                <h4><?=t("no_messages")?></h4>
-                <p><?=t("no_messages_description")?></p>
+                <h4>Aucun message</h4>
+                <p>Vous n'avez reçu aucun message pour le moment.</p>
             </div>
         <?php endif; ?>
-
-        <!-- INDICATEUR DE CONNEXION WEBSOCKET -->
-        <div class="msg-connection-status" id="connectionStatus">
-            <i class="fa fa-circle" style="color: #28a745;"></i>
-            <span>Connecté</span>
-        </div>
-
     </div>
 </div>
 
@@ -241,16 +213,29 @@ function getRelativeTimeJS(date) {
     const diff = Math.floor((now - past) / 1000);
     
     if (diff < 60) return 'À l\'instant';
-    if (diff < 3600) return 'Il y a ' + Math.floor(diff / 60) + ' minutes';
-    if (diff < 86400) return 'Il y a ' + Math.floor(diff / 3600) + ' heures';
+    if (diff < 3600) return 'Il y a ' + Math.floor(diff / 60) + ' min';
+    if (diff < 86400) return 'Il y a ' + Math.floor(diff / 3600) + 'h';
     if (diff < 604800) return 'Il y a ' + Math.floor(diff / 86400) + ' jours';
     return past.toLocaleDateString('fr-FR');
+}
+
+// Toast notification
+function showToast(message, type = 'success') {
+    const container = document.getElementById('msgToastContainer');
+    if (!container) return;
+    const toast = document.createElement('div');
+    toast.className = 'msg-toast msg-toast-' + type;
+    const icon = type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle';
+    toast.innerHTML = '<i class="fa ' + icon + '"></i> ' + message;
+    container.appendChild(toast);
+    setTimeout(() => { toast.style.opacity = '0'; toast.style.transform = 'translateX(20px)'; setTimeout(() => toast.remove(), 300); }, 3000);
 }
 
 // Filtrage des messages
 function filterMessages(filter) {
     document.querySelectorAll('.msg-filter-btn').forEach(btn => btn.classList.remove('active'));
-    document.querySelector(`.msg-filter-btn[data-filter="${filter}"]`).classList.add('active');
+    const activeBtn = document.querySelector(`.msg-filter-btn[data-filter="${filter}"]`);
+    if (activeBtn) activeBtn.classList.add('active');
     
     document.querySelectorAll('.msg-card').forEach(card => {
         if (filter === 'all') {
@@ -285,7 +270,8 @@ function toggleMessageExpand(id) {
 
 // Marquer comme lu
 function markAsRead(id) {
-    fetch('<?=base_url()?>mark_message_read/' + id, {
+    const baseUrl = '<?=base_url()?>';
+    fetch(baseUrl + 'mark_message_read/' + id, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
@@ -296,13 +282,13 @@ function markAsRead(id) {
     .then(data => {
         if (data.success) {
             const card = document.querySelector(`.msg-card[data-id="${id}"]`);
-            card.classList.remove('msg-card-unread');
-            card.dataset.status = 'read';
-            const icon = card.querySelector('.msg-card-status i');
-            icon.className = 'fa fa-circle-o';
-            icon.style.color = '#ccc';
-            // Mise à jour du compteur
-            updateUnreadCount();
+            if (card) {
+                card.classList.remove('msg-card-unread');
+                card.dataset.status = 'read';
+                const icon = card.querySelector('.msg-card-status i');
+                if (icon) { icon.className = 'fa fa-circle-o'; icon.style.color = '#ccc'; }
+                updateUnreadCount();
+            }
         }
     })
     .catch(error => console.error('Error:', error));
@@ -310,7 +296,8 @@ function markAsRead(id) {
 
 // Archiver/Désarchiver
 function toggleArchive(id) {
-    fetch('<?=base_url()?>toggle_archive/' + id, {
+    const baseUrl = '<?=base_url()?>';
+    fetch(baseUrl + 'toggle_archive/' + id, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
@@ -321,32 +308,49 @@ function toggleArchive(id) {
     .then(data => {
         if (data.success) {
             const card = document.querySelector(`.msg-card[data-id="${id}"]`);
-            card.dataset.status = data.archived ? 'archived' : 'read';
-            const btn = card.querySelector('.msg-action-archive i');
-            btn.className = data.archived ? 'fa fa-undo' : 'fa fa-archive';
-            if (data.archived) {
-                card.classList.add('msg-card-archived');
-            } else {
-                card.classList.remove('msg-card-archived');
+            if (card) {
+                card.dataset.status = data.archived ? 'archived' : 'read';
+                const btn = card.querySelector('.msg-action-archive i');
+                if (btn) btn.className = data.archived ? 'fa fa-undo' : 'fa fa-archive';
+                if (data.archived) {
+                    card.classList.add('msg-card-archived');
+                    showToast('Message archivé', 'info');
+                } else {
+                    card.classList.remove('msg-card-archived');
+                    showToast('Message désarchivé', 'info');
+                }
             }
         }
     })
     .catch(error => console.error('Error:', error));
 }
 
-// Répondre à un message
-function replyMessage(id) {
-    window.location.href = '<?=base_url()?>reply_message/' + id;
-}
-
-// Transférer un message
-function forwardMessage(id) {
-    window.location.href = '<?=base_url()?>forward_message/' + id;
+// Suppression côté utilisateur (soft delete, ne touche pas les autres destinataires)
+function deleteUserMessage(id) {
+    if (!confirm('Supprimer ce message ? Cette action est irréversible pour vous.')) return;
+    const baseUrl = '<?=base_url()?>';
+    fetch(baseUrl + 'delete_user_message/' + id, {
+        method: 'POST',
+        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            const card = document.querySelector(`.msg-card[data-id="${id}"]`);
+            if (card) {
+                card.style.opacity = '0';
+                card.style.transform = 'translateX(20px)';
+                setTimeout(() => { card.remove(); updateUnreadCount(); }, 250);
+            }
+            showToast('Message supprimé', 'info');
+        }
+    })
+    .catch(error => console.error('Error:', error));
 }
 
 // Mise à jour du compteur de non lus
 function updateUnreadCount() {
-    const unreadCount = document.querySelectorAll('.msg-card-unread').length;
+    const unreadCount = document.querySelectorAll('.msg-card[data-status="unread"]').length;
     const badge = document.querySelector('.msg-badge-count');
     const filterCount = document.querySelector('.msg-filter-count');
     const filterBtn = document.querySelector('.msg-filter-btn[data-filter="unread"]');
@@ -360,7 +364,10 @@ function updateUnreadCount() {
             filterCount.textContent = unreadCount;
         }
         if (filterBtn && !filterBtn.querySelector('.msg-filter-count')) {
-            filterBtn.innerHTML += '<span class="msg-filter-count">' + unreadCount + '</span>';
+            const count = document.createElement('span');
+            count.className = 'msg-filter-count';
+            count.textContent = unreadCount;
+            filterBtn.appendChild(count);
         }
     } else {
         if (badge) badge.style.display = 'none';
@@ -368,148 +375,17 @@ function updateUnreadCount() {
     }
 }
 
-// Changement du nombre d'éléments par page
-function changePerPage(value) {
-    window.location.href = updateQueryStringParameter(window.location.href, 'per_page', value);
-}
-
-// Helper pour mettre à jour les paramètres URL
-function updateQueryStringParameter(uri, key, value) {
-    const re = new RegExp("([?&])" + key + "=.*?(&|$)", "i");
-    const separator = uri.indexOf('?') !== -1 ? "&" : "?";
-    if (uri.match(re)) {
-        return uri.replace(re, '$1' + key + "=" + value + '$2');
-    } else {
-        return uri + separator + key + "=" + value;
-    }
-}
-
-// Thème sombre/clair
-function toggleTheme() {
-    document.body.classList.toggle('dark-theme');
-    const icon = document.querySelector('.msg-theme-toggle i');
-    if (document.body.classList.contains('dark-theme')) {
-        icon.className = 'fa fa-sun-o';
-        localStorage.setItem('theme', 'dark');
-    } else {
-        icon.className = 'fa fa-moon-o';
-        localStorage.setItem('theme', 'light');
-    }
-}
-
-// Rétablir le thème sauvegardé
-if (localStorage.getItem('theme') === 'dark') {
-    document.body.classList.add('dark-theme');
-    const icon = document.querySelector('.msg-theme-toggle i');
-    if (icon) icon.className = 'fa fa-sun-o';
-}
-
-// WebSocket pour notifications en temps réel
-let ws = null;
-let reconnectAttempts = 0;
-const maxReconnectAttempts = 10;
-
-function connectWebSocket() {
-    const statusEl = document.getElementById('connectionStatus');
-    if (!statusEl) return;
-    
-    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-    const wsUrl = protocol + '//' + window.location.host + '/ws/messages';
-    
-    try {
-        ws = new WebSocket(wsUrl);
-        
-        ws.onopen = function() {
-            statusEl.querySelector('i').style.color = '#28a745';
-            statusEl.querySelector('span').textContent = 'Connecté';
-            reconnectAttempts = 0;
-        };
-        
-        ws.onmessage = function(event) {
-            try {
-                const data = JSON.parse(event.data);
-                if (data.type === 'new_message') {
-                    // Afficher une notification
-                    if (Notification.permission === 'granted') {
-                        new Notification('Nouveau message', {
-                            body: data.message || 'Vous avez reçu un nouveau message',
-                            icon: '<?=base_url()?>assets/img/icon.png'
-                        });
-                    }
-                    // Recharger pour afficher le nouveau message
-                    setTimeout(() => location.reload(), 2000);
-                }
-            } catch (e) {
-                console.error('Erreur de traitement du message WebSocket:', e);
-            }
-        };
-        
-        ws.onclose = function() {
-            statusEl.querySelector('i').style.color = '#ff4444';
-            statusEl.querySelector('span').textContent = 'Déconnecté';
-            // Reconnexion automatique
-            if (reconnectAttempts < maxReconnectAttempts) {
-                reconnectAttempts++;
-                setTimeout(connectWebSocket, 5000);
-            }
-        };
-        
-        ws.onerror = function(error) {
-            console.error('Erreur WebSocket:', error);
-            ws.close();
-        };
-    } catch (e) {
-        console.error('Erreur de connexion WebSocket:', e);
-        setTimeout(connectWebSocket, 5000);
-    }
-}
-
-// Démarrer la connexion WebSocket
-connectWebSocket();
-
-// Auto-refresh toutes les 5 minutes
-setInterval(function() {
-    if (document.hidden) return;
-    fetch('<?=base_url()?>check_new_messages', {
-        headers: {
-            'X-Requested-With': 'XMLHttpRequest'
-        }
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.new_messages > 0) {
-            // Afficher une notification
-            if (Notification.permission === 'granted') {
-                new Notification('Nouveaux messages', {
-                    body: 'Vous avez ' + data.new_messages + ' nouveau(x) message(s)',
-                    icon: '<?=base_url()?>assets/img/icon.png'
-                });
-            }
-            // Recharger pour afficher les nouveaux messages
-            location.reload();
-        }
-    })
-    .catch(error => console.error('Error:', error));
-}, 300000); // 5 minutes
-
-// Demander la permission pour les notifications
-if ('Notification' in window && Notification.permission === 'default') {
-    Notification.requestPermission();
-}
-
-// Navigation au clavier - Accessibilité
+// Navigation au clavier
 document.addEventListener('keydown', function(e) {
-    // Échap pour fermer les messages expandés
     if (e.key === 'Escape') {
         document.querySelectorAll('.msg-card.open').forEach(card => {
             card.classList.remove('open');
         });
     }
-    
-    // Ctrl+F pour focus sur la recherche
     if ((e.ctrlKey || e.metaKey) && e.key === 'f') {
         e.preventDefault();
-        document.getElementById('msg_search_input').focus();
+        const searchInput = document.getElementById('msg_search_input');
+        if (searchInput) searchInput.focus();
     }
 });
 </script>

@@ -1196,7 +1196,6 @@ $lang["cash_out"] = "Amount spent :";
 
 
 $lang["followed_courses"] = "Number of courses taken:";
-$lang["stats_courses_followed_mobile"] = "Courses followed";
 
 
 
@@ -2062,4 +2061,38 @@ $lang['product_favorite_removed'] = 'Removed from your favorites';
 $lang['cta_badge'] = 'Ready to start?';
 $lang['cta_about_titre'] = 'Join the financial education revolution';
 $lang['cta_about_texte'] = 'Start your journey toward financial freedom today. Thousands of people have already transformed their lives through our courses.';
+
+// ============================================================
+// Messages / Messaging pages (messages.php, amessages.php)
+// ============================================================
+$lang["group_today"] = "Today";
+$lang["group_this_week"] = "This week";
+$lang["group_older"] = "Older";
+$lang["new_singular"] = "new";
+$lang["new_plural"] = "news";
+$lang["all_messages_short"] = "All";
+$lang["unread"] = "Unread";
+$lang["read"] = "Read";
+$lang["archived"] = "Archived";
+$lang["search_message_placeholder"] = "Search a message...";
+$lang["show"] = "Show";
+$lang["reply"] = "Reply";
+$lang["forward"] = "Forward";
+$lang["connected"] = "Connected";
+$lang["no_messages_description"] = "You will receive notifications when new messages are sent to you.";
+$lang["today"] = "Today";
+$lang["this_week"] = "This week";
+$lang["this_month"] = "This month";
+$lang["search_admin_placeholder"] = "Search by title, recipient...";
+$lang["all"] = "All";
+$lang["confirm_delete"] = "Confirm deletion";
+$lang["delete"] = "Delete";
+$lang["message_title"] = "Message title";
+$lang["message_content_placeholder"] = "Write your message here...";
+$lang["targeting"] = "Targeting";
+$lang["all_users"] = "All users";
+$lang["students"] = "Students";
+$lang["teachers"] = "Teachers";
+$lang["administrators"] = "Administrators";
+$lang["scheduling_optional"] = "Scheduling (optional)";
 
