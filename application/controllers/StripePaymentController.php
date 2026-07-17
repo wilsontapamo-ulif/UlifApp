@@ -6,7 +6,7 @@ class StripePaymentController extends CI_Controller {
     public $footer;
     
     const PRICE_ID_ANNUEL_PRODUCTION = "price_1N6gf6BWqXCqQdZ27hqrg62z";
-    const PRICE_ID_ANNUEL_HORS_PRODUCTION = "price_1Tu2wsBWqXCqQdZ2dJr9hRJV";
+    const PRICE_ID_ANNUEL_HORS_PRODUCTION = "price_1Tu9EpBWqXCqQdZ2YZRdI9ey";
 
     public $price_id_mensuel = "price_1N6eOqBWqXCqQdZ2sEMBYhuc";
     public $price_id_annuel;
