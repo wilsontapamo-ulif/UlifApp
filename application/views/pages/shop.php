@@ -3,7 +3,7 @@ $ulif_shop_lg = isset($lg) ? $lg : 'fr';
 $ulif_shop_modules = isset($modules) && is_array($modules) ? $modules : [];
 $ulif_shop_gadgets = isset($gadgets) && is_array($gadgets) ? $gadgets : [];
 ?>
-<link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/shop.css' ?>?v=20260716e">
+<link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/shop.css' ?>?v=20260717a">
 
 <div class="shop ulif_shop" data-ulif-shop>
 
