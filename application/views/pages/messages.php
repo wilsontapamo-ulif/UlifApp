@@ -2,6 +2,8 @@
 
 <div class="offset-md-2 col-sm-12 col-md-10">
     <div class="content_userspace w-100 h-100 messages-modern-wrapper">
+        <div class="msg-page-shell" id="msg_page_shell">
+        <div class="msg-page-shell__grid"></div>
 
         <?php if($flash_message != ""): ?>
         <div class="msg-flash msg-flash-success">
@@ -76,7 +78,7 @@
         ?>
 
         <!-- EN-TÊTE -->
-        <div class="messages-header">
+        <div class="messages-header msg-reveal" style="--msg-reveal-delay: 0ms;">
             <div class="messages-header-left">
                 <div class="messages-header-icon">
                     <i class="fa fa-envelope"></i>
@@ -97,7 +99,7 @@
         </div>
 
         <!-- FILTRES AVANCÉS -->
-        <div class="msg-filters-bar">
+        <div class="msg-filters-bar msg-reveal" style="--msg-reveal-delay: 100ms;">
             <div class="msg-filters-group">
                 <button class="msg-filter-btn active" data-filter="all" onclick="filterMessages('all')">
                     <i class="fa fa-list"></i> Tous
@@ -127,7 +129,7 @@
 
         <!-- LISTE DES MESSAGES -->
         <?php if (count($messages) > 0): ?>
-            <div class="messages-inbox" id="messagesContainer">
+            <div class="messages-inbox msg-reveal" id="messagesContainer" style="--msg-reveal-delay: 180ms;">
                 <?php foreach ($groupes as $cle => $liste_messages): ?>
                     <?php if (count($liste_messages) > 0): ?>
                         <p class="msg-date-group-label" data-group="<?=$cle?>"><?=$labels_groupes[$cle]?></p>
@@ -202,6 +204,7 @@
                 <p>Vous n'avez reçu aucun message pour le moment.</p>
             </div>
         <?php endif; ?>
+        </div>
     </div>
 </div>
 
@@ -387,5 +390,11 @@ document.addEventListener('keydown', function(e) {
         const searchInput = document.getElementById('msg_search_input');
         if (searchInput) searchInput.focus();
     }
+});
+
+// Déclenche les animations d'entrée (façon stats.css)
+document.addEventListener('DOMContentLoaded', function () {
+    var shell = document.getElementById('msg_page_shell');
+    if (shell) requestAnimationFrame(function () { shell.classList.add('is-ready'); });
 });
 </script>

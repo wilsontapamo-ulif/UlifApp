@@ -2095,4 +2095,7 @@ $lang["students"] = "Students";
 $lang["teachers"] = "Teachers";
 $lang["administrators"] = "Administrators";
 $lang["scheduling_optional"] = "Scheduling (optional)";
-
+$lang["recipient_label"] ="Users";
+$lang["recipient_all_users"] = " All users";
+$lang["recipient_specific_user"] = "Specific user";
+$lang["recipient_search_placeholder"] = "Search for a user...";

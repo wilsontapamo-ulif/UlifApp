@@ -1682,7 +1682,7 @@ class Pages extends REST_Controller
                                         log_message('debug', 'CamPay payout succeeded or pending: ' . $campay_payout_ref);
                                     } else {
                                         log_message('error', 'CamPay payout status was failed: ' . $status);
-                                    }
+                            }
                                 } else {
                                     log_message('error', 'CamPay payout response lacked reference: ' . json_encode($payout_response));
                                 }
@@ -6193,8 +6193,107 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
 
 
         }
+    }
 
 
+
+    public function export_messages_get()
+
+    {
+
+        if (!isset($_SESSION["id_user"]) || $_SESSION["type_compte"] != "admin")
+
+        {
+
+            http_response_code(403);
+
+            exit('Accès refusé');
+
+        }
+
+
+
+        $messages = $this->admin_model->get_admin_messages(0, 10000);
+
+
+
+        $format = $this->input->get('format');
+
+        if ($format === 'pdf') {
+
+            show_error('Export PDF non disponible pour le moment. Utilisez CSV.', 400, 'Format non supporté');
+
+            return;
+
+        }
+
+
+
+        header('Content-Type: text/csv; charset=UTF-8');
+
+        header('Content-Disposition: attachment; filename="messages_export_' . date('Y-m-d_H-i-s') . '.csv"');
+
+
+
+        $output = fopen('php://output', 'w');
+
+        fputs($output, "\xEF\xBB\xBF");
+
+
+
+        fputcsv($output, [
+
+            'ID',
+
+            'Titre',
+
+            'Destinataire',
+
+            'Date d\'envoi',
+
+            'Destinataires (estimé)',
+
+            'Taux d\'ouverture',
+
+            'Contenu'
+
+        ]);
+
+
+
+        foreach ($messages as $m) {
+
+            $destinataires = $this->admin_model->get_message_recipients_count($m);
+
+            $taux_ouverture = $this->admin_model->get_message_read_rate($m);
+
+            $destinataire_label = $this->admin_model->get_message_recipient_label($m);
+
+            fputcsv($output, [
+
+                $m->id_message,
+
+                $m->libelle,
+
+                $destinataire_label,
+
+                date('d/m/Y H:i', strtotime($m->date_envoi)),
+
+                $destinataires,
+
+                $taux_ouverture . '%',
+
+                str_replace(["\r", "\n"], ' ', strip_tags($m->description))
+
+            ]);
+
+        }
+
+
+
+        fclose($output);
+
+        exit;
 
     }
 

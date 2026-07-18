@@ -703,6 +703,10 @@ $route['(\w{2})?/?u/(:any)/(:any)/(:any)'] = 'Pages/u/$2/$3/$4';
 
 
 
+$route['(\w{2})?/?export_messages'] = 'Pages/export_messages';
+
+
+
 $route['(\w{2})/(.*)'] = '$2';
 
 $route['(\w{2})'] = $route['default_controller'];

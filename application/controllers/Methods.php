@@ -1071,6 +1071,10 @@ class Methods extends REST_Controller
 
 
 
+
+
+
+
     //    ajouter un nouveau message
 
     public function add_message_post()
@@ -1224,8 +1228,6 @@ class Methods extends REST_Controller
         }
 
     }
-
-
 
     //    ajouter une nouvelle question
 
@@ -5699,119 +5701,7 @@ class Methods extends REST_Controller
 
     }
  
-    
-    //    ajouter un nouveau message (diffusé ou ciblé) + notification email
-    public function add_message_post()
-    {
-        $data = $this->post();
-        $web = (isset($data['web'])) ? $data['web'] : 0;
-    
-        if (isset($data["web"]))
-            unset($data["web"]);
-    
-        if (!$this->post()) {
-            if ($web) {
-                $this->session->set_flashdata('message', t('no_data'));
-                $_SESSION["message_prive"] = t("no_data");
-                redirect("a/amessages");
-                return;
-            }
-            $this->reponse->body = t('no_data');
-            $this->reponse->code = "104";
-            $this->reponse->status = "failed";
-            $this->response($this->reponse, REST_Controller::HTTP_OK);
-            return;
-        }
-    
-        // ---- Ciblage : id_user vide/0/"all" => diffusion à tous (NULL) ----
-        if (!isset($data['id_user']) || $data['id_user'] === '' || $data['id_user'] === '0' || $data['id_user'] === 'all') {
-            $data['id_user'] = null;
-        } else {
-            $data['id_user'] = (int)$data['id_user'];
-        }
-    
-        if ($data) {
-            $data = $this->admin_model->normalize_message_input($data, FALSE);
-            // normalize_message_input ne connaît probablement pas id_user : on le
-            // réinjecte après si jamais il a été perdu par cette fonction.
-            if (!array_key_exists('id_user', $data)) {
-                $data['id_user'] = isset($_POST['id_user']) && $_POST['id_user'] !== '' && $_POST['id_user'] !== 'all'
-                    ? (int)$_POST['id_user'] : null;
-            }
-    
-            if ($data['libelle'] === '') {
-                if ($web) {
-                    $this->session->set_flashdata('message', t('invalid_data'));
-                    $_SESSION["message_prive"] = t("invalid_data");
-                    redirect("a/amessages");
-                    return;
-                }
-                $this->reponse->body = t('invalid_data');
-                $this->reponse->code = "104";
-                $this->reponse->status = "failed";
-                $this->response($this->reponse, REST_Controller::HTTP_OK);
-                return;
-            }
-    
-            $retour = $this->admin_model->add_message($data);
-    
-            // ---- Notification email aux destinataires ----
-            if ($retour) {
-                $message_row = (object)$data;
-                $message_row->id_message = is_numeric($retour) ? $retour : (isset($data['id_message']) ? $data['id_message'] : null);
-                $recipients = $this->admin_model->get_message_recipients($message_row);
-    
-                // Garde-fou : pour une diffusion à un très grand nombre d'utilisateurs,
-                // un envoi synchrone ici peut faire timeout la requête HTTP admin.
-                // Au-delà de ~200 destinataires, préférer une file d'attente / un cron.
-                $max_sync_send = 200;
-                if (count($recipients) <= $max_sync_send) {
-                    $this->load->library("Mailer");
-                    $preview = mb_substr(strip_tags($data['description']), 0, 140);
-                    foreach ($recipients as $user) {
-                        if (empty($user->email)) continue;
-                        $mail_data = [
-                            "username"         => trim($user->prenom . ' ' . $user->nom),
-                            "message_title"    => $data['libelle'],
-                            "message_preview"  => $preview,
-                            "message_url"      => base_url() . "u/messages",
-                        ];
-                        @$this->mailer->sendMailMessage($user->email, "Nouveau message - " . $data['libelle'], $mail_data, "new_message");
-                    }
-                } else {
-                    log_message('info', 'Diffusion message id ' . $message_row->id_message . ' : ' . count($recipients) . ' destinataires, envoi email ignoré (au-delà du seuil synchrone). Mettre en place une file d\'attente.');
-                }
-            }
-    
-            if ($web) {
-                $this->session->set_flashdata('message', t('succes'));
-                $_SESSION["message_prive"] = t("succes");
-                redirect("a/amessages");
-                return;
-            }
-    
-            $this->reponse->body = $data;
-            $this->reponse->code = "100";
-            $this->reponse->status = "Message crée avec Succès";
-            $this->reponse->message = t("succes");
-            $this->response($this->reponse, REST_Controller::HTTP_OK);
-            return;
-        } else {
-            if ($web) {
-                $this->session->set_flashdata('message', t('invalid_data'));
-                $_SESSION["message_prive"] = t("invalid_data");
-                redirect("a/amessages");
-                return;
-            }
-            $this->reponse->body = "Aucune donnée trouvée";
-            $this->reponse->message = t("invalid_data");
-            $this->reponse->code = "104";
-            $this->reponse->status = "failed";
-            $this->response($this->reponse, REST_Controller::HTTP_OK);
-            return;
-        }
-    }
-    
+
     //    recherche d'utilisateurs (AJAX) pour le sélecteur de destinataire admin
     public function search_users_get()
     {

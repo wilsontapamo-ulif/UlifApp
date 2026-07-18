@@ -2089,3 +2089,7 @@ $lang["students"] = "Étudiants";
 $lang["teachers"] = "Enseignants";
 $lang["administrators"] = "Administrateurs";
 $lang["scheduling_optional"] = "Planification (optionnel)";
+$lang["recipient_label"] ="Utilisateurs";
+$lang["recipient_all_users"] = " Tous les utilisateurs";
+$lang["recipient_specific_user"] = " Utilisateur spécifique";
+$lang["recipient_search_placeholder"] = "rechercher un utilisateur";

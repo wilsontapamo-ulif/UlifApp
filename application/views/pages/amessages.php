@@ -2,6 +2,8 @@
 
 <div class="offset-md-2 col-sm-12 col-md-10">
     <div class="content_userspace w-100 h-100">
+        <div class="msg-page-shell" id="msg_page_shell">
+        <div class="msg-page-shell__grid"></div>
 
         <?php if($flash_message != ""): ?>
         <div class="msg-flash msg-flash-success">
@@ -34,7 +36,7 @@
         ?>
 
         <!-- STATISTIQUES -->
-        <div class="messages-stats-grid">
+        <div class="messages-stats-grid msg-reveal" style="--msg-reveal-delay: 0ms;">
             <div class="msg-stat-card">
                 <div class="msg-stat-icon"><i class="fa fa-envelope"></i></div>
                 <span class="msg-stat-number"><?=$total_messages?></span>
@@ -61,7 +63,7 @@
         <div class="msg-toast-container" id="msgToastContainer"></div>
 
         <!-- BARRE D'ACTIONS -->
-        <div class="msg-admin-topbar">
+        <div class="msg-admin-topbar msg-reveal" style="--msg-reveal-delay: 80ms;">
             <div class="msg-admin-actions">
                 <button type="button" class="msg-btn msg-btn-primary modal-trigger" data-toggle="modal" data-target="#modal_add_categorie">
                     <i class="fa fa-plus-circle"></i> Nouveau message
@@ -73,7 +75,7 @@
         </div>
 
         <!-- FILTRES ADMIN -->
-        <div class="msg-filters-bar msg-admin-filters">
+        <div class="msg-filters-bar msg-admin-filters msg-reveal" style="--msg-reveal-delay: 140ms;">
             <div class="msg-filters-group">
                 <button class="msg-filter-btn active" data-filter="all" onclick="filterAdminMessages('all')">
                     <i class="fa fa-list"></i> Tous
@@ -96,7 +98,7 @@
         </div>
 
         <?php if (count($messages) > 0): ?>
-        <div class="msg-admin-wrapper">
+        <div class="msg-admin-wrapper msg-reveal" style="--msg-reveal-delay: 200ms;">
             <!-- LISTE À GAUCHE -->
             <div class="msg-admin-list">
                 <div id="msg_admin_list_items">
@@ -111,30 +113,43 @@
                          data-date="<?=date('Y-m-d', strtotime($rubrique->date_envoi))?>"
                          data-id="<?=$rubrique->id_message?>"
                          id="msg_list_item_<?=$i?>">
-                        
-                        <div class="msg-admin-list-item-header">
-                            <p class="msg-admin-list-item-title"><?=html_escape($rubrique->libelle)?></p>
-                            <?php if (!empty($rubrique->id_user)): ?>
-                            <span class="msg-recipient-badge"><i class="fa fa-user"></i> <?=html_escape($destinataire_label)?></span>
-                            <?php endif; ?>
-                        </div>
-                        
-                        <div class="msg-admin-list-item-meta">
-                            <span class="msg-admin-list-item-date">
-                                <i class="fa fa-calendar"></i> <?=date("d M Y", strtotime($rubrique->date_envoi))?>
-                            </span>
-                            <span class="msg-admin-list-item-stats">
-                                <i class="fa fa-users"></i> <?=$destinataires?>
-                            </span>
-                            <span class="msg-admin-list-item-stats">
-                                <i class="fa fa-eye"></i> <?=$taux_ouverture?>%
-                            </span>
-                        </div>
-                        
-                        <div class="msg-admin-list-item-progress">
-                            <div class="progress-bar" style="width: <?=$taux_ouverture?>%;"></div>
-                        </div>
-                    </div>
+                         
+                         <div class="msg-admin-list-item-header">
+                             <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:0;">
+                                 <span class="msg-type-icon">
+                                     <?php if (!empty($rubrique->id_user)): ?>
+                                         <i class="fa fa-user"></i>
+                                     <?php else: ?>
+                                         <i class="fa fa-globe"></i>
+                                     <?php endif; ?>
+                                 </span>
+                                 <p class="msg-admin-list-item-title"><?=html_escape($rubrique->libelle)?></p>
+                             </div>
+                             <?php if (!empty($rubrique->id_user)): ?>
+                             <span class="msg-recipient-badge"><i class="fa fa-user"></i> <?=html_escape($destinataire_label)?></span>
+                             <?php endif; ?>
+                         </div>
+                         
+                         <div class="msg-admin-list-item-preview">
+                             <?=html_escape(mb_substr(str_replace(["\r\n", "\n", "\r"], ' ', $rubrique->description), 0, 120))?><?=mb_strlen($rubrique->description) > 120 ? '...' : ''?>
+                         </div>
+                         
+                         <div class="msg-admin-list-item-meta">
+                             <span class="msg-admin-list-item-date">
+                                 <i class="fa fa-calendar"></i> <?=date("d M Y", strtotime($rubrique->date_envoi))?>
+                             </span>
+                             <span class="msg-admin-list-item-stats">
+                                 <i class="fa fa-users"></i> <?=$destinataires?>
+                             </span>
+                             <span class="msg-admin-list-item-stats">
+                                 <i class="fa fa-eye"></i> <?=$taux_ouverture?>%
+                             </span>
+                         </div>
+                         
+                         <div class="msg-admin-list-item-progress">
+                             <div class="progress-bar" style="width: <?=$taux_ouverture?>%;"></div>
+                         </div>
+                     </div>
                     <?php endforeach; ?>
                 </div>
             </div>
@@ -152,7 +167,12 @@
                             <p class="msg-admin-detail-title"><?=html_escape($rubrique->libelle)?></p>
                             <p class="msg-admin-detail-meta">
                                 <i class="fa fa-calendar"></i> Envoyé le <?=date("d M Y à H:i", strtotime($rubrique->date_envoi))?>
-                                &nbsp;·&nbsp; <i class="fa fa-user"></i> <?=html_escape($destinataire_label)?>
+                                &nbsp;·&nbsp; 
+                                <?php if (!empty($rubrique->id_user)): ?>
+                                    <i class="fa fa-user"></i> <?=html_escape($destinataire_label)?>
+                                <?php else: ?>
+                                    <i class="fa fa-globe"></i> Tous les utilisateurs
+                                <?php endif; ?>
                             </p>
                         </div>
                         <div class="msg-admin-detail-actions">
@@ -181,6 +201,19 @@
                         </div>
                     </div>
                     
+                    <!-- TYPE BADGE -->
+                    <div style="margin-bottom:16px;">
+                        <?php if (!empty($rubrique->id_user)): ?>
+                            <span class="msg-type-badge msg-type-targeted">
+                                <i class="fa fa-user"></i> Message ciblé
+                            </span>
+                        <?php else: ?>
+                            <span class="msg-type-badge msg-type-broadcast">
+                                <i class="fa fa-globe"></i> Diffusion globale
+                            </span>
+                        <?php endif; ?>
+                    </div>
+                    
                     <div class="msg-admin-detail-body">
                         <?=nl2br(html_escape($rubrique->description))?>
                     </div>
@@ -204,66 +237,87 @@
             </div>
         <?php endif; ?>
 
+        </div>
     </div>
 </div>
 
-<!-- MODAL CRÉATION -->
-<div class="modal fade msg-modal" id="modal_add_categorie" tabindex="-1" role="dialog">
-    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
-        <div class="modal-content">
+<!-- MODAL CRÉATION MODERNE CENTRÉE -->
+<div class="modal fade msg-modal msg-modal-modern" id="modal_add_categorie" tabindex="-1" role="dialog" aria-labelledby="modalMessageTitle">
+    <div class="modal-dialog modal-dialog-centered modal-md" role="document">
+        <div class="modal-content msg-modal-glass">
             <form enctype="multipart/form-data" id="ftesti" action="<?='add_message'?>" method="post">
-                <div class="modal-header">
-                    <h5 class="modal-title">
-                        <i class="fa fa-pencil-square-o" style="color: var(--msg-primary);"></i> 
-                        Nouveau message
-                    </h5>
-                    <button type="button" class="close" data-dismiss="modal">
-                        <span aria-hidden="true">&times;</span>
+                <div class="msg-modal-header">
+                    <div class="msg-modal-header-icon">
+                        <i class="fa fa-pencil-square-o"></i>
+                    </div>
+                    <h5 class="msg-modal-title" id="modalMessageTitle">Nouveau message</h5>
+                    <p class="msg-modal-subtitle">Envoyez une notification à vos utilisateurs</p>
+                    <button type="button" class="msg-modal-close" data-dismiss="modal" aria-label="Fermer">
+                        <i class="fa fa-times"></i>
                     </button>
                 </div>
-                <div class="modal-body">
+                <div class="msg-modal-body">
+                    <!-- Sélecteur de destinataire -->
                     <div class="msg-form-group">
-                        <label><?=t('recipient_label')?></label>
+                        <label class="msg-form-label">
+                            <i class="fa fa-users"></i> Destinataire
+                        </label>
                         <div class="msg-recipient-toggle">
                             <label class="msg-recipient-option active">
                                 <input type="radio" name="recipient_type" value="all" checked onchange="msgToggleRecipientMode('all')">
-                                <i class="fa fa-users"></i> <?=t('recipient_all_users')?>
+                                <i class="fa fa-globe"></i>
+                                <span>Tous les utilisateurs</span>
                             </label>
                             <label class="msg-recipient-option">
                                 <input type="radio" name="recipient_type" value="specific" onchange="msgToggleRecipientMode('specific')">
-                                <i class="fa fa-user"></i> <?=t('recipient_specific_user')?>
+                                <i class="fa fa-user"></i>
+                                <span>Un utilisateur spécifique</span>
                             </label>
                         </div>
-
-                        <div id="msg_recipient_search_block" style="display:none; margin-top: 10px;">
-                            <div class="msg-recipient-search-wrapper">
+                        <div id="msg_recipient_select_block" style="display:none; margin-top: 12px;">
+                            <select name="id_user" class="msg-form-control msg-form-control-modern msg-user-select" id="msg_user_select">
+                                <option value="">-- Sélectionnez un utilisateur --</option>
+                                <?php 
+                                $all_users = $this->admin_model->get_all_users_list();
+                                foreach ($all_users as $user): 
+                                    $label = trim($user->prenom . ' ' . $user->nom);
+                                    if (empty($label)) $label = $user->email;
+                                ?>
+                                <option value="<?=$user->id_user?>"><?=html_escape($label)?> (<?=html_escape($user->email)?>)</option>
+                                <?php endforeach; ?>
+                            </select>
+                            <div class="msg-recipient-search-wrapper" style="margin-top: 8px;">
                                 <i class="fa fa-search"></i>
-                                <input type="text" id="msg_recipient_search" placeholder="<?=t('recipient_search_placeholder')?>" autocomplete="off" oninput="msgSearchRecipient(this.value)">
-                            </div>
-                            <div id="msg_recipient_results" class="msg-recipient-results"></div>
-                            <div id="msg_recipient_selected" class="msg-recipient-chip" style="display:none;">
-                                <i class="fa fa-user-circle"></i>
-                                <span id="msg_recipient_selected_label"></span>
-                                <button type="button" onclick="msgClearRecipient()" aria-label="<?=t('cancel')?>"><i class="fa fa-times"></i></button>
+                                <input type="text" class="msg-recipient-filter-input" placeholder="Filtrer la liste..." oninput="filterUserSelect(this.value)">
                             </div>
                         </div>
+                    </div>
 
-                        <input type="hidden" name="id_user" id="msg_recipient_id" value="">
-                    </div>
+                    <!-- Titre du message -->
                     <div class="msg-form-group">
-                        <label for="libelle"><?=t('message_title')?></label>
-                        <input name="libelle" type="text" class="msg-form-control" id="libelle" placeholder="Ex: Mise à jour des comptes" required>
+                        <label class="msg-form-label" for="libelle">
+                            <i class="fa fa-tag"></i> Titre du message
+                        </label>
+                        <input name="libelle" type="text" class="msg-form-control msg-form-control-modern" id="libelle" placeholder="Ex: Mise à jour importante des comptes" required>
                     </div>
+
+                    <!-- Contenu du message -->
                     <div class="msg-form-group">
-                        <label for="description_cat"><?=t('message_content')?></label>
-                        <textarea rows="5" class="msg-form-control" name="description" id="description_cat" placeholder="Rédigez votre message ici..."></textarea>
+                        <label class="msg-form-label" for="description_cat">
+                            <i class="fa fa-file-text"></i> Contenu
+                        </label>
+                        <textarea rows="6" class="msg-form-control msg-form-control-modern" name="description" id="description_cat" placeholder="Rédigez le contenu de votre message ici..."></textarea>
+                       
                     </div>
+
                     <input type="hidden" name="web" value="1">
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="msg-btn msg-btn-secondary" data-dismiss="modal">Annuler</button>
-                    <button type="submit" class="msg-btn msg-btn-primary">
-                        <i class="fa fa-send"></i> Envoyer
+                <div class="msg-modal-footer">
+                    <button type="button" class="msg-btn msg-btn-ghost" data-dismiss="modal">
+                        <i class="fa fa-times"></i> Annuler
+                    </button>
+                    <button type="submit" class="msg-btn msg-btn-primary msg-btn-pulse">
+                        <i class="fa fa-send"></i> Envoyer le message
                     </button>
                 </div>
             </form>
@@ -271,59 +325,68 @@
     </div>
 </div>
 
+
+
 <script>
 // Sélecteur de destinataire : bascule diffusion / utilisateur spécifique
 function msgToggleRecipientMode(mode) {
     document.querySelectorAll('.msg-recipient-option').forEach(el => el.classList.remove('active'));
     document.querySelector(`.msg-recipient-option input[value="${mode}"]`).closest('.msg-recipient-option').classList.add('active');
-    document.getElementById('msg_recipient_search_block').style.display = mode === 'specific' ? 'block' : 'none';
-    if (mode === 'all') msgClearRecipient();
+    const selectBlock = document.getElementById('msg_recipient_select_block');
+    if (selectBlock) {
+        selectBlock.style.display = mode === 'specific' ? 'block' : 'none';
+    }
+    if (mode === 'all') {
+        document.getElementById('msg_user_select').value = '';
+    }
 }
 
-let msgRecipientSearchTimeout = null;
-function msgSearchRecipient(query) {
-    clearTimeout(msgRecipientSearchTimeout);
-    const resultsBox = document.getElementById('msg_recipient_results');
-    if (query.length < 2) { resultsBox.innerHTML = ''; return; }
-    msgRecipientSearchTimeout = setTimeout(() => {
-        const baseUrl = '<?=base_url()?>';
-        fetch(baseUrl + 'search_users?q=' + encodeURIComponent(query), {
-            headers: { 'X-Requested-With': 'XMLHttpRequest' }
-        })
-        .then(r => r.json())
-        .then(users => {
-            resultsBox.innerHTML = '';
-            if (!users.length) {
-                resultsBox.innerHTML = '<div class="msg-recipient-empty">' + '<?=t("recipient_no_result")?>' + '</div>';
-                return;
-            }
-            users.forEach(u => {
-                const item = document.createElement('div');
-                item.className = 'msg-recipient-result-item';
-                item.innerHTML = '<i class="fa fa-user-circle-o"></i> ' + u.label;
-                item.onclick = () => msgSelectRecipient(u.id_user, u.label);
-                resultsBox.appendChild(item);
-            });
-        })
-        .catch(() => { resultsBox.innerHTML = ''; });
-    }, 300);
+// Filtre la liste déroulante des utilisateurs (avec debounce pour fluidité)
+let filterTimeout = null;
+function filterUserSelect(query) {
+    clearTimeout(filterTimeout);
+    filterTimeout = setTimeout(() => {
+        const select = document.getElementById('msg_user_select');
+        const filter = query.toLowerCase().trim();
+        for (let i = 0; i < select.options.length; i++) {
+            const option = select.options[i];
+            if (i === 0) continue;
+            const text = option.text.toLowerCase();
+            option.style.display = (!filter || text.includes(filter)) ? '' : 'none';
+        }
+        // Si l'option sélectionnée est cachée, réinitialiser
+        const selected = select.options[select.selectedIndex];
+        if (selected && selected.style.display === 'none') {
+            select.value = '';
+        }
+    }, 100);
 }
 
-function msgSelectRecipient(id, label) {
-    document.getElementById('msg_recipient_id').value = id;
-    document.getElementById('msg_recipient_selected_label').textContent = label;
-    document.getElementById('msg_recipient_selected').style.display = 'flex';
-    document.getElementById('msg_recipient_search').value = '';
-    document.getElementById('msg_recipient_results').innerHTML = '';
-    document.getElementById('msg_recipient_search_block').querySelector('.msg-recipient-search-wrapper').style.display = 'none';
-}
-
-function msgClearRecipient() {
-    document.getElementById('msg_recipient_id').value = '';
-    document.getElementById('msg_recipient_selected').style.display = 'none';
-    const wrapper = document.querySelector('#msg_recipient_search_block .msg-recipient-search-wrapper');
-    if (wrapper) wrapper.style.display = 'flex';
-}
+// Réinitialiser le formulaire après envoi réussi
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('ftesti');
+    if (form) {
+        form.addEventListener('submit', function() {
+            // Le formulaire sera réinitialisé après redirection (page reload)
+            setTimeout(() => {
+                form.reset();
+                document.getElementById('msg_user_select').value = '';
+                const filterInput = document.querySelector('.msg-recipient-filter-input');
+                if (filterInput) filterInput.value = '';
+            }, 100);
+        });
+    }
+    
+    // Compteur de caractères pour le textarea
+    const textarea = document.getElementById('description_cat');
+    const charCount = document.getElementById('charCount');
+    if (textarea && charCount) {
+        textarea.addEventListener('input', function() {
+            const len = this.value.length;
+            charCount.textContent = len + ' caractère' + (len > 1 ? 's' : '');
+        });
+    }
+});
 
 // Toast notification
 function showToast(message, type = 'success') {
@@ -386,8 +449,7 @@ function editMessage(id) {
 }
 
 function exportMessages() {
-    const format = confirm('Exporter en PDF ? Cliquez OK pour PDF, Annuler pour CSV') ? 'pdf' : 'csv';
-    window.location.href = '<?=base_url()?>export_messages?format=' + format;
+    window.location.href = '<?=base_url()?>export_messages?format=csv';
 }
 
 // Navigation au clavier
@@ -397,5 +459,11 @@ document.addEventListener('keydown', function(e) {
         const searchInput = document.getElementById('msg_admin_search');
         if (searchInput) searchInput.focus();
     }
+});
+
+// Déclenche les animations d'entrée (façon stats.css)
+document.addEventListener('DOMContentLoaded', function () {
+    var shell = document.getElementById('msg_page_shell');
+    if (shell) requestAnimationFrame(function () { shell.classList.add('is-ready'); });
 });
 </script>

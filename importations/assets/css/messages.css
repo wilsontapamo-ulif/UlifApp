@@ -3,7 +3,7 @@
     --msg-primary: #E09620;
     --msg-primary-dark: #c47f0e;
     --msg-primary-light: #fef3e0;
-    --msg-primary-gradient: linear-gradient(135deg, #E09620 0%, #f1a937 50%, #d48f23 100%);
+    --msg-primary-gradient: var(--msg-primary);
     --msg-bg: #f5f7fa;
     --msg-card-bg: #ffffff;
     --msg-card-border: #e8ecf1;
@@ -20,6 +20,57 @@
     --msg-danger: #ef4444;
     --msg-success: #22c55e;
     --msg-info: #3b82f6;
+}
+
+/* ---------- SHELL + FOND QUADRILLÉ (repris de stats.css) ---------- */
+.msg-page-shell {
+    position: relative;
+    padding: 16px 12px 48px;
+    overflow: hidden;
+    background: #ffffff;
+    border-radius: 16px;
+    width: 100%;
+}
+
+.msg-page-shell__grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-color: #ffffff;
+    background-image:
+        linear-gradient(rgba(224, 150, 32, 0.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(224, 150, 32, 0.12) 1px, transparent 1px),
+        radial-gradient(circle, rgba(224, 150, 32, 0.06) 1px, transparent 1px);
+    background-size: 40px 40px, 40px 40px, 72px 72px;
+    background-position: 0 0, 0 0, 24px 24px;
+}
+
+.msg-page-shell > *:not(.msg-page-shell__grid) {
+    position: relative;
+    z-index: 1;
+}
+
+/* Fade-in progressif à l'entrée, comme sur la page statistiques */
+.msg-reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: var(--msg-reveal-delay, 0ms);
+}
+
+.msg-page-shell.is-ready .msg-reveal {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .msg-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
 }
 
 /* ---------- CONTENEUR PRINCIPAL ---------- */
@@ -700,33 +751,59 @@
 
 /* ---------- ADMIN - LISTE ---------- */
 .msg-admin-list-item {
-    padding: 12px 14px;
-    border-radius: var(--msg-radius-sm);
+    padding: 13px 14px;
+    border-radius: 12px;
     cursor: pointer;
-    transition: all 0.2s ease;
-    margin-bottom: 4px;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    margin-bottom: 6px;
+    border: 1px solid transparent;
     border-left: 3px solid transparent;
+    background: transparent;
 }
 
 .msg-admin-list-item:hover {
-    background: rgba(224, 150, 32, 0.04);
-    transform: translateX(3px);
+    background: #fff;
+    border-color: var(--msg-card-border);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    transform: translateX(2px);
 }
 
 .msg-admin-list-item.active {
-    background: rgba(224, 150, 32, 0.06);
+    background: #fff;
+    border-color: rgba(224, 150, 32, 0.25);
     border-left-color: var(--msg-primary);
+    box-shadow: 0 6px 18px rgba(224, 150, 32, 0.1);
 }
 
 .msg-admin-list-item.pinned {
     border-left-color: var(--msg-primary);
 }
 
+.msg-type-icon {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    border-radius: 8px;
+    background: rgba(224, 150, 32, 0.1);
+    color: var(--msg-primary-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    transition: all var(--msg-transition);
+}
+
+.msg-admin-list-item.active .msg-type-icon {
+    background: var(--msg-primary);
+    color: #fff;
+}
+
 .msg-admin-list-item-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 4px;
+    margin-bottom: 6px;
+    gap: 8px;
 }
 
 .msg-admin-list-item-title {
@@ -735,6 +812,21 @@
     color: var(--msg-text);
     margin: 0;
     font-family: inherit;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.msg-admin-list-item-preview {
+    font-size: 0.76rem;
+    color: var(--msg-text-muted);
+    line-height: 1.5;
+    margin: 0 0 8px 38px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
 }
 
 .msg-admin-list-item-meta {
@@ -742,7 +834,8 @@
     gap: 10px;
     font-size: 0.72rem;
     color: var(--msg-text-muted);
-    margin-bottom: 4px;
+    margin-bottom: 6px;
+    margin-left: 38px;
 }
 
 .msg-admin-list-item-meta i {
@@ -754,6 +847,7 @@
     background: rgba(224, 150, 32, 0.08);
     border-radius: 4px;
     overflow: hidden;
+    margin-left: 38px;
 }
 
 .msg-admin-list-item-progress .progress-bar {
@@ -1352,6 +1446,216 @@ textarea.msg-form-control {
 }
 
 /* ============================================================
+   MODALE "NOUVEAU MESSAGE" — entièrement manquante jusqu'ici
+   ============================================================ */
+.msg-modal-modern .modal-dialog {
+    margin-top: 6vh;
+}
+
+.msg-modal-glass {
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.16);
+}
+
+.msg-modal-modern.show .msg-modal-glass {
+    animation: msgModalPop 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes msgModalPop {
+    from { opacity: 0; transform: translateY(14px) scale(0.98); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.msg-modal-header {
+    position: relative;
+    padding: 26px 60px 20px 26px;
+    border-bottom: 1px solid var(--msg-card-border);
+    background: #fffaf2;
+}
+
+.msg-modal-header-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--msg-primary);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+}
+
+.msg-modal-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--msg-text);
+    margin: 0 0 4px;
+}
+
+.msg-modal-subtitle {
+    font-size: 0.82rem;
+    color: var(--msg-text-secondary);
+    margin: 0;
+}
+
+.msg-modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(0, 0, 0, 0.04);
+    color: var(--msg-text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--msg-transition);
+}
+
+.msg-modal-close:hover {
+    background: rgba(224, 150, 32, 0.12);
+    color: var(--msg-primary-dark);
+    transform: rotate(90deg);
+}
+
+.msg-modal-body {
+    padding: 22px 26px;
+    max-height: 62vh;
+    overflow-y: auto;
+}
+
+.msg-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 18px 26px;
+    border-top: 1px solid var(--msg-card-border);
+    background: #fafafa;
+}
+
+.msg-form-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--msg-text);
+    margin-bottom: 8px;
+}
+
+.msg-form-label i {
+    color: var(--msg-primary);
+    font-size: 0.85rem;
+}
+
+.msg-form-control-modern {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--msg-card-border);
+    border-radius: 10px;
+    background: #f8f9fc;
+    font-size: 0.88rem;
+    color: var(--msg-text);
+    outline: none;
+    font-family: inherit;
+    transition: all var(--msg-transition);
+}
+
+.msg-form-control-modern:focus {
+    border-color: var(--msg-primary);
+    box-shadow: 0 0 0 3px rgba(224, 150, 32, 0.12);
+    background: #fff;
+}
+
+textarea.msg-form-control-modern {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.msg-user-select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c47f0e' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 34px;
+    cursor: pointer;
+}
+
+.msg-recipient-filter-input {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+    font-size: 0.85rem;
+    font-family: inherit;
+    color: var(--msg-text);
+}
+
+.msg-btn-ghost {
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1.5px solid var(--msg-card-border);
+    background: #fff;
+    color: var(--msg-text-secondary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all var(--msg-transition);
+}
+
+.msg-btn-ghost:hover {
+    background: #f5f5f5;
+    color: var(--msg-text);
+}
+
+.msg-btn-pulse {
+    position: relative;
+}
+
+.msg-btn-pulse::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: 0 0 0 0 rgba(224, 150, 32, 0.4);
+    animation: msgBtnPulse 2.2s ease-out infinite;
+    pointer-events: none;
+}
+
+@keyframes msgBtnPulse {
+    0%   { box-shadow: 0 0 0 0 rgba(224, 150, 32, 0.35); }
+    70%  { box-shadow: 0 0 0 10px rgba(224, 150, 32, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(224, 150, 32, 0); }
+}
+
+@media (max-width: 575.98px) {
+    .msg-modal-header {
+        padding: 22px 50px 18px 20px;
+    }
+    .msg-modal-body {
+        padding: 18px 20px;
+    }
+    .msg-modal-footer {
+        padding: 16px 20px;
+        flex-direction: column-reverse;
+    }
+    .msg-modal-footer .msg-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* ============================================================
    SÉLECTEUR DE DESTINATAIRE (modale de création admin)
    ============================================================ */
 .msg-recipient-toggle {
@@ -1378,6 +1682,11 @@ textarea.msg-form-control {
 
 .msg-recipient-option input {
     display: none;
+}
+
+.msg-recipient-option:hover {
+    border-color: var(--msg-primary);
+    background: rgba(224, 150, 32, 0.04);
 }
 
 .msg-recipient-option.active {
