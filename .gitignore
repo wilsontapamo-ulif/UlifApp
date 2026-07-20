@@ -6,7 +6,6 @@
 .ftpquota
 .well-known.zip
 config.zip
-/uploads/
 /.env
 /application/config/database.php
 repomix-output.xml
