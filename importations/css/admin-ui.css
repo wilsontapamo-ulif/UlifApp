@@ -1,0 +1,451 @@
+/**
+ * admin-ui.css — Habillage moderne de l’espace admin ULiF.
+ * Palette stricte : blanc / noir / orange (#E09620).
+ * Variantes de fond : blanc uni, ombre douce, carreaux.
+ * S’applique via .content_userspace (chargé uniquement avec admin_menu).
+ */
+
+:root {
+    --ulif-admin-orange: #E09620;
+    --ulif-admin-orange-dark: #c8841a;
+    --ulif-admin-orange-soft: rgba(224, 150, 32, 0.12);
+    --ulif-admin-ink: #111111;
+    --ulif-admin-muted: #111111;
+    --ulif-admin-line: rgba(17, 17, 17, 0.12);
+    --ulif-admin-surface: #ffffff;
+    --ulif-admin-radius: 14px;
+    --ulif-admin-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+    --ulif-admin-shadow-soft: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+/* ========== FOND PAGE ADMIN — plein écran blanc (plus de fond orange visible) ========== */
+/* Quand l’admin est chargé, tout le shell user_space passe en blanc. */
+.user_space:has(.menu_droite),
+.user_space:has(.ulif_mobile_header--admin) {
+    background-color: #ffffff !important;
+    background-image: none !important;
+}
+
+.user_space:has(.menu_droite) > .container-fluid,
+.user_space:has(.menu_droite) > .container-fluid > .row {
+    min-height: 100vh;
+    background: #ffffff;
+}
+
+.content_userspace {
+    background-color: #ffffff !important;
+    background-image:
+        linear-gradient(rgba(17, 17, 17, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(17, 17, 17, 0.04) 1px, transparent 1px) !important;
+    background-size: 28px 28px !important;
+    padding: 24px 22px 40px !important;
+    min-height: 100vh !important;
+    height: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box;
+}
+
+/* Colonne contenu admin : occupe toute la largeur disponible à droite du menu. */
+.user_space .offset-md-2.col-md-9,
+.user_space .offset-md-2.col-md-10 {
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+
+/* ========== TITRES DE PAGE ========== */
+.content_userspace .titre_user,
+.content_userspace .titre_form {
+    font-family: Candara, "Segoe UI", sans-serif !important;
+    font-weight: 700 !important;
+    font-size: clamp(1.05rem, 2vw, 1.35rem) !important;
+    color: var(--ulif-admin-ink) !important;
+    letter-spacing: 0.01em;
+    margin: 8px 0 18px !important;
+    padding: 14px 18px !important;
+    background: var(--ulif-admin-surface);
+    border: 1px solid rgba(17, 17, 17, 0.1);
+    border-left: 4px solid var(--ulif-admin-orange);
+    border-radius: 12px;
+    box-shadow: var(--ulif-admin-shadow-soft);
+    text-transform: none !important;
+}
+
+.content_userspace .titre_user .fa,
+.content_userspace .titre_form .fa {
+    color: var(--ulif-admin-orange) !important;
+    margin-right: 0.45rem;
+}
+
+/* Rangée titre + bouton « Ajouter » */
+.content_userspace > .row:has(.titre_form) .text-right,
+.content_userspace > .row:has(.titre_user) .text-right {
+    margin-bottom: 0.75rem;
+}
+
+.content_userspace > .row:has(.btn_add) {
+    align-items: center;
+}
+
+/* ========== BANDEAU SOLDE (ex bg-success vert → noir / orange) ========== */
+.content_userspace .bg-success.mb-4,
+.content_userspace .rounded.bg-success {
+    background: var(--ulif-admin-ink) !important;
+    color: #ffffff !important;
+    border-radius: var(--ulif-admin-radius) !important;
+    border: 1px solid rgba(224, 150, 32, 0.35);
+    box-shadow: var(--ulif-admin-shadow);
+    padding: 6px 8px !important;
+    margin-bottom: 1.25rem !important;
+}
+
+.content_userspace .bg-success.mb-4 p,
+.content_userspace .rounded.bg-success p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #ffffff;
+    letter-spacing: 0.02em;
+}
+
+.content_userspace .bg-success.mb-4 strong,
+.content_userspace .rounded.bg-success strong {
+    color: var(--ulif-admin-orange);
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+
+/* ========== CARTES STATS — blanc + ombre douce + accent orange ========== */
+.content_userspace .stats_box {
+    background: var(--ulif-admin-surface) !important;
+    color: var(--ulif-admin-ink) !important;
+    border: 1px solid rgba(17, 17, 17, 0.1);
+    border-radius: var(--ulif-admin-radius) !important;
+    box-shadow: var(--ulif-admin-shadow);
+    padding: 1.35rem 1rem !important;
+    margin: 0 !important;
+    min-height: 118px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    text-transform: lowercase;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Filet orange en haut de chaque carte stats */
+.content_userspace .stats_box::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--ulif-admin-orange);
+}
+
+.content_userspace .stats_box:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.1);
+    border-color: rgba(224, 150, 32, 0.45);
+}
+
+/* Premier nœud texte = chiffre (gros, orange) — via first-line approximation sur contenu */
+.content_userspace .col.p-2 {
+    padding: 0.5rem !important;
+}
+
+.content_userspace .stats_box {
+    font-size: 0.8rem;
+    color: var(--ulif-admin-muted) !important;
+    line-height: 1.35;
+}
+
+/* Le chiffre est le premier « mot » du bloc — on le met en valeur via font sur le paragraphe entier + strong si présent */
+.content_userspace .stats_box {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Approximation visuelle du chiffre : première ligne plus grande via wrapping — on force via ::first-line */
+.content_userspace .stats_box::first-line {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--ulif-admin-orange);
+    letter-spacing: 0.02em;
+}
+
+/* Structure explicite chiffre / libellé (dashboard modernisé). */
+.content_userspace .ulif-admin-stat-value {
+    display: block;
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: var(--ulif-admin-orange);
+    line-height: 1.15;
+    letter-spacing: 0.02em;
+}
+
+.content_userspace .ulif-admin-stat-label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #111111;
+    text-transform: lowercase;
+    opacity: 0.75;
+}
+
+/* ========== FLASH MESSAGES — orange / noir (plus de vert Bootstrap) ========== */
+.content_userspace .bg-success.text-white,
+.content_userspace .bg-info.text-white {
+    background: var(--ulif-admin-ink) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(224, 150, 32, 0.4);
+    border-radius: 10px !important;
+    box-shadow: var(--ulif-admin-shadow-soft);
+    padding: 0.75rem 1rem !important;
+    font-weight: 500;
+}
+
+.content_userspace .bg-success.text-white::before,
+.content_userspace .bg-info.text-white .fa {
+    color: var(--ulif-admin-orange);
+}
+
+/* ========== BOUTONS AJOUTER / ACTIONS ========== */
+.content_userspace .btn_add,
+.content_userspace .btn.btn_add {
+    background: var(--ulif-admin-orange) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 0.65rem 1.25rem !important;
+    font-size: 0.82rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    box-shadow: 0 6px 16px rgba(224, 150, 32, 0.28);
+    transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease !important;
+    width: auto !important;
+}
+
+.content_userspace .btn_add:hover,
+.content_userspace .btn.btn_add:hover {
+    background: var(--ulif-admin-orange-dark) !important;
+    color: #ffffff !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 10px 22px rgba(224, 150, 32, 0.35) !important;
+}
+
+.content_userspace .btn_add_dark,
+.content_userspace .btn.btn_add_dark {
+    background: var(--ulif-admin-ink) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 0.65rem 1.15rem !important;
+    font-weight: 600 !important;
+    transition: background-color 0.2s ease, transform 0.15s ease !important;
+}
+
+.content_userspace .btn_add_dark:hover,
+.content_userspace .btn.btn_add_dark:hover {
+    background: #000000 !important;
+    color: #ffffff !important;
+    transform: translateY(-1px) !important;
+}
+
+/* Boutons secondaires Bootstrap dans modales → noir / orange */
+.content_userspace .btn-secondary {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border: 1px solid #111111 !important;
+    border-radius: 8px !important;
+    font-weight: 600;
+}
+
+.content_userspace .btn-secondary:hover {
+    background: var(--ulif-admin-orange-soft) !important;
+    color: #111111 !important;
+    border-color: var(--ulif-admin-orange) !important;
+}
+
+.content_userspace .btn-primary {
+    background: var(--ulif-admin-orange) !important;
+    border-color: var(--ulif-admin-orange) !important;
+    color: #ffffff !important;
+    border-radius: 8px !important;
+    font-weight: 600;
+}
+
+.content_userspace .btn-primary:hover {
+    background: var(--ulif-admin-orange-dark) !important;
+    border-color: var(--ulif-admin-orange-dark) !important;
+}
+
+/* ========== BARRE DE RECHERCHE (liste utilisateurs #myInput) ========== */
+.content_userspace #myInput {
+    width: 100%;
+    max-width: 420px;
+    display: block;
+    margin: 0 0 1rem auto;
+    padding: 0.7rem 1rem 0.7rem 2.5rem !important;
+    border: 1px solid var(--ulif-admin-line) !important;
+    border-radius: 10px !important;
+    background-color: var(--ulif-admin-surface) !important;
+    background-position: 12px center !important;
+    box-shadow: var(--ulif-admin-shadow-soft);
+    font-size: 0.9rem !important;
+    color: var(--ulif-admin-ink);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.content_userspace #myInput:focus {
+    border-color: var(--ulif-admin-orange) !important;
+    box-shadow: 0 0 0 3px var(--ulif-admin-orange-soft) !important;
+}
+
+/* ========== FORMULAIRES / MODALES ========== */
+.content_userspace .modal-content {
+    border: 1px solid var(--ulif-admin-line);
+    border-radius: 14px;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.18);
+    overflow: hidden;
+}
+
+.content_userspace .modal-header {
+    background: var(--ulif-admin-surface);
+    border-bottom: 1px solid var(--ulif-admin-line);
+    padding: 1rem 1.25rem;
+}
+
+.content_userspace .modal-title {
+    color: var(--ulif-admin-ink);
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+.content_userspace .modal-title .fa {
+    color: var(--ulif-admin-orange);
+    margin-right: 0.35rem;
+}
+
+.content_userspace .modal-body {
+    background: #ffffff;
+    padding: 1.15rem 1.25rem;
+}
+
+.content_userspace .modal-footer {
+    background: var(--ulif-admin-surface);
+    border-top: 1px solid var(--ulif-admin-line);
+    padding: 0.85rem 1.25rem;
+}
+
+.content_userspace .form-control,
+.content_userspace select.form-control,
+.content_userspace textarea.form-control {
+    border: 1px solid var(--ulif-admin-line) !important;
+    border-radius: 8px !important;
+    background: #ffffff !important;
+    color: var(--ulif-admin-ink) !important;
+    box-shadow: none !important;
+    min-height: 42px;
+}
+
+.content_userspace .form-control:focus,
+.content_userspace select.form-control:focus,
+.content_userspace textarea.form-control:focus {
+    border-color: var(--ulif-admin-orange) !important;
+    box-shadow: 0 0 0 3px var(--ulif-admin-orange-soft) !important;
+}
+
+.content_userspace label,
+.content_userspace .col-form-label {
+    color: var(--ulif-admin-ink);
+    font-weight: 600;
+    font-size: 0.88rem;
+}
+
+.content_userspace .custom-file-label {
+    border-radius: 8px;
+    border-color: var(--ulif-admin-line);
+}
+
+.content_userspace .custom-file-input:focus ~ .custom-file-label {
+    border-color: var(--ulif-admin-orange);
+    box-shadow: 0 0 0 3px var(--ulif-admin-orange-soft);
+}
+
+/* ========== CARTES / BLOCS GÉNÉRIQUES ========== */
+.content_userspace > .row {
+    margin-left: -8px;
+    margin-right: -8px;
+}
+
+.content_userspace .card:not(.ulif-admin-table-card):not(.table-responsive) {
+    background: var(--ulif-admin-surface);
+    border: 1px solid var(--ulif-admin-line);
+    border-radius: var(--ulif-admin-radius);
+    box-shadow: var(--ulif-admin-shadow-soft);
+}
+
+/* ========== PAGINATION (écrase styles inline rouge/bleu) ========== */
+.content_userspace .pagination a,
+.content_userspace .pagination strong {
+    background-color: #ffffff !important;
+    color: var(--ulif-admin-ink) !important;
+    border: 1px solid var(--ulif-admin-line) !important;
+    border-radius: 8px !important;
+    padding: 8px 12px !important;
+    margin-left: 4px !important;
+}
+
+.content_userspace .pagination strong {
+    background-color: var(--ulif-admin-orange) !important;
+    border-color: var(--ulif-admin-orange) !important;
+    color: #ffffff !important;
+}
+
+.content_userspace .pagination a:hover {
+    background-color: var(--ulif-admin-orange-soft) !important;
+    border-color: var(--ulif-admin-orange) !important;
+}
+
+/* ========== MOBILE ========== */
+@media only screen and (max-width: 767.98px) {
+    .content_userspace {
+        padding: 14px 10px 88px !important;
+        background-size: 22px 22px !important;
+    }
+
+    .content_userspace .titre_user,
+    .content_userspace .titre_form {
+        font-size: 1rem !important;
+        padding: 12px 14px !important;
+        text-align: left !important;
+    }
+
+    .content_userspace .stats_box::first-line {
+        font-size: 1.45rem;
+    }
+
+    .content_userspace .ulif-admin-stat-value {
+        font-size: 1.5rem;
+    }
+
+    .content_userspace .btn_add,
+    .content_userspace .btn.btn_add {
+        width: 100% !important;
+        justify-content: center;
+    }
+
+    .content_userspace #myInput {
+        max-width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+    }
+}

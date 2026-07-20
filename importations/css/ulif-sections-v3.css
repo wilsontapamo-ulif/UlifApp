@@ -67,27 +67,28 @@
     padding-top: 1.5rem;
 }
 
-/* ========== TITRES ACCUEIL — noir, shimmer orange, souligné animé ========== */
+/* ========== TITRES ACCUEIL — noir uni (shimmer / dégradé retiré) ========== */
 body.ulif-page-home .ulif-coverflow-header__title {
     color: #1a1a1a;
 }
 
+/* Landing : titres sections (cours / works / témoignages) en noir fixe, sans défilement dégradé. */
 .ulif-coverflow-header__title--shimmer {
-    background: linear-gradient(100deg, #1a1a1a 0%, #1a1a1a 28%, #c86e14 42%, #ffd9a0 50%, #E09620 58%, #1a1a1a 72%, #1a1a1a 100%);
-    background-size: 260% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: ulif_title_shimmer 5s linear infinite;
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    -webkit-text-fill-color: #1a1a1a;
+    color: #1a1a1a;
+    animation: none;
 }
 
 .section_citation_v4 .ulif-coverflow-header__title--shimmer {
-    background: linear-gradient(100deg, #ffffff 0%, #ffffff 28%, #ffd9a0 42%, #E09620 50%, #ffd9a0 58%, #ffffff 72%, #ffffff 100%);
-    background-size: 260% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    -webkit-text-fill-color: #ffffff;
+    color: #ffffff;
+    animation: none;
 }
 
 .ulif-coverflow-header__title--underline {
@@ -130,6 +131,13 @@ body.ulif-page-home .ulif-coverflow-header__text {
     font-size: clamp(0.88rem, 1.5vw, 1.05rem);
     line-height: 1.7;
     max-width: 40rem;
+}
+
+/* Landing mobile : masquer les descriptions sous les titres de sections. */
+@media only screen and (max-width: 767.98px) {
+    body.ulif-page-home .ulif-coverflow-header__text {
+        display: none !important;
+    }
 }
 
 body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text,
@@ -222,6 +230,14 @@ body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text
     margin: 0 0 10px;
 }
 
+/* Landing : titre « cours populaires » noir fixe, sans shimmer. */
+.section_cours.ulif-courses-compact .ulif-coverflow-header__title--shimmer {
+    color: #1a1a1a;
+    -webkit-text-fill-color: #1a1a1a;
+    background: none;
+    animation: none;
+}
+
 .section_cours.ulif-courses-compact .ulif-coverflow-header__text {
     color: #555555;
     max-width: 36rem;
@@ -247,26 +263,26 @@ body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text
     padding: 4px 12px 0;
 }
 
-/* Conteneur fixe > slide livre ; overflow visible pour ne pas trancher les ombres */
+/* Conteneur coverflow cours — agrandi (proportions proches page shop). */
 .section_cours.ulif-courses-compact .ulif-coverflow {
-    height: 250px;
-    min-height: 250px;
-    max-height: 250px;
+    height: 340px;
+    min-height: 340px;
+    max-height: 340px;
     margin-top: 28px;
     margin-bottom: 28px;
     overflow: visible;
 }
 
 .section_cours.ulif-courses-compact .ulif-coverflow__stage {
-    height: 250px;
-    min-height: 250px;
+    height: 340px;
+    min-height: 340px;
     overflow: visible;
 }
 
 .section_cours.ulif-courses-compact .ulif-coverflow--courses .ulif-coverflow__slide {
     top: 50%;
-    width: 140px;
-    height: 210px;
+    width: 180px;
+    height: 270px;
 }
 
 .section_cours.ulif-courses-compact .ulif-section-fit__footer {
@@ -290,6 +306,7 @@ body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text
     color: #ffffff;
 }
 
+/* Landing : carte livre sans halo animé ni balayage lumineux sur l’image. */
 .section_cours.ulif-courses-compact .ulif-coverflow__card--book {
     position: relative;
     width: 100%;
@@ -297,28 +314,18 @@ body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text
     overflow: hidden;
     border-radius: 12px;
     padding: 3px;
-    background: linear-gradient(135deg, #E09620 0%, #fff4d6 25%, #f5c46a 50%, #E09620 75%, #c86e14 100%);
-    background-size: 300% 300%;
-    animation: ulif_book_border_glow 4.5s ease infinite;
+    background: #E09620;
+    background-size: auto;
+    animation: none;
     box-shadow:
         0 0 0 1px rgba(224, 150, 32, 0.35),
-        0 0 20px rgba(224, 150, 32, 0.42),
-        0 0 40px rgba(224, 150, 32, 0.18),
         0 10px 28px rgba(0, 0, 0, 0.12);
 }
 
 .section_cours.ulif-courses-compact .ulif-coverflow__card--book::after {
-    content: "";
-    position: absolute;
-    top: -50%;
-    left: -60%;
-    width: 45%;
-    height: 200%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
-    transform: rotate(18deg);
-    animation: ulif_book_shine_sweep 3.2s ease-in-out infinite;
-    pointer-events: none;
-    z-index: 3;
+    content: none;
+    display: none;
+    animation: none;
 }
 
 .section_cours.ulif-courses-compact .ulif-coverflow__img--book {
@@ -334,8 +341,6 @@ body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text
 .section_cours.ulif-courses-compact .ulif-coverflow__slide.is-active .ulif-coverflow__card--book {
     box-shadow:
         0 0 0 1px rgba(224, 150, 32, 0.5),
-        0 0 28px rgba(224, 150, 32, 0.55),
-        0 0 56px rgba(224, 150, 32, 0.22),
         0 14px 36px rgba(0, 0, 0, 0.14);
 }
 
@@ -350,25 +355,25 @@ body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text
     70% { left: 130%; opacity: 0; }
 }
 
-/* ========== COURS — TABLETTE ========== */
+/* ========== COURS — TABLETTE (agrandi style shop) ========== */
 @media only screen and (min-width: 576px) {
     .section_cours.ulif-courses-compact .ulif-coverflow {
-        height: 290px;
-        min-height: 290px;
-        max-height: 290px;
+        height: 400px;
+        min-height: 400px;
+        max-height: 400px;
         margin-top: 32px;
         margin-bottom: 32px;
     }
 
     .section_cours.ulif-courses-compact .ulif-coverflow__stage {
-        height: 290px;
-        min-height: 290px;
+        height: 400px;
+        min-height: 400px;
     }
 
     .section_cours.ulif-courses-compact .ulif-coverflow--courses .ulif-coverflow__slide {
         top: 50%;
-        width: 167px;
-        height: 250px;
+        width: 210px;
+        height: 315px;
     }
 
     .section_cours.ulif-courses-compact .ulif-coverflow-header__title {
@@ -376,7 +381,7 @@ body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text
     }
 }
 
-/* ========== COURS — DESKTOP ========== */
+/* ========== COURS — DESKTOP (agrandi style shop) ========== */
 @media only screen and (min-width: 992px) {
     .section_cours.ulif-courses-compact.ulif-section-fit {
         min-height: 0;
@@ -388,16 +393,16 @@ body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text
     }
 
     .section_cours.ulif-courses-compact .ulif-coverflow {
-        height: 340px;
-        min-height: 340px;
-        max-height: 340px;
+        height: 480px;
+        min-height: 480px;
+        max-height: 480px;
         margin-top: 32px;
         margin-bottom: 32px;
     }
 
     .section_cours.ulif-courses-compact .ulif-coverflow__stage {
-        height: 340px;
-        min-height: 340px;
+        height: 480px;
+        min-height: 480px;
     }
 
     .section_cours.ulif-courses-compact .ulif-coverflow-header__badge {
@@ -417,8 +422,8 @@ body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text
 
     .section_cours.ulif-courses-compact .ulif-coverflow--courses .ulif-coverflow__slide {
         top: 50%;
-        width: 193px;
-        height: 290px;
+        width: 250px;
+        height: 375px;
     }
 
     .section_cours.ulif-courses-compact .btn_consult_courses {
@@ -434,22 +439,22 @@ body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text
     }
 
     .section_cours.ulif-courses-compact .ulif-coverflow {
-        height: 380px;
-        min-height: 380px;
-        max-height: 380px;
+        height: 520px;
+        min-height: 520px;
+        max-height: 520px;
         margin-top: 36px;
         margin-bottom: 36px;
     }
 
     .section_cours.ulif-courses-compact .ulif-coverflow__stage {
-        height: 380px;
-        min-height: 380px;
+        height: 520px;
+        min-height: 520px;
     }
 
     .section_cours.ulif-courses-compact .ulif-coverflow--courses .ulif-coverflow__slide {
         top: 50%;
-        width: 220px;
-        height: 330px;
+        width: 280px;
+        height: 420px;
     }
 
     .section_cours.ulif-courses-compact .ulif-coverflow-header__title {
@@ -464,22 +469,22 @@ body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text
     }
 
     .section_cours.ulif-courses-compact .ulif-coverflow {
-        height: 250px;
-        min-height: 250px;
-        max-height: 250px;
+        height: 340px;
+        min-height: 340px;
+        max-height: 340px;
         margin-top: 24px;
         margin-bottom: 24px;
     }
 
     .section_cours.ulif-courses-compact .ulif-coverflow__stage {
-        height: 250px;
-        min-height: 250px;
+        height: 340px;
+        min-height: 340px;
     }
 
     .section_cours.ulif-courses-compact .ulif-coverflow--courses .ulif-coverflow__slide {
         top: 50%;
-        width: 140px;
-        height: 210px;
+        width: 180px;
+        height: 270px;
     }
 
     .section_cours.ulif-courses-compact .ulif-coverflow-header__title {
@@ -890,14 +895,12 @@ body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text
     padding-top: 32px;
     padding-bottom: 32px;
     overflow: hidden;
+    /* Landing : fond noir + carreaux uniquement (dégradés orange retirés). */
     background-color: #0a0a0a !important;
     background-image:
-        linear-gradient(rgba(224, 150, 32, 0.16) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(224, 150, 32, 0.16) 1px, transparent 1px),
-        radial-gradient(ellipse 70% 55% at 92% 88%, rgba(224, 150, 32, 0.42) 0%, transparent 62%),
-        radial-gradient(ellipse 55% 45% at 8% 18%, rgba(224, 150, 32, 0.18) 0%, transparent 58%),
-        linear-gradient(155deg, #0a0a0a 0%, #111111 38%, #1c1408 72%, rgba(200, 110, 20, 0.55) 100%) !important;
-    background-size: 40px 40px, 40px 40px, auto, auto, auto;
+        linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px) !important;
+    background-size: 40px 40px, 40px 40px;
 }
 
 .section_categories.ulif-categories-pro.ulif-section-fit::before {
@@ -906,13 +909,13 @@ body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text
     inset: 0;
     z-index: 0;
     pointer-events: none;
+    /* Landing : grille de carreaux nette, sans voile dégradé. */
     background:
-        linear-gradient(rgba(224, 150, 32, 0.09) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(224, 150, 32, 0.09) 1px, transparent 1px),
-        linear-gradient(180deg, rgba(0, 0, 0, 0.38) 0%, rgba(0, 0, 0, 0.22) 55%, rgba(0, 0, 0, 0.08) 100%);
-    background-size: 40px 40px, 40px 40px, auto;
-    mask-image: radial-gradient(ellipse 95% 90% at 50% 48%, #000 30%, transparent 92%);
-    -webkit-mask-image: radial-gradient(ellipse 95% 90% at 50% 48%, #000 30%, transparent 92%);
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 40px 40px, 40px 40px;
+    mask-image: none;
+    -webkit-mask-image: none;
 }
 
 .section_categories.ulif-categories-pro .ulif-section-fit__inner,
@@ -937,6 +940,14 @@ body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text
     color: #ffffff;
     font-size: 24px;
     margin: 0 0 10px;
+}
+
+/* Landing : titre catégories reste blanc sur fond noir (pas le noir des titres light). */
+.section_categories.ulif-categories-pro .ulif-coverflow-header__title--shimmer {
+    color: #ffffff;
+    -webkit-text-fill-color: #ffffff;
+    background: none;
+    animation: none;
 }
 
 .section_categories.ulif-categories-pro .ulif-coverflow-header__text {
@@ -971,26 +982,26 @@ body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text
     padding: 4px 12px 0;
 }
 
-/* Conteneur fixe > slide ; overflow visible pour ne pas trancher les ombres */
+/* Conteneur coverflow catégories — agrandi (proportions proches page shop). */
 .section_categories.ulif-categories-pro .ulif-coverflow {
-    height: 250px;
-    min-height: 250px;
-    max-height: 250px;
+    height: 340px;
+    min-height: 340px;
+    max-height: 340px;
     margin-top: 28px;
     margin-bottom: 28px;
     overflow: visible;
 }
 
 .section_categories.ulif-categories-pro .ulif-coverflow__stage {
-    height: 250px;
-    min-height: 250px;
+    height: 340px;
+    min-height: 340px;
     overflow: visible;
 }
 
 .section_categories.ulif-categories-pro .ulif-coverflow--categories .ulif-coverflow__slide {
     top: 50%;
-    width: 210px;
-    height: 210px;
+    width: 280px;
+    height: 280px;
 }
 
 .section_categories.ulif-categories-pro .ulif-section-fit__footer {
@@ -1003,25 +1014,25 @@ body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text
     font-size: 12px;
 }
 
-/* ========== CATÉGORIES PRO — TABLETTE ========== */
+/* ========== CATÉGORIES PRO — TABLETTE (agrandi style shop) ========== */
 @media only screen and (min-width: 576px) {
     .section_categories.ulif-categories-pro .ulif-coverflow {
-        height: 290px;
-        min-height: 290px;
-        max-height: 290px;
+        height: 400px;
+        min-height: 400px;
+        max-height: 400px;
         margin-top: 32px;
         margin-bottom: 32px;
     }
 
     .section_categories.ulif-categories-pro .ulif-coverflow__stage {
-        height: 290px;
-        min-height: 290px;
+        height: 400px;
+        min-height: 400px;
     }
 
     .section_categories.ulif-categories-pro .ulif-coverflow--categories .ulif-coverflow__slide {
         top: 50%;
-        width: 250px;
-        height: 250px;
+        width: 320px;
+        height: 320px;
     }
 
     .section_categories.ulif-categories-pro .ulif-coverflow-header__title {
@@ -1029,7 +1040,7 @@ body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text
     }
 }
 
-/* ========== CATÉGORIES PRO — DESKTOP ========== */
+/* ========== CATÉGORIES PRO — DESKTOP (agrandi style shop) ========== */
 @media only screen and (min-width: 992px) {
     .section_categories.ulif-categories-pro.ulif-section-fit {
         min-height: 0;
@@ -1041,16 +1052,16 @@ body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text
     }
 
     .section_categories.ulif-categories-pro .ulif-coverflow {
-        height: 340px;
-        min-height: 340px;
-        max-height: 340px;
+        height: 480px;
+        min-height: 480px;
+        max-height: 480px;
         margin-top: 32px;
         margin-bottom: 32px;
     }
 
     .section_categories.ulif-categories-pro .ulif-coverflow__stage {
-        height: 340px;
-        min-height: 340px;
+        height: 480px;
+        min-height: 480px;
     }
 
     .section_categories.ulif-categories-pro .ulif-coverflow-header__badge {
@@ -1076,7 +1087,7 @@ body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text
     }
 
     .section_categories.ulif-categories-pro .ulif-coverflow__slide.is-active .ulif-coverflow__card {
-        filter: drop-shadow(0 24px 48px rgba(224, 150, 32, 0.28));
+        filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.5));
     }
 
     .section_categories.ulif-categories-pro .ulif-coverflow__overlay-title {
@@ -1089,8 +1100,8 @@ body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text
 
     .section_categories.ulif-categories-pro .ulif-coverflow--categories .ulif-coverflow__slide {
         top: 50%;
-        width: 290px;
-        height: 290px;
+        width: 380px;
+        height: 380px;
     }
 }
 
@@ -1101,22 +1112,22 @@ body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text
     }
 
     .section_categories.ulif-categories-pro .ulif-coverflow {
-        height: 380px;
-        min-height: 380px;
-        max-height: 380px;
+        height: 520px;
+        min-height: 520px;
+        max-height: 520px;
         margin-top: 36px;
         margin-bottom: 36px;
     }
 
     .section_categories.ulif-categories-pro .ulif-coverflow__stage {
-        height: 380px;
-        min-height: 380px;
+        height: 520px;
+        min-height: 520px;
     }
 
     .section_categories.ulif-categories-pro .ulif-coverflow--categories .ulif-coverflow__slide {
         top: 50%;
-        width: 330px;
-        height: 330px;
+        width: 420px;
+        height: 420px;
     }
 
     .section_categories.ulif-categories-pro .ulif-coverflow-header__title {
@@ -1131,22 +1142,22 @@ body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text
     }
 
     .section_categories.ulif-categories-pro .ulif-coverflow {
-        height: 250px;
-        min-height: 250px;
-        max-height: 250px;
+        height: 340px;
+        min-height: 340px;
+        max-height: 340px;
         margin-top: 24px;
         margin-bottom: 24px;
     }
 
     .section_categories.ulif-categories-pro .ulif-coverflow__stage {
-        height: 250px;
-        min-height: 250px;
+        height: 340px;
+        min-height: 340px;
     }
 
     .section_categories.ulif-categories-pro .ulif-coverflow--categories .ulif-coverflow__slide {
         top: 50%;
-        width: 210px;
-        height: 210px;
+        width: 280px;
+        height: 280px;
     }
 
     .section_categories.ulif-categories-pro .ulif-coverflow-header__title {
@@ -1483,6 +1494,28 @@ body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text
     color: rgba(255, 255, 255, 0.92) !important;
     font-size: 0.9rem !important;
     line-height: 1.7 !important;
+    /* Landing : hauteur toujours fixe — le déroulé ne change pas la taille de la section. */
+    height: 7.2em;
+    max-height: 7.2em;
+    overflow: hidden;
+}
+
+/* Landing : au déroulé, scroll interne uniquement (même hauteur). */
+.ulif_testi_timeline__bubble-text.is-open {
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding-right: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.45) transparent;
+}
+
+.ulif_testi_timeline__bubble-text.is-open::-webkit-scrollbar {
+    width: 4px;
+}
+
+.ulif_testi_timeline__bubble-text.is-open::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.45);
+    border-radius: 4px;
 }
 
 .ulif_testi_timeline__more {
@@ -1502,26 +1535,98 @@ body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text
 }
 
 @media only screen and (max-width: 767.98px) {
+    /* Landing : timeline témoignages identique au web (photo | axe | texte). */
+    .ulif_testi_timeline {
+        max-width: 100%;
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
     .ulif_testi_timeline__axis {
-        left: 18px;
+        left: 50%;
+        transform: translateX(-50%);
     }
 
     .ulif_testi_timeline__row,
     .ulif_testi_timeline__row--right {
-        grid-template-columns: 1fr;
-        gap: 20px;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(12px, 3vw, 24px);
+        margin-bottom: 40px !important;
+        padding-left: 0 !important;
+    }
+
+    .ulif_testi_timeline__row--right {
+        direction: rtl;
+    }
+
+    .ulif_testi_timeline__row--right > * {
         direction: ltr;
-        padding-left: 36px !important;
     }
 
     .ulif_testi_timeline__wire {
-        display: none;
+        display: block;
+    }
+
+    .ulif_testi_timeline__row--left .ulif_testi_timeline__wire--top,
+    .ulif_testi_timeline__row--left .ulif_testi_timeline__wire--bottom {
+        right: -22px;
+        width: 28px;
+    }
+
+    .ulif_testi_timeline__row--right .ulif_testi_timeline__wire--top,
+    .ulif_testi_timeline__row--right .ulif_testi_timeline__wire--bottom {
+        left: -22px;
+        width: 28px;
+    }
+
+    .ulif_testi_timeline__photo {
+        width: clamp(72px, 22vw, 96px) !important;
+        height: clamp(72px, 22vw, 96px) !important;
+        margin-bottom: 10px;
+    }
+
+    .ulif_testi_timeline__name {
+        font-size: 0.88rem !important;
+    }
+
+    .ulif_testi_timeline__role {
+        font-size: 0.75rem !important;
+    }
+
+    .ulif_testi_timeline__bubble {
+        padding: 16px 14px 14px;
+        border-radius: 14px;
     }
 
     .ulif_testi_timeline__row--left .ulif_testi_timeline__bubble::before,
     .ulif_testi_timeline__row--right .ulif_testi_timeline__bubble::before {
-        display: none;
+        display: block;
     }
+
+    .ulif_testi_timeline__bubble-title {
+        font-size: 0.95rem !important;
+    }
+
+    .ulif_testi_timeline__bubble-text {
+        font-size: 0.82rem !important;
+        line-height: 1.55 !important;
+        height: 6.6em;
+        max-height: 6.6em;
+    }
+}
+
+/* Landing : extrait / texte complet témoignage (expand inline, sans modale). */
+.ulif_testi_timeline__full[hidden] {
+    display: none !important;
+}
+
+.ulif_testi_timeline__more.is-expanded .fa-caret-down {
+    transform: rotate(180deg);
+}
+
+.ulif_testi_timeline__more .fa-caret-down {
+    display: inline-block;
+    transition: transform 0.25s ease;
 }
 
 /* ========== MODALE TÉMOIGNAGES — glassmorphism sombre + radius 18px ========== */

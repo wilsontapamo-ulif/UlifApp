@@ -32,9 +32,10 @@
 
             <!-- Tableau d'affichage des rubriques avec Actions-->
 
-            <div class="col-sm-12 table-responsive card rounded">
+            <!-- Admin : wrapper + table style commun moderne (admin-tables.css). -->
+            <div class="col-sm-12 table-responsive card rounded ulif-admin-table-card">
 
-                <table class="table-striped table-hover table">
+                <table class="table table-striped table-hover ulif-admin-table">
 
                     <thead>
 
@@ -104,13 +105,7 @@
 
 
 
-                <style>
-
-                    .pagination a{background-color: #333333; padding: 10px; margin-left: 5px; color: white; text-decoration: none; border-radius: 2px;}
-
-                    .pagination strong{background-color: #2196F3; padding: 10px; margin-left: 5px; color: white; text-decoration: none; border-radius: 2px;}
-
-                </style>
+                
 
             </div>
 

@@ -1,4 +1,8 @@
     <?php // Header mobile modulaire (profil admin) : affiché uniquement sur petit écran. ?>
+    <!-- Habillage admin moderne (fonds / titres / boutons / forms) + tableaux. -->
+    <link rel="stylesheet" href="<?= import_url('css/admin-ui.css'); ?>?v=20260720c">
+    <link rel="stylesheet" href="<?= import_url('css/admin-tables.css'); ?>?v=20260720c">
+    <script src="<?= import_url('js/admin_tables_enhance.js'); ?>?v=20260720a" defer></script>
     <?php $this->load->view('templates/partials/ulif_mobile_header', array('mobile_header_profile' => 'admin')); ?>
 
 <div class="menu_droite d-none d-md-block col-sm-12 col-md-2" style="position: fixed; overflow-y: scroll; top: 0; bottom: 0;">

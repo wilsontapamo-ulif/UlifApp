@@ -535,6 +535,8 @@
     <script src="<?= import_url('js/home_intro.js'); ?>?v=20260714g"></script>
     <!-- suzy tache mobapp 45 — Typewriter, compteurs stats et flottement hero. -->
     <script src="<?= import_url('js/hero_animations.js'); ?>?v=20260714a"></script>
+    <!-- Landing : expand inline des témoignages (sans modale). -->
+    <script src="<?= import_url('js/testi_expand.js'); ?>?v=20260720b"></script>
     <?php endif; ?>
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>

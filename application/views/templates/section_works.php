@@ -1,12 +1,14 @@
 <?php
 $ulif_works_lg = isset($lg) ? $lg : 'fr';
+/* Landing : icônes alignées sur le sens de chaque étape (compte → plan → formations → liberté). */
 $ulif_works_steps = [
-    ['icon' => 'fa-user-plus', 'text' => t('w_1')],
-    ['icon' => 'fa-credit-card', 'text' => t('w_2')],
-    ['icon' => 'fa-graduation-cap', 'text' => t('w_3')],
-    ['icon' => 'fa-line-chart', 'text' => t('w_4')],
+    ['icon' => 'fa-user-plus', 'text' => t('w_1')],       /* Créer un compte / se connecter */
+    ['icon' => 'fa-list-alt', 'text' => t('w_2')],        /* Choisir un plan d’abonnement */
+    ['icon' => 'fa-graduation-cap', 'text' => t('w_3')],  /* Accéder aux formations */
+    ['icon' => 'fa-trophy', 'text' => t('w_4')],          /* Devenir financièrement libre */
 ];
 ?>
+
 <!-- suzy tache mobapp 45 — Section « Comment fonctionne » v3 : fond grillage, vidéo centrée, timeline icônes. -->
 <section class="section_works section_works_v2 section_works_v3" data-ulif-home-reveal aria-labelledby="ulif_works_title">
     <div class="ulif_works_grid" aria-hidden="true"></div>

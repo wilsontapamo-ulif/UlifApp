@@ -1,4 +1,5 @@
 <!-- suzy tache mobapp 45 — Témoignages v4 : timeline verticale, cartes alternées gauche/droite. -->
+<!-- Landing : clic « lire la suite » déroule le texte inline (plus de modale / formulaire). -->
 <div class="section_temoignages section_temoignages_v3 section_temoignages_v4" data-ulif-home-reveal>
     <div class="container section_temoignages__inner">
         <div class="ulif-coverflow-header ulif-coverflow-header--glass" data-ulif-home-reveal-item>
@@ -20,6 +21,11 @@
                     $testi_libelle = localized_db_field($testi, 'libelle');
                     $testi_description = localized_db_field($testi, 'description');
                     $ulif_testi_side = ($i % 2 === 0) ? 'right' : 'left';
+                    $ulif_testi_plain = trim(strip_tags((string) $testi_description));
+                    $ulif_testi_needs_more = strlen($ulif_testi_plain) > 200;
+                    $ulif_testi_excerpt = $ulif_testi_needs_more
+                        ? substr($ulif_testi_plain, 0, 200) . '...'
+                        : $ulif_testi_plain;
                 ?>
                 <article class="ulif_testi_timeline__row ulif_testi_timeline__row--<?= $ulif_testi_side ?> carte_temoignage" data-ulif-home-reveal-item>
                     <div class="ulif_testi_timeline__profile">
@@ -36,14 +42,17 @@
                         <p class="ulif_testi_timeline__bubble-label"><?= t('testi_feedback_label') ?></p>
                         <h3 class="ulif_testi_timeline__bubble-title titre_temoignage"><?= htmlspecialchars($testi_libelle, ENT_QUOTES, 'UTF-8') ?></h3>
                         <p class="ulif_testi_timeline__bubble-text card-text text-justify" id="<?= 'testi' . $i ?>">
-                            <?= substr($testi_description, 0, 200) . '...'; ?>
-                            <button type="button"
-                                class="ulif_testi_timeline__more modal-trigger btn btn-link p-0"
-                                data-toggle="modal"
-                                data-target="<?= '#preview' . $i ?>"
-                                aria-label="Lire la suite">
-                                <i class="fa fa-caret-down" aria-hidden="true"></i>
-                            </button>
+                            <span class="ulif_testi_timeline__excerpt"><?= htmlspecialchars($ulif_testi_excerpt, ENT_QUOTES, 'UTF-8') ?></span>
+                            <?php if ($ulif_testi_needs_more): ?>
+                                <span class="ulif_testi_timeline__full" hidden><?= htmlspecialchars($ulif_testi_plain, ENT_QUOTES, 'UTF-8') ?></span>
+                                <button type="button"
+                                    class="ulif_testi_timeline__more btn btn-link p-0"
+                                    aria-expanded="false"
+                                    aria-controls="<?= 'testi' . $i ?>"
+                                    aria-label="Lire la suite">
+                                    <i class="fa fa-caret-down" aria-hidden="true"></i>
+                                </button>
+                            <?php endif; ?>
                         </p>
                         <div class="ulif_testi_timeline__stars" aria-label="5 étoiles">
                             <?php for ($s = 0; $s < 5; $s++): ?>
@@ -52,34 +61,6 @@
                         </div>
                     </div>
                 </article>
-            <?php $i++; endforeach; ?>
-        </div>
-    </div>
-</div>
-
-<div class="container">
-    <div class="row">
-        <div class="col-sm-12">
-            <?php $i = 1; foreach ($testis as $testi): ?>
-                <?php
-                    $testi_libelle = localized_db_field($testi, 'libelle');
-                    $testi_description = localized_db_field($testi, 'description');
-                ?>
-                <div class="modal fade ulif_testi_modal" id="<?= 'preview' . $i ?>" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle" aria-hidden="true">
-                    <div class="modal-dialog modal-dialog-centered" role="document">
-                        <div class="modal-content ulif_testi_modal__panel">
-                            <div class="modal-header ulif_testi_modal__header">
-                                <h5 class="modal-title ulif_testi_modal__title" id="exampleModalLongTitle"><?= htmlspecialchars($testi_libelle, ENT_QUOTES, 'UTF-8') ?></h5>
-                                <button type="button" class="close ulif_testi_modal__close" data-dismiss="modal" aria-label="Close">
-                                    <span aria-hidden="true">&times;</span>
-                                </button>
-                            </div>
-                            <div class="modal-body ulif_testi_modal__body">
-                                <p class="text-justify"><?= $testi_description ?></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
             <?php $i++; endforeach; ?>
         </div>
     </div>

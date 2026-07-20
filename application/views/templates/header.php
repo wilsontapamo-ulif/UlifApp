@@ -116,8 +116,8 @@ $ulif_document_language = in_array($ulif_document_language, array('fr', 'en'), t
 
     <link rel="stylesheet" type="text/css" href="<?=import_url('slick/slick-theme.css');?>">
 
-    <link rel="stylesheet" type="text/css" href="<?=import_url('css/style.css');?>?v=20260716a"/>
-    <link rel="stylesheet" type="text/css" href="<?=import_url('css/ulif-sections-v3.css');?>?v=20260714s"/>
+    <link rel="stylesheet" type="text/css" href="<?=import_url('css/style.css');?>?v=20260720c"/>
+    <link rel="stylesheet" type="text/css" href="<?=import_url('css/ulif-sections-v3.css');?>?v=20260720c"/>
 
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 

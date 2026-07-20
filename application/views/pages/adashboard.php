@@ -1,4 +1,4 @@
-<div class="offset-md-2 col-sm-12 col-md-9">
+<div class="offset-md-2 col-sm-12 col-md-10">
 
 
     <div class="content_userspace w-100 h-100">
@@ -35,9 +35,10 @@
 
         </div>
 
+        <!-- Admin UI : bandeau solde — fond noir, montant orange (admin-ui.css). -->
         <div class="row">
 
-            <div class="col-sm-12 rounded bg-success mb-4">
+            <div class="col-sm-12 rounded bg-success mb-4 ulif-admin-balance">
 
                 <p class="text-center p-2">Solde du compte ulif.app: <br>
 
@@ -51,15 +52,15 @@
 
 
 
-        <div class="row">
+        <!-- Admin UI : cartes stats — blanc + ombre + accent orange. -->
+        <div class="row ulif-admin-stats-row">
 
             <div class="col p-2">
 
                 <p class="rounded stats_box text-center col-sm-12 p-4">
 
-                    <?=$nbre_modules?> <br>
-
-                    cours disponibles
+                    <span class="ulif-admin-stat-value"><?=$nbre_modules?></span>
+                    <span class="ulif-admin-stat-label">cours disponibles</span>
 
                 </p>
 
@@ -69,21 +70,8 @@
 
                 <p class="rounded stats_box text-center col-sm-12 p-4">
 
-                    <?=$nbre_etudiants?> <br>
-
-                    étudiants inscrits
-
-                </p>
-
-            </div>
-
-            <div class="col p-2">
-
-                <p class="rounded stats_box text-center col-sm-12 p-4">
-
-                    <?=$nbre_adhesion_m?> <br>
-
-                    adhésions mensuelles
+                    <span class="ulif-admin-stat-value"><?=$nbre_etudiants?></span>
+                    <span class="ulif-admin-stat-label">étudiants inscrits</span>
 
                 </p>
 
@@ -93,9 +81,19 @@
 
                 <p class="rounded stats_box text-center col-sm-12 p-4">
 
-                    <?=$nbre_adhesion_a?> <br>
+                    <span class="ulif-admin-stat-value"><?=$nbre_adhesion_m?></span>
+                    <span class="ulif-admin-stat-label">adhésions mensuelles</span>
 
-                    adhésions annuelle
+                </p>
+
+            </div>
+
+            <div class="col p-2">
+
+                <p class="rounded stats_box text-center col-sm-12 p-4">
+
+                    <span class="ulif-admin-stat-value"><?=$nbre_adhesion_a?></span>
+                    <span class="ulif-admin-stat-label">adhésions annuelle</span>
 
                 </p>
 
@@ -113,9 +111,10 @@
 
 
 
-            <div class="col-sm-12 card arrondi">
+            <!-- Admin : wrapper + table style commun moderne (admin-tables.css). -->
+            <div class="col-sm-12 card arrondi table-responsive ulif-admin-table-card">
 
-                <table class="table-striped table">
+                <table class="table table-striped table-hover ulif-admin-table">
 
                     <thead>
 
@@ -139,11 +138,21 @@
 
                         <tr>
 
-                            <td><?=$i++?></td>
+                            <td><span class="ulif-admin-rank-badge"><?=$i++?></span></td>
 
-                            <td><?=$rubrique->titre_module?></td>
+                            <td>
+                                <span class="ulif-admin-cell-title">
+                                    <i class="fa fa-book" aria-hidden="true"></i>
+                                    <span><?= htmlspecialchars($rubrique->titre_module, ENT_QUOTES, 'UTF-8') ?></span>
+                                </span>
+                            </td>
 
-                            <td><?=$rubrique->total?></td>
+                            <td>
+                                <span class="ulif-admin-cell-meta">
+                                    <i class="fa fa-users" aria-hidden="true"></i>
+                                    <?= (int) $rubrique->total ?>
+                                </span>
+                            </td>
 
                         </tr>
 
@@ -164,14 +173,6 @@
                         <?php } ?>
 
                     </ul>
-
-                    <style>
-
-                        .pagination a{background-color: #8b1014; padding: 10px; margin-left: 5px; color: white; text-decoration: none; border-radius: 2px;}
-
-                        .pagination strong{background-color: #2196F3; padding: 10px; margin-left: 5px; color: white; text-decoration: none; border-radius: 2px;}
-
-                    </style>
 
                 </div>
 

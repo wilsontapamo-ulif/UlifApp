@@ -1,0 +1,282 @@
+/**
+ * admin-tables.css — Tableaux admin inspirés du classement stats (noir / orange / blanc).
+ * En-tête noir, badges # ronds, icônes orange, aucune teinte grise.
+ */
+
+:root {
+    --ulif-admin-orange: #E09620;
+    --ulif-admin-orange-soft: rgba(224, 150, 32, 0.12);
+    --ulif-admin-ink: #111111;
+    --ulif-admin-surface: #ffffff;
+    --ulif-admin-radius: 16px;
+}
+
+/* ========== Carte tableau ========== */
+.content_userspace .ulif-admin-table-card,
+.content_userspace .card.arrondi.table-responsive,
+.content_userspace .card.rounded.table-responsive,
+.content_userspace .table-responsive.card.rounded,
+.content_userspace .card.arrondi:has(> .table),
+.content_userspace .card.arrondi:has(> table) {
+    background: var(--ulif-admin-surface);
+    border: 1px solid rgba(17, 17, 17, 0.1);
+    border-radius: var(--ulif-admin-radius) !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+    padding: 0 !important;
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+}
+
+.content_userspace .ulif-admin-table-card {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* ========== Tableau ========== */
+.content_userspace .ulif-admin-table,
+.content_userspace .ulif-admin-table-card > .table,
+.content_userspace .card.arrondi > .table,
+.content_userspace .card.rounded > .table,
+.content_userspace .table-responsive.card > .table {
+    width: 100%;
+    margin-bottom: 0 !important;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--ulif-admin-surface);
+    color: var(--ulif-admin-ink);
+    font-size: 0.9rem;
+    line-height: 1.45;
+}
+
+/* En-tête noir (style classement progression) */
+.content_userspace .ulif-admin-table thead th,
+.content_userspace .ulif-admin-table-card > .table thead th,
+.content_userspace .card.arrondi > .table thead th,
+.content_userspace .card.rounded > .table thead th,
+.content_userspace .table-responsive.card > .table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--ulif-admin-ink) !important;
+    color: #ffffff !important;
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: none !important;
+    padding: 1rem 1rem !important;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.content_userspace .ulif-admin-table thead th:first-child,
+.content_userspace .ulif-admin-table-card > .table thead th:first-child {
+    border-radius: 0;
+}
+
+/* Corps */
+.content_userspace .ulif-admin-table tbody td,
+.content_userspace .ulif-admin-table-card > .table tbody td,
+.content_userspace .card.arrondi > .table tbody td,
+.content_userspace .card.rounded > .table tbody td,
+.content_userspace .table-responsive.card > .table tbody td {
+    padding: 1rem !important;
+    border-top: none !important;
+    border-bottom: 1px solid rgba(17, 17, 17, 0.08) !important;
+    vertical-align: middle !important;
+    color: var(--ulif-admin-ink);
+    background-color: #ffffff !important;
+}
+
+/* Plus de zebra gris — blanc pur */
+.content_userspace .ulif-admin-table.table-striped tbody tr:nth-of-type(odd) td,
+.content_userspace .ulif-admin-table.table-striped tbody tr:nth-of-type(even) td,
+.content_userspace .ulif-admin-table-card > .table.table-striped tbody tr:nth-of-type(odd) td,
+.content_userspace .ulif-admin-table-card > .table.table-striped tbody tr:nth-of-type(even) td,
+.content_userspace .card.arrondi > .table.table-striped tbody tr:nth-of-type(odd) td,
+.content_userspace .card.arrondi > .table.table-striped tbody tr:nth-of-type(even) td,
+.content_userspace .card.rounded > .table.table-striped tbody tr:nth-of-type(odd) td,
+.content_userspace .card.rounded > .table.table-striped tbody tr:nth-of-type(even) td,
+.content_userspace .table-responsive.card > .table.table-striped tbody tr:nth-of-type(odd) td,
+.content_userspace .table-responsive.card > .table.table-striped tbody tr:nth-of-type(even) td {
+    background-color: #ffffff !important;
+}
+
+.content_userspace .ulif-admin-table.table-hover tbody tr:hover td,
+.content_userspace .ulif-admin-table-card > .table.table-hover tbody tr:hover td,
+.content_userspace .card.arrondi > .table.table-hover tbody tr:hover td,
+.content_userspace .card.rounded > .table.table-hover tbody tr:hover td,
+.content_userspace .table-responsive.card > .table.table-hover tbody tr:hover td,
+.content_userspace .card.arrondi > .table tbody tr:hover td {
+    background-color: var(--ulif-admin-orange-soft) !important;
+}
+
+.content_userspace .ulif-admin-table tbody tr:last-child td,
+.content_userspace .ulif-admin-table-card > .table tbody tr:last-child td,
+.content_userspace .card.arrondi > .table tbody tr:last-child td,
+.content_userspace .card.rounded > .table tbody tr:last-child td,
+.content_userspace .table-responsive.card > .table tbody tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* Badge # noir rond */
+.content_userspace .ulif-admin-rank-badge {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #111111;
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.content_userspace .ulif-admin-table tbody td:first-child,
+.content_userspace .ulif-admin-table-card > .table tbody td:first-child,
+.content_userspace .card.arrondi > .table tbody td:first-child,
+.content_userspace .card.rounded > .table tbody td:first-child,
+.content_userspace .table-responsive.card > .table tbody td:first-child {
+    width: 3.5rem;
+    font-weight: 700;
+}
+
+/* Cellule titre avec icône orange */
+.content_userspace .ulif-admin-cell-title {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-weight: 700;
+    color: #111111;
+    line-height: 1.35;
+}
+
+.content_userspace .ulif-admin-cell-title .fa {
+    color: var(--ulif-admin-orange);
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+/* Cellule métrique avec icône */
+.content_userspace .ulif-admin-cell-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #111111;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.content_userspace .ulif-admin-cell-meta .fa {
+    color: var(--ulif-admin-orange);
+}
+
+/* Images */
+.content_userspace .ulif-admin-table .img-thumbnail,
+.content_userspace .ulif-admin-table-card .img-thumbnail,
+.content_userspace .card.arrondi .table .img-thumbnail,
+.content_userspace .card.rounded .table .img-thumbnail,
+.content_userspace .table-responsive.card .img-thumbnail {
+    border-radius: 10px;
+    border: 1px solid rgba(17, 17, 17, 0.12);
+    box-shadow: none;
+    object-fit: cover;
+    max-height: 56px;
+    width: auto;
+}
+
+/* Actions */
+.content_userspace .ulif-admin-table .ico_edit,
+.content_userspace .ulif-admin-table-card .ico_edit,
+.content_userspace .card.arrondi .table .ico_edit,
+.content_userspace .card.rounded .table .ico_edit,
+.content_userspace .table-responsive.card .ico_edit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin: 0 3px;
+    border-radius: 999px;
+    color: #ffffff;
+    background: #111111;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    text-decoration: none;
+}
+
+.content_userspace .ulif-admin-table .ico_edit:hover,
+.content_userspace .ulif-admin-table-card .ico_edit:hover,
+.content_userspace .card.arrondi .table .ico_edit:hover,
+.content_userspace .card.rounded .table .ico_edit:hover,
+.content_userspace .table-responsive.card .ico_edit:hover {
+    background: var(--ulif-admin-orange);
+    color: #111111;
+    text-decoration: none;
+    transform: translateY(-1px);
+}
+
+/* Titres au-dessus des tableaux */
+.content_userspace .titre_form .fa,
+.content_userspace .titre_user .fa {
+    color: var(--ulif-admin-orange);
+}
+
+/* Pagination noir / orange */
+.content_userspace .pagination {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 8px 18px !important;
+    margin: 0;
+}
+
+.content_userspace .pagination a,
+.content_userspace .pagination strong,
+.content_userspace .pagination .page-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 36px;
+    padding: 0 12px !important;
+    margin: 0 !important;
+    border-radius: 999px !important;
+    border: 1px solid #111111;
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none !important;
+}
+
+.content_userspace .pagination a:hover,
+.content_userspace .pagination .page-link:hover {
+    background: var(--ulif-admin-orange-soft) !important;
+    border-color: var(--ulif-admin-orange);
+}
+
+.content_userspace .pagination strong,
+.content_userspace .pagination .page-item.active .page-link {
+    background: var(--ulif-admin-orange) !important;
+    border-color: var(--ulif-admin-orange) !important;
+    color: #111111 !important;
+}
+
+@media only screen and (max-width: 767.98px) {
+    .content_userspace .ulif-admin-table thead th,
+    .content_userspace .ulif-admin-table-card > .table thead th,
+    .content_userspace .card.arrondi > .table thead th,
+    .content_userspace .card.rounded > .table thead th,
+    .content_userspace .table-responsive.card > .table thead th,
+    .content_userspace .ulif-admin-table tbody td,
+    .content_userspace .ulif-admin-table-card > .table tbody td,
+    .content_userspace .card.arrondi > .table tbody td,
+    .content_userspace .card.rounded > .table tbody td,
+    .content_userspace .table-responsive.card > .table tbody td {
+        padding: 0.75rem 0.8rem !important;
+        font-size: 0.84rem;
+    }
+}

@@ -110,11 +110,11 @@
 
 
 
-            <div class="col-sm-12 card rounded table-responsive mb-2">
+            <div class="col-sm-12 card rounded table-responsive mb-2 ulif-admin-table-card">
 
 
 
-                <table class="table-striped table table-hover">
+                <table class="table table-striped table-hover ulif-admin-table">
 
 
 
@@ -542,11 +542,11 @@
 
 
 
-            <div class="col-sm-12 card rounded table-responsive">
+            <div class="col-sm-12 card rounded table-responsive ulif-admin-table-card">
 
 
 
-                <table class="table-striped table table-hover" id="tbl_exporttable_to_xls">
+                <table class="table table-striped table-hover ulif-admin-table" id="tbl_exporttable_to_xls">
 
 
 
