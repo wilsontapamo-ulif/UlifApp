@@ -5,10 +5,10 @@
     --msg-primary-light: #fef3e0;
     --msg-primary-gradient: var(--msg-primary);
     --msg-bg: #f5f7fa;
-    --msg-card-bg: #ffffff;
+    --msg-card-bg: rgba(255, 255, 255, 0.9);
     --msg-card-border: #e8ecf1;
     --msg-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.03);
-    --msg-shadow-hover: 0 4px 12px rgba(224, 150, 32, 0.08), 0 8px 24px rgba(0, 0, 0, 0.06);
+    --msg-shadow-hover: 0 12px 32px rgba(224, 150, 32, 0.14), 0 4px 14px rgba(0, 0, 0, 0.05);
     --msg-radius: 12px;
     --msg-radius-sm: 8px;
     --msg-transition: 0.25s ease;
@@ -25,11 +25,12 @@
 /* ---------- SHELL + FOND QUADRILLÉ (repris de stats.css) ---------- */
 .msg-page-shell {
     position: relative;
-    padding: 16px 12px 48px;
+    padding: 24px;
     overflow: hidden;
     background: #ffffff;
     border-radius: 16px;
     width: 100%;
+    min-height: 480px;
 }
 
 .msg-page-shell__grid {
@@ -50,6 +51,52 @@
     position: relative;
     z-index: 1;
 }
+
+/* Effet verre dépoli sur les grandes surfaces (laisse voir la grille) */
+.messages-header,
+.msg-filters-bar,
+.msg-card,
+.msg-stat-card,
+.msg-admin-wrapper,
+.msg-modal .modal-content,
+.msg-connection-status,
+.msg-admin-list-item:hover,
+.msg-admin-list-item.active {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* ============================================================
+   GRILLAGE PLEIN ÉCRAN — même technique que stats.css :
+/* /*   */
+.content_userspace.messages-modern-wrapper {
+    background: transparent;
+    padding: 0;
+    width: 100%;
+    max-width: none;
+}
+
+.user_space:has(.messages-modern-wrapper) {
+    position: relative;
+    background: transparent !important;
+}
+
+.user_space:has(.messages-modern-wrapper)::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-color: #ffffff !important;
+    background-image:
+        linear-gradient(rgba(224, 150, 32, 0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(224, 150, 32, 0.14) 1px, transparent 1px),
+        radial-gradient(circle, rgba(224, 150, 32, 0.08) 1px, transparent 1px) !important;
+    background-size: 40px 40px, 40px 40px, 72px 72px !important;
+    background-position: 0 0, 0 0, 24px 24px !important;
+}
+
+
 
 /* Fade-in progressif à l'entrée, comme sur la page statistiques */
 .msg-reveal {
@@ -144,6 +191,18 @@
     font-size: 1.3rem;
     color: #fff;
     box-shadow: 0 2px 8px rgba(224, 150, 32, 0.2);
+    animation: msgIconFloat 3.6s ease-in-out infinite;
+}
+
+@keyframes msgIconFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .messages-header-icon {
+        animation: none;
+    }
 }
 
 .messages-header-title {
@@ -759,17 +818,41 @@
     border: 1px solid transparent;
     border-left: 3px solid transparent;
     background: transparent;
+    opacity: 0;
+    animation: msgFadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: var(--msg-reveal-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .msg-admin-list-item {
+        opacity: 1;
+        animation: none;
+    }
+}
+
+.msg-new-dot {
+    width: 7px;
+    height: 7px;
+    min-width: 7px;
+    border-radius: 50%;
+    background: var(--msg-primary);
+    box-shadow: 0 0 0 3px rgba(224, 150, 32, 0.18);
+}
+
+.msg-recipient-badge-broadcast {
+    background: #f1f2f5;
+    color: var(--msg-text-secondary);
 }
 
 .msg-admin-list-item:hover {
-    background: #fff;
+    background: rgba(255, 255, 255, 0.9);
     border-color: var(--msg-card-border);
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
     transform: translateX(2px);
 }
 
 .msg-admin-list-item.active {
-    background: #fff;
+    background: rgba(255, 255, 255, 0.9);
     border-color: rgba(224, 150, 32, 0.25);
     border-left-color: var(--msg-primary);
     box-shadow: 0 6px 18px rgba(224, 150, 32, 0.1);
@@ -997,11 +1080,30 @@
     background: var(--msg-primary-gradient);
     color: #fff;
     box-shadow: 0 2px 8px rgba(224, 150, 32, 0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+.msg-btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -75%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.6s ease;
+}
+
+.msg-btn-primary:hover::before {
+    left: 130%;
 }
 
 .msg-btn-primary:hover {
     color: #fff;
-    box-shadow: 0 4px 16px rgba(224, 150, 32, 0.25);
+    box-shadow: 0 8px 22px rgba(224, 150, 32, 0.3);
+    transform: translateY(-2px);
 }
 
 .msg-btn-secondary {
@@ -1191,11 +1293,11 @@ textarea.msg-form-control {
    FORMULAIRE D'ÉDITION
    ============================================================ */
 .msg-edit-card {
-    background: var(--msg-card-bg);
+    background: #ffffff;
     border: 1px solid var(--msg-card-border);
     border-radius: var(--msg-radius);
     padding: 28px;
-    box-shadow: var(--msg-shadow);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
     max-width: 680px;
     margin: 0 auto;
     animation: msgFadeInUp 0.5s ease both;
@@ -1219,6 +1321,28 @@ textarea.msg-form-control {
     color: var(--msg-text-muted);
     margin-top: 4px;
     font-family: inherit;
+}
+
+.msg-edit-footer {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    justify-content: center;
+    align-items: center;
+}
+
+.msg-edit-footer .msg-btn {
+    min-width: 140px;
+    justify-content: center;
+}
+
+@media (max-width: 480px) {
+    .msg-edit-footer {
+        flex-direction: column;
+    }
+    .msg-edit-footer .msg-btn {
+        width: 100%;
+    }
 }
 
 /* ============================================================
@@ -1449,7 +1573,10 @@ textarea.msg-form-control {
    MODALE "NOUVEAU MESSAGE" — entièrement manquante jusqu'ici
    ============================================================ */
 .msg-modal-modern .modal-dialog {
-    margin-top: 6vh;
+    display: flex;
+    align-items: center;
+    min-height: calc(100% - 3.5rem);
+    margin: 1.75rem auto;
 }
 
 .msg-modal-glass {

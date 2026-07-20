@@ -1,7 +1,6 @@
 <link rel="stylesheet" href="<?=base_url().'importations/assets/css/messages.css'?>?v=20260714">
-
 <div class="offset-md-2 col-sm-12 col-md-10">
-    <div class="content_userspace w-100 h-100">
+    <div class="content_userspace w-100 h-100 messages-modern-wrapper">
         <div class="msg-page-shell" id="msg_page_shell">
         <div class="msg-page-shell__grid"></div>
 
@@ -106,13 +105,16 @@
                         $destinataires = $this->admin_model->get_message_recipients_count($rubrique);
                         $taux_ouverture = $this->admin_model->get_message_read_rate($rubrique);
                         $destinataire_label = $this->admin_model->get_message_recipient_label($rubrique);
+                        $est_recent = (strtotime($rubrique->date_envoi) > strtotime('-24 hours'));
+                        $temps_relatif = function_exists('getRelativeTime') ? getRelativeTime($rubrique->date_envoi) : date("d M Y", strtotime($rubrique->date_envoi));
                     ?>
                     <div class="msg-admin-list-item <?=$i == 1 ? 'active' : ''?>" 
                          onclick="msgShowDetail(<?=$i?>)" 
                          data-search="<?=strtolower(html_escape($rubrique->libelle))?>"
                          data-date="<?=date('Y-m-d', strtotime($rubrique->date_envoi))?>"
                          data-id="<?=$rubrique->id_message?>"
-                         id="msg_list_item_<?=$i?>">
+                         id="msg_list_item_<?=$i?>"
+                         style="--msg-reveal-delay: <?=min($i * 60, 400)?>ms;">
                          
                          <div class="msg-admin-list-item-header">
                              <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:0;">
@@ -124,9 +126,14 @@
                                      <?php endif; ?>
                                  </span>
                                  <p class="msg-admin-list-item-title"><?=html_escape($rubrique->libelle)?></p>
+                                 <?php if ($est_recent): ?>
+                                 <span class="msg-new-dot" title="Envoyé dans les dernières 24h"></span>
+                                 <?php endif; ?>
                              </div>
                              <?php if (!empty($rubrique->id_user)): ?>
                              <span class="msg-recipient-badge"><i class="fa fa-user"></i> <?=html_escape($destinataire_label)?></span>
+                             <?php else: ?>
+                             <span class="msg-recipient-badge msg-recipient-badge-broadcast"><i class="fa fa-globe"></i> Diffusion</span>
                              <?php endif; ?>
                          </div>
                          
@@ -135,8 +142,8 @@
                          </div>
                          
                          <div class="msg-admin-list-item-meta">
-                             <span class="msg-admin-list-item-date">
-                                 <i class="fa fa-calendar"></i> <?=date("d M Y", strtotime($rubrique->date_envoi))?>
+                             <span class="msg-admin-list-item-date" title="<?=date('d M Y à H:i', strtotime($rubrique->date_envoi))?>">
+                                 <i class="fa fa-clock-o"></i> <?=$temps_relatif?>
                              </span>
                              <span class="msg-admin-list-item-stats">
                                  <i class="fa fa-users"></i> <?=$destinataires?>

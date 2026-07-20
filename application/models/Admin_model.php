@@ -1686,28 +1686,12 @@ class Admin_model extends CI_Model
 
     /**
      * Archive/Désarchive un message pour un utilisateur
-     * Note: utilise une table message_archive si elle existe, sinon marque avec un flag
+     * Utilise la colonne is_archived de la table message.
+     * @deprecated Utiliser toggle_message_archive() à la place
      */
     public function toggle_archive_message($id_message, $id_user)
     {
-        $check = $this->db->select('id')
-            ->from('message_archive')
-            ->where('id_message', (int) $id_message)
-            ->where('id_user', (int) $id_user)
-            ->get()
-            ->row();
-        
-        if ($check) {
-            $this->db->where('id', $check->id)->delete('message_archive');
-            return ['success' => true, 'archived' => false];
-        } else {
-            $this->db->insert('message_archive', [
-                'id_message' => (int) $id_message,
-                'id_user' => (int) $id_user,
-                'date_archive' => date('Y-m-d H:i:s')
-            ]);
-            return ['success' => true, 'archived' => true];
-        }
+        return $this->toggle_message_archive($id_message, $id_user);
     }
 
     /**
@@ -1715,23 +1699,27 @@ class Admin_model extends CI_Model
      */
     public function is_message_archived($id_message, $id_user)
     {
-        $result = $this->db->select('id')
-            ->from('message_archive')
+        $message = $this->db->select('is_archived')
+            ->from('message')
             ->where('id_message', (int) $id_message)
-            ->where('id_user', (int) $id_user)
             ->get()
             ->row();
-        return $result ? true : false;
+        return $message ? (bool) $message->is_archived : false;
     }
 
     /**
-     * Récupère tous les messages archivés d'un utilisateur
+     * Récupère tous les IDs des messages archivés visibles par un utilisateur
      */
     public function get_archived_message_ids($id_user)
     {
         $result = $this->db->select('id_message')
-            ->from('message_archive')
-            ->where('id_user', (int) $id_user)
+            ->from('message')
+            ->where('show_user', 1)
+            ->where('is_archived', 1)
+            ->group_start()
+                ->where('id_user', (int) $id_user)
+                ->or_where('show_admin', 1)
+            ->group_end()
             ->get()
             ->result();
         
@@ -3224,6 +3212,18 @@ class Admin_model extends CI_Model
 
 
     /**
+     * Récupère un message par son ID.
+     */
+    public function get_message($id_message)
+    {
+        return $this->db->select("*")
+            ->from('message')
+            ->where('id_message', (int) $id_message)
+            ->get()
+            ->row();
+    }
+
+    /**
      * Messages visibles dans l'espace utilisateur :
      * - messages personnels (id_user) ex. rappels d'abonnement
      * - messages globaux partages (show_admin = 1)
@@ -3233,6 +3233,7 @@ class Admin_model extends CI_Model
         return $this->db->select("*")
             ->from('message')
             ->where('show_user', 1)
+            ->where('is_deleted', 0)
             ->group_start()
                 ->where('id_user', (int) $id_user)
                 ->or_where('show_admin', 1)

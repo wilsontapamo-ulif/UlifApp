@@ -701,9 +701,14 @@ $route['(\w{2})?/?u/(:any)/(:any)/(:any)'] = 'Pages/u/$2/$3/$4';
 
 
 
-
+$route['add_message'] = 'Methods/add_message';
 
 $route['(\w{2})?/?export_messages'] = 'Pages/export_messages';
+
+// Routes AJAX pour les messages (espace utilisateur)
+$route['(\w{2})?/?mark_message_read/(:any)'] = 'Pages/mark_message_read/$2';
+$route['(\w{2})?/?toggle_archive/(:any)'] = 'Pages/toggle_archive/$2';
+$route['(\w{2})?/?delete_user_message/(:any)'] = 'Pages/delete_user_message/$2';
 
 
 

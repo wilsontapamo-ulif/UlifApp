@@ -4980,6 +4980,7 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
         {
 
             $data["messages"] = $this->admin_model->get_user_messages($_SESSION["id_user"], 0, 100);
+            $data["archived_message_ids"] = $this->admin_model->get_archived_message_ids($_SESSION["id_user"]);
 
             $this->admin_model->mark_user_messages_as_read($_SESSION["id_user"]);
 
@@ -6297,7 +6298,54 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
 
     }
 
+    /**
+     * AJAX : Marquer un message comme lu (espace utilisateur)
+     */
+    public function mark_message_read($id_message)
+    {
+        $id_user = isset($_SESSION["id_user"]) ? $_SESSION["id_user"] : null;
+        if (!$id_user) {
+            echo json_encode(['success' => false, 'error' => 'Non connecté']);
+            return;
+        }
 
+        $result = $this->admin_model->mark_single_message_read($id_user, $id_message);
+        echo json_encode(['success' => $result, 'message' => $result ? 'Message marqué comme lu' : 'Erreur']);
+    }
+
+    /**
+     * AJAX : Archiver/Désarchiver un message (espace utilisateur)
+     */
+    public function toggle_archive($id_message)
+    {
+        $id_user = isset($_SESSION["id_user"]) ? $_SESSION["id_user"] : null;
+        if (!$id_user) {
+            echo json_encode(['success' => false, 'error' => 'Non connecté']);
+            return;
+        }
+
+        $archived = $this->admin_model->toggle_message_archive($id_message, $id_user);
+        echo json_encode([
+            'success' => true,
+            'archived' => $archived,
+            'message' => $archived ? 'Message archivé' : 'Message désarchivé'
+        ]);
+    }
+
+    /**
+     * AJAX : Supprimer un message côté utilisateur (soft delete)
+     */
+    public function delete_user_message($id_message)
+    {
+        $id_user = isset($_SESSION["id_user"]) ? $_SESSION["id_user"] : null;
+        if (!$id_user) {
+            echo json_encode(['success' => false, 'error' => 'Non connecté']);
+            return;
+        }
+
+        $result = $this->admin_model->delete_user_message($id_message, $id_user);
+        echo json_encode(['success' => $result, 'message' => $result ? 'Message supprimé' : 'Erreur lors de la suppression']);
+    }
 
 }
 
