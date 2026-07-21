@@ -73,6 +73,8 @@
    topbar rendue semi-transparente pour laisser voir la grille.
    ============================================================ */
 .content_userspace.messages-modern-wrapper {
+    position: relative;
+    z-index: 1;
     background: transparent;
     padding: 0;
     width: 100%;
@@ -99,10 +101,10 @@
     background-position: 0 0, 0 0, 24px 24px !important;
 }
 
+/* Pas de z-index sur container/row : sinon la modale Bootstrap
+   reste piégée sous .modal-backdrop (ajouté sur <body>). */
 .user_space:has(.messages-modern-wrapper) > .container-fluid,
 .user_space:has(.messages-modern-wrapper) > .container-fluid > .row {
-    position: relative;
-    z-index: 1;
     background: transparent !important;
 }
 
@@ -1623,6 +1625,24 @@ textarea.msg-form-control {
 /* ============================================================
    MODALE "NOUVEAU MESSAGE" — entièrement manquante jusqu'ici
    ============================================================ */
+
+/* Backdrop sur <body> (1040) ; modale au-dessus et cliquable */
+.modal-backdrop {
+    z-index: 1040;
+}
+
+.msg-modal {
+    z-index: 1050;
+}
+
+.msg-modal .modal-dialog {
+    pointer-events: none;
+}
+
+.msg-modal .modal-content {
+    pointer-events: auto;
+}
+
 .msg-modal-modern .modal-dialog {
     margin-top: 6vh;
 }

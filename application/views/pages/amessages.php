@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="<?=base_url().'importations/assets/css/messages.css'?>?v=20260714">
+<link rel="stylesheet" href="<?=base_url().'importations/assets/css/messages.css'?>?v=20260721">
 <div class="offset-md-2 col-sm-12 col-md-10">
     <div class="content_userspace w-100 h-100 messages-modern-wrapper">
         <div class="msg-page-shell" id="msg_page_shell">
@@ -517,4 +517,13 @@ document.addEventListener('keydown', function(e) {
         if (input) input.focus();
     }
 });
+
+/* Place la modale sous <body> pour qu'elle ne soit plus
+   sous .modal-backdrop (conflit de stacking dans le layout). */
+(function () {
+    var modal = document.getElementById('modal_add_categorie');
+    if (modal && modal.parentElement !== document.body) {
+        document.body.appendChild(modal);
+    }
+})();
 </script>
