@@ -1169,6 +1169,12 @@
     color: var(--msg-text);
 }
 
+.msg-btn-sm {
+    padding: 7px 12px;
+    font-size: 0.78rem;
+    gap: 6px;
+}
+
 .msg-btn-danger {
     background: #fef2f2;
     color: var(--msg-danger);
@@ -1862,10 +1868,9 @@ textarea.msg-form-control-modern {
 .msg-recipient-option {
     flex: 1;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 10px 12px;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
     border: 1px solid var(--msg-card-border);
     border-radius: var(--msg-radius-sm);
     font-size: 0.85rem;
@@ -1873,6 +1878,32 @@ textarea.msg-form-control-modern {
     color: var(--msg-text-secondary);
     cursor: pointer;
     transition: all var(--msg-transition);
+    text-align: left;
+}
+
+.msg-recipient-option > i {
+    margin-top: 3px;
+    flex-shrink: 0;
+}
+
+.msg-recipient-option span {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    line-height: 1.25;
+    font-weight: 400;
+}
+
+.msg-recipient-option span strong {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: inherit;
+}
+
+.msg-recipient-option span small {
+    font-size: 0.72rem;
+    color: var(--msg-text-muted);
+    font-weight: 400;
 }
 
 .msg-recipient-option input {
@@ -1888,6 +1919,74 @@ textarea.msg-form-control-modern {
     background: var(--msg-primary-light);
     border-color: var(--msg-primary);
     color: var(--msg-primary-dark);
+}
+
+.msg-recipient-mode-hint {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 10px 0 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e8ecf1;
+    color: var(--msg-text-secondary);
+    font-size: 0.8rem;
+    line-height: 1.4;
+}
+
+.msg-recipient-mode-hint i {
+    color: var(--msg-primary);
+    margin-top: 2px;
+}
+
+.msg-selected-header {
+    display: flex;
+    align-items: center;
+    margin: 12px 0 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--msg-text-secondary);
+}
+
+.msg-user-search-item-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex: 1;
+}
+
+.msg-user-search-item-name {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--msg-text);
+}
+
+.msg-user-search-item-email {
+    font-size: 0.74rem;
+    color: var(--msg-text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.msg-user-tag-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+}
+
+.msg-user-tag-text strong {
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.msg-user-tag-text small {
+    font-size: 0.7rem;
+    color: var(--msg-text-muted);
+    font-weight: 400;
 }
 
 .msg-recipient-search-wrapper {

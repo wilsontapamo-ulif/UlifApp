@@ -1130,48 +1130,85 @@ class Methods extends REST_Controller
         if($data)
 
         {
-
-            $data = $this->admin_model->normalize_message_input($data, FALSE);
-
-            if ($data['libelle'] === '') {
-
-                if($web)
-
-                {
-
-                    $this->session->set_flashdata('message', t('invalid_data'));
-
-                    $_SESSION["message_prive"] = t("invalid_data");
-
-                    redirect("a/amessages");
-
-                    return;
-
+            $recipient_type = isset($data['recipient_type']) ? $data['recipient_type'] : 'all';
+            $raw_ids = array();
+            if (isset($data['id_user'])) {
+                $raw_ids = is_array($data['id_user']) ? $data['id_user'] : array($data['id_user']);
+            }
+            $selected_ids = array();
+            foreach ($raw_ids as $uid) {
+                $uid = (int) $uid;
+                if ($uid > 0) {
+                    $selected_ids[$uid] = $uid;
                 }
+            }
+            $selected_ids = array_values($selected_ids);
 
-                $this->reponse->body = t('invalid_data');
-
-                $this->reponse->code = "104";
-
-                $this->reponse->status = "failed";
-
-                $this->response($this->reponse, REST_Controller::HTTP_OK);
-
-                return;
-
+            // Message global = tous les utilisateurs ; ciblé = une ligne par destinataire
+            if ($recipient_type === 'specific') {
+                if (empty($selected_ids)) {
+                    if ($web) {
+                        $this->session->set_flashdata('message', 'Veuillez sélectionner au moins un destinataire.');
+                        $_SESSION["message_prive"] = 'Veuillez sélectionner au moins un destinataire.';
+                        redirect("a/amessages");
+                        return;
+                    }
+                    $this->reponse->body = 'missing_recipients';
+                    $this->reponse->code = "104";
+                    $this->reponse->status = "failed";
+                    $this->response($this->reponse, REST_Controller::HTTP_OK);
+                    return;
+                }
+                $target_ids = $selected_ids;
+            } else {
+                $target_ids = array(NULL); // un seul message global
             }
 
-            $retour = $this->admin_model->add_message($data);
+            $created = 0;
+            foreach ($target_ids as $uid) {
+                $payload = $data;
+                $payload['id_user'] = $uid;
+                unset($payload['recipient_type'], $payload['id_user[]']);
+                $normalized = $this->admin_model->normalize_message_input($payload, FALSE);
 
+                if ($normalized['libelle'] === '') {
+                    if ($web) {
+                        $this->session->set_flashdata('message', t('invalid_data'));
+                        $_SESSION["message_prive"] = t("invalid_data");
+                        redirect("a/amessages");
+                        return;
+                    }
+                    $this->reponse->body = t('invalid_data');
+                    $this->reponse->code = "104";
+                    $this->reponse->status = "failed";
+                    $this->response($this->reponse, REST_Controller::HTTP_OK);
+                    return;
+                }
 
+                // Ciblé : visible uniquement par le destinataire ; global : diffusion
+                if ($uid === NULL) {
+                    $normalized['id_user'] = NULL;
+                    $normalized['show_admin'] = 1;
+                } else {
+                    $normalized['id_user'] = (int) $uid;
+                    $normalized['show_admin'] = 1; // reste listé côté admin
+                }
+
+                if ($this->admin_model->add_message($normalized)) {
+                    $created++;
+                }
+            }
 
             if($web)
 
             {
 
-                $this->session->set_flashdata('message', t('succes'));
+                $msg = ($recipient_type === 'specific')
+                    ? ('Message ciblé envoyé à ' . $created . ' utilisateur' . ($created > 1 ? 's' : '') . '.')
+                    : 'Message global envoyé à tous les utilisateurs.';
+                $this->session->set_flashdata('message', $msg);
 
-                $_SESSION["message_prive"] = t("succes");
+                $_SESSION["message_prive"] = $msg;
 
                 redirect("a/amessages");
 
@@ -1181,7 +1218,7 @@ class Methods extends REST_Controller
 
 
 
-            $this->reponse->body = $data;
+            $this->reponse->body = array('created' => $created);
 
             $this->reponse->code = "100";
 
@@ -5705,18 +5742,27 @@ class Methods extends REST_Controller
     //    recherche d'utilisateurs (AJAX) pour le sélecteur de destinataire admin
     public function search_users_get()
     {
+        header('Content-Type: application/json; charset=utf-8');
         $query = $this->input->get('q');
-        if (!$query || strlen($query) < 2) {
+        if (!$query || strlen(trim($query)) < 2) {
             echo json_encode([]);
             return;
         }
         $users = $this->admin_model->search_users($query);
-        $result = array_map(function ($u) {
-            return [
-                'id_user' => $u->id_user,
-                'label'   => trim($u->prenom . ' ' . $u->nom) . ' (' . $u->email . ')',
-            ];
-        }, $users);
+        $result = array();
+        foreach ($users as $u) {
+            $full_name = trim(($u->prenom ?? '') . ' ' . ($u->nom ?? ''));
+            if ($full_name === '') {
+                $full_name = 'Utilisateur #' . $u->id_user;
+            }
+            $result[] = array(
+                'id_user' => (int) $u->id_user,
+                'nom'     => (string) ($u->nom ?? ''),
+                'prenom'  => (string) ($u->prenom ?? ''),
+                'email'   => (string) ($u->email ?? ''),
+                'label'   => $full_name . ' (' . ($u->email ?? '') . ')',
+            );
+        }
         echo json_encode($result);
     }
     

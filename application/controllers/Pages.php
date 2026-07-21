@@ -6297,6 +6297,15 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
     }
 
     /**
+     * Réponse JSON pour les actions messages (espace utilisateur).
+     */
+    private function json_message_response($payload)
+    {
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode($payload);
+    }
+
+    /**
      * AJAX : Marquer un message comme lu (espace utilisateur)
      * Note: méthode suffixée _post car REST_Controller utilise la convention method_http()
      */
@@ -6304,12 +6313,16 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
     {
         $id_user = isset($_SESSION["id_user"]) ? $_SESSION["id_user"] : null;
         if (!$id_user) {
-            echo json_encode(['success' => false, 'error' => 'Non connecté']);
+            $this->json_message_response(['success' => false, 'message' => 'Non connecté']);
             return;
         }
 
-        $result = $this->admin_model->mark_single_message_read($id_user, $id_message);
-        echo json_encode(['success' => $result, 'message' => $result ? 'Message marqué comme lu' : 'Erreur']);
+        $result = (bool) $this->admin_model->mark_single_message_read($id_user, $id_message);
+        $this->json_message_response([
+            'success' => $result,
+            'message' => $result ? 'Message marqué comme lu' : 'Impossible de marquer ce message comme lu',
+            'unread_count' => $this->admin_model->count_unread_user_messages($id_user),
+        ]);
     }
 
     /**
@@ -6321,21 +6334,52 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
     }
 
     /**
+     * AJAX : Tout marquer comme lu
+     */
+    public function mark_all_messages_read_post()
+    {
+        $id_user = isset($_SESSION["id_user"]) ? $_SESSION["id_user"] : null;
+        if (!$id_user) {
+            $this->json_message_response(['success' => false, 'message' => 'Non connecté']);
+            return;
+        }
+
+        $this->admin_model->mark_user_messages_as_read($id_user);
+        $this->json_message_response([
+            'success' => true,
+            'message' => 'Tous les messages ont été marqués comme lus',
+            'unread_count' => 0,
+        ]);
+    }
+
+    public function mark_all_messages_read()
+    {
+        $this->mark_all_messages_read_post();
+    }
+
+    /**
      * AJAX : Archiver/Désarchiver un message (espace utilisateur)
      */
     public function toggle_archive_post($id_message)
     {
         $id_user = isset($_SESSION["id_user"]) ? $_SESSION["id_user"] : null;
         if (!$id_user) {
-            echo json_encode(['success' => false, 'error' => 'Non connecté']);
+            $this->json_message_response(['success' => false, 'message' => 'Non connecté']);
+            return;
+        }
+
+        $message = $this->admin_model->get_message((int) $id_message);
+        if (!$this->admin_model->user_can_view_message($id_user, $message)) {
+            $this->json_message_response(['success' => false, 'message' => 'Message introuvable ou accès refusé']);
             return;
         }
 
         $archived = $this->admin_model->toggle_message_archive($id_message, $id_user);
-        echo json_encode([
+        $this->json_message_response([
             'success' => true,
-            'archived' => $archived,
-            'message' => $archived ? 'Message archivé' : 'Message désarchivé'
+            'archived' => (bool) $archived,
+            'message' => $archived ? 'Message archivé' : 'Message désarchivé',
+            'unread_count' => $this->admin_model->count_unread_user_messages($id_user),
         ]);
     }
 
@@ -6354,12 +6398,16 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
     {
         $id_user = isset($_SESSION["id_user"]) ? $_SESSION["id_user"] : null;
         if (!$id_user) {
-            echo json_encode(['success' => false, 'error' => 'Non connecté']);
+            $this->json_message_response(['success' => false, 'message' => 'Non connecté']);
             return;
         }
 
-        $result = $this->admin_model->delete_user_message($id_message, $id_user);
-        echo json_encode(['success' => $result, 'message' => $result ? 'Message supprimé' : 'Erreur lors de la suppression']);
+        $result = (bool) $this->admin_model->delete_user_message($id_message, $id_user);
+        $this->json_message_response([
+            'success' => $result,
+            'message' => $result ? 'Message supprimé' : 'Erreur lors de la suppression',
+            'unread_count' => $this->admin_model->count_unread_user_messages($id_user),
+        ]);
     }
 
     /**

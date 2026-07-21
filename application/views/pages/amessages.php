@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="<?=base_url().'importations/assets/css/messages.css'?>?v=20260721">
+﻿<link rel="stylesheet" href="<?=base_url().'importations/assets/css/messages.css'?>?v=20260721c">
 <div class="offset-md-2 col-sm-12 col-md-10">
     <div class="content_userspace w-100 h-100 messages-modern-wrapper">
         <div class="msg-page-shell" id="msg_page_shell">
@@ -239,35 +239,50 @@
                 </div>
                 <div class="msg-modal-body">
                     <div class="msg-form-group">
-                        <label class="msg-form-label"><i class="fa fa-users"></i> Destinataire</label>
+                        <label class="msg-form-label"><i class="fa fa-users"></i> Type d'envoi</label>
                         <div class="msg-recipient-toggle">
-                            <label class="msg-recipient-option active">
+                            <label class="msg-recipient-option active" id="msg_opt_global">
                                 <input type="radio" name="recipient_type" value="all" checked onchange="msgToggleRecipientMode('all')">
                                 <i class="fa fa-globe"></i>
-                                <span>Tous les utilisateurs</span>
+                                <span>
+                                    <strong>Message global</strong>
+                                    <small>Envoyé à tous les utilisateurs inscrits</small>
+                                </span>
                             </label>
-                            <label class="msg-recipient-option">
+                            <label class="msg-recipient-option" id="msg_opt_targeted">
                                 <input type="radio" name="recipient_type" value="specific" onchange="msgToggleRecipientMode('specific')">
                                 <i class="fa fa-user"></i>
-                                <span>Un ou plusieurs utilisateurs</span>
+                                <span>
+                                    <strong>Message ciblé</strong>
+                                    <small>Uniquement aux utilisateurs sélectionnés</small>
+                                </span>
                             </label>
                         </div>
+                        <p class="msg-recipient-mode-hint" id="msg_recipient_mode_hint">
+                            <i class="fa fa-info-circle"></i>
+                            Ce message sera visible par <strong>tous</strong> les utilisateurs de la plateforme.
+                        </p>
                         <div id="msg_recipient_select_block" style="display:none; margin-top: 12px;">
                             <div class="msg-recipient-search-wrapper">
                                 <i class="fa fa-search"></i>
                                 <input type="text" class="msg-recipient-filter-input" id="msg_user_search_input"
-                                       placeholder="Rechercher un utilisateur par nom ou e-mail..."
-                                       oninput="msgDebouncedSearchUsers(this.value)" autocomplete="off">
+                                       placeholder="Tapez un nom, prénom ou e-mail (min. 2 caractères)..."
+                                       oninput="msgDebouncedSearchUsers(this.value)"
+                                       onfocus="msgDebouncedSearchUsers(this.value)"
+                                       autocomplete="off">
                             </div>
 
-                            <div id="msg_user_search_results" class="msg-user-search-results"></div>
+                            <div id="msg_user_search_results" class="msg-user-search-results" role="listbox"></div>
 
+                            <div class="msg-selected-header" id="msg_selected_header" style="display:none;">
+                                <span><i class="fa fa-check-square-o"></i> Destinataires sélectionnés (<span id="msg_selected_count">0</span>)</span>
+                            </div>
                             <div id="msg_selected_users_tags" class="msg-selected-tags"></div>
 
                             <div id="msg_user_hidden_inputs"></div>
 
                             <p id="msg_recipient_empty_hint" class="msg-recipient-hint">
-                                <i class="fa fa-info-circle"></i> Aucun destinataire sélectionné pour l'instant.
+                                <i class="fa fa-info-circle"></i> Recherchez puis cochez un ou plusieurs utilisateurs.
                             </p>
                         </div>
                     </div>
@@ -297,78 +312,137 @@
     </div>
 </div>
 
+
 <script>
 // ============================================================
-// SÉLECTEUR DE DESTINATAIRES : recherche dynamique (debounce),
-// sélection multiple avec tags, optimisé pour de gros volumes
-// d'utilisateurs (aucune liste chargée d'avance).
+// SELECTEUR DESTINATAIRES : recherche dynamique + multi-selection
 // ============================================================
-const msgSelectedUsers = new Map(); // id_user -> label
+const msgSelectedUsers = new Map();
+const MSG_ADMIN_BASE = '<?=base_url() . $lg . '/'?>';
+
+function msgEscapeHtml(str) {
+    return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
 
 function msgToggleRecipientMode(mode) {
     document.querySelectorAll('.msg-recipient-option').forEach(el => el.classList.remove('active'));
-    document.querySelector(`.msg-recipient-option input[value="${mode}"]`).closest('.msg-recipient-option').classList.add('active');
+    const input = document.querySelector('.msg-recipient-option input[value="' + mode + '"]');
+    if (input) input.closest('.msg-recipient-option').classList.add('active');
+
     const selectBlock = document.getElementById('msg_recipient_select_block');
+    const hint = document.getElementById('msg_recipient_mode_hint');
     if (selectBlock) selectBlock.style.display = mode === 'specific' ? 'block' : 'none';
+
+    if (hint) {
+        if (mode === 'all') {
+            hint.innerHTML = '<i class="fa fa-info-circle"></i> Ce message sera visible par <strong>tous</strong> les utilisateurs de la plateforme.';
+        } else {
+            hint.innerHTML = '<i class="fa fa-info-circle"></i> Ce message ne sera visible que par les utilisateurs <strong>sélectionnés</strong> ci-dessous.';
+        }
+    }
+
     if (mode === 'all') {
         msgSelectedUsers.clear();
         msgRenderSelectedUsers();
-        document.getElementById('msg_user_search_input').value = '';
-        document.getElementById('msg_user_search_results').innerHTML = '';
+        const searchInput = document.getElementById('msg_user_search_input');
+        const resultsBox = document.getElementById('msg_user_search_results');
+        if (searchInput) searchInput.value = '';
+        if (resultsBox) {
+            resultsBox.innerHTML = '';
+            resultsBox.classList.remove('is-open');
+        }
+    } else {
+        const searchInput = document.getElementById('msg_user_search_input');
+        if (searchInput) setTimeout(() => searchInput.focus(), 50);
+    }
+
+    const submitBtn = document.getElementById('msg_submit_btn');
+    if (submitBtn) {
+        submitBtn.innerHTML = mode === 'all'
+            ? '<i class="fa fa-globe"></i> Envoyer à tous'
+            : '<i class="fa fa-send"></i> Envoyer aux sélectionnés';
     }
 }
 
 let msgSearchDebounceTimer = null;
+let msgSearchRequestId = 0;
 function msgDebouncedSearchUsers(query) {
     clearTimeout(msgSearchDebounceTimer);
     const resultsBox = document.getElementById('msg_user_search_results');
+    if (!resultsBox) return;
 
-    if (query.trim().length < 2) {
-        resultsBox.innerHTML = '';
-        resultsBox.classList.remove('is-open');
+    const q = (query || '').trim();
+    if (q.length < 2) {
+        resultsBox.innerHTML = q.length === 0
+            ? ''
+            : '<div class="msg-user-search-empty"><i class="fa fa-keyboard-o"></i> Tapez au moins 2 caractères...</div>';
+        resultsBox.classList.toggle('is-open', q.length > 0);
         return;
     }
 
-    resultsBox.innerHTML = '<div class="msg-user-search-loading"><i class="fa fa-spinner fa-spin"></i> Recherche...</div>';
+    resultsBox.innerHTML = '<div class="msg-user-search-loading"><i class="fa fa-spinner fa-spin"></i> Recherche en cours...</div>';
     resultsBox.classList.add('is-open');
 
+    const requestId = ++msgSearchRequestId;
     msgSearchDebounceTimer = setTimeout(() => {
-        const baseUrl = '<?=base_url() . $lg . '/'?>';
-        fetch(baseUrl + 'search_users?q=' + encodeURIComponent(query.trim()))
+        fetch(MSG_ADMIN_BASE + 'search_users?q=' + encodeURIComponent(q), {
+            method: 'GET',
+            headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' },
+            credentials: 'same-origin'
+        })
             .then(r => r.json())
-            .then(users => msgRenderSearchResults(users))
+            .then(users => {
+                if (requestId !== msgSearchRequestId) return;
+                msgRenderSearchResults(users);
+            })
             .catch(() => {
+                if (requestId !== msgSearchRequestId) return;
                 resultsBox.innerHTML = '<div class="msg-user-search-empty"><i class="fa fa-exclamation-triangle"></i> Erreur de recherche. Réessayez.</div>';
+                resultsBox.classList.add('is-open');
             });
-    }, 320); // debounce 320ms
+    }, 300);
 }
 
 function msgRenderSearchResults(users) {
     const resultsBox = document.getElementById('msg_user_search_results');
+    if (!resultsBox) return;
 
     if (!users || users.length === 0) {
-        resultsBox.innerHTML = '<div class="msg-user-search-empty"><i class="fa fa-user-o"></i> Aucun utilisateur trouvé.</div>';
+        resultsBox.innerHTML = '<div class="msg-user-search-empty"><i class="fa fa-user-o"></i> Aucun utilisateur trouvé sur la plateforme.</div>';
+        resultsBox.classList.add('is-open');
         return;
     }
 
     resultsBox.innerHTML = users.map(u => {
-        const checked = msgSelectedUsers.has(String(u.id_user)) ? 'checked' : '';
-        return `
-            <label class="msg-user-search-item">
-                <input type="checkbox" value="${u.id_user}" data-label="${u.label.replace(/"/g, '&quot;')}"
-                       ${checked} onchange="msgOnUserCheckboxChange(this)">
-                <span class="msg-user-search-item-avatar"><i class="fa fa-user"></i></span>
-                <span class="msg-user-search-item-label">${u.label}</span>
-            </label>
-        `;
+        const id = String(u.id_user);
+        const name = msgEscapeHtml(((u.prenom || '') + ' ' + (u.nom || '')).trim()) || ('Utilisateur #' + id);
+        const email = msgEscapeHtml(u.email || '');
+        const label = msgEscapeHtml(u.label || (name + ' (' + email + ')'));
+        const checked = msgSelectedUsers.has(id) ? 'checked' : '';
+        return '<label class="msg-user-search-item" role="option">' +
+            '<input type="checkbox" value="' + id + '" data-label="' + label + '" data-name="' + name + '" data-email="' + email + '" ' + checked + ' onchange="msgOnUserCheckboxChange(this)">' +
+            '<span class="msg-user-search-item-avatar"><i class="fa fa-user"></i></span>' +
+            '<span class="msg-user-search-item-meta">' +
+            '<span class="msg-user-search-item-name">' + name + '</span>' +
+            '<span class="msg-user-search-item-email">' + email + '</span>' +
+            '</span></label>';
     }).join('');
+    resultsBox.classList.add('is-open');
 }
 
 function msgOnUserCheckboxChange(checkbox) {
     const id = checkbox.value;
-    const label = checkbox.dataset.label;
     if (checkbox.checked) {
-        msgSelectedUsers.set(id, label);
+        msgSelectedUsers.set(id, {
+            label: checkbox.dataset.label || id,
+            name: checkbox.dataset.name || checkbox.dataset.label || id,
+            email: checkbox.dataset.email || ''
+        });
     } else {
         msgSelectedUsers.delete(id);
     }
@@ -378,8 +452,7 @@ function msgOnUserCheckboxChange(checkbox) {
 function msgRemoveSelectedUser(id) {
     msgSelectedUsers.delete(String(id));
     msgRenderSelectedUsers();
-    // Décoche la case si elle est visible dans les résultats actuels
-    const cb = document.querySelector(`#msg_user_search_results input[value="${id}"]`);
+    const cb = document.querySelector('#msg_user_search_results input[value="' + id + '"]');
     if (cb) cb.checked = false;
 }
 
@@ -387,58 +460,68 @@ function msgRenderSelectedUsers() {
     const tagsBox = document.getElementById('msg_selected_users_tags');
     const hiddenBox = document.getElementById('msg_user_hidden_inputs');
     const emptyHint = document.getElementById('msg_recipient_empty_hint');
+    const selectedHeader = document.getElementById('msg_selected_header');
+    const selectedCount = document.getElementById('msg_selected_count');
+    if (!tagsBox || !hiddenBox) return;
 
     if (msgSelectedUsers.size === 0) {
         tagsBox.innerHTML = '';
         hiddenBox.innerHTML = '';
-        emptyHint.style.display = 'flex';
+        if (emptyHint) emptyHint.style.display = 'flex';
+        if (selectedHeader) selectedHeader.style.display = 'none';
         return;
     }
 
-    emptyHint.style.display = 'none';
+    if (emptyHint) emptyHint.style.display = 'none';
+    if (selectedHeader) selectedHeader.style.display = 'flex';
+    if (selectedCount) selectedCount.textContent = String(msgSelectedUsers.size);
 
     let tagsHtml = '';
     let hiddenHtml = '';
-    msgSelectedUsers.forEach((label, id) => {
-        tagsHtml += `
-            <span class="msg-user-tag">
-                <i class="fa fa-user"></i> ${label}
-                <button type="button" onclick="msgRemoveSelectedUser('${id}')" aria-label="Retirer">
-                    <i class="fa fa-times"></i>
-                </button>
-            </span>
-        `;
-        hiddenHtml += `<input type="hidden" name="id_user[]" value="${id}">`;
+    msgSelectedUsers.forEach((info, id) => {
+        const name = msgEscapeHtml(info.name || info.label || id);
+        const email = msgEscapeHtml(info.email || '');
+        tagsHtml += '<span class="msg-user-tag" title="' + email + '">' +
+            '<i class="fa fa-user"></i>' +
+            '<span class="msg-user-tag-text"><strong>' + name + '</strong>' +
+            (email ? '<small>' + email + '</small>' : '') +
+            '</span>' +
+            '<button type="button" onclick="msgRemoveSelectedUser(\'' + id + '\')" aria-label="Retirer"><i class="fa fa-times"></i></button>' +
+            '</span>';
+        hiddenHtml += '<input type="hidden" name="id_user[]" value="' + id + '">';
     });
     tagsBox.innerHTML = tagsHtml;
     hiddenBox.innerHTML = hiddenHtml;
 }
 
-// Empêche l'envoi si "utilisateur spécifique" est choisi sans aucune sélection
 document.addEventListener('DOMContentLoaded', function() {
     var shell = document.getElementById('msg_page_shell');
     if (shell) requestAnimationFrame(function () { shell.classList.add('is-ready'); });
-    
+
     const flashMsg = document.querySelector('.msg-flash');
     if (flashMsg) showToast(flashMsg.textContent.trim(), 'success');
+
+    msgToggleRecipientMode('all');
 
     const fTesti = document.getElementById('ftesti');
     if (fTesti) {
         fTesti.addEventListener('submit', function (e) {
-            const isSpecific = document.querySelector('input[name="recipient_type"]:checked').value === 'specific';
+            const checked = document.querySelector('input[name="recipient_type"]:checked');
+            const isSpecific = checked && checked.value === 'specific';
             if (isSpecific && msgSelectedUsers.size === 0) {
                 e.preventDefault();
-                showToast('Veuillez sélectionner au moins un destinataire.', 'error');
+                showToast('Sélectionnez au moins un utilisateur pour un message ciblé.', 'error');
                 return false;
             }
             const btn = document.getElementById('msg_submit_btn');
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Envoi en cours...';
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Envoi en cours...';
+            }
         });
     }
 });
 
-// Ferme les résultats de recherche si on clique ailleurs
 document.addEventListener('click', function (e) {
     const wrapper = document.getElementById('msg_recipient_select_block');
     const results = document.getElementById('msg_user_search_results');
@@ -476,13 +559,13 @@ function searchAdminMessages() {
 
 function filterAdminMessages(filter) {
     document.querySelectorAll('.msg-admin-filters .msg-filter-btn').forEach(b => b.classList.remove('active'));
-    const btn = document.querySelector(`.msg-admin-filters .msg-filter-btn[data-filter="${filter}"]`);
+    const btn = document.querySelector('.msg-admin-filters .msg-filter-btn[data-filter="' + filter + '"]');
     if (btn) btn.classList.add('active');
-    
+
     const today = new Date().toISOString().split('T')[0];
     const weekAgo = new Date(Date.now() - 7*24*3600*1000).toISOString().split('T')[0];
     const monthAgo = new Date(Date.now() - 30*24*3600*1000).toISOString().split('T')[0];
-    
+
     document.querySelectorAll('.msg-admin-list-item').forEach(el => {
         const date = el.dataset.date;
         const type = el.dataset.type;
@@ -518,8 +601,6 @@ document.addEventListener('keydown', function(e) {
     }
 });
 
-/* Place la modale sous <body> pour qu'elle ne soit plus
-   sous .modal-backdrop (conflit de stacking dans le layout). */
 (function () {
     var modal = document.getElementById('modal_add_categorie');
     if (modal && modal.parentElement !== document.body) {

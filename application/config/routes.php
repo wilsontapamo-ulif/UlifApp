@@ -342,6 +342,7 @@ $route['(\w{2})?/?a/add_product'] = 'Methods/add_product';
 //ajout d'un message
 
 $route['(\w{2})?/?a/add_message'] = 'Methods/add_message';
+$route['(\w{2})?/?search_users'] = 'Methods/search_users';
 
 
 
@@ -712,6 +713,7 @@ $route['(\w{2})?/?export_messages'] = 'Pages/export_messages';
 
 // Routes AJAX pour les messages (espace utilisateur) - PLACÉES AVANT la route générique !
 $route['(\w{2})?/?mark_message_read/(:any)'] = 'Pages/mark_message_read/$2';
+$route['(\w{2})?/?mark_all_messages_read'] = 'Pages/mark_all_messages_read';
 $route['(\w{2})?/?toggle_archive/(:any)'] = 'Pages/toggle_archive/$2';
 $route['(\w{2})?/?delete_user_message/(:any)'] = 'Pages/delete_user_message/$2';
 

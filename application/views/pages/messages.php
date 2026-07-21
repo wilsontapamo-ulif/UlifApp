@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="<?=base_url().'importations/assets/css/messages.css'?>?v=20260714">
+<link rel="stylesheet" href="<?=base_url().'importations/assets/css/messages.css'?>?v=20260721b">
 
 <div class="offset-md-2 col-sm-12 col-md-10">
     <div class="content_userspace w-100 h-100 messages-modern-wrapper">
@@ -53,7 +53,7 @@
                 $message->est_non_lu = !(int)$message->is_read_user;
                 $message->est_archive = in_array($message->id_message, $archived_ids);
                 
-                if ($message->est_non_lu) {
+                if ($message->est_non_lu && !$message->est_archive) {
                     $nb_non_lus++;
                 }
 
@@ -89,11 +89,14 @@
                 </div>
             </div>
             <div class="messages-header-right">
-                <?php if ($nb_non_lus > 0): ?>
-                <span class="msg-badge-count">
+                <span class="msg-badge-count" id="msgBadgeCount" style="<?=$nb_non_lus > 0 ? '' : 'display:none;'?>">
                     <i class="fa fa-bell"></i>
-                    <?=$nb_non_lus?> nouveau<?=$nb_non_lus > 1 ? 'x' : ''?>
+                    <span id="msgBadgeCountText"><?=$nb_non_lus?> nouveau<?=$nb_non_lus > 1 ? 'x' : ''?></span>
                 </span>
+                <?php if ($nb_non_lus > 0): ?>
+                <button type="button" class="msg-btn msg-btn-secondary msg-btn-sm" id="msgMarkAllReadBtn" onclick="markAllAsRead()" title="Tout marquer comme lu">
+                    <i class="fa fa-check-square-o"></i> Tout marquer lu
+                </button>
                 <?php endif; ?>
             </div>
         </div>
@@ -106,9 +109,7 @@
                 </button>
                 <button class="msg-filter-btn" data-filter="unread" onclick="filterMessages('unread')">
                     <i class="fa fa-circle" style="color: var(--msg-primary);"></i> Non lus
-                    <?php if($nb_non_lus > 0): ?>
-                    <span class="msg-filter-count"><?=$nb_non_lus?></span>
-                    <?php endif; ?>
+                    <span class="msg-filter-count" id="msgFilterUnreadCount" style="<?=$nb_non_lus > 0 ? '' : 'display:none;'?>"><?=$nb_non_lus?></span>
                 </button>
                 <button class="msg-filter-btn" data-filter="read" onclick="filterMessages('read')">
                     <i class="fa fa-circle-o"></i> Lus
@@ -123,20 +124,6 @@
                 <input type="text" id="msg_search_input" placeholder="Rechercher un message..." onkeyup="searchMessages()">
             </div>
         </div>
-
-        <?php
-        // Compter les messages par catégorie pour les filtres
-        $nb_total = count($messages);
-        $nb_lus = 0;
-        $nb_archives = 0;
-        foreach ($messages as $m) {
-            if ($m->est_archive) $nb_archives++;
-            if (!(int)$m->is_read_user && !in_array($m->id_message, $archived_ids)) $nb_lus++;
-        }
-        $nb_non_lus_calc = $nb_total - $nb_archives - $nb_lus;
-        if ($nb_non_lus_calc < 0) $nb_non_lus_calc = 0;
-        $nb_lus_calc = $nb_total - $nb_non_lus_calc - $nb_archives;
-        ?>
 
         <!-- TOAST CONTAINER -->
         <div class="msg-toast-container" id="msgToastContainer"></div>
@@ -155,18 +142,19 @@
                             $status_class = '';
                             $status_icon = 'fa-circle-o';
                             $status_color = '#ccc';
-                            if ($message->est_non_lu) {
+                            if ($message->est_archive) {
+                                $status_class = 'msg-card-archived';
+                                $status_icon = 'fa-archive';
+                            } elseif ($message->est_non_lu) {
                                 $status_class = 'msg-card-unread';
                                 $status_icon = 'fa-circle';
                                 $status_color = 'var(--msg-primary)';
-                            } elseif ($message->est_archive) {
-                                $status_class = 'msg-card-archived';
-                                $status_icon = 'fa-archive';
                             }
+                            $data_status = $message->est_archive ? 'archived' : ($message->est_non_lu ? 'unread' : 'read');
                         ?>
                         <div class="msg-card <?=$status_class?>" 
                              data-id="<?=$message->id_message?>"
-                             data-status="<?=$message->est_non_lu ? 'unread' : ($message->est_archive ? 'archived' : 'read')?>"
+                             data-status="<?=$data_status?>"
                              onclick="toggleMessageExpand(<?=$message->id_message?>)">
                             
                             <div class="msg-card-top">
@@ -174,7 +162,7 @@
                                     <i class="fa <?=$status_icon?>" style="color: <?=$status_color?>;"></i>
                                 </div>
                                 <div class="msg-card-avatar">
-                                    <i class="fa <?=$message->est_non_lu ? 'fa-bell' : 'fa-envelope-open-o'?>"></i>
+                                    <i class="fa <?=$message->est_non_lu && !$message->est_archive ? 'fa-bell' : 'fa-envelope-open-o'?>"></i>
                                 </div>
                                 <div class="msg-card-content">
                                     <div class="msg-card-title-row">
@@ -184,7 +172,7 @@
                                     <p class="msg-card-preview"><?=html_escape($preview)?></p>
                                 </div>
                                 <div class="msg-card-actions">
-                                    <?php if($message->est_non_lu): ?>
+                                    <?php if($message->est_non_lu && !$message->est_archive): ?>
                                     <button class="msg-action-btn msg-action-mark-read" onclick="event.stopPropagation(); markAsRead(<?=$message->id_message?>)" title="Marquer comme lu">
                                         <i class="fa fa-check"></i>
                                     </button>
@@ -209,8 +197,15 @@
                     <?php endif; ?>
                 <?php endforeach; ?>
             </div>
+            <div class="msg-empty" id="msgEmptyState" style="display:none;">
+                <div class="msg-empty-icon">
+                    <i class="fa fa-envelope-o"></i>
+                </div>
+                <h4>Aucun message</h4>
+                <p>Vous n'avez plus de messages dans cette vue.</p>
+            </div>
         <?php else: ?>
-            <div class="msg-empty">
+            <div class="msg-empty" id="msgEmptyState">
                 <div class="msg-empty-icon">
                     <i class="fa fa-envelope-o"></i>
                 </div>
@@ -223,209 +218,302 @@
 </div>
 
 <script>
-// Fonction pour obtenir le temps relatif (JS)
-function getRelativeTimeJS(date) {
-    const now = new Date();
-    const past = new Date(date);
-    const diff = Math.floor((now - past) / 1000);
-    
-    if (diff < 60) return 'À l\'instant';
-    if (diff < 3600) return 'Il y a ' + Math.floor(diff / 60) + ' min';
-    if (diff < 86400) return 'Il y a ' + Math.floor(diff / 3600) + 'h';
-    if (diff < 604800) return 'Il y a ' + Math.floor(diff / 86400) + ' jours';
-    return past.toLocaleDateString('fr-FR');
-}
+var MSG_BASE_URL = '<?=base_url() . $lg . '/'?>';
+var msgBusyIds = {};
 
-// Toast notification
-function showToast(message, type = 'success') {
-    const container = document.getElementById('msgToastContainer');
+function showToast(message, type) {
+    type = type || 'success';
+    var container = document.getElementById('msgToastContainer');
     if (!container) return;
-    const toast = document.createElement('div');
+    var toast = document.createElement('div');
     toast.className = 'msg-toast msg-toast-' + type;
-    const icon = type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle';
-    toast.innerHTML = '<i class="fa ' + icon + '"></i> ' + message;
+    var icon = type === 'success' ? 'fa-check-circle' : (type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle');
+    toast.innerHTML = '<i class="fa ' + icon + '"></i> <span>' + message + '</span>';
     container.appendChild(toast);
-    setTimeout(() => { toast.style.opacity = '0'; toast.style.transform = 'translateX(20px)'; setTimeout(() => toast.remove(), 300); }, 3000);
+    setTimeout(function () {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(20px)';
+        setTimeout(function () { toast.remove(); }, 300);
+    }, 3200);
 }
 
-// Filtrage des messages
+function msgPost(url) {
+    return fetch(url, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-Requested-With': 'XMLHttpRequest',
+            'Accept': 'application/json'
+        },
+        credentials: 'same-origin'
+    }).then(function (response) {
+        return response.text().then(function (text) {
+            try {
+                return JSON.parse(text);
+            } catch (e) {
+                throw new Error('Réponse invalide du serveur');
+            }
+        });
+    });
+}
+
 function filterMessages(filter) {
-    document.querySelectorAll('.msg-filter-btn').forEach(btn => btn.classList.remove('active'));
-    const activeBtn = document.querySelector(`.msg-filter-btn[data-filter="${filter}"]`);
+    document.querySelectorAll('.msg-filter-btn').forEach(function (btn) {
+        btn.classList.remove('active');
+    });
+    var activeBtn = document.querySelector('.msg-filter-btn[data-filter="' + filter + '"]');
     if (activeBtn) activeBtn.classList.add('active');
-    
-    document.querySelectorAll('.msg-card').forEach(card => {
+
+    document.querySelectorAll('.msg-card').forEach(function (card) {
         if (filter === 'all') {
             card.style.display = '';
         } else {
             card.style.display = card.dataset.status === filter ? '' : 'none';
         }
     });
+    refreshEmptyState();
 }
 
-// Recherche de messages
 function searchMessages() {
-    const query = document.getElementById('msg_search_input').value.toLowerCase();
-    document.querySelectorAll('.msg-card').forEach(card => {
-        const title = card.querySelector('.msg-card-title').textContent.toLowerCase();
-        const preview = card.querySelector('.msg-card-preview').textContent.toLowerCase();
-        card.style.display = (title.includes(query) || preview.includes(query)) ? '' : 'none';
+    var query = (document.getElementById('msg_search_input').value || '').toLowerCase();
+    document.querySelectorAll('.msg-card').forEach(function (card) {
+        var title = card.querySelector('.msg-card-title').textContent.toLowerCase();
+        var preview = card.querySelector('.msg-card-preview').textContent.toLowerCase();
+        card.style.display = (title.indexOf(query) !== -1 || preview.indexOf(query) !== -1) ? '' : 'none';
     });
+    refreshEmptyState();
 }
 
-// Expansion des messages
 function toggleMessageExpand(id) {
-    const expand = document.getElementById('msg_expand_' + id);
-    const card = expand.closest('.msg-card');
+    var expand = document.getElementById('msg_expand_' + id);
+    if (!expand) return;
+    var card = expand.closest('.msg-card');
     card.classList.toggle('open');
-    
-    // Marquer comme lu automatiquement
-    if (card.classList.contains('msg-card-unread')) {
-        markAsRead(id);
+
+    if (card.classList.contains('msg-card-unread') && card.dataset.status === 'unread') {
+        markAsRead(id, true);
     }
 }
 
-// Marquer comme lu
-function markAsRead(id) {
-    const baseUrl = '<?=base_url() . $lg . '/'?>';
-    showToast('Mise à jour...', 'info');
-    fetch(baseUrl + 'mark_message_read/' + id, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'X-Requested-With': 'XMLHttpRequest'
-        }
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.success) {
-            const card = document.querySelector(`.msg-card[data-id="${id}"]`);
-            if (card) {
-                card.classList.remove('msg-card-unread');
-                card.dataset.status = 'read';
-                const icon = card.querySelector('.msg-card-status i');
-                if (icon) { icon.className = 'fa fa-circle-o'; icon.style.color = '#ccc'; }
-                updateUnreadCount();
-            }
-            showToast(data.message || 'Message marqué comme lu', 'success');
-        } else {
-            showToast(data.message || 'Erreur lors du marquage', 'error');
-        }
-    })
-    .catch(error => {
-        console.error('Error:', error);
-        showToast('Erreur de connexion', 'error');
-    });
+function applyReadUi(card) {
+    if (!card) return;
+    card.classList.remove('msg-card-unread');
+    if (card.dataset.status !== 'archived') {
+        card.dataset.status = 'read';
+    }
+    var icon = card.querySelector('.msg-card-status i');
+    if (icon && card.dataset.status !== 'archived') {
+        icon.className = 'fa fa-circle-o';
+        icon.style.color = '#ccc';
+    }
+    var avatar = card.querySelector('.msg-card-avatar i');
+    if (avatar) avatar.className = 'fa fa-envelope-open-o';
+    var markBtn = card.querySelector('.msg-action-mark-read');
+    if (markBtn) markBtn.remove();
 }
 
-// Archiver/Désarchiver
+function markAsRead(id, silent) {
+    if (msgBusyIds['read_' + id]) return;
+    msgBusyIds['read_' + id] = true;
+    if (!silent) showToast('Marquage en cours...', 'info');
+
+    msgPost(MSG_BASE_URL + 'mark_message_read/' + id)
+        .then(function (data) {
+            if (data.success) {
+                applyReadUi(document.querySelector('.msg-card[data-id="' + id + '"]'));
+                updateUnreadCount(typeof data.unread_count === 'number' ? data.unread_count : null);
+                if (!silent) showToast(data.message || 'Message marqué comme lu', 'success');
+            } else {
+                showToast(data.message || 'Erreur lors du marquage', 'error');
+            }
+        })
+        .catch(function () {
+            showToast('Erreur de connexion', 'error');
+        })
+        .finally(function () {
+            delete msgBusyIds['read_' + id];
+        });
+}
+
+function markAllAsRead() {
+    if (msgBusyIds['read_all']) return;
+    msgBusyIds['read_all'] = true;
+    showToast('Marquage de tous les messages...', 'info');
+
+    msgPost(MSG_BASE_URL + 'mark_all_messages_read')
+        .then(function (data) {
+            if (data.success) {
+                document.querySelectorAll('.msg-card[data-status="unread"]').forEach(function (card) {
+                    applyReadUi(card);
+                });
+                updateUnreadCount(0);
+                var btn = document.getElementById('msgMarkAllReadBtn');
+                if (btn) btn.remove();
+                showToast(data.message || 'Tous les messages ont été marqués comme lus', 'success');
+            } else {
+                showToast(data.message || 'Erreur lors du marquage', 'error');
+            }
+        })
+        .catch(function () {
+            showToast('Erreur de connexion', 'error');
+        })
+        .finally(function () {
+            delete msgBusyIds['read_all'];
+        });
+}
+
 function toggleArchive(id) {
-    const baseUrl = '<?=base_url() . $lg . '/'?>';
+    if (msgBusyIds['archive_' + id]) return;
+    msgBusyIds['archive_' + id] = true;
     showToast('Mise à jour...', 'info');
-    fetch(baseUrl + 'toggle_archive/' + id, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'X-Requested-With': 'XMLHttpRequest'
-        }
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.success) {
-            const card = document.querySelector(`.msg-card[data-id="${id}"]`);
-            if (card) {
-                card.dataset.status = data.archived ? 'archived' : 'read';
-                const btn = card.querySelector('.msg-action-archive i');
-                if (btn) btn.className = data.archived ? 'fa fa-undo' : 'fa fa-archive';
-                if (data.archived) {
-                    card.classList.add('msg-card-archived');
-                } else {
-                    card.classList.remove('msg-card-archived');
+
+    msgPost(MSG_BASE_URL + 'toggle_archive/' + id)
+        .then(function (data) {
+            if (data.success) {
+                var card = document.querySelector('.msg-card[data-id="' + id + '"]');
+                if (card) {
+                    applyReadUi(card);
+                    card.dataset.status = data.archived ? 'archived' : 'read';
+                    var btnIcon = card.querySelector('.msg-action-archive i');
+                    var btn = card.querySelector('.msg-action-archive');
+                    if (btnIcon) btnIcon.className = data.archived ? 'fa fa-undo' : 'fa fa-archive';
+                    if (btn) btn.title = data.archived ? 'Désarchiver' : 'Archiver';
+                    var statusIcon = card.querySelector('.msg-card-status i');
+                    if (data.archived) {
+                        card.classList.add('msg-card-archived');
+                        card.classList.remove('msg-card-unread');
+                        if (statusIcon) {
+                            statusIcon.className = 'fa fa-archive';
+                            statusIcon.style.color = '';
+                        }
+                    } else {
+                        card.classList.remove('msg-card-archived');
+                        if (statusIcon) {
+                            statusIcon.className = 'fa fa-circle-o';
+                            statusIcon.style.color = '#ccc';
+                        }
+                    }
+                    updateUnreadCount(typeof data.unread_count === 'number' ? data.unread_count : null);
+                    refreshEmptyState();
                 }
-                updateUnreadCount();
+                showToast(data.message || (data.archived ? 'Message archivé' : 'Message désarchivé'), data.archived ? 'info' : 'success');
+            } else {
+                showToast(data.message || 'Erreur lors de l\'archivage', 'error');
             }
-            showToast(data.message || (data.archived ? 'Message archivé' : 'Message désarchivé'), data.archived ? 'info' : 'success');
-        } else {
-            showToast(data.message || 'Erreur lors de l\'archivage', 'error');
-        }
-    })
-    .catch(error => {
-        console.error('Error:', error);
-        showToast('Erreur de connexion', 'error');
-    });
+        })
+        .catch(function () {
+            showToast('Erreur de connexion', 'error');
+        })
+        .finally(function () {
+            delete msgBusyIds['archive_' + id];
+        });
 }
 
-// Suppression côté utilisateur (soft delete, ne touche pas les autres destinataires)
 function deleteUserMessage(id) {
     if (!confirm('Supprimer ce message ? Cette action est irréversible pour vous.')) return;
-    const baseUrl = '<?=base_url() . $lg . '/'?>';
+    if (msgBusyIds['delete_' + id]) return;
+    msgBusyIds['delete_' + id] = true;
     showToast('Suppression en cours...', 'info');
-    fetch(baseUrl + 'delete_user_message/' + id, {
-        method: 'POST',
-        headers: { 'X-Requested-With': 'XMLHttpRequest' }
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.success) {
-            const card = document.querySelector(`.msg-card[data-id="${id}"]`);
-            if (card) {
-                card.style.opacity = '0';
-                card.style.transform = 'translateX(20px)';
-                setTimeout(() => { card.remove(); updateUnreadCount(); }, 250);
+
+    msgPost(MSG_BASE_URL + 'delete_user_message/' + id)
+        .then(function (data) {
+            if (data.success) {
+                var card = document.querySelector('.msg-card[data-id="' + id + '"]');
+                if (card) {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateX(20px)';
+                    setTimeout(function () {
+                        card.remove();
+                        cleanupEmptyGroups();
+                        updateUnreadCount(typeof data.unread_count === 'number' ? data.unread_count : null);
+                        refreshEmptyState();
+                    }, 250);
+                }
+                showToast(data.message || 'Message supprimé', 'success');
+            } else {
+                showToast(data.message || 'Erreur lors de la suppression', 'error');
             }
-            showToast(data.message || 'Message supprimé', 'success');
-        } else {
-            showToast(data.message || 'Erreur lors de la suppression', 'error');
+        })
+        .catch(function () {
+            showToast('Erreur de connexion', 'error');
+        })
+        .finally(function () {
+            delete msgBusyIds['delete_' + id];
+        });
+}
+
+function cleanupEmptyGroups() {
+    document.querySelectorAll('.msg-date-group-label').forEach(function (label) {
+        var next = label.nextElementSibling;
+        if (!next || !next.classList.contains('msg-card')) {
+            label.remove();
         }
-    })
-    .catch(error => {
-        console.error('Error:', error);
-        showToast('Erreur de connexion', 'error');
     });
 }
 
-// Mise à jour du compteur de non lus
-function updateUnreadCount() {
-    const unreadCount = document.querySelectorAll('.msg-card[data-status="unread"]').length;
-    const badge = document.querySelector('.msg-badge-count');
-    const filterCount = document.querySelector('.msg-filter-count');
-    const filterBtn = document.querySelector('.msg-filter-btn[data-filter="unread"]');
-    
-    if (unreadCount > 0) {
-        if (badge) {
-            badge.innerHTML = '<i class="fa fa-bell"></i> ' + unreadCount + ' nouveau' + (unreadCount > 1 ? 'x' : '');
-            badge.style.display = 'inline-flex';
-        }
-        if (filterCount) {
-            filterCount.textContent = unreadCount;
-        }
-        if (filterBtn && !filterBtn.querySelector('.msg-filter-count')) {
-            const count = document.createElement('span');
-            count.className = 'msg-filter-count';
-            count.textContent = unreadCount;
-            filterBtn.appendChild(count);
-        }
+function refreshEmptyState() {
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.msg-card'));
+    var visible = cards.filter(function (c) { return c.style.display !== 'none'; });
+    var empty = document.getElementById('msgEmptyState');
+    var inbox = document.getElementById('messagesContainer');
+    if (!empty) return;
+    if (visible.length === 0) {
+        empty.style.display = '';
+        if (inbox) inbox.style.display = cards.length === 0 ? 'none' : '';
     } else {
-        if (badge) badge.style.display = 'none';
-        if (filterCount) filterCount.remove();
+        empty.style.display = 'none';
+        if (inbox) inbox.style.display = '';
     }
 }
 
-// Navigation au clavier
-document.addEventListener('keydown', function(e) {
+function updateUnreadCount(forcedCount) {
+    var unreadCount = (typeof forcedCount === 'number')
+        ? forcedCount
+        : document.querySelectorAll('.msg-card[data-status="unread"]').length;
+
+    var badge = document.getElementById('msgBadgeCount');
+    var badgeText = document.getElementById('msgBadgeCountText');
+    var filterCount = document.getElementById('msgFilterUnreadCount');
+    var markAllBtn = document.getElementById('msgMarkAllReadBtn');
+
+    if (unreadCount > 0) {
+        if (badge) badge.style.display = 'inline-flex';
+        if (badgeText) badgeText.textContent = unreadCount + ' nouveau' + (unreadCount > 1 ? 'x' : '');
+        if (filterCount) {
+            filterCount.style.display = '';
+            filterCount.textContent = unreadCount;
+        }
+        if (markAllBtn) markAllBtn.style.display = '';
+    } else {
+        if (badge) badge.style.display = 'none';
+        if (filterCount) filterCount.style.display = 'none';
+        if (markAllBtn) markAllBtn.remove();
+    }
+
+    // Badges menu / topbar si présents
+    document.querySelectorAll('.msg-nav-badge, .ulif-msg-badge, [data-msg-unread-badge]').forEach(function (el) {
+        if (unreadCount > 0) {
+            el.textContent = unreadCount;
+            el.style.display = '';
+        } else {
+            el.style.display = 'none';
+        }
+    });
+}
+
+document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
-        document.querySelectorAll('.msg-card.open').forEach(card => {
+        document.querySelectorAll('.msg-card.open').forEach(function (card) {
             card.classList.remove('open');
         });
     }
     if ((e.ctrlKey || e.metaKey) && e.key === 'f') {
         e.preventDefault();
-        const searchInput = document.getElementById('msg_search_input');
+        var searchInput = document.getElementById('msg_search_input');
         if (searchInput) searchInput.focus();
     }
 });
 
-// Déclenche les animations d'entrée (façon stats.css)
 document.addEventListener('DOMContentLoaded', function () {
     var shell = document.getElementById('msg_page_shell');
     if (shell) requestAnimationFrame(function () { shell.classList.add('is-ready'); });
