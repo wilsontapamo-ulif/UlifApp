@@ -9,8 +9,7 @@
 <div class="section-contact-hero">
     <div class="container text-center">
         <span class="contact-badge" data-aos="fade-up" data-aos-duration="600"><?=t("contact_us_2")?></span>
-        <h1 class="contact-titre" data-aos="fade-up" data-aos-duration="700" data-aos-delay="100"><?=t("keep_touch")?></h1>
-        <p class="contact-soustitre" data-aos="fade-up" data-aos-duration="700" data-aos-delay="200"><?=t("we_stay")?></p>
+        <h1 class="contact-soustitre" data-aos="fade-up" data-aos-duration="700" data-aos-delay="200"><?=t("we_stay")?></h1>
     </div>
 </div>
 

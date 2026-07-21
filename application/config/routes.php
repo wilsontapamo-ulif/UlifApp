@@ -702,15 +702,18 @@ $route['(\w{2})?/?u/(:any)/(:any)/(:any)'] = 'Pages/u/$2/$3/$4';
 
 
 $route['add_message'] = 'Methods/add_message';
+$route['update_message'] = 'Methods/update_message';
+$route['update_faq'] = 'Methods/update_faq';
+$route['update_question'] = 'Methods/update_question';
+$route['update_partner'] = 'Methods/update_partner';
+$route['update_setting'] = 'Methods/update_setting';
 
 $route['(\w{2})?/?export_messages'] = 'Pages/export_messages';
 
-// Routes AJAX pour les messages (espace utilisateur)
+// Routes AJAX pour les messages (espace utilisateur) - PLACÉES AVANT la route générique !
 $route['(\w{2})?/?mark_message_read/(:any)'] = 'Pages/mark_message_read/$2';
 $route['(\w{2})?/?toggle_archive/(:any)'] = 'Pages/toggle_archive/$2';
 $route['(\w{2})?/?delete_user_message/(:any)'] = 'Pages/delete_user_message/$2';
-
-
 
 $route['(\w{2})/(.*)'] = '$2';
 

@@ -9,7 +9,6 @@
     <div class="container hero-about-content">
         <div class="row">
             <div class="col-sm-12 col-md-9">
-                <p class="hero-about-slogan"><?=t("slogan_about")?></p>
                 <h1 style="color: var(--ulif-primary);" class="hero-about-titre">ulif.app  <span style="color:#fff">— <?=t("sub_titre_about")?></span></h1>
                 <p class="hero-about-texte"><?=t("hero_about_texte")?></p>
                 <div class="hero-about-actions">
@@ -496,7 +495,6 @@ $galerie_mosaique = [
                 <p class="cta-texte"><?=t("cta_about_texte")?></p>
                 <div class="cta-actions">
                     <a href="<?=base_url().$lg.'/contact/'?>" class="btn-cta-primary"><?=t("btn_contact")?></a>
-                    <a href="<?=base_url().$lg.'/courses/'?>" class="btn-cta-outline"><?=t("btn_decouvrir")?></a>
                 </div>
             </div>
         </div>

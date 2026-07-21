@@ -34,6 +34,8 @@ class Admin_model extends CI_Model
 
     public $user_table = "user";
 
+    public $message_user_status_table = "message_user_status";
+
     public $rubrique_table = "rubrique";
 
 
@@ -1666,6 +1668,28 @@ class Admin_model extends CI_Model
      */
     public function get_unread_message_ids($id_user)
     {
+        if ($this->has_message_user_status_table()) {
+            $result = $this->db->select('message.id_message')
+                ->from('message')
+                ->join($this->message_user_status_table . ' mus', 'mus.id_message = message.id_message AND mus.id_user = ' . (int) $id_user, 'left')
+                ->where('message.show_user', 1)
+                ->where('message.is_deleted', 0)
+                ->where('COALESCE(mus.is_deleted, 0) = 0', NULL, FALSE)
+                ->where('COALESCE(mus.is_read, message.is_read_user) = 0', NULL, FALSE)
+                ->group_start()
+                    ->where('message.id_user', (int) $id_user)
+                    ->or_where('message.show_admin', 1)
+                ->group_end()
+                ->get()
+                ->result();
+
+            $ids = [];
+            foreach ($result as $row) {
+                $ids[] = $row->id_message;
+            }
+            return $ids;
+        }
+
         $result = $this->db->select('id_message')
             ->from('message')
             ->where('show_user', 1)
@@ -1699,6 +1723,11 @@ class Admin_model extends CI_Model
      */
     public function is_message_archived($id_message, $id_user)
     {
+        $status = $this->get_message_user_status($id_user, $id_message);
+        if ($status) {
+            return (bool) $status->is_archived;
+        }
+
         $message = $this->db->select('is_archived')
             ->from('message')
             ->where('id_message', (int) $id_message)
@@ -1712,6 +1741,28 @@ class Admin_model extends CI_Model
      */
     public function get_archived_message_ids($id_user)
     {
+        if ($this->has_message_user_status_table()) {
+            $result = $this->db->select('message.id_message')
+                ->from('message')
+                ->join($this->message_user_status_table . ' mus', 'mus.id_message = message.id_message AND mus.id_user = ' . (int) $id_user, 'inner')
+                ->where('message.show_user', 1)
+                ->where('message.is_deleted', 0)
+                ->where('mus.is_deleted', 0)
+                ->where('mus.is_archived', 1)
+                ->group_start()
+                    ->where('message.id_user', (int) $id_user)
+                    ->or_where('message.show_admin', 1)
+                ->group_end()
+                ->get()
+                ->result();
+
+            $ids = [];
+            foreach ($result as $row) {
+                $ids[] = $row->id_message;
+            }
+            return $ids;
+        }
+
         $result = $this->db->select('id_message')
             ->from('message')
             ->where('show_user', 1)
@@ -3223,6 +3274,64 @@ class Admin_model extends CI_Model
             ->row();
     }
 
+    public function search_users($cle="")
+    {
+        return $this->search_user($cle) ?: array();
+    }
+
+    private function has_message_user_status_table()
+    {
+        static $exists = NULL;
+
+        if ($exists === NULL) {
+            $exists = $this->db->table_exists($this->message_user_status_table);
+        }
+
+        return $exists;
+    }
+
+    private function get_message_user_status($id_user, $id_message)
+    {
+        if (!$this->has_message_user_status_table()) {
+            return FALSE;
+        }
+
+        return $this->db->select("*")
+            ->from($this->message_user_status_table)
+            ->where('id_user', (int) $id_user)
+            ->where('id_message', (int) $id_message)
+            ->get()
+            ->row();
+    }
+
+    private function save_message_user_status($id_user, $id_message, $data)
+    {
+        if (!$this->has_message_user_status_table()) {
+            return FALSE;
+        }
+
+        $id_user = (int) $id_user;
+        $id_message = (int) $id_message;
+        $current = $this->get_message_user_status($id_user, $id_message);
+        $data['updated_at'] = date('Y-m-d H:i:s');
+
+        if ($current) {
+            return $this->db->where('id_status', (int) $current->id_status)
+                ->update($this->message_user_status_table, $data);
+        }
+
+        $insert = array_merge(array(
+            'id_message' => $id_message,
+            'id_user' => $id_user,
+            'is_read' => 0,
+            'is_archived' => 0,
+            'is_deleted' => 0,
+            'created_at' => date('Y-m-d H:i:s'),
+        ), $data);
+
+        return $this->db->insert($this->message_user_status_table, $insert);
+    }
+
     /**
      * Messages visibles dans l'espace utilisateur :
      * - messages personnels (id_user) ex. rappels d'abonnement
@@ -3230,6 +3339,25 @@ class Admin_model extends CI_Model
      */
     public function get_user_messages($id_user, $debut = 0, $limit = 100)
     {
+        if ($this->has_message_user_status_table()) {
+            return $this->db->select('message.*')
+                ->select('COALESCE(mus.is_read, message.is_read_user) AS is_read_user', FALSE)
+                ->select('COALESCE(mus.is_archived, message.is_archived) AS is_archived', FALSE)
+                ->from('message')
+                ->join($this->message_user_status_table . ' mus', 'mus.id_message = message.id_message AND mus.id_user = ' . (int) $id_user, 'left')
+                ->where('message.show_user', 1)
+                ->where('message.is_deleted', 0)
+                ->where('COALESCE(mus.is_deleted, 0) = 0', NULL, FALSE)
+                ->group_start()
+                    ->where('message.id_user', (int) $id_user)
+                    ->or_where('message.show_admin', 1)
+                ->group_end()
+                ->order_by('message.date_envoi', 'DESC')
+                ->limit($limit, $debut)
+                ->get()
+                ->result();
+        }
+
         return $this->db->select("*")
             ->from('message')
             ->where('show_user', 1)
@@ -3250,6 +3378,20 @@ class Admin_model extends CI_Model
      */
     public function count_unread_user_messages($id_user)
     {
+        if ($this->has_message_user_status_table()) {
+            return (int) $this->db->from('message')
+                ->join($this->message_user_status_table . ' mus', 'mus.id_message = message.id_message AND mus.id_user = ' . (int) $id_user, 'left')
+                ->where('message.show_user', 1)
+                ->where('message.is_deleted', 0)
+                ->where('COALESCE(mus.is_deleted, 0) = 0', NULL, FALSE)
+                ->where('COALESCE(mus.is_read, message.is_read_user) = 0', NULL, FALSE)
+                ->group_start()
+                    ->where('message.id_user', (int) $id_user)
+                    ->or_where('message.show_admin', 1)
+                ->group_end()
+                ->count_all_results();
+        }
+
         return (int) $this->db->from('message')
             ->where('show_user', 1)
             ->group_start()
@@ -3265,6 +3407,16 @@ class Admin_model extends CI_Model
      */
     public function mark_user_messages_as_read($id_user)
     {
+        if ($this->has_message_user_status_table()) {
+            $messages = $this->get_user_messages($id_user, 0, 10000);
+
+            foreach ($messages as $message) {
+                $this->save_message_user_status($id_user, $message->id_message, array('is_read' => 1));
+            }
+
+            return TRUE;
+        }
+
         $this->db->where('show_user', 1)
             ->group_start()
                 ->where('id_user', (int) $id_user)
@@ -3280,17 +3432,12 @@ class Admin_model extends CI_Model
     public function mark_single_message_read($id_user, $id_message)
     {
         $message = $this->get_message((int) $id_message);
-        if (!$message || (int) $message->show_user !== 1) {
+        if (!$this->user_can_view_message($id_user, $message)) {
             return FALSE;
         }
 
-        $is_personal = !empty($message->id_user);
-        $can_access = $is_personal
-            ? ((int) $message->id_user === (int) $id_user)
-            : ((int) $message->show_admin === 1);
-
-        if (!$can_access) {
-            return FALSE;
+        if ($this->has_message_user_status_table()) {
+            return $this->save_message_user_status($id_user, $id_message, array('is_read' => 1));
         }
 
         $this->db->where('id_message', (int) $id_message)
@@ -3399,6 +3546,10 @@ class Admin_model extends CI_Model
             return FALSE;
         }
 
+        if ($this->has_message_user_status_table()) {
+            return $this->save_message_user_status($id_user, $id_message, array('is_read' => 1));
+        }
+
         $this->db->where('id_message', (int) $id_message)
             ->update('message', array('is_read_user' => 1));
 
@@ -3427,6 +3578,19 @@ class Admin_model extends CI_Model
             return FALSE;
         }
 
+        if ($this->has_message_user_status_table()) {
+            $status = $this->get_message_user_status($id_user, $id_message);
+            $current = $status ? (int) $status->is_archived : (int) $message->is_archived;
+            $nouvel_etat = $current ? 0 : 1;
+
+            $this->save_message_user_status($id_user, $id_message, array(
+                'is_archived' => $nouvel_etat,
+                'is_read' => 1,
+            ));
+
+            return (bool) $nouvel_etat;
+        }
+
         $nouvel_etat = $message->is_archived ? 0 : 1;
         $this->db->where('id_message', (int) $id_message)
             ->update('message', array('is_archived' => $nouvel_etat));
@@ -3453,6 +3617,13 @@ class Admin_model extends CI_Model
 
         if (!$can_access) {
             return FALSE;
+        }
+
+        if ($this->has_message_user_status_table()) {
+            return $this->save_message_user_status($id_user, $id_message, array(
+                'is_deleted' => 1,
+                'is_read' => 1,
+            ));
         }
 
         $this->db->where('id_message', (int) $id_message)

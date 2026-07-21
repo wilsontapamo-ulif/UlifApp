@@ -124,6 +124,20 @@
             </div>
         </div>
 
+        <?php
+        // Compter les messages par catégorie pour les filtres
+        $nb_total = count($messages);
+        $nb_lus = 0;
+        $nb_archives = 0;
+        foreach ($messages as $m) {
+            if ($m->est_archive) $nb_archives++;
+            if (!(int)$m->is_read_user && !in_array($m->id_message, $archived_ids)) $nb_lus++;
+        }
+        $nb_non_lus_calc = $nb_total - $nb_archives - $nb_lus;
+        if ($nb_non_lus_calc < 0) $nb_non_lus_calc = 0;
+        $nb_lus_calc = $nb_total - $nb_non_lus_calc - $nb_archives;
+        ?>
+
         <!-- TOAST CONTAINER -->
         <div class="msg-toast-container" id="msgToastContainer"></div>
 
@@ -273,7 +287,8 @@ function toggleMessageExpand(id) {
 
 // Marquer comme lu
 function markAsRead(id) {
-    const baseUrl = '<?=base_url()?>';
+    const baseUrl = '<?=base_url() . $lg . '/'?>';
+    showToast('Mise à jour...', 'info');
     fetch(baseUrl + 'mark_message_read/' + id, {
         method: 'POST',
         headers: {
@@ -292,14 +307,21 @@ function markAsRead(id) {
                 if (icon) { icon.className = 'fa fa-circle-o'; icon.style.color = '#ccc'; }
                 updateUnreadCount();
             }
+            showToast(data.message || 'Message marqué comme lu', 'success');
+        } else {
+            showToast(data.message || 'Erreur lors du marquage', 'error');
         }
     })
-    .catch(error => console.error('Error:', error));
+    .catch(error => {
+        console.error('Error:', error);
+        showToast('Erreur de connexion', 'error');
+    });
 }
 
 // Archiver/Désarchiver
 function toggleArchive(id) {
-    const baseUrl = '<?=base_url()?>';
+    const baseUrl = '<?=base_url() . $lg . '/'?>';
+    showToast('Mise à jour...', 'info');
     fetch(baseUrl + 'toggle_archive/' + id, {
         method: 'POST',
         headers: {
@@ -317,21 +339,27 @@ function toggleArchive(id) {
                 if (btn) btn.className = data.archived ? 'fa fa-undo' : 'fa fa-archive';
                 if (data.archived) {
                     card.classList.add('msg-card-archived');
-                    showToast('Message archivé', 'info');
                 } else {
                     card.classList.remove('msg-card-archived');
-                    showToast('Message désarchivé', 'info');
                 }
+                updateUnreadCount();
             }
+            showToast(data.message || (data.archived ? 'Message archivé' : 'Message désarchivé'), data.archived ? 'info' : 'success');
+        } else {
+            showToast(data.message || 'Erreur lors de l\'archivage', 'error');
         }
     })
-    .catch(error => console.error('Error:', error));
+    .catch(error => {
+        console.error('Error:', error);
+        showToast('Erreur de connexion', 'error');
+    });
 }
 
 // Suppression côté utilisateur (soft delete, ne touche pas les autres destinataires)
 function deleteUserMessage(id) {
     if (!confirm('Supprimer ce message ? Cette action est irréversible pour vous.')) return;
-    const baseUrl = '<?=base_url()?>';
+    const baseUrl = '<?=base_url() . $lg . '/'?>';
+    showToast('Suppression en cours...', 'info');
     fetch(baseUrl + 'delete_user_message/' + id, {
         method: 'POST',
         headers: { 'X-Requested-With': 'XMLHttpRequest' }
@@ -345,10 +373,15 @@ function deleteUserMessage(id) {
                 card.style.transform = 'translateX(20px)';
                 setTimeout(() => { card.remove(); updateUnreadCount(); }, 250);
             }
-            showToast('Message supprimé', 'info');
+            showToast(data.message || 'Message supprimé', 'success');
+        } else {
+            showToast(data.message || 'Erreur lors de la suppression', 'error');
         }
     })
-    .catch(error => console.error('Error:', error));
+    .catch(error => {
+        console.error('Error:', error);
+        showToast('Erreur de connexion', 'error');
+    });
 }
 
 // Mise à jour du compteur de non lus

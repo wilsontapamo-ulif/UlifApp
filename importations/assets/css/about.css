@@ -29,14 +29,14 @@ body:has(.hero-about) .ulif_header_flow_spacer {
     background-size: cover;
     background-position: center;
     overflow: hidden;
-    box-shadow: 0 4px 40px rgba(0,0,0,0.15);
+    box-shadow: 0 4px 500px rgba(0,0,0,0.15);
     padding: 100px 0 60px;
 }
 
 .hero-about-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(120deg, rgba(0,0,0,0.72) 0%, rgba(224,150,32,0.55) 100%);
+    background: linear-gradient(100deg, rgba(0,0,0,0.72) 0%, rgba(131, 90, 25, 0.55) 100%);
 }
 
 .hero-about::after {
@@ -669,7 +669,7 @@ body:has(.hero-about) .ulif_header_flow_spacer {
 .vision-titre-modern {
     font-size: 2.0rem;
     font-weight: 700;
-    background: linear-gradient(135deg, #ffffff 0%, #f0e6d0 30%, #E09620 60%, #f0e6d0 100%);
+    background: linear-gradient(135deg, #ffffff 0%, #f0e6d0 30%, #f3f5f0 60%, #f0e6d0 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -686,7 +686,7 @@ body:has(.hero-about) .ulif_header_flow_spacer {
     transform: translateX(-50%);
     width: 80px;
     height: 3px;
-    background: linear-gradient(90deg, transparent, #E09620, transparent);
+    background: linear-gradient(90deg, transparent, #b9760f, transparent);
     border-radius: 2px;
 }
 
@@ -1211,11 +1211,7 @@ body:has(.hero-about) .ulif_header_flow_spacer {
     }
 }
 
-/* Ligne décorative brillante centrée en bas */
-.section-valeurs .container {
-    position: relative;
-    z-index: 2;
-}
+
 
 .section-valeurs .container::after {
     content: '';
@@ -1255,7 +1251,7 @@ body:has(.hero-about) .ulif_header_flow_spacer {
 /* === CARTES VALEURS === */
 .valeur-card {
     background: #ffffff;
-    border: 1px solid rgba(224,150,32,0.08);
+    border: 2px solid rgba(224,150,32,0.08);
     border-radius: 20px;
     padding: 45px 30px 40px;
     height: 100%;
@@ -1447,7 +1443,7 @@ body:has(.hero-about) .ulif_header_flow_spacer {
    ÉQUIPE
    ============================================================ */
 .section-equipe {
-    padding: 80px 0;
+    padding: 70px 0;
     background: linear-gradient(135deg, #faf7f4 0%, #f5f0eb 50%, #faf7f4 100%);
     position: relative;
     box-shadow: inset 0 4px 30px rgba(0,0,0,0.02), 0 8px 40px rgba(0,0,0,0.04);
@@ -1527,8 +1523,7 @@ body:has(.hero-about) .ulif_header_flow_spacer {
     position: relative;
     min-width: 220px;
 }
-
-.membre-card::before {
+ .membre-card::before {
     content: '';
     position: absolute;
     bottom: 0;
@@ -1925,7 +1920,7 @@ body:has(.hero-about) .ulif_header_flow_spacer {
         text-align: center; 
     }
     .hero-about-overlay {
-        background: linear-gradient(120deg, rgba(0,0,0,0.85) 0%, rgba(224,150,32,0.65) 100%);
+        background: linear-gradient(120deg, rgba(0,0,0,0.85) 0%, rgba(63, 45, 17, 0.65) 100%);
     }
     .hero-about-texte { 
         margin-left: auto; 
@@ -2126,7 +2121,7 @@ body:has(.hero-about) .ulif_header_flow_spacer {
     
     /* Cards valeurs carrées en mobile */
     .valeur-card {
-        min-height: 320px;
+        min-height: 300px;
         display: flex;
         flex-direction: column;
         justify-content: center;
@@ -2136,7 +2131,7 @@ body:has(.hero-about) .ulif_header_flow_spacer {
     .vision-cards-container::-webkit-scrollbar,
     .equipe-scroll-wrapper::-webkit-scrollbar,
     .section-valeurs .valeurs-row::-webkit-scrollbar {
-        height: 5px;
+        height: 3px;
     }
 
     .vision-cards-container::-webkit-scrollbar-thumb,
@@ -2162,9 +2157,9 @@ body:has(.hero-about) .ulif_header_flow_spacer {
         margin: 0 0 10px;
         letter-spacing: 0.5px;
         animation: swipeHintPulse 1.8s ease-in-out infinite;
-    }
+    } 
 
-    @keyframes swipeHintPulse {
+     @keyframes swipeHintPulse {
         0%, 100% { opacity: 0.5; transform: translateX(0); }
         50% { opacity: 1; transform: translateX(4px); }
     }

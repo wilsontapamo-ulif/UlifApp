@@ -68,7 +68,10 @@
 
 /* ============================================================
    GRILLAGE PLEIN ÉCRAN — même technique que stats.css :
-/* /*   */
+   un fond fixe posé sur l'ancêtre .user_space, qui recouvre
+   toute la page (y compris derrière la topbar), avec la
+   topbar rendue semi-transparente pour laisser voir la grille.
+   ============================================================ */
 .content_userspace.messages-modern-wrapper {
     background: transparent;
     padding: 0;
@@ -96,7 +99,55 @@
     background-position: 0 0, 0 0, 24px 24px !important;
 }
 
+.user_space:has(.messages-modern-wrapper) > .container-fluid,
+.user_space:has(.messages-modern-wrapper) > .container-fluid > .row {
+    position: relative;
+    z-index: 1;
+    background: transparent !important;
+}
 
+.user_space:has(.messages-modern-wrapper) .ulif-dashboard-topbar-shell {
+    position: relative;
+    z-index: 2;
+    background: transparent !important;
+}
+
+.user_space:has(.messages-modern-wrapper) .ulif-global-search {
+    background: rgba(255, 255, 255, 0.42) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-color: rgba(224, 150, 32, 0.22) !important;
+    box-shadow: 0 4px 18px rgba(34, 28, 17, 0.06);
+}
+
+.user_space:has(.messages-modern-wrapper) .ulif-icon-button,
+.user_space:has(.messages-modern-wrapper) .ulif-profile-pill {
+    background: rgba(255, 255, 255, 0.42) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-color: rgba(224, 150, 32, 0.22) !important;
+    box-shadow: 0 4px 14px rgba(34, 28, 17, 0.05);
+}
+
+.user_space:has(.messages-modern-wrapper) .ulif_mobile_header_bar--user {
+    background: rgba(255, 255, 255, 0.4) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(224, 150, 32, 0.14) !important;
+    box-shadow: none !important;
+}
+
+.user_space:has(.messages-modern-wrapper) .ulif_mobile_header_bar--user .ulif_mobile_header_icon_link {
+    background: rgba(255, 255, 255, 0.4) !important;
+    border-color: rgba(224, 150, 32, 0.18) !important;
+}
+
+/* Repli si :has() n'est pas supporté : le grillage local du shell reste visible */
+@supports not selector(:has(*)) {
+    .msg-page-shell {
+        min-height: 70vh;
+    }
+}
 
 /* Fade-in progressif à l'entrée, comme sur la page statistiques */
 .msg-reveal {
@@ -1573,10 +1624,7 @@ textarea.msg-form-control {
    MODALE "NOUVEAU MESSAGE" — entièrement manquante jusqu'ici
    ============================================================ */
 .msg-modal-modern .modal-dialog {
-    display: flex;
-    align-items: center;
-    min-height: calc(100% - 3.5rem);
-    margin: 1.75rem auto;
+    margin-top: 6vh;
 }
 
 .msg-modal-glass {
@@ -1849,6 +1897,128 @@ textarea.msg-form-control-modern {
     max-height: 160px;
     overflow-y: auto;
     margin-top: 6px;
+}
+
+/* ============================================================
+   RECHERCHE MULTI-DESTINATAIRES (debounce + checkboxes + tags)
+   ============================================================ */
+.msg-user-search-results {
+    position: relative;
+    max-height: 0;
+    overflow: hidden;
+    border-radius: var(--msg-radius-sm);
+    margin-top: 0;
+    transition: max-height 0.25s ease, margin-top 0.25s ease;
+    background: #fff;
+    border: 1px solid transparent;
+}
+
+.msg-user-search-results.is-open {
+    max-height: 220px;
+    overflow-y: auto;
+    margin-top: 8px;
+    border-color: var(--msg-card-border);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.msg-user-search-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    cursor: pointer;
+    transition: background var(--msg-transition);
+    margin: 0;
+}
+
+.msg-user-search-item:hover {
+    background: rgba(224, 150, 32, 0.06);
+}
+
+.msg-user-search-item input[type="checkbox"] {
+    accent-color: var(--msg-primary);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.msg-user-search-item-avatar {
+    width: 26px;
+    height: 26px;
+    min-width: 26px;
+    border-radius: 50%;
+    background: rgba(224, 150, 32, 0.1);
+    color: var(--msg-primary-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+}
+
+.msg-user-search-item-label {
+    font-size: 0.84rem;
+    color: var(--msg-text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.msg-user-search-loading,
+.msg-user-search-empty {
+    padding: 14px 12px;
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--msg-text-muted);
+}
+
+.msg-selected-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.msg-user-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(224, 150, 32, 0.1);
+    color: var(--msg-primary-dark);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 6px 8px 6px 12px;
+    border-radius: 20px;
+    animation: msgFadeInUp 0.25s ease both;
+}
+
+.msg-user-tag button {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(224, 150, 32, 0.2);
+    color: var(--msg-primary-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    cursor: pointer;
+    transition: all var(--msg-transition);
+}
+
+.msg-user-tag button:hover {
+    background: var(--msg-primary);
+    color: #fff;
+    transform: rotate(90deg);
+}
+
+.msg-recipient-hint {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    color: var(--msg-text-muted);
+    margin: 10px 0 0;
 }
 
 .msg-recipient-result-item {

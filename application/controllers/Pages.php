@@ -4982,9 +4982,7 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
             $data["messages"] = $this->admin_model->get_user_messages($_SESSION["id_user"], 0, 100);
             $data["archived_message_ids"] = $this->admin_model->get_archived_message_ids($_SESSION["id_user"]);
 
-            $this->admin_model->mark_user_messages_as_read($_SESSION["id_user"]);
-
-            $data["unread_messages_count"] = 0;
+            $data["unread_messages_count"] = $this->admin_model->count_unread_user_messages($_SESSION["id_user"]);
 
             $nbre_page = 0;
 
@@ -6300,8 +6298,9 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
 
     /**
      * AJAX : Marquer un message comme lu (espace utilisateur)
+     * Note: méthode suffixée _post car REST_Controller utilise la convention method_http()
      */
-    public function mark_message_read($id_message)
+    public function mark_message_read_post($id_message)
     {
         $id_user = isset($_SESSION["id_user"]) ? $_SESSION["id_user"] : null;
         if (!$id_user) {
@@ -6314,9 +6313,17 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
     }
 
     /**
+     * AJAX : Marquer comme lu - version GET pour compatibilité
+     */
+    public function mark_message_read($id_message)
+    {
+        $this->mark_message_read_post($id_message);
+    }
+
+    /**
      * AJAX : Archiver/Désarchiver un message (espace utilisateur)
      */
-    public function toggle_archive($id_message)
+    public function toggle_archive_post($id_message)
     {
         $id_user = isset($_SESSION["id_user"]) ? $_SESSION["id_user"] : null;
         if (!$id_user) {
@@ -6333,9 +6340,17 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
     }
 
     /**
+     * AJAX : Archiver/Désarchiver - version GET pour compatibilité
+     */
+    public function toggle_archive($id_message)
+    {
+        $this->toggle_archive_post($id_message);
+    }
+
+    /**
      * AJAX : Supprimer un message côté utilisateur (soft delete)
      */
-    public function delete_user_message($id_message)
+    public function delete_user_message_post($id_message)
     {
         $id_user = isset($_SESSION["id_user"]) ? $_SESSION["id_user"] : null;
         if (!$id_user) {
@@ -6345,6 +6360,14 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
 
         $result = $this->admin_model->delete_user_message($id_message, $id_user);
         echo json_encode(['success' => $result, 'message' => $result ? 'Message supprimé' : 'Erreur lors de la suppression']);
+    }
+
+    /**
+     * AJAX : Supprimer - version GET pour compatibilité
+     */
+    public function delete_user_message($id_message)
+    {
+        $this->delete_user_message_post($id_message);
     }
 
 }
