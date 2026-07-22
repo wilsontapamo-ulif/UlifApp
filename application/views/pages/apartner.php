@@ -169,15 +169,18 @@
 
                             <td>
 
-                                <a class="ico_edit" href="<?=base_url().'a/partner_update/'.$rubrique->id_partner?>" ><i class="fa fa-edit"></i></a>
+                                <!-- Actions partenaires : alignées horizontalement (desktop + mobile). -->
+                                <div class="ulif-admin-ops">
 
-                                <!-- Button trigger modal -->
+                                    <a class="ico_edit" href="<?=base_url().'a/partner_update/'.$rubrique->id_partner?>" aria-label="Modifier"><i class="fa fa-edit"></i></a>
 
-                                <a href="#" class="ico_edit" data-toggle="modal" data-target="<?= '#preview'.$i ?>">
+                                    <a href="#" class="ico_edit" data-toggle="modal" data-target="<?= '#preview'.$i ?>" aria-label="Supprimer">
 
-                                    <i class="fa fa-window-close"></i>
+                                        <i class="fa fa-trash"></i>
 
-                                </a>
+                                    </a>
+
+                                </div>
 
                                 <!-- Modal -->
 

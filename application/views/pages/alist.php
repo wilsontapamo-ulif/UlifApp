@@ -844,7 +844,7 @@
 
                 .pagination strong {
 
-                    background-color: #2196F3;
+                    background-color: #E09620;
 
                     padding: 10px;
 
@@ -1088,15 +1088,15 @@ function ExportToExcel(type, fn, dl) {
 
 
 
-    /* Add a grey background color to the table header and on hover */
+    /* Hover orange ULiF (aligné sur les autres tableaux admin). */
 
 
 
-    background-color: #1b69c0;
+    background-color: rgba(224, 150, 32, 0.14);
 
 
 
-    color: white;
+    color: #111111;
 
 
 

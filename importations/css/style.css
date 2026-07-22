@@ -10159,6 +10159,9 @@ html
 
         left: 8px;
 
+        /* Safe-area hors de la pilule → les icônes restent centrées dans le track. */
+        padding-bottom: env(safe-area-inset-bottom);
+
         position: fixed;
 
         right: 8px;
@@ -10169,7 +10172,7 @@ html
 
     .ulif_bottom_nav_track {
 
-        align-items: stretch;
+        align-items: center;
 
         background-color: #FFFFFF;
 
@@ -10181,7 +10184,8 @@ html
 
         justify-content: space-between;
 
-        padding: 6px 4px calc(20px + env(safe-area-inset-bottom));
+        /* Padding vertical équilibré (plus de gros bas qui poussait le contenu vers le haut). */
+        padding: 10px 6px;
 
     }
 
@@ -10203,7 +10207,7 @@ html
 
         min-width: 0;
 
-        padding: 4px 2px;
+        padding: 6px 2px;
 
         text-align: center;
 
@@ -10298,7 +10302,7 @@ html
 
         flex: 0 0 auto; /* Largeur fixe pour le bouton surélevé. */
 
-        margin-top: -18px; /* Remonte le bouton au-dessus de la barre. */
+        margin-top: -12px; /* Légèrement au-dessus, sans déséquilibrer le track. */
 
         padding: 0 4px; /* Espacement latéral minimal. */
 
@@ -10340,7 +10344,267 @@ html
 
     }
 
-    /* Grille du menu hub « + » admin (page amore). */
+    /* Bouton hub = <button> : reset styles navigateur. */
+    button.ulif_bottom_nav_item--hub {
+        appearance: none;
+        -webkit-appearance: none;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        font: inherit;
+        color: inherit;
+    }
+
+    button.ulif_bottom_nav_item--hub.is-open .ulif_bottom_nav_hub_btn {
+        background-color: #111111;
+        transform: rotate(45deg);
+        transition: transform 0.25s ease, background-color 0.2s ease;
+    }
+
+    .ulif_bottom_nav_hub_btn {
+        transition: transform 0.25s ease, background-color 0.2s ease;
+    }
+
+    /* ========== Panneau hub « + » : slide bas → haut, couvre la bottom nav ========== */
+    .ulif_admin_hub_sheet {
+        --ulif-hub-duration: 5.5s;
+        --ulif-hub-accent: #E09620;
+        --ulif-hub-accent-rgb: 224, 150, 32;
+        /* Aligné sur .ulif_bottom_nav (left/right/bottom) pour recouvrir le track. */
+        position: fixed;
+        left: 8px;
+        right: 8px;
+        bottom: 10px;
+        z-index: 12050; /* Au-dessus de .ulif_bottom_nav (5001). */
+        max-height: min(72vh, 520px);
+        border-radius: 28px;
+        opacity: 1;
+        /* Part entièrement sous l’écran, remonte pour couvrir le menu. */
+        transform: translateY(calc(100% + 32px));
+        transition: transform 0.4s cubic-bezier(0.22, 0.9, 0.28, 1);
+        pointer-events: none;
+        visibility: hidden;
+    }
+
+    .ulif_admin_hub_sheet.is-open {
+        transform: translateY(0);
+        pointer-events: auto;
+        visibility: visible;
+    }
+
+    .ulif_admin_hub_sheet.is-leaving {
+        transform: translateY(calc(100% + 32px));
+        pointer-events: none;
+        visibility: visible;
+    }
+
+    /* Ancien contour rotatif désactivé. */
+    .ulif_admin_hub_sheet__border {
+        display: none !important;
+    }
+
+    .ulif_admin_hub_sheet__inner {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        max-height: inherit;
+        margin: 0;
+        /* Padding bas pour recouvrir confortablement la barre de nav. */
+        padding: 16px 14px calc(22px + env(safe-area-inset-bottom));
+        border-radius: 28px;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.94));
+        border: 1px solid rgba(224, 150, 32, 0.28);
+        border-left: 4px solid var(--ulif-hub-accent);
+        box-shadow: 0 18px 50px rgba(16, 28, 44, 0.22), 0 4px 18px rgba(224, 150, 32, 0.2);
+        overflow: hidden;
+        backdrop-filter: blur(18px) saturate(140%);
+        -webkit-backdrop-filter: blur(18px) saturate(140%);
+        min-height: calc(78px + env(safe-area-inset-bottom));
+    }
+
+    /*
+     * Bordure orange du formulaire : se consomme autour
+     * (même logique timer que .ulif-app-toast__progress).
+     */
+    .ulif_admin_hub_sheet__trace {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 5;
+        overflow: visible;
+        border-radius: inherit;
+    }
+
+    .ulif_admin_hub_sheet__trace rect {
+        fill: none;
+        /* Orange discret — moins visible que le plein #E09620. */
+        stroke: rgba(var(--ulif-hub-accent-rgb), 0.38);
+        stroke-width: 2;
+        vector-effect: non-scaling-stroke;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-dasharray: 100;
+        stroke-dashoffset: 0;
+        opacity: 1;
+    }
+
+    .ulif_admin_hub_sheet.is-open .ulif_admin_hub_sheet__trace rect {
+        animation: ulif_admin_hub_border_progress var(--ulif-hub-duration) linear forwards;
+    }
+
+    @keyframes ulif_admin_hub_border_progress {
+        from { stroke-dashoffset: 0; }
+        to { stroke-dashoffset: 100; }
+    }
+
+    .ulif_admin_hub_sheet__head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    .ulif_admin_hub_sheet__icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: rgba(224, 150, 32, 0.14);
+        border: 1px solid rgba(224, 150, 32, 0.35);
+        color: #E09620;
+        font-size: 1.05rem;
+        flex-shrink: 0;
+    }
+
+    .ulif_admin_hub_sheet__titles {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .ulif_admin_hub_sheet__titles strong {
+        color: #111111;
+        font-size: 0.92rem;
+        font-weight: 800;
+        line-height: 1.2;
+    }
+
+    .ulif_admin_hub_sheet__titles span {
+        color: #111111;
+        opacity: 0.65;
+        font-size: 0.72rem;
+        font-weight: 600;
+    }
+
+    .ulif_admin_hub_sheet__grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        overflow-y: auto;
+        max-height: min(42vh, 280px);
+        padding-bottom: 8px;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .ulif_admin_hub_sheet__link {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 72px;
+        padding: 10px 6px;
+        border-radius: 12px;
+        background: #ffffff;
+        border: 1px solid rgba(17, 17, 17, 0.1);
+        color: #111111;
+        text-decoration: none;
+        text-align: center;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .ulif_admin_hub_sheet__link .fa {
+        color: #E09620;
+        font-size: 1.1rem;
+    }
+
+    .ulif_admin_hub_sheet__link span {
+        font-size: 0.62rem;
+        font-weight: 700;
+        line-height: 1.2;
+        color: #111111;
+    }
+
+    .ulif_admin_hub_sheet__link:hover,
+    .ulif_admin_hub_sheet__link:focus {
+        text-decoration: none;
+        border-color: #E09620;
+        background: rgba(224, 150, 32, 0.1);
+        transform: translateY(-2px);
+        color: #111111;
+    }
+
+    .ulif_admin_hub_sheet__link--logout {
+        border-color: rgba(17, 17, 17, 0.35);
+    }
+
+    .ulif_admin_hub_sheet__link--logout .fa {
+        color: #111111;
+    }
+
+    /* Barre de progression bas — orange doux (même logique toast, moins saturé). */
+    .ulif_admin_hub_sheet__progress {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 2px;
+        background: rgba(var(--ulif-hub-accent-rgb), 0.1);
+        overflow: hidden;
+        z-index: 3;
+    }
+
+    .ulif_admin_hub_sheet__progress::after {
+        content: "";
+        display: block;
+        height: 100%;
+        width: 100%;
+        background: linear-gradient(
+            90deg,
+            rgba(var(--ulif-hub-accent-rgb), 0.15),
+            rgba(var(--ulif-hub-accent-rgb), 0.42)
+        );
+        transform-origin: left center;
+        transform: scaleX(1);
+    }
+
+    .ulif_admin_hub_sheet.is-open .ulif_admin_hub_sheet__progress::after {
+        animation: ulif_admin_hub_progress var(--ulif-hub-duration) linear forwards;
+    }
+
+    @keyframes ulif_admin_hub_progress {
+        from { transform: scaleX(1); }
+        to { transform: scaleX(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .ulif_admin_hub_sheet,
+        .ulif_admin_hub_sheet__trace rect,
+        .ulif_admin_hub_sheet__progress::after,
+        .ulif_bottom_nav_hub_btn {
+            animation: none !important;
+            transition: none !important;
+        }
+    }
+
+    /* Grille du menu hub « + » admin (page amore — fallback desktop). */
     .ulif_admin_more_grid {
 
         display: grid; /* Grille responsive. */

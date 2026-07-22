@@ -449,3 +449,163 @@
         margin-right: 0;
     }
 }
+
+/* ========== Menu latéral admin — collapse icônes (desktop) ========== */
+@media (min-width: 768px) {
+    .ulif-admin-sidebar.menu_droite {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 5000;
+        overflow-x: hidden;
+        overflow-y: auto;
+        width: 16.66666667%;
+        max-width: 16.66666667%;
+        transition:
+            width 0.45s cubic-bezier(0.22, 0.9, 0.28, 1),
+            max-width 0.45s cubic-bezier(0.22, 0.9, 0.28, 1),
+            padding 0.45s cubic-bezier(0.22, 0.9, 0.28, 1);
+        will-change: width;
+    }
+
+    .ulif-admin-sidebar__top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 8px;
+        position: relative;
+    }
+
+    .ulif-admin-sidebar__brand {
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+
+    .ulif-admin-sidebar__brand .logo_user_space {
+        transition: width 0.35s ease, max-height 0.35s ease, margin 0.35s ease;
+    }
+
+    .ulif-admin-sidebar__toggle {
+        appearance: none;
+        -webkit-appearance: none;
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        margin-top: 4px;
+        padding: 0;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.08);
+        color: #ffffff;
+        cursor: pointer;
+        transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .ulif-admin-sidebar__toggle:hover,
+    .ulif-admin-sidebar__toggle:focus {
+        background: rgba(224, 150, 32, 0.85);
+        border-color: #E09620;
+        color: #ffffff;
+        outline: none;
+    }
+
+    .ulif-admin-sidebar__toggle .fa {
+        font-size: 16px;
+        line-height: 1;
+    }
+
+    .ulif-admin-sidebar #menu_user a {
+        transition: padding 0.35s ease, gap 0.35s ease, justify-content 0.35s ease;
+    }
+
+    .ulif-admin-menu__label {
+        display: inline-block;
+        max-width: 160px;
+        overflow: hidden;
+        white-space: nowrap;
+        opacity: 1;
+        transition:
+            opacity 0.28s ease,
+            max-width 0.4s cubic-bezier(0.22, 0.9, 0.28, 1),
+            margin 0.35s ease;
+    }
+
+    /* Contenu : transition douce quand le menu se réduit. */
+    .user_space .row > .offset-md-2.col-md-9,
+    .user_space .row > .offset-md-2.col-md-10,
+    .user_space .row > .offset-md-2.col-md-8 {
+        transition:
+            margin-left 0.45s cubic-bezier(0.22, 0.9, 0.28, 1),
+            width 0.45s cubic-bezier(0.22, 0.9, 0.28, 1),
+            max-width 0.45s cubic-bezier(0.22, 0.9, 0.28, 1),
+            flex-basis 0.45s cubic-bezier(0.22, 0.9, 0.28, 1);
+    }
+
+    /* État réduit : largeur icônes uniquement. */
+    body.ulif-admin-sidebar-collapsed .ulif-admin-sidebar.menu_droite {
+        width: 72px;
+        max-width: 72px;
+        flex: 0 0 72px;
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+    }
+
+    body.ulif-admin-sidebar-collapsed .ulif-admin-sidebar__brand .logo_user_space {
+        width: 40px !important;
+        max-height: 40px;
+        margin: 0 auto 0 !important;
+    }
+
+    body.ulif-admin-sidebar-collapsed .ulif-admin-sidebar__top {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    body.ulif-admin-sidebar-collapsed .ulif-admin-sidebar__toggle {
+        margin-top: 0;
+    }
+
+    body.ulif-admin-sidebar-collapsed .ulif-admin-menu__label {
+        opacity: 0;
+        max-width: 0;
+        margin: 0;
+        pointer-events: none;
+    }
+
+    body.ulif-admin-sidebar-collapsed .ulif-admin-sidebar #menu_user a {
+        justify-content: center;
+        gap: 0;
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+    }
+
+    body.ulif-admin-sidebar-collapsed .ulif-admin-sidebar #menu_user a .fa {
+        font-size: 16px;
+        margin: 0;
+    }
+
+    /* La page gagne l’espace à droite du menu réduit. */
+    body.ulif-admin-sidebar-collapsed .user_space .row > .offset-md-2.col-md-9,
+    body.ulif-admin-sidebar-collapsed .user_space .row > .offset-md-2.col-md-10,
+    body.ulif-admin-sidebar-collapsed .user_space .row > .offset-md-2.col-md-8 {
+        margin-left: 72px !important;
+        width: calc(100% - 72px) !important;
+        max-width: calc(100% - 72px) !important;
+        flex: 0 0 calc(100% - 72px) !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ulif-admin-sidebar.menu_droite,
+    .ulif-admin-menu__label,
+    .user_space .row > .offset-md-2.col-md-9,
+    .user_space .row > .offset-md-2.col-md-10,
+    .ulif-admin-sidebar__brand .logo_user_space {
+        transition: none !important;
+    }
+}

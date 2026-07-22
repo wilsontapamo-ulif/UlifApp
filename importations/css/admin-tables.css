@@ -11,25 +11,50 @@
     --ulif-admin-radius: 16px;
 }
 
-/* ========== Carte tableau ========== */
+/* ========== Carte tableau — ombre unifiée orange/noir (toutes pages admin) ========== */
 .content_userspace .ulif-admin-table-card,
+.content_userspace .ulif-admin-table-card.mb-2,
 .content_userspace .card.arrondi.table-responsive,
 .content_userspace .card.rounded.table-responsive,
 .content_userspace .table-responsive.card.rounded,
 .content_userspace .card.arrondi:has(> .table),
 .content_userspace .card.arrondi:has(> table) {
-    background: var(--ulif-admin-surface);
-    border: 1px solid rgba(17, 17, 17, 0.1);
+    background: var(--ulif-admin-surface) !important;
+    border: 1px solid rgba(224, 150, 32, 0.28) !important;
     border-radius: var(--ulif-admin-radius) !important;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 12px 30px rgba(224, 150, 32, 0.18), 0 4px 14px rgba(17, 17, 17, 0.08) !important;
     padding: 0 !important;
     overflow: hidden;
     margin-bottom: 1.25rem;
+    animation: ulif_admin_table_shadow_swap 6s ease-in-out infinite;
 }
+
+@keyframes ulif_admin_table_shadow_swap {
+    0%, 100% {
+        box-shadow: 0 12px 30px rgba(224, 150, 32, 0.16), 0 4px 12px rgba(17, 17, 17, 0.08) !important;
+        border-color: rgba(224, 150, 32, 0.28) !important;
+    }
+    50% {
+        box-shadow: 0 16px 36px rgba(224, 150, 32, 0.28), 0 6px 16px rgba(17, 17, 17, 0.1) !important;
+        border-color: rgba(224, 150, 32, 0.5) !important;
+    }
+}
+
 
 .content_userspace .ulif-admin-table-card {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+}
+
+/* Page utilisateurs : neutralise l’ancien hover bleu inline. */
+.content_userspace #tbl_exporttable_to_xls.ulif-admin-table tbody tr:hover td,
+.content_userspace #tbl_exporttable_to_xls tbody tr:hover td {
+    background-color: rgba(224, 150, 32, 0.1) !important;
+    color: #111111 !important;
+}
+
+.content_userspace #tbl_exporttable_to_xls tbody tr:hover td:first-child {
+    box-shadow: inset 3px 0 0 #E09620;
 }
 
 /* ========== Tableau ========== */
@@ -108,8 +133,31 @@
 .content_userspace .card.rounded > .table.table-hover tbody tr:hover td,
 .content_userspace .table-responsive.card > .table.table-hover tbody tr:hover td,
 .content_userspace .card.arrondi > .table tbody tr:hover td {
-    background-color: var(--ulif-admin-orange-soft) !important;
+    background-color: rgba(224, 150, 32, 0.1) !important;
 }
+
+/* Accent orange sur la ligne au survol */
+.content_userspace .ulif-admin-table tbody tr,
+.content_userspace .ulif-admin-table-card > .table tbody tr {
+    transition: transform 0.18s ease;
+}
+
+.content_userspace .ulif-admin-table tbody tr:hover td:first-child,
+.content_userspace .ulif-admin-table-card > .table tbody tr:hover td:first-child {
+    box-shadow: inset 3px 0 0 #E09620;
+}
+
+.content_userspace .ulif-admin-table tbody tr:hover .ulif-admin-rank-badge,
+.content_userspace .ulif-admin-table-card > .table tbody tr:hover .ulif-admin-rank-badge {
+    background: #E09620;
+    color: #111111;
+    transform: scale(1.06);
+}
+
+.content_userspace .ulif-admin-rank-badge {
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
 
 .content_userspace .ulif-admin-table tbody tr:last-child td,
 .content_userspace .ulif-admin-table-card > .table tbody tr:last-child td,
@@ -178,12 +226,31 @@
 .content_userspace .card.arrondi .table .img-thumbnail,
 .content_userspace .card.rounded .table .img-thumbnail,
 .content_userspace .table-responsive.card .img-thumbnail {
-    border-radius: 10px;
-    border: 1px solid rgba(17, 17, 17, 0.12);
-    box-shadow: none;
+    border-radius: 12px;
+    border: 2px solid #111111;
+    box-shadow: 0 4px 12px rgba(224, 150, 32, 0.2);
     object-fit: cover;
     max-height: 56px;
     width: auto;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.content_userspace .ulif-admin-table tbody tr:hover .img-thumbnail,
+.content_userspace .ulif-admin-table-card tbody tr:hover .img-thumbnail {
+    transform: scale(1.05);
+    border-color: #E09620;
+    box-shadow: 0 8px 18px rgba(224, 150, 32, 0.35);
+}
+
+/* Groupe d’actions horizontal (partenaires et autres). */
+.content_userspace .ulif-admin-ops {
+    display: inline-flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    white-space: nowrap;
 }
 
 /* Actions */
@@ -197,12 +264,20 @@
     justify-content: center;
     width: 36px;
     height: 36px;
-    margin: 0 3px;
+    margin: 0;
     border-radius: 999px;
     color: #ffffff;
     background: #111111;
-    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    border: 1px solid #111111;
+    box-shadow: 0 4px 10px rgba(17, 17, 17, 0.18);
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     text-decoration: none;
+    flex-shrink: 0;
+}
+
+.content_userspace .ulif-admin-table .ico_edit .fa-edit,
+.content_userspace .ulif-admin-table-card .ico_edit .fa-edit {
+    color: #E09620;
 }
 
 .content_userspace .ulif-admin-table .ico_edit:hover,
@@ -210,11 +285,31 @@
 .content_userspace .card.arrondi .table .ico_edit:hover,
 .content_userspace .card.rounded .table .ico_edit:hover,
 .content_userspace .table-responsive.card .ico_edit:hover {
-    background: var(--ulif-admin-orange);
+    background: #E09620;
+    border-color: #E09620;
     color: #111111;
     text-decoration: none;
-    transform: translateY(-1px);
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 8px 18px rgba(224, 150, 32, 0.4);
 }
+
+.content_userspace .ulif-admin-table .ico_edit:hover .fa,
+.content_userspace .ulif-admin-table-card .ico_edit:hover .fa {
+    color: #111111;
+}
+
+.content_userspace .ulif-admin-table .ico_edit .fa-trash,
+.content_userspace .ulif-admin-table .ico_edit .fa-window-close,
+.content_userspace .ulif-admin-table-card .ico_edit .fa-trash,
+.content_userspace .ulif-admin-table-card .ico_edit .fa-window-close {
+    color: #ffffff;
+}
+
+.content_userspace .ulif-admin-table .ico_edit:has(.fa-trash),
+.content_userspace .ulif-admin-table-card .ico_edit:has(.fa-trash) {
+    background: #111111;
+}
+
 
 /* Titres au-dessus des tableaux */
 .content_userspace .titre_form .fa,
@@ -279,4 +374,34 @@
         padding: 0.75rem 0.8rem !important;
         font-size: 0.84rem;
     }
+
+    /* Mobile : actions toujours en ligne et visibles. */
+    .content_userspace .ulif-admin-ops {
+        gap: 6px;
+    }
+
+    .content_userspace .ulif-admin-table .ico_edit,
+    .content_userspace .ulif-admin-table-card .ico_edit {
+        width: 34px;
+        height: 34px;
+    }
+
+    .content_userspace .ulif-admin-table-card,
+    .content_userspace .ulif-admin-table-card.mb-2,
+    .content_userspace .card.arrondi.table-responsive,
+    .content_userspace .card.rounded.table-responsive {
+        /* Même ombre orange que desktop — pas de gris noir distinct. */
+        animation: ulif_admin_table_shadow_swap 6s ease-in-out infinite;
+        box-shadow: 0 12px 30px rgba(224, 150, 32, 0.18), 0 4px 14px rgba(17, 17, 17, 0.08) !important;
+        border-color: rgba(224, 150, 32, 0.28) !important;
+    }
 }
+
+@media (prefers-reduced-motion: reduce) {
+    .content_userspace .ulif-admin-table-card,
+    .content_userspace .card.arrondi.table-responsive,
+    .content_userspace .card.rounded.table-responsive {
+        animation: none;
+    }
+}
+

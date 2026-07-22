@@ -100,5 +100,6 @@ $config['bottom_nav_page_aliases'] = array(
     ),
     'admin' => array(
         'product' => 'acourses',
+        /* Le hub « + » n’est plus une page : amore ne marque plus l’onglet hub actif. */
     ),
 );
