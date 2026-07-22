@@ -20,7 +20,7 @@ $settings_target_lang = ($lg === 'en') ? 'fr' : 'en';
 $settings_lang_code = strtoupper($lg === 'en' ? 'en' : 'fr');
 $settings_lang_label = ($lg === 'en') ? t('settings_language_english') : t('settings_language_french');
 ?>
-<link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/settings.css' ?>?v=20260716b">
+<link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/settings.css' ?>?v=20260722a">
 
 <div class="col-12 col-md-10 offset-md-2 ulif_settings_col">
     <div class="content_userspace w-100 h-100 ulif_settings_shell" id="account-settings">
@@ -36,14 +36,20 @@ $settings_lang_label = ($lg === 'en') ? t('settings_language_english') : t('sett
             <div class="ulif_settings_page__grid" aria-hidden="true"></div>
 
             <header class="ulif_settings_hero ulif_settings_reveal" style="--ulif-settings-delay: 0ms;">
-                <span class="ulif_settings_hero__badge">
-                    <i class="fa fa-cog" aria-hidden="true"></i>
-                    <?= t('settings_page_badge') ?>
-                </span>
-                <h1 class="ulif_settings_hero__title">
-                    <?= t('settings_page_title') ?>
-                </h1>
-                <p class="ulif_settings_hero__text"><?= t('settings_page_subtitle') ?></p>
+                <div class="ulif_settings_hero__copy">
+                    <span class="ulif_settings_hero__badge">
+                        <span class="ulif_settings_hero__badge_dot" aria-hidden="true"></span>
+                        <?= t('settings_page_badge') ?>
+                    </span>
+                    <h1 class="ulif_settings_hero__title">
+                        <?= t('settings_page_title') ?>
+                    </h1>
+                    <p class="ulif_settings_hero__text"><?= t('settings_page_subtitle') ?></p>
+                </div>
+                <div class="ulif_settings_hero__monogram" aria-hidden="true">
+                    <span>U</span>
+                    <small>Profile</small>
+                </div>
             </header>
 
             <div class="ulif_settings_layout ulif_settings_layout--split">
@@ -61,7 +67,15 @@ $settings_lang_label = ($lg === 'en') ? t('settings_language_english') : t('sett
                     </div>
 
                     <form id="fsign_in" action="<?= 'update_user' ?>" method="post" class="ulif_settings_form">
-                        <div class="ulif_settings_fields">
+                        <fieldset class="ulif_settings_form_section">
+                            <legend>
+                                <span class="ulif_settings_form_section__icon" aria-hidden="true"><i class="fa fa-address-card"></i></span>
+                                <span>
+                                    <strong><?= t('settings_identity_title') ?></strong>
+                                    <small><?= t('settings_identity_hint') ?></small>
+                                </span>
+                            </legend>
+                            <div class="ulif_settings_fields">
                             <div class="ulif_settings_field">
                                 <label for="exampleInputNom"><?= t('your_name') ?></label>
                                 <input name="nom" type="text" class="ulif_settings_input" id="exampleInputNom"
@@ -89,7 +103,18 @@ $settings_lang_label = ($lg === 'en') ? t('settings_language_english') : t('sett
                                     placeholder="<?= t('phone_number') ?>"
                                     value="<?= htmlspecialchars($user->telephone, ENT_QUOTES, 'UTF-8') ?>">
                             </div>
+                            </div>
+                        </fieldset>
 
+                        <fieldset class="ulif_settings_form_section">
+                            <legend>
+                                <span class="ulif_settings_form_section__icon" aria-hidden="true"><i class="fa fa-lock"></i></span>
+                                <span>
+                                    <strong><?= t('settings_security_title') ?></strong>
+                                    <small><?= t('settings_security_hint') ?></small>
+                                </span>
+                            </legend>
+                            <div class="ulif_settings_fields">
                             <div class="ulif_settings_field">
                                 <label for="exampleInputPassword1"><?= t('password') ?></label>
                                 <input name="mdp" type="password" class="ulif_settings_input" id="exampleInputPassword1"
@@ -103,7 +128,18 @@ $settings_lang_label = ($lg === 'en') ? t('settings_language_english') : t('sett
                                     placeholder="<?= t('pass_confirm_enter') ?>">
                                 <small class="ulif_settings_hint"><?= t('pass_detail_confirm') ?></small>
                             </div>
+                            </div>
+                        </fieldset>
 
+                        <fieldset class="ulif_settings_form_section">
+                            <legend>
+                                <span class="ulif_settings_form_section__icon" aria-hidden="true"><i class="fa fa-compass"></i></span>
+                                <span>
+                                    <strong><?= t('settings_details_title') ?></strong>
+                                    <small><?= t('settings_details_hint') ?></small>
+                                </span>
+                            </legend>
+                            <div class="ulif_settings_fields">
                             <div class="ulif_settings_field">
                                 <label for="date_naissance"><?= t('birth_date') ?></label>
                                 <div class="ulif_settings_date" id="date_naissance">
@@ -141,25 +177,32 @@ $settings_lang_label = ($lg === 'en') ? t('settings_language_english') : t('sett
                                     placeholder="<?= t('profession_enter') ?>"
                                     value="<?= htmlspecialchars($user->profession, ENT_QUOTES, 'UTF-8') ?>">
                             </div>
-                        </div>
+                            </div>
+                        </fieldset>
 
                         <input name="web" type="hidden" value="1">
                         <input name="id_user" type="hidden" value="<?= (int) $user->id_user ?>">
 
                         <button class="ulif_settings_btn ulif_settings_btn--primary" type="submit">
-                            <i class="fa fa-check" aria-hidden="true"></i>
-                            <?= t('update') ?>
+                            <span><?= t('update') ?></span>
+                            <i class="fa fa-arrow-right" aria-hidden="true"></i>
                         </button>
                     </form>
                 </article>
 
                 <?php if ($has_affiliate): ?>
                 <aside class="ulif_settings_side ulif_settings_reveal" style="--ulif-settings-delay: 140ms;">
-                    <div class="ulif_settings_profile_chip">
-                        <span class="ulif_settings_avatar" aria-hidden="true"><?= htmlspecialchars($initials, ENT_QUOTES, 'UTF-8') ?></span>
-                        <div>
+                    <div class="ulif_settings_identity_card">
+                        <span class="ulif_settings_identity_card__eyebrow"><?= t('settings_profile_kicker') ?></span>
+                        <span class="ulif_settings_identity_card__orbit" aria-hidden="true"></span>
+                        <span class="ulif_settings_identity_card__avatar" aria-hidden="true"><?= htmlspecialchars($initials, ENT_QUOTES, 'UTF-8') ?></span>
+                        <div class="ulif_settings_identity_card__copy">
                             <strong><?= htmlspecialchars(trim($first_name . ' ' . $last_name), ENT_QUOTES, 'UTF-8') ?></strong>
-                            <small><?= t('settings_affiliate_chip') ?></small>
+                            <small><?= htmlspecialchars($user->email, ENT_QUOTES, 'UTF-8') ?></small>
+                        </div>
+                        <div class="ulif_settings_identity_card__status">
+                            <span aria-hidden="true"></span>
+                            <?= t('settings_affiliate_chip') ?>
                         </div>
                     </div>
 
@@ -245,6 +288,19 @@ $settings_lang_label = ($lg === 'en') ? t('settings_language_english') : t('sett
                 </aside>
                 <?php else: ?>
                 <aside class="ulif_settings_side ulif_settings_side--lang-only ulif_settings_reveal" style="--ulif-settings-delay: 140ms;">
+                    <div class="ulif_settings_identity_card">
+                        <span class="ulif_settings_identity_card__eyebrow"><?= t('settings_profile_kicker') ?></span>
+                        <span class="ulif_settings_identity_card__orbit" aria-hidden="true"></span>
+                        <span class="ulif_settings_identity_card__avatar" aria-hidden="true"><?= htmlspecialchars($initials, ENT_QUOTES, 'UTF-8') ?></span>
+                        <div class="ulif_settings_identity_card__copy">
+                            <strong><?= htmlspecialchars(trim($first_name . ' ' . $last_name), ENT_QUOTES, 'UTF-8') ?></strong>
+                            <small><?= htmlspecialchars($user->email, ENT_QUOTES, 'UTF-8') ?></small>
+                        </div>
+                        <div class="ulif_settings_identity_card__status">
+                            <span aria-hidden="true"></span>
+                            <?= t('settings_profile_hint') ?>
+                        </div>
+                    </div>
                     <div class="ulif_settings_profile_chip ulif_settings_lang_chip">
                         <span class="ulif_settings_avatar" aria-hidden="true">
                             <i class="fa fa-globe"></i>
