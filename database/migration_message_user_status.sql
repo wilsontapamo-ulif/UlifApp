@@ -1,6 +1,4 @@
--- Statut par utilisateur pour les messages (lecture / archive / suppression soft).
--- Sans cette table, archive/suppression/lecture sur un message global
--- toucherait toute la table `message` pour tous les utilisateurs.
+
 
 CREATE TABLE IF NOT EXISTS `message_user_status` (
   `id_status` int(11) NOT NULL AUTO_INCREMENT,

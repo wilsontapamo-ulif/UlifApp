@@ -1957,6 +1957,10 @@ $lang['membre5_nom'] = 'David Kamga';
 $lang['membre5_fonction'] = 'Développeur Full Stack';
 $lang['membre6_nom'] = 'Estelle Ngo';
 $lang['membre6_fonction'] = 'Community Manager';
+$lang['membre7_nom'] = 'Cédric Tchinda';
+$lang['membre7_fonction'] = 'Chef de Projet';
+$lang['membre8_nom'] = 'Amina Diallo';
+$lang['membre8_fonction'] = 'Chargée Marketing';
 $lang['membre4_fonction'] = 'Responsable Marketing';
 
 // CARROUSEL

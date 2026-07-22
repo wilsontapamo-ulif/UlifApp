@@ -1725,22 +1725,324 @@ body:has(.hero-about) .ulif_header_flow_spacer {
     .mosaique-pair-b { margin-top: 34px; }
 }
 
+/* ===== MOBILE : mosaïque asymétrique conservée ===== */
 @media (max-width: 767px) {
-    .galerie-mosaique-wrapper {
+    .section-galerie-mosaique .galerie-mosaique-wrapper {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+        grid-template-rows: auto;
+        gap: 6px;
+        padding: 0;
+        margin: 0;
+        overflow: visible;
+        align-items: start;
+    }
+    .section-galerie-mosaique .mosaique-col {
+        display: flex;
+        flex-direction: column;
+        border-radius: 6px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        margin: 0;
+        min-width: 0;
+    }
+    .section-galerie-mosaique .mosaique-anchor {
+        margin-top: 0 !important;
+        gap: 0;
+    }
+    .section-galerie-mosaique .mosaique-anchor .galerie-item {
+        width: 100% !important;
+        height: 130px !important;
+    }
+    .section-galerie-mosaique .mosaique-pair {
+        margin-top: 0 !important;
+        gap: 4px !important;
+    }
+    .section-galerie-mosaique .mosaique-pair-a {
+        margin-top: 0 !important;
+    }
+    .section-galerie-mosaique .mosaique-pair-b {
+        margin-top: 0 !important;
+    }
+    .section-galerie-mosaique .mosaique-pair-a .galerie-item:first-child,
+    .section-galerie-mosaique .mosaique-pair-a .galerie-item:last-child,
+    .section-galerie-mosaique .mosaique-pair-b .galerie-item:first-child,
+    .section-galerie-mosaique .mosaique-pair-b .galerie-item:last-child {
+        width: 100% !important;
+        height: 63px !important;
+    }
+    .section-galerie-mosaique .galerie-item {
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+    .section-galerie-mosaique .galerie-item:hover {
+        transform: none !important;
+        box-shadow: none !important;
+    }
+    .section-galerie-mosaique .mosaique-membre-overlay {
+        padding: 4px 3px 3px !important;
+    }
+    .section-galerie-mosaique .mosaique-membre-nom {
+        font-size: 0.5rem !important;
+        margin-bottom: 0;
+    }
+    .section-galerie-mosaique .mosaique-membre-fonction {
+        font-size: 0.4rem !important;
+    }
+    .section-galerie-mosaique .mosaique-membre-overlay:hover {
+        padding-top: 8px !important;
+    }
+}
+
+/* ============================================================
+   NOTRE ÉQUIPE - CARTES (DESKTOP + MOBILE)
+   ============================================================ */
+.section-equipe-cartes {
+    padding: 90px 0 110px;
+    background: linear-gradient(135deg, #fdf8f3 0%, #faf2ea 50%, #fdf8f3 100%);
+    position: relative;
+    box-shadow: inset 0 4px 20px rgba(0,0,0,0.02), 0 8px 40px rgba(0,0,0,0.04);
+    border-top: 3px solid rgba(224,150,32,0.06);
+    border-bottom: 3px solid rgba(224,150,32,0.06);
+}
+
+.equipe-cartes-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.equipe-carte-col {
+    flex: 0 0 calc(33.333% - 20px);
+    max-width: calc(33.333% - 20px);
+    margin-bottom: 20px;
+}
+
+.equipe-carte {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.06);
+    transition: all 0.4s ease;
+    cursor: pointer;
+    height: 100%;
+}
+
+.equipe-carte:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 60px rgba(224,150,32,0.1), 0 12px 30px rgba(0,0,0,0.06);
+}
+
+.equipe-carte-img {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+}
+
+.equipe-carte-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+.equipe-carte:hover .equipe-carte-img img {
+    transform: scale(1.08);
+}
+
+.equipe-carte-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent 0%, rgba(0,0,0,0.7) 50%, rgba(0,0,0,0.85) 100%);
+    padding: 20px 15px 15px;
+    transition: all 0.4s ease;
+    text-align: center;
+}
+
+.equipe-carte:hover .equipe-carte-overlay {
+    background: linear-gradient(transparent 0%, rgba(224,150,32,0.85) 50%, rgba(180,110,20,0.95) 100%);
+    padding-top: 40px;
+}
+
+.equipe-carte-nom {
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 3px;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+}
+
+.equipe-carte-fonction {
+    color: rgba(255,255,255,0.85);
+    font-size: 0.85rem;
+    font-weight: 400;
+    margin-bottom: 0;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+}
+
+.equipe-carte:hover .equipe-carte-nom,
+.equipe-carte:hover .equipe-carte-fonction {
+    transform: translateY(-2px);
+}
+
+@media (max-width: 991px) {
+    .equipe-carte-col {
+        flex: 0 0 calc(50% - 20px);
+        max-width: calc(50% - 20px);
+    }
+    .equipe-carte-img {
+        height: 260px;
+    }
+}
+
+@media (max-width: 767px) {
+    .section-equipe-cartes {
+        padding: 50px 0;
+    }
+    .equipe-cartes-wrapper {
+        display: flex !important;
+        flex-wrap: nowrap !important;
         overflow-x: auto;
-        justify-content: flex-start;
         -webkit-overflow-scrolling: touch;
         scroll-snap-type: x mandatory;
-        padding: 6px 20px 16px;
+        gap: 14px;
+        padding: 6px 15px 20px;
         margin: 0 -15px;
+        justify-content: flex-start;
     }
-    .mosaique-col { scroll-snap-align: start; flex-shrink: 0; }
-    .mosaique-anchor .galerie-item { width: 150px; height: 170px; }
-    .mosaique-pair-a .galerie-item:first-child,
-    .mosaique-pair-a .galerie-item:last-child,
-    .mosaique-pair-b .galerie-item:first-child,
-    .mosaique-pair-b .galerie-item:last-child { width: 120px; height: 130px; }
-    .mosaique-pair-b { margin-top: 20px; }
+    .equipe-carte-col {
+        flex: 0 0 65% !important;
+        max-width: 65% !important;
+        scroll-snap-align: center;
+        flex-shrink: 0;
+        margin-bottom: 0;
+    }
+    .equipe-carte-img {
+        height: 280px;
+    }
+    .equipe-carte-nom {
+        font-size: 0.9rem;
+    }
+    .equipe-carte-fonction {
+        font-size: 0.7rem;
+    }
+    .equipe-carte-overlay {
+        padding: 14px 12px 12px;
+    }
+    .equipe-cartes-wrapper::-webkit-scrollbar {
+        height: 3px;
+    }
+    .equipe-cartes-wrapper::-webkit-scrollbar-thumb {
+        background: rgba(224,150,32,0.35);
+        border-radius: 10px;
+    }
+    .equipe-cartes-wrapper::-webkit-scrollbar-track {
+        background: transparent;
+    }
+}
+
+/* ============================================================
+   MOSAÏQUE ÉQUIPE - OVERLAY NOMS & FONCTIONS
+   ============================================================ */
+.mosaique-membre-item {
+    position: relative;
+    cursor: pointer;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.mosaique-membre-item img {
+    transition: transform 0.6s ease;
+}
+
+.mosaique-membre-item:hover img {
+    transform: scale(1.08);
+}
+
+.mosaique-membre-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent 0%, rgba(0,0,0,0.7) 50%, rgba(0,0,0,0.85) 100%);
+    padding: 15px 12px 12px;
+    transition: all 0.4s ease;
+    text-align: center;
+}
+
+.mosaique-membre-item:hover .mosaique-membre-overlay {
+    background: linear-gradient(transparent 0%, rgba(224,150,32,0.85) 50%, rgba(180,110,20,0.95) 100%);
+    padding-top: 30px;
+}
+
+.mosaique-membre-nom {
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 2px;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+}
+
+.mosaique-membre-fonction {
+    color: rgba(255,255,255,0.85);
+    font-size: 0.7rem;
+    font-weight: 400;
+    margin-bottom: 0;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+}
+
+.mosaique-membre-item:hover .mosaique-membre-nom {
+    transform: translateY(-2px);
+}
+
+.mosaique-membre-item:hover .mosaique-membre-fonction {
+    transform: translateY(-2px);
+}
+
+/* Ligne du bas (2 membres supplémentaires) */
+.equipe-mosaique-bottom {
+    gap: 18px;
+}
+
+.mosaique-bottom-item {
+    width: 100%;
+    height: 200px;
+}
+
+.mosaique-bottom-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@media (max-width: 767px) {
+    .mosaique-membre-nom {
+        font-size: 0.75rem;
+    }
+    .mosaique-membre-fonction {
+        font-size: 0.6rem;
+    }
+    .mosaique-membre-overlay {
+        padding: 10px 8px 8px;
+    }
+    .mosaique-bottom-item {
+        height: 150px;
+    }
+}
+
+@media (max-width: 480px) {
+    .mosaique-bottom-item {
+        height: 120px;
+    }
 }
 
 /* ============================================================
@@ -1953,10 +2255,6 @@ body:has(.hero-about) .ulif_header_flow_spacer {
     .section-carousel-about,
     .section-galerie-mosaique {
         padding: 50px 0;
-    }
-    
-    .section-galerie-mosaique {
-        display: none !important;
     }
     
     .section-cta-about h2 { 

@@ -1964,6 +1964,10 @@ $lang['membre6_nom'] = 'Estelle Ngo';
 $lang['membre6_fonction'] = 'Community Manager';
 $lang['membre4_nom'] = 'Sophie Wilson';
 $lang['membre4_fonction'] = 'Marketing Manager';
+$lang['membre7_nom'] = 'Cédric Tchinda';
+$lang['membre7_fonction'] = 'Project Manager';
+$lang['membre8_nom'] = 'Amina Diallo';
+$lang['membre8_fonction'] = 'Marketing Officer';
 
 // CARROUSEL
 $lang['carousel_titre'] = 'Discover our universe in pictures';

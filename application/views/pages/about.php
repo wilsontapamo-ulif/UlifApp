@@ -334,148 +334,85 @@
 </div>
 
 <!-- =========================================================
-     ÉQUIPE
+     NOTRE ÉQUIPE - MOSAÏQUE
      ========================================================= -->
-<div class="section-equipe section-orange-center">
+<div class="section-galerie-mosaique section-orange-center">
+<?php
+$mosaique_membres = [
+    ['img' => 'ulif/su.jpg',  'nom' => 'membre1_nom',  'fonction' => 'membre1_fonction'],
+    ['img' => 'ulif/2.jpg',  'nom' => 'membre8_nom',  'fonction' => 'membre8_fonction'],
+    ['img' => 'ulif/3.jpg',  'nom' => 'membre2_nom',  'fonction' => 'membre2_fonction'],
+    ['img' => 'ulif/5.jpg',  'nom' => 'membre3_nom',  'fonction' => 'membre3_fonction'],
+    ['img' => 'ulif/6.jpg',  'nom' => 'membre7_nom',  'fonction' => 'membre7_fonction'],
+    ['img' => 'ulif/7.jpg',  'nom' => 'membre4_nom',  'fonction' => 'membre4_fonction'],
+];
+?>
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-sm-12 col-md-8 text-center" data-aos="fade-up">
                 <span class="slogan-badge"><?=t("equipe_badge")?></span>
                 <h2 class="slogan-titre"><?=t("equipe_titre")?></h2>
-                <p class="equipe-sous-titre"><?=t("equipe_sous_titre")?></p>
+                <p class="equipe-sous-titre"><?=t("equipe_sous_titre")?></p><br>
             </div>
         </div>
         <div class="swipe-hint-mobile"><i class="fa fa-arrows-h"></i> <?=t("swipe_hint")?></div>
-        <div class="equipe-scroll-wrapper">
-            <div class="col-sm-6 col-md-3 mb-4" data-aos="zoom-in-down" data-aos-duration="650">
-                <div class="membre-card">
-                    <div class="membre-image">
-                        <img src="<?=base_url().'importations/assets/img/ulif/su.jpg'?>" alt="Membre 1">
-                        <div class="membre-social">
-                            <a href="https://fr.linkedin.com/"><i class="fa fa-linkedin"></i></a>
-                            <a href="https://fr.linkedin.com/"><i class="fa fa-twitter"></i></a>
-                        </div>
-                    </div>
-                    <h4 class="membre-nom"><?=t("membre1_nom")?></h4>
-                    <p class="membre-fonction"><?=t("membre1_fonction")?></p>
-                </div>
-            </div>
-            <div class="col-sm-6 col-md-3 mb-4" data-aos="fade-right" data-aos-duration="650" data-aos-delay="120">
-                <div class="membre-card">
-                    <div class="membre-image">
-                        <img src="<?=base_url().'importations/assets/img/ulif/3.jpg'?>" alt="Membre 2">
-                        <div class="membre-social">
-                            <a href="#"><i class="fa fa-linkedin"></i></a>
-                            <a href="#"><i class="fa fa-twitter"></i></a>
-                        </div>
-                    </div>
-                    <h4 class="membre-nom"><?=t("membre2_nom")?></h4>
-                    <p class="membre-fonction"><?=t("membre2_fonction")?></p>
-                </div>
-            </div>
-            <div class="col-sm-6 col-md-3 mb-4" data-aos="fade-left" data-aos-duration="650" data-aos-delay="240">
-                <div class="membre-card">
-                    <div class="membre-image">
-                        <img src="<?=base_url().'importations/assets/img/ulif/5.jpg'?>" alt="Membre 3">
-                        <div class="membre-social">
-                            <a href="#"><i class="fa fa-linkedin"></i></a>
-                            <a href="#"><i class="fa fa-twitter"></i></a>
-                        </div>
-                    </div>
-                    <h4 class="membre-nom"><?=t("membre3_nom")?></h4>
-                    <p class="membre-fonction"><?=t("membre3_fonction")?></p>
-                </div>
-            </div>
-            <div class="col-sm-6 col-md-3 mb-4" data-aos="zoom-in-up" data-aos-duration="650" data-aos-delay="360">
-                <div class="membre-card">
-                    <div class="membre-image">
-                        <img src="<?=base_url().'importations/assets/img/ulif/9.jpg'?>" alt="Membre 4">
-                        <div class="membre-social">
-                            <a href="#"><i class="fa fa-linkedin"></i></a>
-                            <a href="#"><i class="fa fa-twitter"></i></a>
-                        </div>
-                    </div>
-                    <h4 class="membre-nom"><?=t("membre4_nom")?></h4>
-                    <p class="membre-fonction"><?=t("membre4_fonction")?></p>
-                </div>
-            </div>
-            <!-- Membre 5 - Nouveau avec image su1.jpg -->
-            <div class="col-sm-6 col-md-3 mb-4" data-aos="flip-up" data-aos-duration="650" data-aos-delay="120">
-                <div class="membre-card">
-                    <div class="membre-image">
-                        <img src="<?=base_url().'importations/assets/img/ulif/su1.jpg'?>" alt="Membre 5">
-                        <div class="membre-social">
-                            <a href="#"><i class="fa fa-linkedin"></i></a>
-                            <a href="#"><i class="fa fa-twitter"></i></a>
-                        </div>
-                    </div>
-                    <h4 class="membre-nom"><?=t("membre5_nom")?></h4>
-                    <p class="membre-fonction"><?=t("membre5_fonction")?></p>
-                </div>
-            </div>
-            <!-- Membre 6 - Nouveau avec image 8.jpg -->
-            <div class="col-sm-6 col-md-3 mb-4" data-aos="flip-right" data-aos-duration="650" data-aos-delay="240">
-                <div class="membre-card">
-                    <div class="membre-image">
-                        <img src="<?=base_url().'importations/assets/img/ulif/8.jpg'?>" alt="Membre 6">
-                        <div class="membre-social">
-                            <a href="#"><i class="fa fa-linkedin"></i></a>
-                            <a href="#"><i class="fa fa-twitter"></i></a>
-                        </div>
-                    </div>
-                    <h4 class="membre-nom"><?=t("membre6_nom")?></h4>
-                    <p class="membre-fonction"><?=t("membre6_fonction")?></p>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- =========================================================
-     MOSAÏQUE
-     ========================================================= -->
-<div class="section-galerie-mosaique section-orange-center">
-<?php
-$galerie_mosaique = [
-    'ulif/1.jpg',  // ancre gauche
-    'ulif/2.jpg',  // colonne A - haut
-    'ulif/3.jpg',  // colonne B - haut
-    'ulif/5.jpg',  // colonne A - bas
-    'ulif/6.jpg',  // colonne B - bas
-    'ulif/7.jpg',  // ancre droite
-];
-?>
-    <div class="container">
-        <h2 class="titre_section text-center mb-5" data-aos="fade-up"><?=t("galerie_titre")?></h2>
         <div class="galerie-mosaique-wrapper">
 
+            <!-- Ancre gauche -->
             <div class="mosaique-col mosaique-anchor">
-                <div class="galerie-item" data-aos="zoom-in" data-aos-duration="600">
-                    <img src="<?=base_url().'importations/assets/img/'.$galerie_mosaique[0]?>" alt="Photo équipe ulif.app 1">
+                <div class="galerie-item mosaique-membre-item" data-aos="zoom-in" data-aos-duration="600">
+                    <img src="<?=base_url().'importations/assets/img/'.$mosaique_membres[0]['img']?>" alt="<?=t($mosaique_membres[0]['nom'])?>">
+                    <div class="mosaique-membre-overlay">
+                        <h4 class="mosaique-membre-nom"><?=t($mosaique_membres[0]['nom'])?></h4>
+                        <p class="mosaique-membre-fonction"><?=t($mosaique_membres[0]['fonction'])?></p>
+                    </div>
                 </div>
             </div>
 
+            <!-- Paire A -->
             <div class="mosaique-col mosaique-pair mosaique-pair-a">
-                <div class="galerie-item" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="100">
-                    <img src="<?=base_url().'importations/assets/img/'.$galerie_mosaique[1]?>" alt="Photo équipe ulif.app 2">
+                <div class="galerie-item mosaique-membre-item" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="100">
+                    <img src="<?=base_url().'importations/assets/img/'.$mosaique_membres[1]['img']?>" alt="<?=t($mosaique_membres[1]['nom'])?>">
+                    <div class="mosaique-membre-overlay">
+                        <h4 class="mosaique-membre-nom"><?=t($mosaique_membres[1]['nom'])?></h4>
+                        <p class="mosaique-membre-fonction"><?=t($mosaique_membres[1]['fonction'])?></p>
+                    </div>
                 </div>
-                <div class="galerie-item" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="250">
-                    <img src="<?=base_url().'importations/assets/img/'.$galerie_mosaique[3]?>" alt="Photo équipe ulif.app 4">
+                <div class="galerie-item mosaique-membre-item" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="250">
+                    <img src="<?=base_url().'importations/assets/img/'.$mosaique_membres[3]['img']?>" alt="<?=t($mosaique_membres[3]['nom'])?>">
+                    <div class="mosaique-membre-overlay">
+                        <h4 class="mosaique-membre-nom"><?=t($mosaique_membres[3]['nom'])?></h4>
+                        <p class="mosaique-membre-fonction"><?=t($mosaique_membres[3]['fonction'])?></p>
+                    </div>
                 </div>
             </div>
 
+            <!-- Paire B -->
             <div class="mosaique-col mosaique-pair mosaique-pair-b">
-                <div class="galerie-item" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="150">
-                    <img src="<?=base_url().'importations/assets/img/'.$galerie_mosaique[2]?>" alt="Photo équipe ulif.app 3">
+                <div class="galerie-item mosaique-membre-item" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="150">
+                    <img src="<?=base_url().'importations/assets/img/'.$mosaique_membres[2]['img']?>" alt="<?=t($mosaique_membres[2]['nom'])?>">
+                    <div class="mosaique-membre-overlay">
+                        <h4 class="mosaique-membre-nom"><?=t($mosaique_membres[2]['nom'])?></h4>
+                        <p class="mosaique-membre-fonction"><?=t($mosaique_membres[2]['fonction'])?></p>
+                    </div>
                 </div>
-                <div class="galerie-item" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="300">
-                    <img src="<?=base_url().'importations/assets/img/'.$galerie_mosaique[4]?>" alt="Photo équipe ulif.app 5">
+                <div class="galerie-item mosaique-membre-item" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="300">
+                    <img src="<?=base_url().'importations/assets/img/'.$mosaique_membres[4]['img']?>" alt="<?=t($mosaique_membres[4]['nom'])?>">
+                    <div class="mosaique-membre-overlay">
+                        <h4 class="mosaique-membre-nom"><?=t($mosaique_membres[4]['nom'])?></h4>
+                        <p class="mosaique-membre-fonction"><?=t($mosaique_membres[4]['fonction'])?></p>
+                    </div>
                 </div>
             </div>
 
+            <!-- Ancre droite -->
             <div class="mosaique-col mosaique-anchor">
-                <div class="galerie-item" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="200">
-                    <img src="<?=base_url().'importations/assets/img/'.$galerie_mosaique[5]?>" alt="Photo équipe ulif.app 6">
+                <div class="galerie-item mosaique-membre-item" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="200">
+                    <img src="<?=base_url().'importations/assets/img/'.$mosaique_membres[5]['img']?>" alt="<?=t($mosaique_membres[5]['nom'])?>">
+                    <div class="mosaique-membre-overlay">
+                        <h4 class="mosaique-membre-nom"><?=t($mosaique_membres[5]['nom'])?></h4>
+                        <p class="mosaique-membre-fonction"><?=t($mosaique_membres[5]['fonction'])?></p>
+                    </div>
                 </div>
             </div>
 
