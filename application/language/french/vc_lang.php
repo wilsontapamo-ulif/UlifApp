@@ -1679,6 +1679,7 @@ $lang["affiliate_my_code"] = "Mon code affiliation";
 $lang["affiliate_share_link_gain"] = "Partagez votre lien pour cumuler des gains";
 $lang["affiliate_unique_code"] = "Votre code unique";
 $lang["affiliate_personal_link"] = "Votre lien d'affiliation personnel :";
+$lang["affiliate_copy_link"] = "Copier le lien";
 $lang["affiliate_whatsapp_message"] = "Rejoignez-moi sur ulif.app en utilisant mon code d'affiliation";
 $lang["affiliate_share_whatsapp"] = "Partager sur WhatsApp";
 $lang["affiliate_share_facebook"] = "Partager sur Facebook";
