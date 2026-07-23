@@ -7,7 +7,8 @@ test.describe('Smoke Test : Modules et lecons', () => {
 
     await loginAs(page);
 
-    await page.locator('a[href*="/u/courses"]').first().click({ noWaitAfter: true });
+    await page.locator('.menu_droite a[href*="/u/courses"], .ulif_bottom_nav a[href*="/u/courses"]').first()
+      .click({ noWaitAfter: true });
 
     const freeModuleLinks = page
       .locator('[data-testid="course-card"][data-access="free"]')

@@ -1,6 +1,20 @@
 import { expect, Page } from '@playwright/test';
 import { URLS, TEST_USER } from './test-data';
 
+/** Liens de navigation réellement visibles (sidebar desktop ou bottom nav mobile). */
+function visibleAppNav(page: Page) {
+  return page.locator(
+    [
+      '.menu_droite a[href*="/u/dashboard"]',
+      '.menu_droite a[href*="/u/courses"]',
+      '.menu_droite a[href*="/u/settings"]',
+      '.ulif_bottom_nav a[href*="/u/dashboard"]',
+      '.ulif_bottom_nav a[href*="/u/courses"]',
+      '.ulif_bottom_nav a[href*="/u/settings"]',
+    ].join(', ')
+  ).first();
+}
+
 export async function loginAs(
   page: Page,
   email: string = TEST_USER.email,
@@ -22,6 +36,11 @@ export async function loginAs(
   await expect(submit).toBeEnabled({ timeout: 30000 });
 
   await submit.click({ noWaitAfter: true });
-  await page.locator('a[href*="/u/courses"], a[href*="/u/dashboard"], a[href*="/u/settings"]').first()
-    .waitFor({ state: 'visible', timeout: 90000 });
+
+  // La connexion réussit dès que l’URL espace user est atteinte.
+  await expect(page).toHaveURL(/\/u\/(dashboard|courses|settings)/i, { timeout: 90000 });
+  // Ne pas cibler les liens role=menuitem cachés des dropdowns topbar/mobile.
+  await expect(visibleAppNav(page)).toBeVisible({ timeout: 30000 });
 }
+
+export { visibleAppNav };

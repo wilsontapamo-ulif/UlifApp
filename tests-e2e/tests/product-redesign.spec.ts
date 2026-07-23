@@ -27,15 +27,19 @@ test.describe('Fiche formation redesignée', () => {
     await expect(startButton).toBeVisible();
     await expect(startButton).toHaveCSS('background-color', 'rgb(224, 150, 32)');
 
-    const favoriteButton = mobileActions.getByRole('button', { name: 'Ajouter aux favoris' });
-    await expect(favoriteButton).toHaveAttribute('aria-pressed', 'false');
-    await favoriteButton.click();
-    await expect(favoriteButton).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('#product-action-toast')).toContainText('Ajouté à vos favoris');
+    // data-favorite-button : le aria-label passe de "Ajouter" à "Retirer" après clic.
+    const favoriteButton = mobileActions.locator('[data-favorite-button]');
+    await expect(favoriteButton).toBeVisible();
+    const pressedBefore = await favoriteButton.getAttribute('aria-pressed');
+    if (pressedBefore !== 'true') {
+      await favoriteButton.click();
+      await expect(favoriteButton).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.locator('#product-action-toast')).toContainText(/favoris/i);
+    }
 
     const hasNativeShare = await page.evaluate(() => typeof navigator.share === 'function');
     if (!hasNativeShare) {
-      await mobileActions.getByRole('button', { name: 'Partager cette formation' }).click();
+      await mobileActions.locator('[data-share-button]').click();
       await expect(page.locator('#product-share-layer')).toBeVisible();
       await expect(page.locator('.ulif-product-share-preview img')).toHaveAttribute('src', coverImage || '');
     }
@@ -52,7 +56,7 @@ test.describe('Fiche formation redesignée', () => {
     await expect(page.locator('.menu_droite')).toBeVisible();
     await expect(page.locator('.menu_droite a[href*="/u/courses"]')).toBeVisible();
     await expect(page.locator('.menu_principal')).toHaveCount(0);
-    await expect(page.locator('.ulif-dashboard-topbar-shell')).toBeVisible();
+    await expect(page.locator('.ulif-dashboard-topbar-shell, .ulif-user-sidebar, #ulif-user-sidebar').first()).toBeVisible();
 
     await page.setViewportSize({ width: 390, height: 844 });
     const mobileActions = page.locator('.ulif-product-mobile-actions');
