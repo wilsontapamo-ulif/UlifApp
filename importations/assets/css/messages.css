@@ -1561,6 +1561,17 @@ textarea.msg-form-control {
 
     .msg-edit-card {
         padding: 18px;
+        max-width: 100%;
+        margin: 0 10px;
+    }
+
+    .msg-edit-header h3 {
+        font-size: 1rem;
+    }
+
+    .msg-page-shell {
+        padding: 16px 12px;
+        min-height: 320px;
     }
 
     .msg-modal .modal-header,
@@ -1575,6 +1586,38 @@ textarea.msg-form-control {
         font-size: 0.68rem;
         padding: 5px 10px;
     }
+   
+    .msg-recipient-toggle {
+        flex-direction: column;
+        gap: 6px;
+    }
+    
+    .msg-recipient-option {
+        padding: 10px 12px;
+    }
+
+    .msg-modal-modern .modal-dialog {
+        margin: 10px;
+        max-width: calc(100% - 20px);
+    }
+
+    .msg-modal-header {
+        padding: 20px 48px 16px 18px;
+    }
+
+    .msg-modal-body {
+        padding: 16px 18px;
+        max-height: 55vh;
+    }
+
+    .msg-modal-footer {
+        padding: 14px 18px;
+        flex-direction: column-reverse;
+    }
+    .msg-modal-footer .msg-btn {
+        width: 100%;
+        justify-content: center;
+    } 
 }
 
 @media (max-width: 480px) {

@@ -1,6 +1,6 @@
 <link rel="stylesheet" href="<?=base_url().'importations/assets/css/messages.css'?>?v=20260714">
 
-<div class="offset-md-2 col-sm-12 col-md-10">
+<div class="col-12">
     <div class="content_userspace w-100 h-100">
         <div class="msg-page-shell" id="msg_page_shell">
         <div class="msg-page-shell__grid"></div>

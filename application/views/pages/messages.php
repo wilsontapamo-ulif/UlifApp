@@ -103,7 +103,8 @@
 
         <!-- FILTRES AVANCÉS -->
         <div class="msg-filters-bar msg-reveal" style="--msg-reveal-delay: 100ms;">
-            <div class="msg-filters-group">
+            <div class="msg-filters-group" id="msg_user_filters_group">
+                <span class="msg-filter-slider" id="msg_user_filter_slider"></span>
                 <button class="msg-filter-btn active" data-filter="all" onclick="filterMessages('all')">
                     <i class="fa fa-list"></i> Tous
                 </button>
@@ -263,6 +264,7 @@ function filterMessages(filter) {
     });
     var activeBtn = document.querySelector('.msg-filter-btn[data-filter="' + filter + '"]');
     if (activeBtn) activeBtn.classList.add('active');
+    msgSlideUserFilterIndicator(activeBtn);
 
     document.querySelectorAll('.msg-card').forEach(function (card) {
         if (filter === 'all') {
@@ -273,6 +275,26 @@ function filterMessages(filter) {
     });
     refreshEmptyState();
 }
+
+function msgSlideUserFilterIndicator(btn) {
+    var slider = document.getElementById('msg_user_filter_slider');
+    var group = document.getElementById('msg_user_filters_group');
+    if (!slider || !btn || !group) return;
+    var groupRect = group.getBoundingClientRect();
+    var btnRect = btn.getBoundingClientRect();
+    slider.style.width = btnRect.width + 'px';
+    slider.style.height = btnRect.height + 'px';
+    slider.style.transform = 'translateX(' + (btnRect.left - groupRect.left) + 'px)';
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    var activeBtn = document.querySelector('#msg_user_filters_group .msg-filter-btn.active');
+    if (activeBtn) msgSlideUserFilterIndicator(activeBtn);
+    window.addEventListener('resize', function () {
+        var current = document.querySelector('#msg_user_filters_group .msg-filter-btn.active');
+        if (current) msgSlideUserFilterIndicator(current);
+    });
+});
 
 function searchMessages() {
     var query = (document.getElementById('msg_search_input').value || '').toLowerCase();

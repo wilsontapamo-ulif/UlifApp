@@ -3,7 +3,7 @@
 **Destinataires :** membres de l’équipe Ulif Dev  
 **Périmètre :** suite E2E dans `tests-e2e/`  
 **Cible par défaut :** [https://dev.ulif.app](https://dev.ulif.app)  
-**Date du rapport :** 23 juillet 2026  
+ 
 
 ---
 
@@ -17,9 +17,6 @@ Ils servent à :
 - documenter les parcours attendus via du code exécutable ;
 - accélérer la création de nouveaux scénarios grâce à **Playwright Codegen** (enregistrement d’actions).
 
-> **Important :** la suite actuelle cible surtout l’**espace membre / utilisateur**, pas encore l’admin complet (hub « + », tableaux admin, etc.).
-
----
 
 ## 2. Stack technique
 
