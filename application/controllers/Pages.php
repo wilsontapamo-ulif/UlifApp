@@ -5028,7 +5028,7 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
 
                 $user_sub = $this->admin_model->get_user($affiliation->subscriber_id);
 
-                if($data["affiliations"][$affiliation->affiliated_user_id]){
+                if(isset($data["affiliations"][$affiliation->affiliated_user_id])){
 
                     
 

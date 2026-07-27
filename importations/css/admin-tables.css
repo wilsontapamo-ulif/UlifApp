@@ -24,7 +24,8 @@
     border-radius: var(--ulif-admin-radius) !important;
     box-shadow: 0 12px 30px rgba(224, 150, 32, 0.18), 0 4px 14px rgba(17, 17, 17, 0.08) !important;
     padding: 0 !important;
-    overflow: hidden;
+    /* auto (pas hidden) : laisse scroller le contenu sans couper le texte des colonnes */
+    overflow: auto;
     margin-bottom: 1.25rem;
     animation: ulif_admin_table_shadow_swap 6s ease-in-out infinite;
 }

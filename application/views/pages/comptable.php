@@ -1,331 +1,271 @@
-<div class="offset-md-2 col-sm-12 col-md-10 px-md-4 py-3">
-    <?php if($flash_message !=""):?>
-    <div class="row">
-        <div class="mt-3 text-center bg-success text-white col-sm-12 rounded shadow-sm p-3 col-md-8 offset-md-2"
-            style="font-size: medium; font-weight: bold; border-radius: 12px !important; box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.2) !important;">
-            <i class="fa fa-check-circle mr-2"></i> <?=$flash_message?>
-        </div>
-    </div>
-    <?php endif;?>
+<div class="offset-md-2 col-sm-12 col-md-10">
 
-    <div class="d-flex flex-md-row flex-column justify-content-between align-items-md-center align-items-start mb-4">
-        <div>
-            <h4 class="titre_user_space m-0 font-weight-bold text-dark"><i class="fa fa-university text-gold mr-2"></i> <?=t("affiliations_table")?></h4>
-            <p class="text-muted small m-0 mt-1"><?=t("accounting_affiliation_subtitle")?></p>
-        </div>
-    </div>
+    <div class="content_userspace w-100 h-100">
 
-    <!-- Dynamic Stats Section -->
-    <?php
-        $total_prospects = 0;
-        $total_reg = 0;
-        $total_unpaid = 0;
-        if (!empty($affiliations)) {
-            foreach ($affiliations as $affiliation) {
-                $total_prospects += $affiliation["principal"]["n_prospect"];
-                $total_reg += $affiliation["principal"]["n_reg"];
-                $total_unpaid += $affiliation["principal"]["montant_total"];
+        <?php if($flash_message !=""):?>
+            <div class="row">
+                <div class="mt-3 text-center bg-success text-white col-sm-12 rounded shadow-sm p-1 col-md-8 offset-md-2" style="font-size: medium;">
+                    <?=$flash_message?>
+                </div>
+            </div>
+        <?php endif;?>
+
+        <div class="row">
+            <h5 class="col-sm-12 text-md-left text-center mt-0 ml-0 titre_form">
+                <i class="fa fa-university"></i> <?=t("affiliations_table")?>
+            </h5>
+        </div>
+
+        <?php
+            $total_prospects = 0;
+            $total_reg = 0;
+            $total_unpaid = 0;
+            if (!empty($affiliations)) {
+                foreach ($affiliations as $affiliation) {
+                    $total_prospects += $affiliation["principal"]["n_prospect"];
+                    $total_reg += $affiliation["principal"]["n_reg"];
+                    $total_unpaid += $affiliation["principal"]["montant_total"];
+                }
             }
-        }
-        $total_paid = ($total_reg * 1000) - $total_unpaid;
-        if ($total_paid < 0) $total_paid = 0;
-    ?>
-    <div class="row mb-4 w-100 mx-0">
-        <!-- Card 1: Total Prospects -->
-        <div class="col-lg-3 col-md-6 col-sm-12 mb-3 px-1">
-            <div class="card border-0 shadow-sm stat-card w-100">
-                <div class="card-body p-3 d-flex align-items-center">
-                    <div class="stat-icon-box bg-gold-light mr-3">
-                        <i class="fa fa-users text-gold"></i>
-                    </div>
-                    <div>
-                        <h6 class="text-muted small m-0"><?=t("accounting_total_prospects")?></h6>
-                        <h4 class="font-weight-bold m-0 text-dark"><?= number_format($total_prospects, 0, ',', ' ') ?></h4>
-                    </div>
-                </div>
+            $total_paid = ($total_reg * 1000) - $total_unpaid;
+            if ($total_paid < 0) $total_paid = 0;
+        ?>
+
+        <!-- Admin UI : cartes stats — blanc + ombre + accent orange. -->
+        <div class="row ulif-admin-stats-row ulif-comptable-stats">
+            <div class="col p-2">
+                <p class="rounded stats_box text-center col-sm-12 p-4">
+                    <span class="ulif-admin-stat-value"><?= number_format($total_prospects, 0, ',', ' ') ?></span>
+                    <span class="ulif-admin-stat-label"><?=t("accounting_total_prospects")?></span>
+                </p>
             </div>
-        </div>
-        
-        <!-- Card 2: Total Validated -->
-        <div class="col-lg-3 col-md-6 col-sm-12 mb-3 px-1">
-            <div class="card border-0 shadow-sm stat-card w-100">
-                <div class="card-body p-3 d-flex align-items-center">
-                    <div class="stat-icon-box bg-success-light mr-3">
-                        <i class="fa fa-check-circle text-success"></i>
-                    </div>
-                    <div>
-                        <h6 class="text-muted small m-0"><?=t("accounting_validated_paid")?></h6>
-                        <h4 class="font-weight-bold m-0 text-dark"><?= number_format($total_reg, 0, ',', ' ') ?></h4>
-                    </div>
-                </div>
+            <div class="col p-2">
+                <p class="rounded stats_box text-center col-sm-12 p-4">
+                    <span class="ulif-admin-stat-value"><?= number_format($total_reg, 0, ',', ' ') ?></span>
+                    <span class="ulif-admin-stat-label"><?=t("accounting_validated_paid")?></span>
+                </p>
+            </div>
+            <div class="col p-2">
+                <p class="rounded stats_box text-center col-sm-12 p-4">
+                    <span class="ulif-admin-stat-value"><?= number_format($total_paid, 0, ',', ' ') ?></span>
+                    <span class="ulif-admin-stat-label"><?=t("accounting_paid_commissions")?> (FCFA)</span>
+                </p>
+            </div>
+            <div class="col p-2">
+                <p class="rounded stats_box text-center col-sm-12 p-4">
+                    <span class="ulif-admin-stat-value"><?= number_format($total_unpaid, 0, ',', ' ') ?></span>
+                    <span class="ulif-admin-stat-label"><?=t("accounting_pending")?> (FCFA)</span>
+                </p>
             </div>
         </div>
 
-        <!-- Card 3: Paid Commissions -->
-        <div class="col-lg-3 col-md-6 col-sm-12 mb-3 px-1">
-            <div class="card border-0 shadow-sm stat-card w-100">
-                <div class="card-body p-3 d-flex align-items-center">
-                    <div class="stat-icon-box bg-info-light mr-3">
-                        <i class="fa fa-money text-info"></i>
-                    </div>
-                    <div>
-                        <h6 class="text-muted small m-0"><?=t("accounting_paid_commissions")?></h6>
-                        <h4 class="font-weight-bold m-0 text-dark"><?= number_format($total_paid, 0, ',', ' ') ?> <span class="small font-weight-normal text-muted" style="font-size: 10px;">FCFA</span></h4>
-                    </div>
+        <div class="row mt-4">
+            <?php if (empty($affiliations)): ?>
+                <div class="col-sm-12 card rounded ulif-admin-table-card p-5 text-center">
+                    <p class="mb-2">
+                        <i class="fa fa-folder-open-o fa-2x" style="color: #E09620;"></i>
+                    </p>
+                    <h5 class="font-weight-bold mb-2"><?=t("accounting_no_data")?></h5>
+                    <p class="mb-0"><?=t("accounting_no_affiliation_message")?></p>
                 </div>
-            </div>
-        </div>
-
-        <!-- Card 4: Unpaid Commissions -->
-        <div class="col-lg-3 col-md-6 col-sm-12 mb-3 px-1">
-            <div class="card border-0 shadow-sm stat-card w-100">
-                <div class="card-body p-3 d-flex align-items-center">
-                    <div class="stat-icon-box bg-danger-light mr-3">
-                        <i class="fa fa-hourglass-half text-danger"></i>
-                    </div>
-                    <div>
-                        <h6 class="text-muted small m-0"><?=t("accounting_pending")?></h6>
-                        <h4 class="font-weight-bold m-0 text-dark"><?= number_format($total_unpaid, 0, ',', ' ') ?> <span class="small font-weight-normal text-muted" style="font-size: 10px;">FCFA</span></h4>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <?php if (empty($affiliations)): ?>
-        <div class="card border-0 shadow-sm text-center p-5 table-card">
-            <div class="card-body py-5">
-                <div class="empty-state-icon mb-4">
-                    <i class="fa fa-folder-open-o fa-3x text-gold"></i>
-                </div>
-                <h5 class="font-weight-bold text-dark mb-2"><?=t("accounting_no_data")?></h5>
-                <p class="text-muted m-0"><?=t("accounting_no_affiliation_message")?></p>
-            </div>
-        </div>
-    <?php else: ?>
-        <div class="card border-0 shadow-sm table-card">
-        <div class="card-body p-0">
-            <div class="table-responsive">
-                <table class="table table-hover table-align-middle m-0">
-                    <thead>
-                        <tr>
-                            <th><?=t("accounting_number")?></th>
-                            <th>ID</th>
-                            <th><?=t("accounting_name")?></th>
-                            <th><?=t("accounting_affiliation_code")?></th>
-                            <th class="text-center"><?=t("accounting_prospects")?></th>
-                            <th class="text-center"><?=t("accounting_regularized")?></th>
-                            <th><?=t("accounting_commission")?></th>
-                            <th><?=t("accounting_total_amount")?></th>
-                            <th><?=t("accounting_last_payment")?></th>
-                            <th class="text-center"><?=t("accounting_action")?></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                    <?php $i = 1; foreach ($affiliations as $affiliation):?>
-                        <tr class="main-row">
-                            <td class="font-weight-bold text-secondary"><?= $i ?></td>
-                            <td><span class="badge badge-light px-2 py-1"><?= $affiliation["principal"]["userid"] ?></span></td>
-                            <td class="font-weight-bold text-dark"><?= $affiliation["principal"]["username"] ?></td>
-                            <td>
-                                <span class="js-more affiliate-code-badge" code="<?= $affiliation["principal"]["code"] ?>" title="<?=t("accounting_view_details")?>">
-                                    <i class="fa fa-folder-open-o mr-1 text-gold"></i> <?= $affiliation["principal"]["code"] ?>
-                                </span>
-                            </td>
-                            <td class="text-center font-weight-bold"><?= $affiliation["principal"]["n_prospect"] ?></td>
-                            <td class="text-center font-weight-bold text-success"><?= $affiliation["principal"]["n_reg"] ?></td>
-                            <td>1 000 FCFA</td>
-                            <td class="font-weight-bold text-gold">
-                                <?= number_format($affiliation["principal"]["montant_total"], 0, ',', ' ') ?> FCFA
-                            </td>
-                            <td>
-                                <span class="text-muted small">
+            <?php else: ?>
+                <!-- Admin : wrapper + table style commun moderne (admin-tables.css). -->
+                <div class="col-sm-12 table-responsive card rounded ulif-admin-table-card ulif-comptable-table-card">
+                    <table class="table table-striped table-hover ulif-admin-table ulif-comptable-table">
+                        <thead>
+                            <tr>
+                                <th><?=t("accounting_number")?></th>
+                                <th>ID</th>
+                                <th><?=t("accounting_name")?></th>
+                                <th><?=t("accounting_affiliation_code")?></th>
+                                <th class="text-center"><?=t("accounting_prospects")?></th>
+                                <th class="text-center"><?=t("accounting_regularized")?></th>
+                                <th><?=t("accounting_commission")?></th>
+                                <th><?=t("accounting_total_amount")?></th>
+                                <th><?=t("accounting_last_payment")?></th>
+                                <th class="text-center"><?=t("accounting_action")?></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        <?php $i = 1; foreach ($affiliations as $affiliation):?>
+                            <tr class="main-row">
+                                <td><span class="ulif-admin-rank-badge"><?= $i ?></span></td>
+                                <td><?= $affiliation["principal"]["userid"] ?></td>
+                                <td>
+                                    <span class="ulif-admin-cell-title">
+                                        <i class="fa fa-user" aria-hidden="true"></i>
+                                        <span><?= htmlspecialchars($affiliation["principal"]["username"], ENT_QUOTES, 'UTF-8') ?></span>
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="js-more ulif-admin-cell-meta affiliate-code-link" code="<?= htmlspecialchars($affiliation["principal"]["code"], ENT_QUOTES, 'UTF-8') ?>" title="<?=t("accounting_view_details")?>" style="cursor:pointer;">
+                                        <i class="fa fa-folder-open-o" aria-hidden="true"></i>
+                                        <?= htmlspecialchars($affiliation["principal"]["code"], ENT_QUOTES, 'UTF-8') ?>
+                                    </span>
+                                </td>
+                                <td class="text-center"><?= $affiliation["principal"]["n_prospect"] ?></td>
+                                <td class="text-center"><?= $affiliation["principal"]["n_reg"] ?></td>
+                                <td>1 000 FCFA</td>
+                                <td>
+                                    <span class="ulif-admin-cell-meta">
+                                        <i class="fa fa-money" aria-hidden="true"></i>
+                                        <?= number_format($affiliation["principal"]["montant_total"], 0, ',', ' ') ?> FCFA
+                                    </span>
+                                </td>
+                                <td>
                                     <?= !empty($affiliation["principal"]["date"]) ? date("d/m/Y", strtotime($affiliation["principal"]["date"])) : t("accounting_none") ?>
-                                </span>
-                            </td>
-                            <td class="text-center">
-                                <button class="btn btn-sm action-btn <?= ($affiliation["principal"]["montant_total"] <= 0) ? 'btn-paid' : 'btn-pay' ?>" 
-                                        code="<?= $affiliation["principal"]["code"] ?>" 
-                                        montant="<?= $affiliation["principal"]["montant_total"] ?>">
-                                    <?php if ($affiliation["principal"]["montant_total"] <= 0): ?>
-                                        <i class="fa fa-check mr-1"></i> <?=t("accounting_regularized_single")?>
-                                    <?php else: ?>
-                                        <i class="fa fa-credit-card mr-1"></i> <?= t("pay") ?>
-                                    <?php endif; ?>
-                                </button>
-                            </td>
-                        </tr>
-                        
-                        <!-- Sub details headers -->
-                        <tr class="sub hide head <?= $affiliation["principal"]["code"] ?>-sub">
-                            <td></td>
-                            <td colspan="2" class="small font-weight-bold text-uppercase tracking-wider"><?=t("accounting_referred_prospects")?></td>
-                            <td colspan="4" class="small font-weight-bold text-uppercase tracking-wider"><?=t("accounting_registration_date")?></td>
-                            <td colspan="3" class="small font-weight-bold text-uppercase tracking-wider text-center"><?=t("accounting_referral_status")?></td>
-                        </tr>
-                        
-                        <?php $u = 1; foreach ($affiliation as $aff):?>
-                            <?php if(!isset($aff["code"])): ?>
-                                <tr class="sub hide <?= $affiliation["principal"]["code"] ?>-sub">
-                                    <td></td>
-                                    <td colspan="2" class="text-secondary font-weight-bold"><?= $aff["nom"] ?></td>
-                                    <td colspan="4" class="text-muted small"><?= date("d/m/Y H:i", strtotime($aff["date"])) ?></td>
-                                    <td colspan="3" class="text-center">
-                                        <span class="badge <?= ($aff["regularized"] == "OUI") ? 'badge-success' : 'badge-warning' ?> px-3 py-1">
-                                            <?= ($aff["regularized"] == "OUI") ? t("accounting_validated") : t("accounting_pending") ?>
-                                        </span>
-                                    </td>
-                                </tr>
-                            <?php endif; ?>
-                            <?php $u++; ?>
+                                </td>
+                                <td class="text-center">
+                                    <button type="button"
+                                            class="btn btn-sm action-btn <?= ($affiliation["principal"]["montant_total"] <= 0) ? 'btn_add_dark' : 'btn_add' ?>"
+                                            code="<?= htmlspecialchars($affiliation["principal"]["code"], ENT_QUOTES, 'UTF-8') ?>"
+                                            montant="<?= $affiliation["principal"]["montant_total"] ?>"
+                                            <?= ($affiliation["principal"]["montant_total"] <= 0) ? 'disabled' : '' ?>>
+                                        <?php if ($affiliation["principal"]["montant_total"] <= 0): ?>
+                                            <i class="fa fa-check"></i> <?=t("accounting_regularized_single")?>
+                                        <?php else: ?>
+                                            <i class="fa fa-credit-card"></i> <?= t("pay") ?>
+                                        <?php endif; ?>
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr class="sub hide head <?= htmlspecialchars($affiliation["principal"]["code"], ENT_QUOTES, 'UTF-8') ?>-sub">
+                                <td></td>
+                                <td colspan="2"><strong><?=t("accounting_referred_prospects")?></strong></td>
+                                <td colspan="4"><strong><?=t("accounting_registration_date")?></strong></td>
+                                <td colspan="3" class="text-center"><strong><?=t("accounting_referral_status")?></strong></td>
+                            </tr>
+
+                            <?php foreach ($affiliation as $aff):?>
+                                <?php if(!isset($aff["code"])): ?>
+                                    <tr class="sub hide <?= htmlspecialchars($affiliation["principal"]["code"], ENT_QUOTES, 'UTF-8') ?>-sub">
+                                        <td></td>
+                                        <td colspan="2"><?= htmlspecialchars($aff["nom"], ENT_QUOTES, 'UTF-8') ?></td>
+                                        <td colspan="4"><?= date("d/m/Y H:i", strtotime($aff["date"])) ?></td>
+                                        <td colspan="3" class="text-center">
+                                            <?php
+                                                $is_reg = ($aff["regularized"] == "OUI" || $aff["regularized"] == 1 || $aff["regularized"] === "1");
+                                            ?>
+                                            <?= $is_reg ? t("accounting_validated") : t("accounting_pending") ?>
+                                        </td>
+                                    </tr>
+                                <?php endif; ?>
+                            <?php endforeach;?>
+                            <?php $i++; ?>
                         <?php endforeach;?>
-                        <?php $i++; ?>
-                    <?php endforeach;?>
-                    </tbody>
-                </table>
+                        </tbody>
+                    </table>
+                </div>
+            <?php endif; ?>
+        </div>
+
+        <?php
+            $month = date('m');
+            $day = date('d');
+            $year = date('Y');
+            $today = $year . '-' . $month . '-' . $day;
+        ?>
+        <div id="myModal" class="custom-payout-modal">
+            <div class="modal-backdrop-blur"></div>
+            <div class="custom-modal-content">
+                <div class="modal-header justify-content-between align-items-center">
+                    <h5 class="modal-title m-0">
+                        <i class="fa fa-check-square-o"></i> <?= t("accounting_validate_payment")?>
+                    </h5>
+                    <button type="button" class="close-modal-btn" onclick="closeModal()" aria-label="Close">
+                        <i class="fa fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p class="mb-3"><?= t("accounting_validate_payment_help")?></p>
+                    <form id="fsign_in" action="<?= 'update_affiliation' ?>" method="post">
+                        <div class="form-group text-left">
+                            <label for="paydate"><?=t("accounting_payment_date")?></label>
+                            <input name="paid_out_date" type="date" value="<?php echo $today; ?>" class="form-control" id="paydate" required>
+                        </div>
+                        <div class="d-none">
+                            <input name="web" type="hidden" value="1">
+                            <input name="affiliated_code" id="aff_code" type="hidden" value="0">
+                        </div>
+                        <div class="mt-3">
+                            <button class="btn btn_add btn-block" type="submit">
+                                <i class="fa fa-check"></i> <?=t("accounting_save_payment")?>
+                            </button>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
-    </div>
 
-    <?php endif; ?>
-
-    <!-- Modernized Custom Payout Modal -->
-    <?php 
-        $month = date('m');
-        $day = date('d');
-        $year = date('Y');
-        $today = $year . '-' . $month . '-' . $day;
-    ?>
-    <div id="myModal" class="custom-payout-modal">
-        <div class="modal-backdrop-blur"></div>
-        <div class="custom-modal-content card border-0 shadow-lg">
-            <div class="modal-header border-0 pb-0 justify-content-between align-items-center">
-                <h5 class="font-weight-bold text-dark m-0"><i class="fa fa-check-square-o text-success mr-2"></i> <?= t("accounting_validate_payment")?></h5>
-                <button type="button" class="close-modal-btn" onclick="closeModal()">
-                    <i class="fa fa-times"></i>
-                </button>
-            </div>
-            <div class="modal-body p-4">
-                <p class="text-muted small text-left mb-4"><?= t("accounting_validate_payment_help")?></p>
-                
-                <form id="fsign_in" action="<?='update_affiliation'?>" method="post">
-                    <div class="form-group text-left">
-                        <label for="paydate" class="small text-secondary font-weight-bold"><?=t("accounting_payment_date")?></label>
-                        <input name="paid_out_date" type="date" value="<?php echo $today; ?>" class="form-control payout-date-input" id="paydate" required>
-                    </div>
-                    
-                    <div class="input-field col s12 d-none">
-                        <input name="web" id="" type="hidden" value="1">
-                        <input name="affiliated_code" id="aff_code" type="hidden" value="0">
-                    </div>
-                    
-                    <div class="mt-4">
-                        <button class="btn btn-block submit-payout-btn" type="submit">
-                            <i class="fa fa-check mr-2"></i> <?=t("accounting_save_payment")?>
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
     </div>
 </div>
 
 <style>
-.table-card {
-    border-radius: 16px !important;
-    border: 1px solid rgba(0, 0, 0, 0.08) !important;
-    overflow: hidden;
+/* Comptabilité : texte entier visible (stats + colonnes du tableau). */
+.content_userspace .ulif-comptable-stats .stats_box {
+    overflow: visible !important;
+    min-height: 128px;
+    height: auto !important;
 }
-.table thead th {
-    background: #f8fafc !important;
-    color: #475569 !important;
-    font-weight: 700 !important;
-    text-transform: uppercase;
-    font-size: 11px;
-    letter-spacing: 0.05em;
-    border-bottom: 2px solid #e2e8f0 !important;
-    border-top: none !important;
-    padding: 16px 20px !important;
+.content_userspace .ulif-comptable-stats .ulif-admin-stat-value {
+    white-space: nowrap;
 }
-.table tbody td {
-    padding: 16px 20px !important;
-    font-size: 14px;
-    vertical-align: middle !important;
-    color: #334155;
-    border-bottom: 1px solid #f1f5f9 !important;
+.content_userspace .ulif-comptable-stats .ulif-admin-stat-label {
+    display: block;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: unset !important;
+    word-break: break-word;
+    line-height: 1.35;
+    max-width: 100%;
+    padding: 0 4px;
 }
-.main-row {
-    transition: all 0.2s ease;
+.content_userspace .ulif-comptable-table-card.ulif-admin-table-card {
+    overflow: auto !important;
+    -webkit-overflow-scrolling: touch;
 }
-.main-row:hover {
-    background-color: #f8fafc !important;
+.content_userspace .ulif-comptable-table {
+    width: max-content;
+    min-width: 100%;
+    table-layout: auto;
 }
-.affiliate-code-badge {
+.content_userspace .ulif-comptable-table thead th {
+    white-space: nowrap !important;
+    line-height: 1.35;
+    vertical-align: middle;
+    padding-left: 0.85rem !important;
+    padding-right: 0.85rem !important;
+}
+.content_userspace .ulif-comptable-table tbody td {
+    white-space: nowrap;
+    overflow: visible !important;
+    text-overflow: unset !important;
+}
+.content_userspace .ulif-comptable-table tbody td:nth-child(3) {
+    white-space: normal;
+    min-width: 140px;
+    max-width: 220px;
+}
+.content_userspace .ulif-comptable-table .ulif-admin-cell-title,
+.content_userspace .ulif-comptable-table .ulif-admin-cell-meta {
+    white-space: inherit;
+    flex-wrap: nowrap;
+    max-width: none;
+}
+.content_userspace .ulif-comptable-table .ulif-admin-cell-title {
     display: inline-flex;
-    align-items: center;
-    background: #eef2ff;
-    color: #4f46e5;
-    font-weight: 700;
-    padding: 6px 12px;
-    border-radius: 8px;
-    font-size: 13px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    border: 1px solid rgba(79, 70, 229, 0.1);
+    align-items: flex-start;
 }
-.affiliate-code-badge:hover {
-    background: #4f46e5;
-    color: white;
-    transform: scale(1.02);
-}
-.text-gold {
-    color: #4f46e5 !important;
-}
-.btn-pay {
-    background: #e09620 !important;
-    color: white !important;
-    font-weight: 700;
-    font-size: 12px;
-    padding: 8px 16px !important;
-    border-radius: 8px !important;
-    transition: all 0.2s ease;
-    box-shadow: 0 4px 6px -1px rgba(224, 150, 32, 0.2) !important;
-    border: none !important;
-}
-.btn-pay:hover {
-    background: #c68014 !important;
-    transform: translateY(-1px);
-    box-shadow: 0 10px 15px -3px rgba(224, 150, 32, 0.3) !important;
-}
-.btn-paid {
-    background: #f1f5f9 !important;
-    color: #94a3b8 !important;
-    font-weight: 700;
-    font-size: 12px;
-    padding: 8px 16px !important;
-    border-radius: 8px !important;
-    border: 1px solid #e2e8f0 !important;
-    cursor: not-allowed;
-}
-.sub td {
-    background-color: #fcfcfc !important;
-    font-size: 13px !important;
-    padding: 10px 20px !important;
-    border-bottom: 1px solid #f8fafc !important;
-}
-.sub.head td {
-    background-color: #f1f5f9 !important;
-    color: #64748b !important;
-    font-weight: 700 !important;
-    font-size: 11px !important;
-    border-bottom: 2px solid #e2e8f0 !important;
-    padding: 8px 20px !important;
+.content_userspace .ulif-comptable-table .action-btn {
+    white-space: nowrap !important;
+    line-height: 1.25;
+    text-transform: none !important;
+    max-width: none !important;
 }
 .hide {
     display: none !important;
 }
-
-/* Modern Payout Modal Styling */
 .custom-payout-modal {
     display: none;
     position: fixed;
@@ -343,148 +283,75 @@
     position: absolute;
     width: 100%;
     height: 100%;
-    background-color: rgba(15, 23, 42, 0.4);
-    backdrop-filter: blur(6px);
+    background-color: rgba(17, 17, 17, 0.45);
     z-index: -1;
 }
 .custom-modal-content {
-    background-color: #ffffff;
-    border-radius: 20px !important;
+    background: #ffffff;
+    border: 1px solid rgba(17, 17, 17, 0.12);
+    border-radius: 14px;
     width: 100%;
     max-width: 440px;
-    animation: modalFadeIn 0.3s ease-out;
-}
-@keyframes modalFadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(-20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.18);
+    overflow: hidden;
 }
 .close-modal-btn {
     border: none;
     background: transparent;
-    font-size: 20px;
-    color: #94a3b8;
+    font-size: 18px;
+    color: #111111;
     cursor: pointer;
-    transition: color 0.2s ease;
 }
 .close-modal-btn:hover {
-    color: #475569;
+    color: #E09620;
 }
-.payout-date-input {
-    background: #f8fafc !important;
-    border: 1px solid #cbd5e1 !important;
-    border-radius: 10px !important;
-    font-size: 14px;
-    font-weight: 500;
-    color: #334155;
-    padding: 10px 14px;
-    height: auto !important;
+.content_userspace .ulif-admin-table tbody tr.sub td {
+    background-color: rgba(224, 150, 32, 0.06) !important;
+    font-size: 0.85rem !important;
 }
-.submit-payout-btn {
-    background: #10b981 !important;
-    border: none !important;
-    border-radius: 10px !important;
-    color: white !important;
+.content_userspace .ulif-admin-table tbody tr.sub.head td {
+    background-color: #111111 !important;
+    color: #ffffff !important;
+    font-size: 0.72rem !important;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+.content_userspace .ulif-admin-table tbody tr.sub.head td strong {
+    color: #ffffff;
     font-weight: 700;
-    padding: 12px 20px;
-    font-size: 14px;
-    transition: all 0.2s ease;
-    box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.2) !important;
 }
-.submit-payout-btn:hover {
-    background: #059669 !important;
-    transform: translateY(-1px);
-    box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.3) !important;
+.content_userspace .ulif-comptable-table .action-btn.btn_add,
+.content_userspace .ulif-comptable-table .action-btn.btn_add_dark {
+    width: auto !important;
+    padding: 0.45rem 0.85rem !important;
+    font-size: 0.75rem !important;
 }
-    /* Brand Warm Gold adjustments */
-    .text-gold {
-        color: #e09620 !important;
-    }
-    .affiliate-code-badge {
-        background: rgba(224, 150, 32, 0.1) !important;
-        color: #e09620 !important;
-        border: 1px solid rgba(224, 150, 32, 0.15) !important;
-    }
-    .affiliate-code-badge:hover {
-        background: #e09620 !important;
-        color: white !important;
-    }
-
-    /* Stats Cards Styles */
-    .stat-card {
-        border-radius: 16px !important;
-        border: 1px solid rgba(224, 150, 32, 0.1) !important;
-        transition: all 0.25s ease;
-        background: #ffffff;
-    }
-    .stat-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 25px -6px rgba(224, 150, 32, 0.1) !important;
-    }
-    .stat-icon-box {
-        width: 48px;
-        height: 48px;
-        border-radius: 12px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-    .bg-gold-light {
-        background: rgba(224, 150, 32, 0.1);
-    }
-    .text-gold {
-        color: #e09620 !important;
-    }
-    .bg-success-light {
-        background: rgba(16, 185, 129, 0.1);
-    }
-    .bg-info-light {
-        background: rgba(6, 182, 212, 0.1);
-    }
-    .bg-danger-light {
-        background: rgba(239, 68, 68, 0.1);
-    }
-    .empty-state-icon {
-        width: 80px;
-        height: 80px;
-        background: rgba(224, 150, 32, 0.08);
-        color: #e09620;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin: 0 auto;
-    }
+.content_userspace .action-btn.btn_add_dark[disabled] {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none !important;
+}
 </style>
 
 <script>
-    // Close Modal Function
     function closeModal() {
         document.getElementById("myModal").style.display = "none";
     }
 
     const cbox = document.querySelectorAll(".action-btn");
-
     for (let i = 0; i < cbox.length; i++) {
         cbox[i].addEventListener("click", function() {
             let code = this.getAttribute("code");
             let montant = parseFloat(this.getAttribute("montant"));
-            
-            if(montant <= 0){
+            if (montant <= 0) {
                 alert("Vous avez déjà régularisé cet utilisateur...");
-            }else{
+            } else {
                 document.getElementById("myModal").style.display = "flex";
                 document.getElementById("aff_code").value = code;
             }
         });
     }
 
-    // Close Modal when clicking outside
     window.onclick = function(event) {
         let modal = document.getElementById("myModal");
         if (event.target == modal) {
@@ -492,15 +359,13 @@
         }
     }
 
-    // Toggle more element details
     const morebuttons = document.querySelectorAll(".js-more");
-
     for (let j = 0; j < morebuttons.length; j++) {
         morebuttons[j].addEventListener("click", function() {
             let code2 = this.getAttribute("code");
             let more = document.querySelectorAll("." + code2 + "-sub");
             for (let u = 0; u < more.length; u++) {
-                more[u].classList.toggle("hide")
+                more[u].classList.toggle("hide");
             }
         });
     }

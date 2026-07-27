@@ -1,7 +1,7 @@
     <?php // Header mobile modulaire (profil admin) : affiché uniquement sur petit écran. ?>
     <!-- Habillage admin moderne (fonds / titres / boutons / forms) + tableaux. -->
-    <link rel="stylesheet" href="<?= import_url('css/admin-ui.css'); ?>?v=20260722f">
-    <link rel="stylesheet" href="<?= import_url('css/admin-tables.css'); ?>?v=20260722f">
+    <link rel="stylesheet" href="<?= import_url('css/admin-ui.css'); ?>?v=20260727a">
+    <link rel="stylesheet" href="<?= import_url('css/admin-tables.css'); ?>?v=20260727a">
     <script src="<?= import_url('js/admin_tables_enhance.js'); ?>?v=20260720a" defer></script>
     <script src="<?= import_url('js/admin_hub_sheet.js'); ?>?v=20260722e" defer></script>
     <script src="<?= import_url('js/admin_sidebar_toggle.js'); ?>?v=20260722f" defer></script>
