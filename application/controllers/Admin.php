@@ -44,9 +44,10 @@ class Admin extends REST_Controller
 
     private $captcha_secret = "6LdgcEMlAAAAAEGZVy21kT9lQaZM_z8C8HZJQBbS";
 
-    // Cookie persistant, renouvelé lors des reconnexions automatiques.
-    // La déconnexion manuelle le supprime explicitement.
-    private $exp_time = 315360000; // 10 ans
+    // La session sauvegardée expire 90 jours après la connexion volontaire.
+    // La déconnexion manuelle la supprime immédiatement.
+    private $exp_time = 7776000; // 90 jours
+    private $manual_logout_cookie = "ulif_manual_logout";
 
 
 
@@ -327,6 +328,7 @@ class Admin extends REST_Controller
             $data["date_derniere_connexion"] = date("Y-m-d H:i:s");
 
             $remember = false;
+            $remember_until = 0;
 
             if(isset($data["remember"]))
 
@@ -346,17 +348,22 @@ class Admin extends REST_Controller
 
             $this->admin_model->connect_user($user->id_user, $data);
 
+            // Une connexion volontaire réactive la reconnexion sauvegardée.
+            delete_cookie($this->manual_logout_cookie);
+
 
 
             // création des cookies si remember activé
 
             if($remember) {
+                $remember_until = time() + $this->exp_time;
 
                 set_cookie("email", $user->email, $this->exp_time);
 
                 set_cookie("password", $user->mdp, $this->exp_time);
 
                 set_cookie("remember", 1, $this->exp_time);
+                set_cookie("remember_until", $remember_until, $this->exp_time);
 
             } else {
 
@@ -365,6 +372,7 @@ class Admin extends REST_Controller
                 delete_cookie("password");
 
                 delete_cookie("remember");
+                delete_cookie("remember_until");
 
             }
 
@@ -373,6 +381,9 @@ class Admin extends REST_Controller
             $user = (array) $user;
 
             $user["logged"] = 1;
+            if ($remember) {
+                $user["auth_expires_at"] = $remember_until;
+            }
 
 //            $user['rs'] = "no";
 

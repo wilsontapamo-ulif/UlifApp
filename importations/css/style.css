@@ -816,6 +816,10 @@ body.ulif-page-home .navbar-custom.ulif-navbar-at-top .navbar-nav > .active
     border-top: 1px solid rgba(51, 51, 51, 0.08);
 }
 
+.ulif_mobile_drawer__footer--single {
+    grid-template-columns: 1fr;
+}
+
 .ulif_mobile_drawer__btn {
     display: inline-flex;
     align-items: center;
@@ -5499,6 +5503,36 @@ background-color: #E09620; /* suzy tache mobapp 45 — Orange charte CTA */
     overflow: hidden;
     background: #eef2f6;
     color: var(--ulif-ink);
+}
+
+/* Empêche le contenu du formulaire d'élargir sa colonne sur desktop et mobile. */
+.ulif-auth-panel,
+.ulif-auth-brand,
+.ulif-auth-panel-inner,
+.ulif-auth-card,
+.ulif-auth-form,
+.ulif-auth-grid,
+.ulif-auth-grid > *,
+.ulif-auth-form > *,
+.ulif-field,
+.ulif-captcha,
+.ulif-social-row {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.ulif-auth-panel-inner,
+.ulif-auth-card,
+.ulif-auth-form {
+    width: 100%;
+}
+
+.ulif-field input,
+.ulif-captcha input,
+.ulif-auth-submit,
+.ulif-social-btn {
+    box-sizing: border-box;
+    max-width: 100%;
 }
 
 .ulif-auth-shell::before {

@@ -42,8 +42,9 @@ class Pages extends REST_Controller
 
     public $lg = "fr";
 
-    // Durée glissante du cookie « Sauvegarder ma session ».
-    private $cookieExpTime = 315360000; // 10 ans
+    // Durée maximale du cookie « Sauvegarder ma session ».
+    private $cookieExpTime = 7776000; // 90 jours
+    private $manualLogoutCookie = "ulif_manual_logout";
 
     protected $token_border = "ULIF2023";
 
@@ -87,6 +88,12 @@ class Pages extends REST_Controller
 
         $this->load->helper('url');
 
+        // Une session sauvegardée possède une échéance absolue de 90 jours.
+        if (!empty($_SESSION["auth_expires_at"]) && (int) $_SESSION["auth_expires_at"] <= time()) {
+            $this->clearRememberCookies();
+            $this->session->sess_destroy();
+        }
+
         // Load Campay config
         $this->config->load('campay');
         // Load credentials from environment variables
@@ -107,7 +114,18 @@ class Pages extends REST_Controller
 
     {
 
+        // Après une déconnexion manuelle, ne jamais réutiliser d'anciens
+        // cookies de reconnexion qui auraient survécu côté navigateur.
+        if (get_cookie($this->manualLogoutCookie)) {
+            return;
+        }
+
         if(get_cookie('remember')) {
+            $rememberUntil = (int) get_cookie('remember_until');
+            if ($rememberUntil <= time()) {
+                $this->clearRememberCookies();
+                return;
+            }
 
             $username = get_cookie('email');
 
@@ -259,16 +277,10 @@ class Pages extends REST_Controller
 
                         $this->admin_model->connect_user($user->id_user, $data);
 
-                        // Prolonge la session sauvegardée à chaque reconnexion réussie.
-                        set_cookie("email", $user->email, $this->cookieExpTime);
-                        set_cookie("password", $user->mdp, $this->cookieExpTime);
-                        set_cookie("remember", 1, $this->cookieExpTime);
-
-
-
                         $user = (array) $user;
 
                         $user["logged"] = 1;
+                        $user["auth_expires_at"] = $rememberUntil;
 
 //            session_start();
 
@@ -394,6 +406,14 @@ class Pages extends REST_Controller
 
 
 
+    }
+
+    private function clearRememberCookies()
+    {
+        delete_cookie("email");
+        delete_cookie("password");
+        delete_cookie("remember");
+        delete_cookie("remember_until");
     }
 
 
@@ -2004,15 +2024,11 @@ class Pages extends REST_Controller
         $data["title"] = $page;
 
         // Une déconnexion manuelle met aussi fin à la session sauvegardée.
-        delete_cookie("email");
-        delete_cookie("password");
-        delete_cookie("remember");
+        $this->clearRememberCookies();
+        set_cookie($this->manualLogoutCookie, 1, $this->cookieExpTime);
 
-        unset($_SESSION);
-
-        session_destroy();
-
-        $_SESSION["message"] = t("youre_disconnect");
+        // Détruit les données et le cookie de session gérés par CodeIgniter.
+        $this->session->sess_destroy();
 
         redirect('index');
 

@@ -7,8 +7,14 @@ $ulif_user_name = $ulif_is_logged_in
     : 'ULiF.app';
 $ulif_user_email = ($ulif_is_logged_in && !empty($_SESSION['email'])) ? $_SESSION['email'] : '';
 $ulif_user_href = $ulif_is_logged_in ? base_url() . $lg . '/myspace/' : base_url() . $lg . '/connexion/';
-$ulif_user_cta = $ulif_is_logged_in ? t('my_space') : t('login');
 $ulif_logout_href = base_url() . $lg . '/deconnexion/';
+$ulif_has_affiliate_code = false;
+if ($ulif_is_logged_in) {
+    $ulif_current_user = $this->admin_model->get_user((int) $_SESSION['id_user']);
+    $ulif_has_affiliate_code = $ulif_current_user
+        && trim((string) $ulif_current_user->affiliated_code) !== '';
+}
+$ulif_affiliation_href = base_url() . $lg . '/u/affiliation/';
 
 $ulif_nav_items = [
     ['title' => 'home', 'href' => base_url() . $lg, 'active' => ($title == 'home'), 'icon' => 'fa-home'],
@@ -57,6 +63,11 @@ $ulif_nav_items = [
             <a href="<?= base_url() . $lg . '/myspace/' ?>" class="btn btn- btn_connexion">
                 <i class="fa fa-user-circle-o" aria-hidden="true"></i> <?= t('my_space') ?>
             </a>
+                <?php if ($ulif_has_affiliate_code): ?>
+                <a href="<?= htmlspecialchars($ulif_affiliation_href, ENT_QUOTES, 'UTF-8') ?>" class="btn btn- btn_connexion">
+                    <i class="fa fa-users" aria-hidden="true"></i> <?= t('Mon Affiliation') ?>
+                </a>
+                <?php endif; ?>
             <?php else: ?>
             <a href="<?= base_url() . $lg . '/connexion/' ?>" class="btn btn- btn_connexion">
                 <i class="fa fa-user" aria-hidden="true"></i> <?= t('login') ?>
@@ -142,15 +153,28 @@ $ulif_nav_items = [
                 <?php endif; ?>
             </div>
 
-            <div class="ulif_mobile_drawer__footer">
-                <a href="<?= htmlspecialchars($ulif_user_href, ENT_QUOTES, 'UTF-8') ?>" class="ulif_mobile_drawer__btn ulif_mobile_drawer__btn--primary">
-                    <i class="fa <?= $ulif_is_logged_in ? 'fa-user-circle-o' : 'fa-user' ?>" aria-hidden="true"></i>
-                    <span><?= htmlspecialchars($ulif_user_cta, ENT_QUOTES, 'UTF-8') ?></span>
-                </a>
-                <a href="<?= base_url() . $lg . '/inscription/' ?>" class="ulif_mobile_drawer__btn ulif_mobile_drawer__btn--secondary">
-                    <i class="fa fa-user-plus" aria-hidden="true"></i>
-                    <span><?= t('subscribe') ?></span>
-                </a>
+            <div class="ulif_mobile_drawer__footer<?= ($ulif_is_logged_in && !$ulif_has_affiliate_code) ? ' ulif_mobile_drawer__footer--single' : '' ?>">
+                <?php if ($ulif_is_logged_in): ?>
+                    <a href="<?= htmlspecialchars($ulif_user_href, ENT_QUOTES, 'UTF-8') ?>" class="ulif_mobile_drawer__btn ulif_mobile_drawer__btn--primary">
+                        <i class="fa fa-user-circle-o" aria-hidden="true"></i>
+                        <span><?= t('my_space') ?></span>
+                    </a>
+                    <?php if ($ulif_has_affiliate_code): ?>
+                    <a href="<?= htmlspecialchars($ulif_affiliation_href, ENT_QUOTES, 'UTF-8') ?>" class="ulif_mobile_drawer__btn ulif_mobile_drawer__btn--secondary">
+                        <i class="fa fa-users" aria-hidden="true"></i>
+                        <span><?= t('Mon Affiliation') ?></span>
+                    </a>
+                    <?php endif; ?>
+                <?php else: ?>
+                    <a href="<?= htmlspecialchars($ulif_user_href, ENT_QUOTES, 'UTF-8') ?>" class="ulif_mobile_drawer__btn ulif_mobile_drawer__btn--primary">
+                        <i class="fa fa-user" aria-hidden="true"></i>
+                        <span><?= t('login') ?></span>
+                    </a>
+                    <a href="<?= base_url() . $lg . '/inscription/' ?>" class="ulif_mobile_drawer__btn ulif_mobile_drawer__btn--secondary">
+                        <i class="fa fa-user-plus" aria-hidden="true"></i>
+                        <span><?= t('subscribe') ?></span>
+                    </a>
+                <?php endif; ?>
             </div>
         </aside>
     </div>
