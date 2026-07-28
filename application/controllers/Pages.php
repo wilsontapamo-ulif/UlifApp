@@ -42,7 +42,8 @@ class Pages extends REST_Controller
 
     public $lg = "fr";
 
-    private $cookieExpTime = 2678400;
+    // Durée glissante du cookie « Sauvegarder ma session ».
+    private $cookieExpTime = 315360000; // 10 ans
 
     protected $token_border = "ULIF2023";
 
@@ -257,6 +258,11 @@ class Pages extends REST_Controller
                         unset($data["mdp"]);
 
                         $this->admin_model->connect_user($user->id_user, $data);
+
+                        // Prolonge la session sauvegardée à chaque reconnexion réussie.
+                        set_cookie("email", $user->email, $this->cookieExpTime);
+                        set_cookie("password", $user->mdp, $this->cookieExpTime);
+                        set_cookie("remember", 1, $this->cookieExpTime);
 
 
 
@@ -1996,6 +2002,11 @@ class Pages extends REST_Controller
     {
 
         $data["title"] = $page;
+
+        // Une déconnexion manuelle met aussi fin à la session sauvegardée.
+        delete_cookie("email");
+        delete_cookie("password");
+        delete_cookie("remember");
 
         unset($_SESSION);
 

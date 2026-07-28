@@ -42,8 +42,8 @@ $reader_safe_url = function ($value) {
 };
 
 $reader_formats = array(
-    array('type' => 'pdf', 'label' => 'PDF', 'icon' => 'fa-file-pdf-o', 'url' => $reader_safe_url($lesson->t_pdf)),
     array('type' => 'video', 'label' => 'Vidéo', 'icon' => 'fa-play-circle', 'url' => $reader_safe_url($lesson->t_video)),
+    array('type' => 'pdf', 'label' => 'PDF', 'icon' => 'fa-file-pdf-o', 'url' => $reader_safe_url($lesson->t_pdf)),
     array('type' => 'audio', 'label' => 'Audio', 'icon' => 'fa-headphones', 'url' => $reader_safe_url($lesson->t_audio)),
     array('type' => 'pptx', 'label' => 'PowerPoint', 'icon' => 'fa-file-powerpoint-o', 'url' => $reader_safe_url($lesson->t_pptx)),
 );

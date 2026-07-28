@@ -44,7 +44,9 @@ class Admin extends REST_Controller
 
     private $captcha_secret = "6LdgcEMlAAAAAEGZVy21kT9lQaZM_z8C8HZJQBbS";
 
-    private $exp_time = 18000; // 5H
+    // Cookie persistant, renouvelé lors des reconnexions automatiques.
+    // La déconnexion manuelle le supprime explicitement.
+    private $exp_time = 315360000; // 10 ans
 
 
 
