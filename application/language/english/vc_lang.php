@@ -122,7 +122,7 @@ $lang["categories"] = "Categories";
 
 
 
-$lang["testi"] = "testimonials";
+$lang["testi"] = "Testimonials";
 
 
 
@@ -266,11 +266,11 @@ $lang["btn_inscription"] = "Register on ul<span class='i_ulif'>i</span>f.app";
 
 
 /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi — clés i18n coverflow */
-$lang["popular_cats"] = "popular categories"; /* Categories section title */
+$lang["popular_cats"] = "Popular categories"; /* Categories section title */
 
 $lang["popular_cats_desc"] = "Browse our flagship categories and quickly find the training that matches your financial goals."; /* Categories description about-style */
 
-$lang["popular_courses"] = "popular courses"; /* Courses section title */
+$lang["popular_courses"] = "Popular courses"; /* Courses section title */
 
 $lang["popular_courses_desc"] = "Explore our most followed books and courses in an immersive library-style coverflow."; /* Courses description about-style */
 
@@ -281,15 +281,15 @@ $lang["check_courses"] = "View all courses";
 $lang["badge_works"] = "Simple process";
 $lang["badge_citation"] = "Daily inspiration";
 $lang["desc_citation_section"] = "A motivating thought to support your entrepreneurial journey every day.";
-$lang["badge_partners"] = "ULiF ecosystem";
+$lang["badge_partners"] = "ulif.app ecosystem";
 $lang["desc_partners"] = "Trusted organizations that share our vision of financial education.";
 $lang["badge_testi"] = "Community voices";
 $lang["desc_testi"] = "Discover feedback from our learners and entrepreneurs.";
 $lang["testi_feedback_label"] = "Our clients feedback";
 $lang["testi_feedback_label"] = "Client feedback";
-$lang["desc_faq"] = "Essential answers to understand ULiF.app and start your journey with confidence.";
+$lang["desc_faq"] = "Essential answers to understand ulif.app and start your journey with confidence.";
 
-$lang["titre_testi"] = "testimonials about ul<span class='i_ulif'>i</span>f.app";
+$lang["titre_testi"] = "Testimonials about ul<span class='i_ulif'>i</span>f.app";
 $lang["close"] = "Close";
 
 
@@ -324,7 +324,7 @@ $lang["works_see_more"] = "See more";
 
 
 
-$lang["titre_citation"] = "daily quote";
+$lang["titre_citation"] = "Daily quote";
 
 
 
@@ -340,7 +340,7 @@ $lang["sub_title_citation_2"] = "Action beats perfection";
 
 
 
-$lang["description_citation_2"] = "Every day is an opportunity to grow. At ULIF, we believe entrepreneurship is built step by step, with courage and determination.";
+$lang["description_citation_2"] = "Every day is an opportunity to grow. At ulif.app, we believe entrepreneurship is built step by step, with courage and determination.";
 
 
 
@@ -356,7 +356,7 @@ $lang["check_citation"] = "View all quotes";
 
 
 
-$lang["titre_partners"] = "our partners";
+$lang["titre_partners"] = "Our partners";
 
 
 
@@ -1716,7 +1716,7 @@ $lang["gender"] = "Gender";
 $lang["Partager"] = "Share";
 $lang["Get Code"] = "Get code";
 $lang["settings_page_badge"] = "Settings";
-$lang["settings_page_title"] = "Manage your Ulif account";
+$lang["settings_page_title"] = "Manage your ulif.app account";
 $lang["settings_page_subtitle"] = "Update your personal details and keep your profile up to date.";
 $lang["settings_profile_kicker"] = "Profile";
 $lang["settings_profile_hint"] = "This information appears in your learning space.";
@@ -1814,12 +1814,12 @@ $lang["renewal_reminder_label_end_date"] = "End date:";
 $lang["renewal_reminder_label_plan"] = "Plan:";
 $lang["renewal_reminder_plan_monthly"] = "Monthly";
 $lang["renewal_reminder_plan_annual"] = "Annual";
-$lang["renewal_reminder_email_subject"] = "Reminder: renew your ULiF subscription";
-$lang["renewal_reminder_email_body"] = "Your ULiF subscription expires in %d days.";
+$lang["renewal_reminder_email_subject"] = "Reminder: renew your ulif.app subscription";
+$lang["renewal_reminder_email_body"] = "Your ulif.app subscription expires in %d days.";
 $lang["renewal_reminder_message_title"] = "Subscription renewal reminder";
 $lang["renewal_reminder_internal_body"] = "Your subscription expires in %s days.";
-$lang["renewal_reminder_followup_email_subject"] = "Urgent reminder: your ULiF subscription is ending soon";
-$lang["renewal_reminder_followup_email_body"] = "We have not yet received your renewal. Your ULiF subscription expires in %d days.";
+$lang["renewal_reminder_followup_email_subject"] = "Urgent reminder: your ulif.app subscription is ending soon";
+$lang["renewal_reminder_followup_email_body"] = "We have not yet received your renewal. Your ulif.app subscription expires in %d days.";
 $lang["renewal_reminder_followup_internal_body"] = "Reminder: your subscription expires in %s days. You have not renewed yet.";
 
 // ============================================================
@@ -1885,13 +1885,13 @@ $lang["valeurs_sous_titre"] = "We nurture demanding, human, results-oriented fin
 $lang["equipe_badge"] = "Our team";
 $lang["equipe_titre"] = "Experts dedicated to your freedom";
 $lang["equipe_sous_titre"] = "Complementary profiles to support you with clarity and rigor.";
-$lang["membre1_nom"] = "ULiF Team";
+$lang["membre1_nom"] = "ulif.app Team";
 $lang["membre1_fonction"] = "Strategy & content";
-$lang["membre2_nom"] = "ULiF Team";
+$lang["membre2_nom"] = "ulif.app Team";
 $lang["membre2_fonction"] = "Coaching & support";
-$lang["membre3_nom"] = "ULiF Team";
+$lang["membre3_nom"] = "ulif.app Team";
 $lang["membre3_fonction"] = "Learning design";
-$lang["membre4_nom"] = "ULiF Team";
+$lang["membre4_nom"] = "ulif.app Team";
 $lang["membre4_fonction"] = "Community & growth";
 
 // Carousel (About)
@@ -2001,7 +2001,7 @@ $lang['topbar_view_all'] = 'View all';
 $lang['topbar_user_fallback'] = 'User';
 $lang['topbar_member_annual'] = 'Annual member';
 $lang['topbar_member_monthly'] = 'Monthly member';
-$lang['topbar_member_ulif'] = 'Ulif member';
+$lang['topbar_member_ulif'] = 'Ulif.app member';
 $lang['library_kicker'] = 'Your learning space';
 $lang['library_title_start'] = 'Explore your';
 $lang['library_title_accent'] = 'library';

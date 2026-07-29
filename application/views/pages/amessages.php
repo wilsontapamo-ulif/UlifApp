@@ -196,7 +196,7 @@
                     </div>
                     <div style="margin-bottom:16px;">
                         <?php if (!empty($rubrique->id_user)): ?>
-                            <span class="msg-type-badge msg-type-targeted"><i class="fa fa-user"></i> Message ciblé</span>
+                            <span color="var(--msg-primary)" class="msg-type-badge msg-type-targeted" ><i class="fa fa-user"></i> Message ciblé</span>
                         <?php else: ?>
                             <span class="msg-type-badge msg-type-broadcast"><i class="fa fa-globe"></i> Diffusion globale</span>
                         <?php endif; ?>

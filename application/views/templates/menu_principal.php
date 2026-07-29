@@ -4,7 +4,7 @@ $ulif_target_lang = ($lg === 'en') ? 'fr' : 'en';
 $ulif_is_logged_in = isset($_SESSION['id_user']);
 $ulif_user_name = $ulif_is_logged_in
     ? trim((isset($_SESSION['prenom']) ? $_SESSION['prenom'] : '') . ' ' . (isset($_SESSION['nom']) ? $_SESSION['nom'] : ''))
-    : 'ULiF.app';
+    : 'ulif.app';
 $ulif_user_email = ($ulif_is_logged_in && !empty($_SESSION['email'])) ? $_SESSION['email'] : '';
 $ulif_user_href = $ulif_is_logged_in ? base_url() . $lg . '/myspace/' : base_url() . $lg . '/connexion/';
 $ulif_logout_href = base_url() . $lg . '/deconnexion/';

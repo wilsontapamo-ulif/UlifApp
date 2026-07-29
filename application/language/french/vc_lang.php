@@ -426,11 +426,11 @@ $lang["about"] = "À propos";
 
 
 
-$lang["categories"] = "services";
+$lang["categories"] = "Services";
 
 
 
-$lang["testi"] = "témoignages";
+$lang["testi"] = "Témoignages";
 
 
 
@@ -578,14 +578,14 @@ $lang["btn_inscription"] = "S'inscrire sur ul<span class='i_ulif'>i</span>f.app"
 
 
 
-$lang["popular_cats"] = "catégories populaires";
+$lang["popular_cats"] = "Catégories populaires";
 
 /* Ticket: MOBAPP-45 | Responsables: Ivan Asegning et Suzy Noumbissi — clés i18n coverflow */
 $lang["popular_cats_desc"] = "Explorez nos univers de formation et trouvez rapidement le parcours qui correspond à vos objectifs financiers.";
 
 
 
-$lang["popular_courses"] = "cours populaires";
+$lang["popular_courses"] = "Cours populaires";
 
 $lang["popular_courses_desc"] = "Parcourez nos ouvrages et formations les plus suivis, présentés comme une bibliothèque immersive.";
 
@@ -596,7 +596,7 @@ $lang["check_courses"] = "Consulter tous les cours";
 $lang["badge_works"] = "Processus simplifié";
 $lang["badge_citation"] = "Inspiration du jour";
 $lang["desc_citation_section"] = "Une pensée motivante pour accompagner votre parcours entrepreneurial chaque jour.";
-$lang["badge_partners"] = "Écosystème ULiF";
+$lang["badge_partners"] = "Écosystème ulif.app";
 $lang["desc_partners"] = "Des organisations de confiance qui partagent notre vision de l'éducation financière.";
 $lang["badge_testi"] = "La communauté parle";
 $lang["desc_testi"] = "Découvrez les retours d'expérience de nos apprenants et entrepreneurs.";
@@ -604,9 +604,9 @@ $lang["testi_feedback_label"] = "Retour de nos clients";
 $lang["testi_feedback_label"] = "Retour de nos clients";
 $lang["testi_feedback_label"] = "Retour de notre communauté";
 $lang["testi_feedback_label"] = "Retour client";
-$lang["desc_faq"] = "Les réponses essentielles pour comprendre ULiF.app et démarrer sereinement votre parcours.";
+$lang["desc_faq"] = "Les réponses essentielles pour comprendre ulif.app et démarrer sereinement votre parcours.";
 
-$lang["titre_testi"] = "témoignages à propos de ul<span class='i_ulif'>i</span>f.app";
+$lang["titre_testi"] = "Témoignages à propos de ul<span class='i_ulif'>i</span>f.app";
 $lang["close"] = "Fermer";
 
 
@@ -615,7 +615,7 @@ $lang["titre_works"] = "Comment fonctionne UL<span class='i_ulif'>i</span>F.app 
 
 
 
-$lang["description_works"] = "Pour tout abonnement à ULiF.app, bénéficiez de 50% de réduction sur tous nos produits (formations, séminaires, coachings, etc.) Obtenez également la possibilité de télécharger nos supports pour une utilisation personnelle hors ligne.";
+$lang["description_works"] = "Pour tout abonnement à ulif.app, bénéficiez de 50% de réduction sur tous nos produits (formations, séminaires, coachings, etc.) Obtenez également la possibilité de télécharger nos supports pour une utilisation personnelle hors ligne.";
 
 
 
@@ -641,7 +641,7 @@ $lang["works_see_more"] = "Voir plus";
 
 
 
-$lang["titre_citation"] = "citation quotidienne";
+$lang["titre_citation"] = "Citation quotidienne";
 
 
 
@@ -657,7 +657,7 @@ $lang["sub_title_citation_2"] = "L'action bat la perfection";
 
 
 
-$lang["description_citation_2"] = "Chaque jour est une opportunité de progresser. Chez ULIF, nous croyons que l'entrepreneuriat se construit pas à pas, avec courage et détermination.";
+$lang["description_citation_2"] = "Chaque jour est une opportunité de progresser. Chez ulif.app, nous croyons que l'entrepreneuriat se construit pas à pas, avec courage et détermination.";
 
 
 
@@ -673,7 +673,7 @@ $lang["check_citation"] = "Consulter toutes les citations";
 
 
 
-$lang["titre_partners"] = "nos partenaires";
+$lang["titre_partners"] = "Nos partenaires";
 
 
 
@@ -1040,7 +1040,7 @@ $lang["become_member"] = "Devenir membre";
 
 
 
-$lang["about"] = "à propos";
+$lang["about"] = "À propos";
 
 
 
@@ -1753,7 +1753,7 @@ $lang["gender"] = "Sexe";
 $lang["Partager"] = "Partager";
 $lang["Get Code"] = "Obtenir le code";
 $lang["settings_page_badge"] = "Paramètres";
-$lang["settings_page_title"] = "Gérez votre compte Ulif";
+$lang["settings_page_title"] = "Gérez votre compte ulif.app";
 $lang["settings_page_subtitle"] = "Mettez à jour vos informations personnelles et gérez votre profil en toute simplicité.";
 $lang["settings_profile_kicker"] = "Profil";
 $lang["settings_profile_hint"] = "Ces informations apparaissent dans votre espace d'apprentissage.";
@@ -1846,12 +1846,12 @@ $lang["renewal_reminder_label_end_date"] = "Date de fin :";
 $lang["renewal_reminder_label_plan"] = "Plan :";
 $lang["renewal_reminder_plan_monthly"] = "Mensuel";
 $lang["renewal_reminder_plan_annual"] = "Annuel";
-$lang["renewal_reminder_email_subject"] = "Rappel : renouvellement de votre abonnement ULiF";
-$lang["renewal_reminder_email_body"] = "Votre abonnement ULiF arrive à échéance dans %d jours.";
+$lang["renewal_reminder_email_subject"] = "Rappel : renouvellement de votre abonnement ulif.app";
+$lang["renewal_reminder_email_body"] = "Votre abonnement ulif.app arrive à échéance dans %d jours.";
 $lang["renewal_reminder_message_title"] = "Rappel de renouvellement d'abonnement";
 $lang["renewal_reminder_internal_body"] = "Votre abonnement expire dans %s jours.";
-$lang["renewal_reminder_followup_email_subject"] = "Rappel urgent : votre abonnement ULiF expire bientôt";
-$lang["renewal_reminder_followup_email_body"] = "Nous n'avons pas encore reçu votre renouvellement. Votre abonnement ULiF expire dans %d jours.";
+$lang["renewal_reminder_followup_email_subject"] = "Rappel urgent : votre abonnement ulif.app expire bientôt";
+$lang["renewal_reminder_followup_email_body"] = "Nous n'avons pas encore reçu votre renouvellement. Votre abonnement ulif.app expire dans %d jours.";
 $lang["renewal_reminder_followup_internal_body"] = "Rappel : votre abonnement expire dans %s jours. Vous n'avez pas encore renouvelé.";
 
 // ============================================================
@@ -1995,7 +1995,7 @@ $lang['topbar_view_all'] = 'Tout voir';
 $lang['topbar_user_fallback'] = 'Utilisateur';
 $lang['topbar_member_annual'] = 'Membre annuel';
 $lang['topbar_member_monthly'] = 'Membre mensuel';
-$lang['topbar_member_ulif'] = 'Membre Ulif';
+$lang['topbar_member_ulif'] = 'Membre ulif.app';
 $lang['library_kicker'] = 'Votre espace d’apprentissage';
 $lang['library_title_start'] = 'Explorez votre';
 $lang['library_title_accent'] = 'bibliothèque';

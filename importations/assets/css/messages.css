@@ -859,6 +859,8 @@
     padding: 18px 22px;
     overflow-y: auto;
     max-height: 620px;
+    background-color: var(--msg-primary-light);
+    /*background: linear-gradient(45deg, #E09620, #1e2425) padding-box, var(--msg-card-bg) border-box;--*/
 }
 
 /* ---------- ADMIN - LISTE ---------- */
@@ -1011,6 +1013,7 @@
     margin-bottom: 18px;
     padding-bottom: 14px;
     border-bottom: 1px solid var(--msg-card-border);
+    
 }
 
 .msg-admin-detail-title {
@@ -1022,7 +1025,8 @@
 }
 
 .msg-admin-detail-meta {
-    font-size: 0.8rem;
+    font-size: 0.9rem;
+    color: #fff;
     color: var(--msg-text-muted);
     margin: 0;
     font-family: inherit;
@@ -1086,8 +1090,8 @@
 }
 
 .msg-detail-stat-label {
-    font-size: 0.68rem;
-    color: var(--msg-text-muted);
+    font-size: 0.7rem;
+    color: var(--msg-primary);
     text-transform: uppercase;
     letter-spacing: 0.4px;
     font-family: inherit;
