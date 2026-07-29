@@ -16,6 +16,6 @@ database/renewal_message_clickable_links.sql
 tests-e2e/node_modules/
 tests-e2e/playwright-report/
 tests-e2e/test-results/
-
+/uploads/
 # Fichiers téléversés à l'exécution : conservés sur le serveur, jamais écrasés par Git.
 /uploads/module/
