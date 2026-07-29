@@ -71,9 +71,9 @@
         }
 
         $labels_groupes = [
-            'aujourdhui'    => "Aujourd'hui",
-            'cette_semaine' => 'Cette semaine',
-            'plus_ancien'   => 'Plus ancien',
+            'aujourdhui'    => t('group_today'),
+            'cette_semaine' => t('group_this_week'),
+            'plus_ancien'   => t('group_older'),
         ];
         ?>
 
@@ -84,18 +84,18 @@
                     <i class="fa fa-envelope"></i>
                 </div>
                 <div>
-                    <h5 class="messages-header-title">Mes messages</h5>
-                    <p class="messages-header-subtitle">Consultez vos notifications et annonces</p>
+                    <h5 class="messages-header-title"><?=t('user_messages_title')?></h5>
+                    <p class="messages-header-subtitle"><?=t('user_messages_subtitle')?></p>
                 </div>
             </div>
             <div class="messages-header-right">
                 <span class="msg-badge-count" id="msgBadgeCount" style="<?=$nb_non_lus > 0 ? '' : 'display:none;'?>">
                     <i class="fa fa-bell"></i>
-                    <span id="msgBadgeCountText"><?=$nb_non_lus?> nouveau<?=$nb_non_lus > 1 ? 'x' : ''?></span>
+                    <span id="msgBadgeCountText"><?=$nb_non_lus?> <?=$nb_non_lus > 1 ? t('user_new_plural') : t('user_new')?></span>
                 </span>
                 <?php if ($nb_non_lus > 0): ?>
                 <button type="button" class="msg-btn msg-btn-secondary msg-btn-sm" id="msgMarkAllReadBtn" onclick="markAllAsRead()" title="Tout marquer comme lu">
-                    <i class="fa fa-check-square-o"></i> Tout marquer lu
+                    <i class="fa fa-check-square-o"></i> <?=t('user_mark_all_read')?>
                 </button>
                 <?php endif; ?>
             </div>
@@ -106,23 +106,23 @@
             <div class="msg-filters-group" id="msg_user_filters_group">
                 <span class="msg-filter-slider" id="msg_user_filter_slider"></span>
                 <button class="msg-filter-btn active" data-filter="all" onclick="filterMessages('all')">
-                    <i class="fa fa-list"></i> Tous
+                    <i class="fa fa-list"></i> <?=t('all_messages_short')?>
                 </button>
                 <button class="msg-filter-btn" data-filter="unread" onclick="filterMessages('unread')">
-                    <i class="fa fa-circle" style="color: var(--msg-primary);"></i> Non lus
+                    <i class="fa fa-circle" style="color: var(--msg-primary);"></i> <?=t('unread')?>
                     <span class="msg-filter-count" id="msgFilterUnreadCount" style="<?=$nb_non_lus > 0 ? '' : 'display:none;'?>"><?=$nb_non_lus?></span>
                 </button>
                 <button class="msg-filter-btn" data-filter="read" onclick="filterMessages('read')">
-                    <i class="fa fa-circle-o"></i> Lus
+                    <i class="fa fa-circle-o"></i> <?=t('read')?>
                 </button>
                 <button class="msg-filter-btn" data-filter="archived" onclick="filterMessages('archived')">
-                    <i class="fa fa-archive"></i> Archivés
+                    <i class="fa fa-archive"></i> <?=t('archived')?>
                 </button>
             </div>
             
             <div class="msg-search-wrapper">
                 <i class="fa fa-search"></i>
-                <input type="text" id="msg_search_input" placeholder="Rechercher un message..." onkeyup="searchMessages()">
+                <input type="text" id="msg_search_input" placeholder="<?=t('search_message_placeholder')?>" onkeyup="searchMessages()">
             </div>
         </div>
 
@@ -202,16 +202,16 @@
                 <div class="msg-empty-icon">
                     <i class="fa fa-envelope-o"></i>
                 </div>
-                <h4>Aucun message</h4>
-                <p>Vous n'avez plus de messages dans cette vue.</p>
+                <h4><?=t('admin_no_message')?></h4>
+                <p><?=t('user_no_messages_view')?></p>
             </div>
         <?php else: ?>
             <div class="msg-empty" id="msgEmptyState">
                 <div class="msg-empty-icon">
                     <i class="fa fa-envelope-o"></i>
                 </div>
-                <h4>Aucun message</h4>
-                <p>Vous n'avez reçu aucun message pour le moment.</p>
+                <h4><?=t('admin_no_message')?></h4>
+                <p><?=t('user_no_messages_yet')?></p>
             </div>
         <?php endif; ?>
         </div>
@@ -432,7 +432,7 @@ function toggleArchive(id) {
 }
 
 function deleteUserMessage(id) {
-    if (!confirm('Supprimer ce message ? Cette action est irréversible pour vous.')) return;
+    if (!confirm('<?=t('user_confirm_delete')?>')) return;
     if (msgBusyIds['delete_' + id]) return;
     msgBusyIds['delete_' + id] = true;
     showToast('Suppression en cours...', 'info');

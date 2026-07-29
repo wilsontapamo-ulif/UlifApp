@@ -24,8 +24,8 @@
                 <div class="messages-header-icon" style="margin: 0 auto 12px;">
                     <i class="fa fa-pencil-square-o"></i>
                 </div>
-                <h3>Modifier le message</h3>
-                <p>Mettez à jour le contenu de votre message</p>
+                <h3><?=t('edit_message_title')?></h3>
+                <p><?=t('edit_message_subtitle')?></p>
             </div>
 
 <?php $url_prefix = base_url() . $lg . '/'; ?>
@@ -35,27 +35,27 @@
                 
                 <div class="msg-form-group">
                     <label for="libelle">
-                        <i class="fa fa-tag" style="color: var(--msg-primary);"></i> Titre du message
+                        <i class="fa fa-tag" style="color: var(--msg-primary);"></i> <?=t('message_title')?>
                     </label>
                     <input name="libelle" type="text" class="msg-form-control msg-form-control-modern" id="libelle" 
                            value="<?=html_escape($message_edit->libelle ?? '')?>" 
-                           placeholder="Ex: Mise à jour des comptes" required>
+                           placeholder="<?=t('edit_message_title_placeholder')?>" required>
                 </div>
                 
                 <div class="msg-form-group">
                     <label for="description_cat">
-                        <i class="fa fa-file-text" style="color: var(--msg-primary);"></i> Contenu du message
+                        <i class="fa fa-file-text" style="color: var(--msg-primary);"></i> <?=t('edit_message_content')?>
                     </label>
                     <textarea rows="8" class="msg-form-control msg-form-control-modern" name="description" id="description_cat" 
-                              placeholder="Rédigez votre message ici..."><?=html_escape($message_edit->description ?? '')?></textarea>
+                              placeholder="<?=t('edit_message_content_placeholder')?>"><?=html_escape($message_edit->description ?? '')?></textarea>
                 </div>
                 
                 <div class="msg-edit-footer">
                     <a href="<?=$url_prefix?>a/amessages" class="msg-btn msg-btn-secondary">
-                        <i class="fa fa-arrow-left"></i> Retour
+                        <i class="fa fa-arrow-left"></i> <?=t('edit_message_return')?>
                     </a>
                     <button type="submit" class="msg-btn msg-btn-primary msg-btn-pulse">
-                        <i class="fa fa-save"></i> Mettre à jour
+                        <i class="fa fa-save"></i> <?=t('edit_message_save')?>
                     </button>
                 </div>
             </form>
