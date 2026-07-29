@@ -701,8 +701,6 @@ class CI_Session {
 	 */
 	public function sess_destroy()
 	{
-//	    je modifie ceci pour pouvoir supprimer l'user de la BD
-        $this->user_model->removeConnectedUser($idUser);
 		session_destroy();
 	}
 
