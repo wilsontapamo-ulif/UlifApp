@@ -115,6 +115,22 @@
     letter-spacing: 0.03em;
 }
 
+/* Bandeau solde dashboard admin — fond blanc, texte noir, montant orange. */
+.content_userspace .ulif-admin-balance {
+    background: #ffffff !important;
+    color: var(--ulif-admin-ink) !important;
+    border: 1px solid rgba(17, 17, 17, 0.1);
+    box-shadow: var(--ulif-admin-shadow-soft);
+}
+
+.content_userspace .ulif-admin-balance p {
+    color: var(--ulif-admin-ink) !important;
+}
+
+.content_userspace .ulif-admin-balance strong {
+    color: var(--ulif-admin-orange) !important;
+}
+
 /* ========== CARTES STATS — blanc + ombre douce + accent orange ========== */
 .content_userspace .stats_box {
     background: var(--ulif-admin-surface) !important;

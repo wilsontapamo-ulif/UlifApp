@@ -35,10 +35,10 @@
 
         </div>
 
-        <!-- Admin UI : bandeau solde — fond noir, montant orange (admin-ui.css). -->
+        <!-- Admin UI : bandeau solde — fond blanc, montant orange (admin-ui.css). -->
         <div class="row">
 
-            <div class="col-sm-12 rounded bg-success mb-4 ulif-admin-balance">
+            <div class="col-sm-12 rounded mb-4 ulif-admin-balance">
 
                 <p class="text-center p-2">Solde du compte ulif.app: <br>
 
