@@ -122,19 +122,6 @@
 
                     <p class="hero_enlango_subtitle"><?=t("hero_subtitle")?></p>
 
-                    <?php if (!isset($_SESSION["id_user"])): ?>
-
-                    <div class="hero_cta_wrap">
-
-                        <a href="<?=base_url().$lg.'/inscription/'?>" class="btn btn-lg hero_btn_cta">
-                            <?=t("hero_btn_start")?>
-                            <span class="hero_btn_cta_arrow" aria-hidden="true"><i class="fa fa-arrow-right"></i></span>
-                        </a>
-
-                    </div>
-
-                    <?php endif; ?>
-
                     <div class="hero_stats_row">
 
                         <div class="hero_stat_item">
@@ -193,6 +180,13 @@
 
                 </div>
 
+            </div>
+
+            <div class="hero_cta_wrap hero_cta_wrap--under-video hero_cta_wrap--hero-bottom">
+                <a href="<?= isset($_SESSION['id_user']) ? base_url().$lg.'/myspace/' : base_url().$lg.'/connexion/' ?>" class="btn btn-lg hero_btn_cta">
+                    <?=t("hero_btn_start")?>
+                    <span class="hero_btn_cta_arrow" aria-hidden="true"><i class="fa fa-arrow-right"></i></span>
+                </a>
             </div>
 
         </div>
