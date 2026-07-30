@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="<?= import_url('css/admin-dashboard-home.css'); ?>?v=20260729l">
+<link rel="stylesheet" href="<?= import_url('css/admin-dashboard-home.css'); ?>?v=20260730e">
 
 <?php
     $admin_name = isset($_SESSION["nom"]) ? $_SESSION["nom"] : "Administrateur";
@@ -197,7 +197,7 @@
                     </div>
 
                     <div class="card arrondi table-responsive ulif-admin-table-card">
-                        <table class="table table-striped table-hover ulif-admin-table">
+                        <table class="table table-striped table-hover ulif-admin-table" id="adminRankingTable">
                             <thead>
                                 <tr>
                                     <th>#</th>
@@ -237,7 +237,17 @@
                             </tbody>
                         </table>
 
-                        <div align="center">
+                        <nav class="ulif-admin-home__table-mobile-pager" id="adminRankingMobilePager" aria-label="Pagination mobile du classement" hidden>
+                            <button type="button" class="ulif-admin-home__table-mobile-page is-active" data-page="0" aria-label="Page 1">1</button>
+                            <span class="ulif-admin-home__table-mobile-dots" aria-hidden="true"></span>
+                            <button type="button" class="ulif-admin-home__table-mobile-page" data-page="1" aria-label="Page 2">2</button>
+                            <span class="ulif-admin-home__table-mobile-dots" aria-hidden="true"></span>
+                            <button type="button" class="ulif-admin-home__table-mobile-page" data-page="2" aria-label="Page 3">3</button>
+                            <span class="ulif-admin-home__table-mobile-dots" aria-hidden="true"></span>
+                            <button type="button" class="ulif-admin-home__table-mobile-page" data-page="3" aria-label="Page 4">4</button>
+                        </nav>
+
+                        <div class="ulif-admin-home__table-server-pager" align="center">
                             <ul class="pagination" style="padding: 5px;">
                                 <?php if (isset($links)) { echo $links; } ?>
                             </ul>
@@ -343,28 +353,92 @@
 <script>
     (function () {
         const toast = document.getElementById("adminWelcomeToast");
-        if (!toast) {
+        if (toast) {
+            const closeButton = toast.querySelector(".ulif-admin-toast__close");
+            const dismissToast = function () {
+                toast.classList.add("is-closing");
+                window.setTimeout(function () {
+                    if (toast && toast.parentNode) {
+                        toast.parentNode.removeChild(toast);
+                    }
+                }, 450);
+            };
+
+            window.setTimeout(function () {
+                toast.classList.add("is-visible");
+            }, 100);
+
+            window.setTimeout(dismissToast, 5200);
+
+            if (closeButton) {
+                closeButton.addEventListener("click", dismissToast);
+            }
+        }
+    })();
+
+    (function () {
+        const table = document.getElementById("adminRankingTable");
+        const pager = document.getElementById("adminRankingMobilePager");
+        if (!table || !pager) {
             return;
         }
 
-        const closeButton = toast.querySelector(".ulif-admin-toast__close");
-        const dismissToast = function () {
-            toast.classList.add("is-closing");
-            window.setTimeout(function () {
-                if (toast && toast.parentNode) {
-                    toast.parentNode.removeChild(toast);
-                }
-            }, 450);
+        const rows = Array.prototype.slice.call(table.querySelectorAll("tbody tr"));
+        if (!rows.length) {
+            return;
+        }
+
+        const buttons = Array.prototype.slice.call(pager.querySelectorAll("[data-page]"));
+        const dots = Array.prototype.slice.call(pager.querySelectorAll(".ulif-admin-home__table-mobile-dots"));
+        const mediaQuery = window.matchMedia("(max-width: 767.98px)");
+        let currentPage = 0;
+        const maxPages = 4;
+        const pageCount = Math.min(maxPages, Math.max(1, rows.length));
+        const pageSize = Math.ceil(rows.length / pageCount);
+
+        buttons.forEach(function (button, index) {
+            const visible = index < pageCount;
+            button.hidden = !visible;
+            if (dots[index]) {
+                dots[index].hidden = !(visible && index < pageCount - 1);
+            }
+        });
+
+        const showPage = function (page) {
+            currentPage = Math.max(0, Math.min(page, pageCount - 1));
+            const start = currentPage * pageSize;
+            const end = currentPage === pageCount - 1 ? rows.length : start + pageSize;
+
+            rows.forEach(function (row, index) {
+                row.hidden = mediaQuery.matches ? (index < start || index >= end) : false;
+            });
+
+            buttons.forEach(function (button) {
+                const pageIndex = Number(button.getAttribute("data-page"));
+                const isActive = pageIndex === currentPage;
+                button.classList.toggle("is-active", isActive);
+                button.setAttribute("aria-current", isActive ? "page" : "false");
+            });
+
+            pager.hidden = !(mediaQuery.matches && pageCount > 1);
         };
 
-        window.setTimeout(function () {
-            toast.classList.add("is-visible");
-        }, 100);
+        buttons.forEach(function (button) {
+            button.addEventListener("click", function () {
+                showPage(Number(button.getAttribute("data-page")));
+            });
+        });
 
-        window.setTimeout(dismissToast, 5200);
+        const onViewportChange = function () {
+            showPage(mediaQuery.matches ? currentPage : 0);
+        };
 
-        if (closeButton) {
-            closeButton.addEventListener("click", dismissToast);
+        if (typeof mediaQuery.addEventListener === "function") {
+            mediaQuery.addEventListener("change", onViewportChange);
+        } else if (typeof mediaQuery.addListener === "function") {
+            mediaQuery.addListener(onViewportChange);
         }
+
+        onViewportChange();
     })();
 </script>

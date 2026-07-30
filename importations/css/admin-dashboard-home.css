@@ -16,6 +16,27 @@
 .ulif-admin-home {
     position: relative;
     color: #2a2118;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+.ulif-admin-home *,
+.ulif-admin-home *::before,
+.ulif-admin-home *::after {
+    box-sizing: border-box;
+}
+
+.ulif-admin-home__hero > *,
+.ulif-admin-home__content-grid > *,
+.ulif-admin-home__left-column > *,
+.ulif-admin-home__right-column > *,
+.ulif-admin-home__kpis > *,
+.ulif-admin-home__featured-grid > *,
+.ulif-admin-home__hero-metrics > * {
+    min-width: 0;
+    max-width: 100%;
 }
 
 /* Tableau classement : blanc uniquement (pas d’orange / pas d’animation). */
@@ -145,9 +166,10 @@
 
 .ulif-admin-home__hero {
     display: grid;
-    grid-template-columns: minmax(0, 1.6fr) minmax(320px, 0.95fr);
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.95fr);
     gap: 22px;
     margin-bottom: 24px;
+    width: 100%;
 }
 
 .ulif-admin-home__hero-main,
@@ -456,8 +478,9 @@
 
 .ulif-admin-home__content-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.6fr) minmax(300px, 0.9fr);
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.9fr);
     gap: 22px;
+    width: 100%;
 }
 
 .ulif-admin-home__left-column,
@@ -468,10 +491,16 @@
 
 .ulif-admin-home__section-head {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
-    gap: 16px;
+    flex-wrap: wrap;
+    gap: 12px 16px;
     margin-bottom: 20px;
+}
+
+.ulif-admin-home__section-head > div {
+    min-width: 0;
+    flex: 1 1 220px;
 }
 
 .ulif-admin-home__section-head h3 {
@@ -679,6 +708,72 @@
 .ulif-admin-home__insight-list strong {
     color: #2a2118;
     font-weight: 800;
+    text-align: right;
+    word-break: break-word;
+}
+
+/* Tableau : scroll horizontal contrôlé + titres qui wrapent */
+.ulif-admin-home .ulif-admin-table-card {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.ulif-admin-home .ulif-admin-table {
+    width: 100%;
+    min-width: 520px;
+    margin-bottom: 0;
+}
+
+.ulif-admin-home .ulif-admin-cell-title {
+    white-space: normal !important;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
+
+.ulif-admin-home .ulif-admin-cell-title span {
+    min-width: 0;
+}
+
+.ulif-admin-home .ulif-admin-home__table-progress {
+    max-width: 100%;
+}
+
+/* Pagination mobile (4 pages) du tableau classement */
+.ulif-admin-home__table-mobile-pager {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 16px 12px 18px;
+}
+
+.ulif-admin-home__table-mobile-page {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(224, 150, 32, 0.35);
+    background: #ffffff;
+    color: #2a2118;
+    font-size: 0.88rem;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.ulif-admin-home__table-mobile-page.is-active {
+    background: #E09620;
+    border-color: #E09620;
+    color: #ffffff;
+    transform: scale(1.05);
+}
+
+.ulif-admin-home__table-mobile-dots {
+    width: min(10vw, 28px);
+    height: 0;
+    border-top: 2px dotted rgba(224, 150, 32, 0.55);
 }
 
 .ulif-admin-toast {
@@ -739,12 +834,14 @@
     background: rgba(18, 194, 109, 0.16);
     color: #72f2ac;
     font-size: 1.1rem;
+    flex: 0 0 auto;
 }
 
 .ulif-admin-toast__content {
     position: relative;
     z-index: 1;
     flex: 1 1 auto;
+    min-width: 0;
 }
 
 .ulif-admin-toast__eyebrow {
@@ -759,6 +856,7 @@
 .ulif-admin-toast__message {
     margin: 0;
     line-height: 1.5;
+    word-break: break-word;
 }
 
 .ulif-admin-toast__close {
@@ -769,6 +867,7 @@
     color: rgba(255, 255, 255, 0.82);
     font-size: 0.95rem;
     cursor: pointer;
+    flex: 0 0 auto;
 }
 
 @keyframes ulifAdminToastBorder {
@@ -776,6 +875,9 @@
     to { background-position: 200% 50%; }
 }
 
+/* ========== RESPONSIVE ========== */
+
+/* Large tablet / petit desktop (zone contenu + sidebar étroite) */
 @media (max-width: 1199.98px) {
     .ulif-admin-home__hero,
     .ulif-admin-home__content-grid {
@@ -789,48 +891,450 @@
     .ulif-admin-home__featured-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    .ulif-admin-home__hero-metrics {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .ulif-admin-home__hero-panel {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        align-items: center;
+        gap: 18px;
+    }
+
+    .ulif-admin-home__profile {
+        margin-bottom: 0;
+    }
 }
 
+/* Tablette portrait / contenu étroit avec menu */
+@media (max-width: 991.98px) {
+    .content_userspace.ulif-admin-home {
+        padding: 18px 14px 36px !important;
+    }
+
+    .ulif-admin-home__hero-title {
+        font-size: clamp(1.55rem, 4.2vw, 2.15rem);
+    }
+
+    .ulif-admin-home__hero-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ulif-admin-home__hero-metrics .ulif-admin-home__metric:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .ulif-admin-home__hero-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .ulif-admin-home__section-head h3 {
+        font-size: 1.12rem;
+    }
+
+    .ulif-admin-home__donut {
+        width: 200px;
+        height: 200px;
+    }
+}
+
+/* Mobile */
 @media (max-width: 767.98px) {
+    .content_userspace.ulif-admin-home {
+        padding: 12px 8px 96px !important;
+    }
+
+    .ulif-admin-home__hero,
+    .ulif-admin-home__content-grid,
+    .ulif-admin-home__left-column,
+    .ulif-admin-home__right-column {
+        gap: 14px;
+    }
+
+    .ulif-admin-home__hero {
+        margin-bottom: 16px;
+    }
+
+    /* Légende donut : toujours horizontale */
+    .ulif-admin-home__donut-legend {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .ulif-admin-home__donut-legend > div {
+        padding: 12px 10px;
+        border-radius: 14px;
+        border: 1px solid rgba(224, 150, 32, 0.14);
+        background: linear-gradient(180deg, #ffffff 0%, #fff8ec 100%);
+    }
+
+    /* Carrousels mobiles : défilement horizontal (swipe) */
+    .ulif-admin-home__kpis,
+    .ulif-admin-home__featured-grid,
+    .ulif-admin-home__quick-links {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 12px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+        padding: 4px 8px 14px;
+        margin: 0 -8px 16px;
+    }
+
+    .ulif-admin-home__kpis::-webkit-scrollbar,
+    .ulif-admin-home__featured-grid::-webkit-scrollbar,
+    .ulif-admin-home__quick-links::-webkit-scrollbar {
+        display: none;
+    }
+
+    .ulif-admin-home__kpis {
+        margin-bottom: 16px;
+    }
+
+    .ulif-admin-home__featured-grid,
+    .ulif-admin-home__quick-links {
+        margin-bottom: 0;
+        margin-left: -16px;
+        margin-right: -16px;
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .ulif-admin-home__kpi-card,
+    .ulif-admin-home__featured-card,
+    .ulif-admin-home__quick-links a {
+        flex: 0 0 min(78vw, 260px);
+        width: min(78vw, 260px);
+        max-width: min(78vw, 260px);
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+    }
+
     .ulif-admin-home__hero-main,
     .ulif-admin-home__hero-panel,
     .ulif-admin-home__section-card,
     .ulif-admin-home__kpi-card {
-        border-radius: 20px;
+        border-radius: 16px;
+        box-shadow: 0 10px 28px rgba(120, 76, 12, 0.06);
     }
 
     .ulif-admin-home__hero-main,
     .ulif-admin-home__hero-panel,
     .ulif-admin-home__section-card {
-        padding: 18px;
+        padding: 16px;
     }
 
-    .ulif-admin-home__hero-metrics,
-    .ulif-admin-home__kpis,
-    .ulif-admin-home__featured-grid,
-    .ulif-admin-home__quick-links,
-    .ulif-admin-home__donut-legend {
+    .ulif-admin-home__kpi-card {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px;
+        gap: 12px;
+        min-height: 188px;
+        background:
+            linear-gradient(165deg, #ffffff 0%, #fff7ea 100%);
+        border: 1px solid rgba(224, 150, 32, 0.16);
+    }
+
+    .ulif-admin-home__kpi-card > div:last-child {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        min-width: 0;
+        width: 100%;
+    }
+
+    .ulif-admin-home__kpi-icon {
+        width: 44px;
+        height: 44px;
+        flex: 0 0 44px;
+        border-radius: 14px;
+        font-size: 1rem;
+    }
+
+    .ulif-admin-home__kpi-value {
+        font-size: 1.35rem;
+    }
+
+    .ulif-admin-home__kpi-card p {
+        font-size: 0.86rem;
+        line-height: 1.4;
+        margin-top: auto;
+    }
+
+    .ulif-admin-home__hero-badge,
+    .ulif-admin-home__section-kicker {
+        font-size: 0.68rem;
+        padding: 6px 10px;
+        max-width: 100%;
+        white-space: normal;
+        line-height: 1.35;
+        border-radius: 999px;
+    }
+
+    .ulif-admin-home__hero-title {
+        margin: 14px 0 10px;
+        font-size: clamp(1.35rem, 7vw, 1.75rem);
+        line-height: 1.15;
+    }
+
+    .ulif-admin-home__hero-text {
+        margin-bottom: 18px;
+        font-size: 0.94rem;
+        line-height: 1.55;
+    }
+
+    .ulif-admin-home__hero-metrics {
         grid-template-columns: 1fr;
+    }
+
+    .ulif-admin-home__hero-metrics .ulif-admin-home__metric:last-child {
+        grid-column: auto;
     }
 
     .ulif-admin-home__hero-actions {
         flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
     }
 
     .ulif-admin-home__hero-actions .btn,
     .ulif-admin-home__ghost-btn {
         width: 100% !important;
+        justify-content: center !important;
+        white-space: normal !important;
+        text-align: center;
+        line-height: 1.3;
+    }
+
+    .ulif-admin-home__metric {
+        padding: 14px;
+    }
+
+    .ulif-admin-home__metric strong {
+        font-size: 1.12rem;
+        word-break: break-word;
+    }
+
+    .ulif-admin-home__profile {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .ulif-admin-home__avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        flex: 0 0 auto;
+    }
+
+    .ulif-admin-home__profile h2 {
+        font-size: 1.05rem;
+        word-break: break-word;
     }
 
     .ulif-admin-home__donut {
-        width: 190px;
-        height: 190px;
+        width: min(180px, 70vw);
+        height: min(180px, 70vw);
+    }
+
+    .ulif-admin-home__donut-center strong {
+        font-size: 1.7rem;
+    }
+
+    .ulif-admin-home__featured-card {
+        min-height: 220px;
+        padding: 16px;
+        background:
+            linear-gradient(160deg, #ffffff 0%, #fff6e6 72%, #ffe8c2 140%);
+        border: 1px solid rgba(224, 150, 32, 0.16);
+        box-shadow: 0 12px 28px rgba(120, 76, 12, 0.08);
+    }
+
+    .ulif-admin-home__featured-card.is-empty {
+        flex: 0 0 100%;
+        width: 100%;
+        max-width: 100%;
+        min-height: 0;
+    }
+
+    .ulif-admin-home__featured-card h4 {
+        margin: 12px 0 8px;
+        font-size: 0.98rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .ulif-admin-home__featured-card p {
+        font-size: 0.86rem;
+        line-height: 1.4;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .ulif-admin-home__featured-footer strong {
+        font-size: 1.4rem;
+    }
+
+    .ulif-admin-home__task-item {
+        grid-template-columns: 44px minmax(0, 1fr);
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .ulif-admin-home__task-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+    }
+
+    .ulif-admin-home__task-item strong {
+        font-size: 0.95rem;
+    }
+
+    .ulif-admin-home__task-item p {
+        font-size: 0.88rem;
+        margin-bottom: 0;
+        line-height: 1.45;
+    }
+
+    .ulif-admin-home__quick-links a {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 18px;
+        min-height: 132px;
+        padding: 16px;
+        font-size: 0.92rem;
+        background:
+            linear-gradient(165deg, #ffffff 0%, #fff7ea 100%);
+        border: 1px solid rgba(224, 150, 32, 0.16);
+        box-shadow: 0 10px 24px rgba(120, 76, 12, 0.07);
+    }
+
+    .ulif-admin-home__quick-links a i {
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+    }
+
+    .ulif-admin-home__insight-list > div {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding: 14px;
+    }
+
+    .ulif-admin-home__insight-list strong {
+        text-align: left;
+    }
+
+    .ulif-admin-home .ulif-admin-table {
+        min-width: 480px;
+        font-size: 0.9rem;
+    }
+
+    .ulif-admin-home .ulif-admin-table thead th {
+        font-size: 0.62rem !important;
+        letter-spacing: 0.02em;
+        padding: 8px 8px !important;
+        white-space: normal;
+        line-height: 1.25;
+        font-weight: 700;
+        vertical-align: middle;
+    }
+
+    .ulif-admin-home .ulif-admin-table thead th,
+    .ulif-admin-home .ulif-admin-table tbody td {
+        padding: 10px 12px !important;
+    }
+
+    .ulif-admin-home .ulif-admin-table thead th {
+        padding: 8px 8px !important;
+    }
+
+    .ulif-admin-home .ulif-admin-table-card {
+        margin-left: -4px;
+        margin-right: -4px;
+        border-radius: 14px !important;
+    }
+
+    .ulif-admin-home__table-mobile-pager {
+        display: flex;
+    }
+
+    .ulif-admin-home__table-server-pager {
+        display: none !important;
     }
 
     .ulif-admin-toast {
         top: auto;
-        right: 16px;
+        right: 12px;
+        left: 12px;
         bottom: 88px;
+        width: auto;
+    }
+}
+
+/* Très petit mobile */
+@media (max-width: 575.98px) {
+    .ulif-admin-home__kpi-card,
+    .ulif-admin-home__featured-card,
+    .ulif-admin-home__quick-links a {
+        flex-basis: min(82vw, 240px);
+        width: min(82vw, 240px);
+        max-width: min(82vw, 240px);
+    }
+
+    .ulif-admin-home__hero-main,
+    .ulif-admin-home__hero-panel,
+    .ulif-admin-home__section-card {
+        padding: 14px;
+        border-radius: 14px;
+    }
+
+    .ulif-admin-home__featured-grid,
+    .ulif-admin-home__quick-links {
+        margin-left: -14px;
+        margin-right: -14px;
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .ulif-admin-home__section-head {
+        margin-bottom: 14px;
+    }
+
+    .ulif-admin-home__section-head h3 {
+        font-size: 1.02rem;
+        line-height: 1.3;
+    }
+
+    .ulif-admin-home__metric-label,
+    .ulif-admin-home__kpi-label {
+        font-size: 0.7rem;
+    }
+
+    .ulif-admin-home .ulif-admin-table {
+        min-width: 440px;
+    }
+
+    .ulif-admin-home .pagination {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px;
     }
 }
 
@@ -838,8 +1342,11 @@
     .ulif-admin-toast,
     .ulif-admin-toast::before,
     .ulif-admin-home__quick-links a,
-    .ulif-admin-home__ghost-btn {
+    .ulif-admin-home__ghost-btn,
+    .ulif-admin-home__task-item,
+    .ulif-admin-home__insight-list > div {
         animation: none !important;
         transition: none !important;
+        transform: none !important;
     }
 }
