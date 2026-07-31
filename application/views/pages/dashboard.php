@@ -79,8 +79,13 @@ $subscription_end = !empty($_SESSION['date_fin_abonnement']) ? strtotime($_SESSI
 $subscription_active = $membership_level > 1 && $subscription_end && $subscription_end >= strtotime('today');
 $subscription_expired = $membership_level > 1 && !$subscription_active;
 $days_remaining = $subscription_active ? max(0, (int) ceil(($subscription_end - strtotime('today')) / 86400)) : 0;
-$subscription_term_days = $membership_level === 3 ? 365 : 30;
-$subscription_fill = $subscription_active ? min(100, max(4, (int) round(($days_remaining / $subscription_term_days) * 100))) : 0;
+$subscription_contract_days = $membership_level === 3 ? 365 : 30;
+$subscription_grace_days = $membership_level === 3 ? 30 : 7;
+$subscription_term_days = $subscription_contract_days - $subscription_grace_days;
+$subscription_fill = $subscription_active ? min(100, max(1, (int) round(($days_remaining / $subscription_term_days) * 100))) : 0;
+$subscription_animation_key = $subscription_active
+    ? ((int) $_SESSION['id_user'] . '-' . date('Ymd', $subscription_end))
+    : '';
 $current_progress = 0;
 if ($current_module && (int) $current_module->nb_lesson > 0) {
     $current_progress = min(100, (int) round(((int) $current_module->niveau_progression / (int) $current_module->nb_lesson) * 100));
@@ -102,7 +107,7 @@ $date_formatter = class_exists('IntlDateFormatter')
     : null;
 ?>
 
-<link rel="stylesheet" href="<?=import_url('css/dashboard.css')?>?v=20260731a">
+<link rel="stylesheet" href="<?=import_url('css/dashboard.css')?>?v=20260731b">
 
 <main class="ulif-dashboard offset-md-2 col-sm-12 col-md-10" aria-label="Mon espace d'apprentissage">
     <?php if (!empty($flash_message)): ?>
@@ -179,25 +184,23 @@ $date_formatter = class_exists('IntlDateFormatter')
     </section>
 
     <section class="ulif-dashboard-grid ulif-dashboard-grid--hero">
-        <article class="ulif-plan-card <?=$subscription_active ? 'is-active' : ($subscription_expired ? 'is-expired' : 'is-free')?>" style="--subscription-fill: <?=$subscription_fill?>%;">
-            <div class="ulif-plan-main">
-            <div class="ulif-plan-copy">
-                <span class="ulif-plan-badge"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => $subscription_active ? 'award' : 'sparkles')); ?> <?=$subscription_active ? (($membership_level === 3 ? 'Plan annuel' : 'Plan mensuel') . ' — actif') : ($subscription_expired ? 'Abonnement expiré' : 'Abonnement gratuit')?></span>
-                <h2><?=$subscription_active ? ($membership_level === 3 ? 'Plan annuel' : 'Plan mensuel') : ($subscription_expired ? 'Abonnement expiré' : 'Abonnement gratuit')?></h2>
-                <p><?=$subscription_active ? 'Continuez à apprendre sans limite. Votre accès à toutes les formations est actif.' : 'Débloquez tous les modules, ressources et parcours d’apprentissage.'?></p>
-            </div>
+        <article class="ulif-plan-card <?=$subscription_active ? 'is-active' : ($subscription_expired ? 'is-expired' : 'is-free')?>" style="--subscription-fill: <?=$subscription_fill?>%;" data-subscription-card<?=$subscription_active ? ' data-subscription-active data-subscription-key="' . htmlspecialchars($subscription_animation_key, ENT_QUOTES, 'UTF-8') . '"' : ''?>>
             <?php if ($subscription_active): ?>
-                <div class="ulif-subscription-gauge" role="img" aria-label="<?=$days_remaining?> jours d’abonnement restants">
-                    <span class="ulif-gauge-glass" aria-hidden="true">
-                        <span class="ulif-gauge-liquid"><i></i><i></i><i></i></span>
-                    </span>
-                    <span class="ulif-gauge-label"><small>Temps restant</small><strong><?=$days_remaining?></strong><span>jour<?=$days_remaining === 1 ? '' : 's'?></span></span>
-                </div>
+                <span class="ulif-plan-liquid" aria-hidden="true">
+                    <i></i><i></i><i></i><i></i><i></i>
+                </span>
             <?php endif; ?>
+            <div class="ulif-plan-main">
+                <div class="ulif-plan-copy">
+                    <span class="ulif-plan-badge"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => $subscription_active ? 'award' : 'sparkles')); ?> <?=$subscription_active ? (($membership_level === 3 ? 'Plan annuel' : 'Plan mensuel') . ' — actif') : ($subscription_expired ? 'Abonnement expiré' : 'Abonnement gratuit')?></span>
+                    <h2><?=$subscription_active ? ($membership_level === 3 ? 'Plan annuel' : 'Plan mensuel') : ($subscription_expired ? 'Abonnement expiré' : 'Abonnement gratuit')?></h2>
+                    <p><?=$subscription_active ? 'Continuez à apprendre sans limite. Votre accès à toutes les formations est actif.' : 'Débloquez tous les modules, ressources et parcours d’apprentissage.'?></p>
+                </div>
             </div>
             <div class="ulif-plan-meta">
                 <?php if ($subscription_active): ?>
                     <div><small>Prochain renouvellement</small><strong><?=date('d/m/Y', $subscription_end)?></strong></div>
+                    <div class="ulif-plan-days"><small>Temps restant</small><strong><?=$days_remaining?> jour<?=$days_remaining === 1 ? '' : 's'?></strong></div>
                     <a href="<?=site_url('u/paiements')?>" class="ulif-button ulif-button--glass">Gérer mon plan <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'arrow')); ?></a>
                 <?php else: ?>
                     <div><small>Plan actuel</small><strong><?=$subscription_expired ? 'Inactif' : 'Gratuit'?></strong></div>
@@ -319,6 +322,39 @@ $date_formatter = class_exists('IntlDateFormatter')
     var dropdowns = document.querySelectorAll('.ulif-topbar-dropdown');
     var favoritesHost = document.getElementById('ulif-dashboard-favorites');
     var liveSearchForm = document.querySelector('[data-live-search]');
+    var subscriptionCard = document.querySelector('[data-subscription-card]');
+
+    if (subscriptionCard && subscriptionCard.hasAttribute('data-subscription-active')) {
+        var subscriptionKey = 'ulif:subscription-filled:' + subscriptionCard.getAttribute('data-subscription-key');
+        var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var subscriptionAlreadySeen = false;
+
+        try {
+            subscriptionAlreadySeen = window.localStorage.getItem(subscriptionKey) === '1';
+        } catch (error) {
+            subscriptionAlreadySeen = false;
+        }
+
+        if (!prefersReducedMotion && !subscriptionAlreadySeen) {
+            subscriptionCard.classList.add('is-liquid-primed');
+            void subscriptionCard.offsetWidth;
+            window.requestAnimationFrame(function () {
+                window.requestAnimationFrame(function () {
+                    subscriptionCard.classList.add('is-liquid-ready');
+                });
+            });
+
+            var subscriptionLiquid = subscriptionCard.querySelector('.ulif-plan-liquid');
+            if (subscriptionLiquid) {
+                subscriptionLiquid.addEventListener('transitionend', function () {
+                    subscriptionCard.classList.remove('is-liquid-primed');
+                    try { window.localStorage.setItem(subscriptionKey, '1'); } catch (error) {}
+                }, { once: true });
+            }
+        } else {
+            subscriptionCard.classList.add('is-liquid-ready');
+        }
+    }
 
     if (liveSearchForm) {
         var searchInput = liveSearchForm.querySelector('input[type="search"]');
