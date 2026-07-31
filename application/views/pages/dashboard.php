@@ -107,7 +107,7 @@ $date_formatter = class_exists('IntlDateFormatter')
     : null;
 ?>
 
-<link rel="stylesheet" href="<?=import_url('css/dashboard.css')?>?v=20260731b">
+<link rel="stylesheet" href="<?=import_url('css/dashboard.css')?>?v=20260731c">
 
 <main class="ulif-dashboard offset-md-2 col-sm-12 col-md-10" aria-label="Mon espace d'apprentissage">
     <?php if (!empty($flash_message)): ?>
@@ -192,9 +192,9 @@ $date_formatter = class_exists('IntlDateFormatter')
             <?php endif; ?>
             <div class="ulif-plan-main">
                 <div class="ulif-plan-copy">
-                    <span class="ulif-plan-badge"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => $subscription_active ? 'award' : 'sparkles')); ?> <?=$subscription_active ? (($membership_level === 3 ? 'Plan annuel' : 'Plan mensuel') . ' — actif') : ($subscription_expired ? 'Abonnement expiré' : 'Abonnement gratuit')?></span>
-                    <h2><?=$subscription_active ? ($membership_level === 3 ? 'Plan annuel' : 'Plan mensuel') : ($subscription_expired ? 'Abonnement expiré' : 'Abonnement gratuit')?></h2>
-                    <p><?=$subscription_active ? 'Continuez à apprendre sans limite. Votre accès à toutes les formations est actif.' : 'Débloquez tous les modules, ressources et parcours d’apprentissage.'?></p>
+                    <span class="ulif-plan-badge"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => $subscription_active ? 'award' : 'sparkles')); ?> <?=$subscription_active ? (($membership_level === 3 ? 'Plan annuel' : 'Plan mensuel') . ' — actif') : ($subscription_expired ? 'Plan expiré' : 'Formule découverte')?></span>
+                    <h2><?=$subscription_active ? ($membership_level === 3 ? 'Plan annuel' : 'Plan mensuel') : ($subscription_expired ? 'Plan expiré' : 'Plan gratuit')?></h2>
+                    <p><?=$subscription_active ? 'Accès à tous les modules.' : ($subscription_expired ? 'Renouvelez votre formule pour retrouver tous les modules.' : 'Accès à 2 modules gratuits.')?></p>
                 </div>
             </div>
             <div class="ulif-plan-meta">
@@ -204,7 +204,7 @@ $date_formatter = class_exists('IntlDateFormatter')
                     <a href="<?=site_url('u/paiements')?>" class="ulif-button ulif-button--glass">Gérer mon plan <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'arrow')); ?></a>
                 <?php else: ?>
                     <div><small>Plan actuel</small><strong><?=$subscription_expired ? 'Inactif' : 'Gratuit'?></strong></div>
-                    <button type="button" class="ulif-button ulif-button--subscribe" data-toggle="modal" data-target="#annuel"><span><strong>S’abonner à Ulif+</strong><small>Accéder à toutes les formations</small></span><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'arrow')); ?></button>
+                    <button type="button" class="ulif-button ulif-button--subscribe" data-toggle="modal" data-target="#annuel"><span><strong>S’abonner au plan annuel</strong><small>Débloquer tous les modules</small></span><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'arrow')); ?></button>
                 <?php endif; ?>
             </div>
         </article>
