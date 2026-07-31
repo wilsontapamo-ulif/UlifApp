@@ -32,7 +32,7 @@ $ulif_shop_gadgets = isset($gadgets) && is_array($gadgets) ? $gadgets : [];
             <?php if (count($ulif_shop_modules) > 0): ?>
             <div class="ulif_shop_coverflow_wrap" data-ulif-shop-reveal>
                 <div class="ulif-coverflow ulif-coverflow--courses" data-ulif-coverflow="courses" data-ulif-coverflow-visible="5">
-                    <button type="button" class="ulif-coverflow__arrow ulif-coverflow__arrow--prev" aria-label="Precedent" data-ulif-coverflow-prev>
+                    <button type="button" class="ulif-coverflow__arrow ulif-coverflow__arrow--prev" aria-label="<?=t("shop_prev")?>" data-ulif-coverflow-prev>
                         <i class="fa fa-chevron-left" aria-hidden="true"></i>
                         <span class="ulif-coverflow__arrow-dot" aria-hidden="true"></span>
                     </button>
@@ -66,7 +66,7 @@ $ulif_shop_gadgets = isset($gadgets) && is_array($gadgets) ? $gadgets : [];
                         </div>
                     </div>
 
-                    <button type="button" class="ulif-coverflow__arrow ulif-coverflow__arrow--next" aria-label="Suivant" data-ulif-coverflow-next>
+                    <button type="button" class="ulif-coverflow__arrow ulif-coverflow__arrow--next" aria-label="<?=t("shop_next")?>" data-ulif-coverflow-next>
                         <i class="fa fa-chevron-right" aria-hidden="true"></i>
                         <span class="ulif-coverflow__arrow-dot" aria-hidden="true"></span>
                     </button>
@@ -88,7 +88,7 @@ $ulif_shop_gadgets = isset($gadgets) && is_array($gadgets) ? $gadgets : [];
 
                 <div class="ulif_shop_merch_header__badge">
                     <i class="fa fa-shopping-bag" aria-hidden="true"></i>
-                    Boutique officielle
+                    <?=t("shop_official_store")?>
                 </div>
                 <h2 class="ulif_shop_merch_header__title">
                     <?= t('discover_gadgets') ?>
@@ -96,10 +96,10 @@ $ulif_shop_gadgets = isset($gadgets) && is_array($gadgets) ? $gadgets : [];
                 <p class="ulif_shop_merch_header__text"><?= t('click_buy') ?></p>
 
                 <ul class="ulif_shop_merch_perks" aria-hidden="true">
-                    <li><i class="fa fa-truck"></i> Livraison</li>
-                    <li><i class="fa fa-shield"></i> Qualité ULiF</li>
-                    <li><i class="fa fa-whatsapp"></i> Commande WhatsApp</li>
-                    <li><i class="fa fa-star"></i> Best sellers</li>
+                    <li><i class="fa fa-truck"></i> <?=t("shop_delivery")?></li>
+                    <li><i class="fa fa-shield"></i> <?=t("shop_quality")?></li>
+                    <li><i class="fa fa-whatsapp"></i> <?=t("shop_whatsapp_order")?></li>
+                    <li><i class="fa fa-star"></i> <?=t("shop_best_sellers")?></li>
                 </ul>
             </header>
 
@@ -111,9 +111,9 @@ $ulif_shop_gadgets = isset($gadgets) && is_array($gadgets) ? $gadgets : [];
                     $desc = isset($item->description) ? (string) $item->description : '';
                     $title_short = strlen($title) > 48 ? substr($title, 0, 48) . '…' : $title;
                     $desc_short = strlen($desc) > 90 ? substr($desc, 0, 90) . '…' : $desc;
-                    $wa = 'https://wa.me/237690462829?text=' . rawurlencode("J'aimerais acheter cet article : " . $title);
+                    $wa = 'https://wa.me/237690462829?text=' . rawurlencode(t("shop_whatsapp_buy_msg") . $title);
                     $is_free = ((float) $item->prix == 0);
-                    $badge_pool = ['🔥 Hot', '⭐ Top', '🆕 New', '💎 Premium'];
+                    $badge_pool = [t("shop_badge_hot"), t("shop_badge_top"), t("shop_badge_new"), t("shop_badge_premium")];
                     $badge = $badge_pool[$idx % count($badge_pool)];
                 ?>
                 <article class="ulif_shop_product" style="--ulif-float-delay: <?= ($idx % 5) * 0.35 ?>s;" data-ulif-shop-reveal data-ulif-shop-zoom>
@@ -139,7 +139,7 @@ $ulif_shop_gadgets = isset($gadgets) && is_array($gadgets) ? $gadgets : [];
                                 <?php if ($is_free): ?>
                                     <strong><?= t('free') ?></strong>
                                 <?php else: ?>
-                                    <strong><?= htmlspecialchars((string) $item->prix, ENT_QUOTES, 'UTF-8') ?> <small>FCFA</small></strong>
+                                    <strong><?= htmlspecialchars((string) $item->prix, ENT_QUOTES, 'UTF-8') ?> <small><?=t("shop_currency")?></small></strong>
                                     <span>/ $<?= htmlspecialchars((string) $item->prix_promo, ENT_QUOTES, 'UTF-8') ?></span>
                                 <?php endif; ?>
                             </div>

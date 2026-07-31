@@ -123,7 +123,7 @@
 
                     <!-- Champ piège anti-spam (remplace le reCAPTCHA) : invisible pour un humain, rempli automatiquement par la plupart des bots -->
                     <div class="contact-honeypot" aria-hidden="true">
-                        <label for="site_web">Site web</label>
+                        <label for="site_web"><?=t("contact_website")?></label>
                         <input type="text" name="site_web" id="site_web" tabindex="-1" autocomplete="off">
                     </div>
 
@@ -144,7 +144,7 @@
             <div class="contact-map-frame">
                 <iframe
                     class="contact-map-iframe"
-                    title="<?= ($lg === 'en') ? 'Emombo 2e, top floor above Boulangerie Kelvis — Yaoundé, Cameroon' : 'Emombo 2e, dernier étage au-dessus de la boulangerie Kelvis — Yaoundé, Cameroun' ?>"
+                    title="<?=t("contact_address")?>"
                     src="https://www.openstreetmap.org/export/embed.html?bbox=11.53592%2C3.85458%2C11.55592%2C3.87458&amp;layer=mapnik&amp;marker=3.86458%2C11.54592"
                     loading="lazy"
                     referrerpolicy="no-referrer-when-downgrade"
@@ -152,10 +152,10 @@
             </div>
             <p class="contact-map-caption">
                 <i class="fa fa-map-marker" aria-hidden="true"></i>
-                <?= ($lg === 'en') ? 'Emombo 2e, top floor above Boulangerie Kelvis — Yaoundé, Cameroon' : 'Emombo 2e, dernier étage au-dessus de la boulangerie Kelvis — Yaoundé, Cameroun' ?>
-                <a href="https://www.openstreetmap.org/?mlat=3.86458&amp;mlon=11.54592#map=16/3.86458/11.54592"
+                <?=t("contact_address")?>
+                <a href="https://www.openstreetmap.org/?mlat=3.86458&mlon=11.54592#map=16/3.86458/11.54592"
                    target="_blank"
-                   rel="noopener noreferrer"><?= ($lg === 'en') ? 'Open map' : 'Ouvrir la carte' ?></a>
+                   rel="noopener noreferrer"><?=t("contact_open_map")?></a>
             </p>
         </div>
     </div>

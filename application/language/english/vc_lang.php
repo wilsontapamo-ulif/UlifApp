@@ -2298,3 +2298,280 @@ $lang["user_no_messages_view"] = "You have no more messages in this view.";
 $lang["user_no_messages_yet"] = "You have not received any messages yet.";
 $lang["user_untitled"] = "Untitled";
 $lang["user_moments_ago"] = "Just now";
+
+// ============================================================
+// Categories page (categories.php) - Bento grid cards
+// ============================================================
+$lang["bento_t1_desc"] = "Master your time to unlock your full potential and achieve your goals efficiently.";
+$lang["bento_badge_active"] = "Active";
+$lang["bento_t2_desc"] = "Optimize collaboration, cohesion and synergy within your teams.";
+$lang["bento_collaboration"] = "Collaboration";
+$lang["bento_t3_desc"] = "Launch, manage and accelerate your business project with success.";
+$lang["bento_growth"] = "Growth";
+$lang["bento_t4_desc"] = "Detect, stimulate and develop the creative genius of your children from an early age.";
+$lang["bento_genius"] = "Genius & Innovation";
+$lang["bento_t5_desc"] = "Harmonize your emotions, release tension and learn to manage stress daily.";
+$lang["bento_calm"] = "Calm";
+$lang["bento_t6_desc"] = "Assert your natural leadership and master public speaking to convince and inspire your audience.";
+$lang["bento_intro_leadership"] = "Intro to Leadership";
+$lang["bento_pitching"] = "Pitching & Persuasion";
+$lang["bento_impact"] = "Impact";
+$lang["bento_audience"] = "Audience";
+$lang["scroll_down"] = "Scroll down";
+$lang["see_slide"] = "See slide";
+
+// ============================================================
+// Dashboard page (dashboard.php) - User space
+// ============================================================
+$lang["dash_level_debutant"] = "Financial Beginner";
+$lang["dash_level_explorateur"] = "Financial Explorer";
+$lang["dash_level_batisseur"] = "Builder";
+$lang["dash_level_entrepreneur"] = "Entrepreneur";
+$lang["dash_level_investisseur"] = "Investor";
+$lang["dash_level_strategie"] = "Financial Strategist";
+$lang["dash_level_mentor"] = "Mentor";
+$lang["dash_level_ambassadeur"] = "Ulif Ambassador";
+$lang["dash_learner"] = "Learner";
+$lang["dash_module_on"] = "Module";
+$lang["dash_module_of"] = "of";
+$lang["dash_search_label"] = "Search for a training";
+$lang["dash_search_placeholder"] = "Search for a training, a module...";
+$lang["dash_notifications"] = "Notifications";
+$lang["dash_latest_messages"] = "Latest messages";
+$lang["dash_unread"] = "unread";
+$lang["dash_unread_plural"] = "unread";
+$lang["dash_no_new_messages"] = "No new messages.";
+$lang["dash_view_all"] = "View all";
+$lang["dash_profile"] = "Profile";
+$lang["dash_settings"] = "Settings";
+$lang["dash_logout"] = "Logout";
+$lang["dash_welcome_back"] = "Welcome back";
+$lang["dash_hello"] = "Hello";
+$lang["dash_subtitle"] = "Your space to resume your progress and keep the pace.";
+$lang["dash_current_level"] = "Current level";
+$lang["dash_points"] = "points";
+$lang["dash_plan_annual"] = "Annual plan";
+$lang["dash_plan_monthly"] = "Monthly plan";
+$lang["dash_plan_active"] = "active";
+$lang["dash_plan_expired"] = "Expired subscription";
+$lang["dash_plan_free"] = "Free subscription";
+$lang["dash_plan_annual_title"] = "Annual plan";
+$lang["dash_plan_monthly_title"] = "Monthly plan";
+$lang["dash_plan_expired_title"] = "Expired subscription";
+$lang["dash_plan_free_title"] = "Free subscription";
+$lang["dash_plan_active_desc"] = "Your access to all Ulif trainings is active.";
+$lang["dash_plan_inactive_desc"] = "Subscribe to unlock all modules, resources and learning paths.";
+$lang["dash_expires_on"] = "Expires on";
+$lang["dash_days_remaining"] = "Days remaining";
+$lang["dash_days"] = "days";
+$lang["dash_manage_plan"] = "Manage my plan";
+$lang["dash_plan_current"] = "Current plan";
+$lang["dash_inactive"] = "Inactive";
+$lang["dash_free"] = "Free";
+$lang["dash_subscribe"] = "Subscribe";
+$lang["dash_learning_streak"] = "Learning streak";
+$lang["dash_day"] = "day";
+$lang["dash_days_short"] = "days";
+$lang["dash_day_letters"] = "L|M|M|J|V|S|D";
+$lang["dash_weekly_goal"] = "weekly goal";
+$lang["dash_current_record"] = "current record";
+$lang["dash_time_this_week"] = "time this week";
+$lang["dash_resume_training"] = "Resume where you left off";
+$lang["dash_continue_training"] = "Continue my training";
+$lang["dash_all_trainings"] = "All trainings";
+$lang["dash_completed"] = "Completed";
+$lang["dash_in_progress"] = "In progress";
+$lang["dash_trainer"] = "Dr T.G SONFFO";
+$lang["dash_congratulations"] = "Congratulations!";
+$lang["dash_course_completed_msg"] = "You have completed this training 100%. Keep up the great momentum with a new course.";
+$lang["dash_follow_another"] = "Follow another training";
+$lang["dash_completed_pct"] = "completed";
+$lang["dash_last_activity"] = "Last activity";
+$lang["dash_continue"] = "Continue";
+$lang["dash_start_first_training"] = "Start your first training";
+$lang["dash_choose_course"] = "Choose a course and find your next lesson here.";
+$lang["dash_explore_courses"] = "Explore courses";
+$lang["dash_your_evolution"] = "Your evolution";
+$lang["dash_global_progress"] = "Overall progress";
+$lang["dash_courses_started"] = "courses started";
+$lang["dash_modules_completed"] = "modules completed";
+$lang["dash_paths_completed"] = "paths completed";
+$lang["dash_certificates"] = "certificates obtained · coming soon";
+$lang["dash_level_rewards"] = "Level & rewards";
+$lang["dash_your_progress"] = "Your Ulif progress";
+$lang["dash_pts"] = "pts";
+$lang["dash_max_level"] = "Maximum level reached";
+$lang["dash_points_before_next"] = "points before next level";
+$lang["dash_badge_first_course"] = "First course completed";
+$lang["dash_badge_first_week"] = "First active week";
+$lang["dash_badge_10_modules"] = "10 modules completed";
+$lang["dash_badge_future_investor"] = "Future investor";
+$lang["dash_stay_informed"] = "Stay informed";
+$lang["dash_latest_announcements"] = "Latest Ulif announcements";
+$lang["dash_see_all"] = "See all";
+$lang["dash_you_are_up_to_date"] = "You are up to date";
+$lang["dash_new_announcements_here"] = "New announcements will appear here.";
+$lang["dash_keep_close"] = "Keep close";
+$lang["dash_my_favorites"] = "My favorites";
+$lang["dash_no_favorites"] = "No favorites yet";
+$lang["dash_add_favorites_hint"] = "Add a book from its page to find it here.";
+$lang["dash_go_further"] = "To go further";
+$lang["dash_to_discover"] = "To discover";
+$lang["dash_view_courses"] = "View courses";
+$lang["dash_favorite_ulif"] = "Ulif training";
+$lang["dash_favorite"] = "Favorite";
+$lang["dash_plan_modal_title"] = "Choose your payment method";
+$lang["dash_close"] = "Close";
+$lang["dash_local_payment"] = "Local payment";
+$lang["dash_card_payment"] = "Card payment";
+$lang["dash_continue_btn"] = "Continue";
+$lang["dash_plan_annual_full"] = "Annual plan";
+$lang["dash_subscription_ulif"] = "Ulif subscription";
+$lang["dash_my_learning_space"] = "My learning space";
+
+// ============================================================
+// Connexion page (connexion.php)
+// ============================================================
+$lang["con_back_home"] = "Back to home";
+$lang["con_uni_freedom"] = "University of Financial Freedom";
+$lang["con_member_access"] = "Member access";
+$lang["con_description"] = "Find your trainings and your progress trajectory.";
+$lang["con_show_password"] = "Show password";
+$lang["con_or_continue_with"] = "or continue with";
+$lang["con_financial_intelligence"] = "Financial intelligence with ULIF";
+$lang["con_hero_alt"] = "Learner following financial training on computer";
+$lang["con_learn_decide_progress"] = "Learn. Decide. Progress.";
+$lang["con_your_pace"] = "Your pace, your goals.";
+$lang["con_brand_tagline"] = "ULIF — Financial Intelligence";
+$lang["con_hero_title"] = "Good decisions start with good knowledge.";
+$lang["con_description_resources"] = "Concrete resources to understand, structure and grow your projects.";
+$lang["con_field_required"] = "This field is required.";
+$lang["con_email_invalid"] = "Invalid email address.";
+
+// ============================================================
+// Follow page (follow.php) - Course reader
+// ============================================================
+$lang["follow_default_desc"] = "Progress at your own pace and find all the resources of this training in one space.";
+$lang["follow_format_video"] = "Video";
+$lang["follow_format_pdf"] = "PDF";
+$lang["follow_format_audio"] = "Audio";
+$lang["follow_format_ppt"] = "PowerPoint";
+$lang["follow_format_epub"] = "EPUB";
+$lang["follow_back_trainings"] = "Back to trainings";
+$lang["follow_outline"] = "Course outline";
+$lang["follow_stats"] = "Training statistics";
+$lang["follow_lessons"] = "Lessons";
+$lang["follow_formats"] = "Lesson formats";
+$lang["follow_video_controls"] = "Video controls";
+$lang["follow_play_video"] = "Play video";
+
+// ============================================================
+// Shop page (shop.php) - Merchandise
+// ============================================================
+$lang["shop_prev"] = "Previous";
+$lang["shop_next"] = "Next";
+$lang["shop_official_store"] = "Official store";
+$lang["shop_delivery"] = "Delivery";
+$lang["shop_quality"] = "ULiF quality";
+$lang["shop_whatsapp_order"] = "WhatsApp order";
+$lang["shop_best_sellers"] = "Best sellers";
+$lang["shop_whatsapp_buy_msg"] = "I would like to buy this item: ";
+$lang["shop_badge_hot"] = "🔥 Hot";
+$lang["shop_badge_top"] = "⭐ Top";
+$lang["shop_badge_new"] = "🆕 New";
+$lang["shop_badge_premium"] = "💎 Premium";
+$lang["shop_currency"] = "FCFA";
+$lang["shop_price_separator"] = "/ $";
+
+// ============================================================
+// Connexion page (connexion.php) - additional social login labels
+// ============================================================
+$lang["con_social_google"] = "Google";
+$lang["con_social_facebook"] = "Facebook";
+$lang["con_social_apple"] = "Apple";
+
+// ============================================================
+// Inscription page (inscription.php)
+// ============================================================
+$lang["ins_back_home"] = "Back to home";
+$lang["ins_uni_freedom"] = "University of Financial Freedom";
+$lang["ins_new_trajectory"] = "New trajectory";
+$lang["ins_description"] = "Create your access in less than a minute. The detailed profile can be completed later in your settings.";
+$lang["ins_show_password"] = "Show password";
+$lang["ins_quick_check"] = "Quick check";
+$lang["ins_answer"] = "Answer";
+$lang["ins_leave_empty"] = "Please leave this field empty:";
+$lang["ins_or_continue_with"] = "or continue with";
+$lang["ins_financial_intelligence"] = "Financial intelligence with ULIF";
+$lang["ins_hero_alt"] = "Learner following financial training on computer";
+$lang["ins_learn_decide_progress"] = "Learn. Decide. Progress.";
+$lang["ins_your_pace"] = "Your pace, your goals.";
+$lang["ins_brand_tagline"] = "ULIF — Financial Intelligence";
+$lang["ins_hero_title"] = "Good decisions start with good knowledge.";
+$lang["ins_description_resources"] = "Concrete resources to understand, structure and grow your projects.";
+$lang["ins_social_google"] = "Google";
+$lang["ins_social_facebook"] = "Facebook";
+$lang["ins_social_apple"] = "Apple";
+
+// ============================================================
+// Additional contact page keys (contact.php)
+// ============================================================
+$lang["contact_website"] = "Website";
+$lang["contact_address"] = "Emombo 2e, last floor above Kelvis bakery — Yaoundé, Cameroon";
+$lang["contact_open_map"] = "Open map";
+
+// ============================================================
+// Affiliation page (affiliation.php)
+// ============================================================
+$lang["aff_currency"] = "F CFA";
+$lang["shop_currency_local"] = "F CFA";
+
+// ============================================================
+// Admin dashboard (adashboard.php)
+// ============================================================
+$lang["admin_login_success"] = "Login successful";
+$lang["admin_close_notification"] = "Close notification";
+$lang["admin_dashboard_title"] = "Admin dashboard";
+$lang["admin_dashboard_subtitle"] = "Drive ULiF's growth from a modern command center.";
+$lang["admin_dashboard_desc"] = "Track your courses, memberships, learner base and platform revenue from a redesigned home page for quick reading and smooth decision-making.";
+$lang["admin_manage_courses"] = "Manage courses";
+$lang["admin_view_users"] = "View users";
+$lang["admin_accounting"] = "Accounting";
+$lang["admin_balance_collected"] = "Balance collected";
+$lang["admin_currency"] = "FCFA";
+$lang["admin_avg_learners"] = "Average learners / course";
+$lang["admin_top_catalog_weight"] = "Top catalog weight";
+$lang["admin_hello"] = "Hello";
+$lang["admin_welcome"] = "Welcome to your supervision space.";
+$lang["admin_memberships"] = "memberships";
+$lang["admin_annual"] = "Annual";
+$lang["admin_monthly"] = "Monthly";
+$lang["admin_catalog"] = "Catalog";
+$lang["admin_active_courses"] = "Active courses offered on the platform.";
+$lang["admin_learners"] = "Learners";
+$lang["admin_registered_accounts"] = "Registered accounts tracked in your ecosystem.";
+$lang["admin_revenue"] = "Revenue";
+$lang["admin_total_revenue"] = "Total revenue generated by the platform.";
+$lang["admin_pending"] = "Pending";
+$lang["admin_pending_approvals"] = "Pending approvals requiring your attention.";
+$lang["admin_subscriptions"] = "Subscriptions";
+$lang["admin_active_subscriptions"] = "Active subscriptions on the platform.";
+$lang["admin_expired"] = "Expired";
+$lang["admin_expired_subscriptions"] = "Expired subscriptions.";
+$lang["admin_recent_activity"] = "Recent activity";
+$lang["admin_recent_activity_desc"] = "Latest actions on the platform.";
+$lang["admin_view_all"] = "View all";
+$lang["admin_quick_actions"] = "Quick actions";
+$lang["admin_quick_actions_desc"] = "Frequently used operations.";
+$lang["admin_add_course"] = "Add a course";
+$lang["admin_send_message"] = "Send a message";
+$lang["admin_export_data"] = "Export data";
+$lang["admin_platform_stats"] = "Platform statistics";
+$lang["admin_total_users"] = "Total users";
+$lang["admin_total_courses"] = "Total courses";
+$lang["admin_total_revenue_label"] = "Total revenue";
+$lang["admin_active_subscriptions_label"] = "Active subscriptions";
+$lang["admin_dashboard_overview"] = "Dashboard overview";
+$lang["admin_chart_revenue"] = "Revenue chart";
+$lang["admin_chart_users"] = "User growth chart";
+$lang["admin_chart_courses"] = "Course popularity chart";

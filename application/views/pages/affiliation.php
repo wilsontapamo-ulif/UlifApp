@@ -102,7 +102,7 @@ $aff_url = $ulif_has_code
                     <span class="ulif_affiliation_kpi__icon"><i class="fa fa-money" aria-hidden="true"></i></span>
                     <div>
                         <small><?= t('affiliate_amounts_received') ?></small>
-                        <strong><?= number_format($sommes_recues, 0, ',', ' ') ?> <em>F CFA</em></strong>
+                        <strong><?= number_format($sommes_recues, 0, ',', ' ') ?> <em><?=t("aff_currency")?></em></strong>
                     </div>
                 </article>
 
@@ -110,7 +110,7 @@ $aff_url = $ulif_has_code
                     <span class="ulif_affiliation_kpi__icon"><i class="fa fa-clock-o" aria-hidden="true"></i></span>
                     <div>
                         <small><?= t('affiliate_expected_amounts') ?></small>
-                        <strong><?= number_format($sommes_en_attente, 0, ',', ' ') ?> <em>F CFA</em></strong>
+                        <strong><?= number_format($sommes_en_attente, 0, ',', ' ') ?> <em><?=t("aff_currency")?></em></strong>
                     </div>
                 </article>
             </div>

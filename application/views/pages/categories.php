@@ -1841,7 +1841,7 @@ body:has(.hero_services_v2) .ulif_header_flow_spacer {
                     <h4 class="bento_card_title"><?=t("t1")?></h4>
                 </div>
                 <div class="bento_card_body">
-                    <p class="bento_card_desc">Maîtrisez votre temps pour libérer votre plein potentiel et atteindre vos objectifs efficacement.</p>
+                    <p class="bento_card_desc"><?=t("bento_t1_desc")?></p>
                     
                     <div class="bento_visual_clock">
                         <div class="clock_face">
@@ -1850,7 +1850,7 @@ body:has(.hero_services_v2) .ulif_header_flow_spacer {
                             <div class="clock_center"></div>
                         </div>
                         <div class="clock_stats">
-                            <span class="badge_active">Active</span>
+                            <span class="badge_active"><?=t("bento_badge_active")?></span>
                             <span class="clock_time">2h 45m</span>
                         </div>
                     </div>
@@ -1864,7 +1864,7 @@ body:has(.hero_services_v2) .ulif_header_flow_spacer {
                     <h4 class="bento_card_title"><?=t("t2")?></h4>
                 </div>
                 <div class="bento_card_body">
-                    <p class="bento_card_desc">Optimisez la collaboration, la cohésion et la synergie de vos équipes.</p>
+                    <p class="bento_card_desc"><?=t("bento_t2_desc")?></p>
                     
                     <div class="bento_visual_teams">
                         <div class="team_avatars">
@@ -1874,7 +1874,7 @@ body:has(.hero_services_v2) .ulif_header_flow_spacer {
                             <span class="team_avatar" style="background: #F5A623;">F</span>
                         </div>
                         <div class="team_progress_container">
-                            <span class="progress_label">Collaboration</span>
+                            <span class="progress_label"><?=t("bento_collaboration")?></span>
                             <div class="team_progress">
                                 <div class="progress_bar" style="width: 82%;"></div>
                             </div>
@@ -1890,7 +1890,7 @@ body:has(.hero_services_v2) .ulif_header_flow_spacer {
                     <h4 class="bento_card_title"><?=t("t3")?></h4>
                 </div>
                 <div class="bento_card_body">
-                    <p class="bento_card_desc">Lancez, gérez et accélérez votre projet d'entreprise avec succès.</p>
+                    <p class="bento_card_desc"><?=t("bento_t3_desc")?></p>
                     
                     <div class="bento_visual_growth">
                         <div class="growth_graph">
@@ -1900,7 +1900,7 @@ body:has(.hero_services_v2) .ulif_header_flow_spacer {
                         </div>
                         <div class="growth_metrics">
                             <span class="growth_pct">+145%</span>
-                            <span class="growth_lbl">Growth</span>
+                            <span class="growth_lbl"><?=t("bento_growth")?></span>
                         </div>
                     </div>
                 </div>
@@ -1913,7 +1913,7 @@ body:has(.hero_services_v2) .ulif_header_flow_spacer {
                     <h4 class="bento_card_title"><?=t("t4")?></h4>
                 </div>
                 <div class="bento_card_body">
-                    <p class="bento_card_desc">Détectez, stimulez et développez le génie créatif de vos enfants dès le plus jeune âge.</p>
+                    <p class="bento_card_desc"><?=t("bento_t4_desc")?></p>
                     
                     <div class="bento_visual_child">
                         <div class="child_stars">
@@ -1921,7 +1921,7 @@ body:has(.hero_services_v2) .ulif_header_flow_spacer {
                             <i class="fa fa-star star_gold"></i>
                             <i class="fa fa-star star_gold"></i>
                         </div>
-                        <div class="child_talent_label">Génie & Innovation</div>
+                        <div class="child_talent_label"><?=t("bento_genius")?></div>
                     </div>
                 </div>
             </div>
@@ -1933,14 +1933,14 @@ body:has(.hero_services_v2) .ulif_header_flow_spacer {
                     <h4 class="bento_card_title"><?=t("t5")?></h4>
                 </div>
                 <div class="bento_card_body">
-                    <p class="bento_card_desc">Harmonisez vos émotions, liberez les tensions et apprenez à gérer le stress au quotidien.</p>
+                    <p class="bento_card_desc"><?=t("bento_t5_desc")?></p>
                     
                     <div class="bento_visual_stress">
                         <div class="wave_container">
                             <div class="stress_wave stress_wave_1"></div>
                             <div class="stress_wave stress_wave_2"></div>
                         </div>
-                        <span class="calm_indicator"><i class="fa fa-heartbeat animate_pulse"></i> Calm</span>
+                        <span class="calm_indicator"><i class="fa fa-heartbeat animate_pulse"></i> <?=t("bento_calm")?></span>
                     </div>
                 </div>
             </div>
@@ -1952,27 +1952,27 @@ body:has(.hero_services_v2) .ulif_header_flow_spacer {
                     <h4 class="bento_card_title"><?=t("t6")?> & <?=t("t7")?></h4>
                 </div>
                 <div class="bento_card_body">
-                    <p class="bento_card_desc">Affirmez votre leadership naturel et maîtrisez l'art oratoire pour convaincre et inspirer votre audience.</p>
+                    <p class="bento_card_desc"><?=t("bento_t6_desc")?></p>
                     
                     <div class="bento_visual_slides">
                         <div class="slide_card_list">
                             <div class="slide_card_item active">
                                 <span class="slide_num">01</span>
-                                <span class="slide_title">Intro to Leadership</span>
+                                <span class="slide_title"><?=t("bento_intro_leadership")?></span>
                             </div>
                             <div class="slide_card_item">
                                 <span class="slide_num">02</span>
-                                <span class="slide_title">Pitching & Persuasion</span>
+                                <span class="slide_title"><?=t("bento_pitching")?></span>
                             </div>
                         </div>
                         <div class="speaker_kpis">
                             <div class="kpi_item">
                                 <span class="kpi_val">9.8</span>
-                                <span class="kpi_lbl">Impact</span>
+                                <span class="kpi_lbl"><?=t("bento_impact")?></span>
                             </div>
                             <div class="kpi_item">
                                 <span class="kpi_val">95%</span>
-                                <span class="kpi_lbl">Audience</span>
+                                <span class="kpi_lbl"><?=t("bento_audience")?></span>
                             </div>
                         </div>
                     </div>
@@ -2132,7 +2132,7 @@ body:has(.hero_services_v2) .ulif_header_flow_spacer {
                         <div class="showcase_mobile_body">
                             <p><?=t("cd1")?></p>
                         </div>
-                        <div class="showcase_mobile_scroll_hint"><i class="fa fa-chevron-down" aria-hidden="true"></i> Faites défiler</div>
+                        <div class="showcase_mobile_scroll_hint"><i class="fa fa-chevron-down" aria-hidden="true"></i> <?=t("scroll_down")?></div>
                         <div class="showcase_mobile_footer">
                             <a href="<?=base_url().$lg.'/contact/'?>" class="btn btn-lg btn_join_us"><?=t("contact_us_2")?></a>
                         </div>
@@ -2156,7 +2156,7 @@ body:has(.hero_services_v2) .ulif_header_flow_spacer {
                             </ul>
                             <p><?=t("cd25")?></p>
                         </div>
-                        <div class="showcase_mobile_scroll_hint"><i class="fa fa-chevron-down" aria-hidden="true"></i> Faites défiler</div>
+                        <div class="showcase_mobile_scroll_hint"><i class="fa fa-chevron-down" aria-hidden="true"></i> <?=t("scroll_down")?></div>
                         <div class="showcase_mobile_footer">
                             <a href="<?=base_url().$lg.'/contact/'?>" class="btn btn-lg btn_join_us"><?=t("contact_us_2")?></a>
                         </div>
@@ -2183,7 +2183,7 @@ body:has(.hero_services_v2) .ulif_header_flow_spacer {
                                 <p class="mb-0" style="color:#000;"><?=t("call_2")?></p>
                             </div>
                         </div>
-                        <div class="showcase_mobile_scroll_hint"><i class="fa fa-chevron-down" aria-hidden="true"></i> Faites défiler</div>
+                        <div class="showcase_mobile_scroll_hint"><i class="fa fa-chevron-down" aria-hidden="true"></i> <?=t("scroll_down")?></div>
                         <div class="showcase_mobile_footer">
                             <a href="<?=base_url().$lg.'/contact/'?>" class="btn btn-lg btn_join_us"><?=t("contact_us_2")?></a>
                         </div>
@@ -2193,9 +2193,9 @@ body:has(.hero_services_v2) .ulif_header_flow_spacer {
             </div>
 
             <div class="showcase_mobile_dots" id="showcaseMobileDots">
-                <button type="button" class="showcase_dot is-active" data-index="0" aria-label="Voir 1"></button>
-                <button type="button" class="showcase_dot" data-index="1" aria-label="Voir 2"></button>
-                <button type="button" class="showcase_dot" data-index="2" aria-label="Voir 3"></button>
+                <button type="button" class="showcase_dot is-active" data-index="0" aria-label="<?=t("see_slide")?> 1"></button>
+                <button type="button" class="showcase_dot" data-index="1" aria-label="<?=t("see_slide")?> 2"></button>
+                <button type="button" class="showcase_dot" data-index="2" aria-label="<?=t("see_slide")?> 3"></button>
             </div>
         </div>
 

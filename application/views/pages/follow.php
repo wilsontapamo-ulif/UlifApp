@@ -25,7 +25,7 @@ $reader_description_source = !empty($module->description_module)
     : (!empty($module->resume_module) ? $module->resume_module : '');
 $reader_description = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags((string) $reader_description_source), ENT_QUOTES, 'UTF-8')));
 if ($reader_description === '') {
-    $reader_description = 'Progressez à votre rythme et retrouvez toutes les ressources de cette formation dans un seul espace.';
+    $reader_description = t("follow_default_desc");
 }
 $reader_duration = !empty($module->duree)
     ? (is_numeric($module->duree) ? rtrim(rtrim(number_format((float) $module->duree, 1, '.', ''), '0'), '.') : (string) $module->duree)
@@ -42,10 +42,10 @@ $reader_safe_url = function ($value) {
 };
 
 $reader_formats = array(
-    array('type' => 'video', 'label' => 'Vidéo', 'icon' => 'fa-play-circle', 'url' => $reader_safe_url($lesson->t_video)),
-    array('type' => 'pdf', 'label' => 'PDF', 'icon' => 'fa-file-pdf-o', 'url' => $reader_safe_url($lesson->t_pdf)),
-    array('type' => 'audio', 'label' => 'Audio', 'icon' => 'fa-headphones', 'url' => $reader_safe_url($lesson->t_audio)),
-    array('type' => 'pptx', 'label' => 'PowerPoint', 'icon' => 'fa-file-powerpoint-o', 'url' => $reader_safe_url($lesson->t_pptx)),
+    array('type' => 'video', 'label' => t("follow_format_video"), 'icon' => 'fa-play-circle', 'url' => $reader_safe_url($lesson->t_video)),
+    array('type' => 'pdf', 'label' => t("follow_format_pdf"), 'icon' => 'fa-file-pdf-o', 'url' => $reader_safe_url($lesson->t_pdf)),
+    array('type' => 'audio', 'label' => t("follow_format_audio"), 'icon' => 'fa-headphones', 'url' => $reader_safe_url($lesson->t_audio)),
+    array('type' => 'pptx', 'label' => t("follow_format_ppt"), 'icon' => 'fa-file-powerpoint-o', 'url' => $reader_safe_url($lesson->t_pptx)),
 );
 
 if (!empty($module->t_ebook)) {
@@ -77,7 +77,7 @@ $reader_initials = strtoupper($reader_initials);
 
 <main class="ulif-reader-page offset-md-2 col-sm-12 col-md-10" id="course-reader" data-initial-format="<?=htmlspecialchars($reader_initial_format, ENT_QUOTES, 'UTF-8')?>" data-media-proxy-url="<?=htmlspecialchars(base_url().'media_proxy.php', ENT_QUOTES, 'UTF-8')?>">
     <div class="ulif-reader-mobile-toolbar d-md-none">
-        <a href="<?=site_url('u/courses')?>" class="ulif-reader-mobile-back" aria-label="Retour aux formations"><i class="fa fa-arrow-left" aria-hidden="true"></i></a>
+        <a href="<?=site_url('u/courses')?>" class="ulif-reader-mobile-back" aria-label="<?=t("follow_back_trainings")?>"><i class="fa fa-arrow-left" aria-hidden="true"></i></a>
         <div><small>Leçon <?=$reader_position?> sur <?=$reader_lesson_count?></small><strong><?=htmlspecialchars($reader_lesson_title, ENT_QUOTES, 'UTF-8')?></strong></div>
         <button type="button" class="ulif-reader-outline-toggle" data-reader-outline-toggle aria-controls="course-outline" aria-expanded="false">
             <i class="fa fa-list-ul" aria-hidden="true"></i><span class="sr-only">Ouvrir le sommaire</span>
@@ -85,7 +85,7 @@ $reader_initials = strtoupper($reader_initials);
     </div>
 
     <div class="ulif-reader-shell">
-        <aside class="ulif-reader-outline" id="course-outline" aria-label="Sommaire de la formation">
+        <aside class="ulif-reader-outline" id="course-outline" aria-label="<?=t("follow_outline")?>">
             <button type="button" class="ulif-reader-outline-close" data-reader-outline-toggle aria-controls="course-outline" aria-expanded="true" title="Fermer le sommaire">
                 <i class="fa fa-chevron-left" aria-hidden="true"></i><span class="sr-only">Fermer le sommaire</span>
             </button>
@@ -96,7 +96,7 @@ $reader_initials = strtoupper($reader_initials);
                 <h1><?=htmlspecialchars($reader_title, ENT_QUOTES, 'UTF-8')?></h1>
                 <p class="ulif-reader-description"><?=htmlspecialchars($reader_description, ENT_QUOTES, 'UTF-8')?></p>
 
-                <div class="ulif-reader-stats" aria-label="Statistiques de la formation">
+                <div class="ulif-reader-stats" aria-label="<?=t("follow_stats")?>">
                     <div><i class="fa fa-book" aria-hidden="true"></i><strong><?=$reader_lesson_count?></strong><small>leçons</small></div>
                     <div><i class="fa fa-line-chart" aria-hidden="true"></i><strong><?=$reader_progress?>%</strong><small>progression</small></div>
                     <div><i class="fa fa-clock-o" aria-hidden="true"></i><strong><?=htmlspecialchars($reader_duration, ENT_QUOTES, 'UTF-8')?></strong><small>heures</small></div>
@@ -104,7 +104,7 @@ $reader_initials = strtoupper($reader_initials);
 
                 <div class="ulif-reader-course-details">
                     <div class="ulif-reader-details-heading"><h2>Sommaire</h2><span><?=$reader_position?> / <?=$reader_lesson_count?></span></div>
-                    <nav class="ulif-reader-lessons" aria-label="Leçons">
+                    <nav class="ulif-reader-lessons" aria-label="<?=t("follow_lessons")?>">
                         <?php foreach ($reader_lessons as $reader_lesson_index => $reader_lesson_item):
                             $reader_item_position = (int) $reader_lesson_item->position;
                             $reader_item_active = $reader_item_position === $reader_position;
@@ -132,7 +132,7 @@ $reader_initials = strtoupper($reader_initials);
             </header>
 
             <div class="ulif-reader-toolbar">
-                <div class="ulif-reader-format-tabs" role="tablist" aria-label="Formats de la leçon">
+                <div class="ulif-reader-format-tabs" role="tablist" aria-label="<?=t("follow_formats")?>">
                     <?php foreach ($reader_available_formats as $reader_format_index => $reader_format): ?>
                         <button type="button" role="tab" class="ulif-reader-format-tab<?=$reader_format_index === 0 ? ' is-active' : ''?>" data-reader-format="<?=htmlspecialchars($reader_format['type'], ENT_QUOTES, 'UTF-8')?>" data-reader-url="<?=htmlspecialchars($reader_format['url'], ENT_QUOTES, 'UTF-8')?>" aria-selected="<?=$reader_format_index === 0 ? 'true' : 'false'?>">
                             <i class="fa <?=htmlspecialchars($reader_format['icon'], ENT_QUOTES, 'UTF-8')?>" aria-hidden="true"></i><span><?=htmlspecialchars($reader_format['label'], ENT_QUOTES, 'UTF-8')?></span>
@@ -158,8 +158,8 @@ $reader_initials = strtoupper($reader_initials);
                 <div class="ulif-reader-media-stage" id="reader-media-stage">
                     <iframe id="reader-frame" title="Support de cours" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
                     <video id="reader-video" controls controlsList="nodownload" playsinline preload="metadata"></video>
-                    <div class="ulif-reader-video-controls" id="reader-video-controls" role="group" aria-label="Contrôles vidéo" hidden>
-                        <button type="button" id="reader-video-play" aria-label="Lire la vidéo"><i class="fa fa-play" aria-hidden="true"></i></button>
+                    <div class="ulif-reader-video-controls" id="reader-video-controls" role="group" aria-label="<?=t("follow_video_controls")?>" hidden>
+                        <button type="button" id="reader-video-play" aria-label="<?=t("follow_play_video")?>"><i class="fa fa-play" aria-hidden="true"></i></button>
                         <span class="ulif-reader-video-time" id="reader-video-current">0:00</span>
                         <input id="reader-video-progress" type="range" min="0" max="1000" value="0" step="1" aria-label="Progression de la vidéo">
                         <span class="ulif-reader-video-time" id="reader-video-duration">0:00</span>

@@ -2,17 +2,17 @@
 <main class="ulif-auth-shell">
     <section class="ulif-auth-panel">
         <div class="ulif-auth-panel-inner">
-            <a class="ulif-auth-back" href="<?=base_url().$lg.'/'?>" aria-label="Retour à l'accueil"><i class="fa fa-chevron-left" aria-hidden="true"></i><span class="sr-only">Retour à l'accueil</span></a>
+            <a class="ulif-auth-back" href="<?=base_url().$lg.'/'?>" aria-label="<?=t("con_back_home")?>"><i class="fa fa-chevron-left" aria-hidden="true"></i><span class="sr-only"><?=t("con_back_home")?></span></a>
             <div class="ulif-auth-card">
                 <div class="ulif-auth-logo-row">
                     <img src="<?=base_url().'importations/assets/img/logo2.png'?>" alt="ULIF" class="ulif-auth-logo">
-                    <span class="ulif-auth-badge">Université de la Liberté Financière</span>
+                    <span class="ulif-auth-badge"><?=t("con_uni_freedom")?></span>
                 </div>
 
                 <div class="ulif-auth-card-head">
-                    <span class="ulif-coverflow-header__badge">Accès membre</span>
+                    <span class="ulif-coverflow-header__badge"><?=t("con_member_access")?></span>
                     <h2><?=t("login")?></h2>
-                    <p>Retrouvez vos formations et votre trajectoire de progression.</p>
+                    <p><?=t("con_description")?></p>
                 </div>
 
                 <form id="fsign" action="<?='sign_in'?>" method="post" class="ulif-auth-form" novalidate>
@@ -27,7 +27,7 @@
                         <i class="fa fa-lock" aria-hidden="true"></i>
                         <input name="mdp" type="password" id="exampleInputPassword1" placeholder=" " autocomplete="current-password" required>
                         <label for="exampleInputPassword1"><?=t("password")?></label>
-                        <a href="" class="ulif-password-toggle eye_mdp" aria-label="Afficher le mot de passe"><i class="fa fa-eye-slash" aria-hidden="true"></i></a>
+                        <a href="" class="ulif-password-toggle eye_mdp" aria-label="<?=t("con_show_password")?>"><i class="fa fa-eye-slash" aria-hidden="true"></i></a>
                         <span class="ulif-field-error"></span>
                     </div>
 
@@ -39,11 +39,11 @@
                     <input name="web" type="hidden" value="1">
                     <button type="submit" class="btn btn-lg ulif_works_btn_more ulif-auth-submit"><?=t("connexion")?></button>
 
-                    <div class="ulif-auth-divider"><span>ou continuer avec</span></div>
+                    <div class="ulif-auth-divider"><span><?=t("con_or_continue_with")?></span></div>
                     <div class="ulif-social-row">
-                        <button type="button" class="ulif-social-btn"><i class="fa fa-google"></i><span>Google</span></button>
-                        <button type="button" class="ulif-social-btn"><i class="fa fa-facebook"></i><span>Facebook</span></button>
-                        <button type="button" class="ulif-social-btn"><i class="fa fa-apple"></i><span>Apple</span></button>
+                        <button type="button" class="ulif-social-btn"><i class="fa fa-google"></i><span><?=t("con_social_google")?></span></button>
+                        <button type="button" class="ulif-social-btn"><i class="fa fa-facebook"></i><span><?=t("con_social_facebook")?></span></button>
+                        <button type="button" class="ulif-social-btn"><i class="fa fa-apple"></i><span><?=t("con_social_apple")?></span></button>
                     </div>
 
                     <p class="ulif-auth-switch"><?=t("no_account")?> <a href="<?=base_url().$lg.'/inscription/'?>"><?=t("subscribe")?></a></p>
@@ -52,16 +52,16 @@
         </div>
     </section>
 
-    <aside class="ulif-auth-brand" aria-label="L'intelligence financière avec ULIF">
+    <aside class="ulif-auth-brand" aria-label="<?=t("con_financial_intelligence")?>">
         <div class="ulif-auth-visual">
-            <img src="<?=base_url().'importations/assets/img/entrepreneur.jpg'?>" alt="Apprenant suivant une formation financière sur ordinateur" class="ulif-auth-hero-image">
+            <img src="<?=base_url().'importations/assets/img/entrepreneur.jpg'?>" alt="<?=t("con_hero_alt")?>" class="ulif-auth-hero-image">
             <div class="ulif-auth-visual-grid" aria-hidden="true"></div>
-            <div class="ulif-auth-mini-card ulif-auth-mini-card-a"><i class="fa fa-line-chart" aria-hidden="true"></i><span>Apprendre. Décider. Progresser.</span></div>
-            <div class="ulif-auth-mini-card ulif-auth-mini-card-b"><i class="fa fa-shield" aria-hidden="true"></i><span>Votre rythme, vos objectifs.</span></div>
+            <div class="ulif-auth-mini-card ulif-auth-mini-card-a"><i class="fa fa-line-chart" aria-hidden="true"></i><span><?=t("con_learn_decide_progress")?></span></div>
+            <div class="ulif-auth-mini-card ulif-auth-mini-card-b"><i class="fa fa-shield" aria-hidden="true"></i><span><?=t("con_your_pace")?></span></div>
             <div class="ulif-auth-visual-copy">
-                <span>ULIF — Intelligence financière</span>
-                <h1>Les bonnes décisions commencent par les bonnes connaissances.</h1>
-                <p>Des ressources concrètes pour comprendre, structurer et faire grandir vos projets.</p>
+                <span><?=t("con_brand_tagline")?></span>
+                <h1><?=t("con_hero_title")?></h1>
+                <p><?=t("con_description_resources")?></p>
             </div>
         </div>
     </aside>
