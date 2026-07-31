@@ -574,7 +574,7 @@ $lang["hero_btn_start"] = "Commencer maintenant";
 
 
 
-$lang["btn_inscription"] = "S'inscrire sur ul<span class='i_ulif'>i</span>f.app";
+$lang["btn_inscription"] = "S'inscrire sur ulif.app";
 
 
 
@@ -611,7 +611,7 @@ $lang["close"] = "Fermer";
 
 
 
-$lang["titre_works"] = "Comment fonctionne UL<span class='i_ulif'>i</span>F.app ?";
+$lang["titre_works"] = "Comment fonctionne ulif.app ?";
 
 
 
@@ -2324,7 +2324,7 @@ $lang["dash_level_entrepreneur"] = "Entrepreneur";
 $lang["dash_level_investisseur"] = "Investisseur";
 $lang["dash_level_strategie"] = "Stratège financier";
 $lang["dash_level_mentor"] = "Mentor";
-$lang["dash_level_ambassadeur"] = "Ambassadeur Ulif";
+$lang["dash_level_ambassadeur"] = "Ambassadeur ulif.app";
 $lang["dash_learner"] = "Apprenant";
 $lang["dash_module_on"] = "Module";
 $lang["dash_module_of"] = "sur";
@@ -2353,7 +2353,7 @@ $lang["dash_plan_annual_title"] = "Plan annuel";
 $lang["dash_plan_monthly_title"] = "Plan mensuel";
 $lang["dash_plan_expired_title"] = "Abonnement expiré";
 $lang["dash_plan_free_title"] = "Abonnement gratuit";
-$lang["dash_plan_active_desc"] = "Votre accès à l'ensemble des formations Ulif est actif.";
+$lang["dash_plan_active_desc"] = "Votre accès à l'ensemble des formations ulif.app est actif.";
 $lang["dash_plan_inactive_desc"] = "Abonnez-vous pour débloquer tous les modules, ressources et parcours d'apprentissage.";
 $lang["dash_expires_on"] = "Expire le";
 $lang["dash_days_remaining"] = "Jours restants";
@@ -2392,7 +2392,7 @@ $lang["dash_modules_completed"] = "modules complétés";
 $lang["dash_paths_completed"] = "parcours terminés";
 $lang["dash_certificates"] = "certificats obtenus · bientôt disponible";
 $lang["dash_level_rewards"] = "Niveau & récompenses";
-$lang["dash_your_progress"] = "Votre progression Ulif";
+$lang["dash_your_progress"] = "Votre progression sur ulif.app";
 $lang["dash_pts"] = "pts";
 $lang["dash_max_level"] = "Niveau maximum atteint";
 $lang["dash_points_before_next"] = "points avant le prochain niveau";
@@ -2401,7 +2401,7 @@ $lang["dash_badge_first_week"] = "Première semaine active";
 $lang["dash_badge_10_modules"] = "10 modules terminés";
 $lang["dash_badge_future_investor"] = "Futur investisseur";
 $lang["dash_stay_informed"] = "Restez informé";
-$lang["dash_latest_announcements"] = "Dernières annonces Ulif";
+$lang["dash_latest_announcements"] = "Dernières annonces de ulif.app";
 $lang["dash_see_all"] = "Voir tout";
 $lang["dash_you_are_up_to_date"] = "Vous êtes à jour";
 $lang["dash_new_announcements_here"] = "Les nouvelles annonces apparaîtront ici.";
@@ -2412,7 +2412,7 @@ $lang["dash_add_favorites_hint"] = "Ajoutez un livre depuis sa fiche pour le ret
 $lang["dash_go_further"] = "Pour aller plus loin";
 $lang["dash_to_discover"] = "À découvrir";
 $lang["dash_view_courses"] = "Voir les cours";
-$lang["dash_favorite_ulif"] = "Formation Ulif";
+$lang["dash_favorite_ulif"] = "Formation de ulif.app";
 $lang["dash_favorite"] = "Favori";
 $lang["dash_plan_modal_title"] = "Choisissez votre moyen de paiement";
 $lang["dash_close"] = "Fermer";
@@ -2420,8 +2420,31 @@ $lang["dash_local_payment"] = "Paiement local";
 $lang["dash_card_payment"] = "Paiement par carte";
 $lang["dash_continue_btn"] = "Continuer";
 $lang["dash_plan_annual_full"] = "Plan annuel";
-$lang["dash_subscription_ulif"] = "Abonnement Ulif";
+$lang["dash_subscription_ulif"] = "Abonnement de ulif.app";
 $lang["dash_my_learning_space"] = "Mon espace d'apprentissage";
+$lang["dash_search_status"] = "Commencez à écrire pour explorer les formations";
+$lang["dash_view_all_results"] = "Voir tous les résultats";
+$lang["dash_search_no_results"] = "Aucun module trouvé pour";
+$lang["dash_search_try_another"] = "Essayez un autre nom de module ou une catégorie.";
+$lang["dash_search_searching"] = "Recherche en cours…";
+$lang["dash_search_unavailable"] = "La recherche instantanée est indisponible";
+$lang["dash_search_press_enter"] = "Validez avec Entrée pour lancer la recherche complète.";
+$lang["dash_search_suggestions"] = "Suggestions pour";
+$lang["dash_search_result"] = "résultat";
+$lang["dash_search_results"] = "résultats";
+$lang["dash_search_in_progress_msg"] = "Nous cherchons les modules les plus proches.";
+$lang["dash_search_access_training"] = "Formation";
+$lang["dash_subscribe_annual"] = "S'abonner au plan annuel";
+$lang["dash_unlock_modules"] = "Débloquer tous les modules";
+$lang["dash_plan_discovery"] = "Formule découverte";
+$lang["dash_plan_expired_short"] = "Plan expiré";
+$lang["dash_next_renewal"] = "Prochain renouvellement";
+$lang["dash_time_remaining"] = "Temps restant";
+$lang["dash_plan_active_modules"] = "Accès à tous les modules.";
+$lang["dash_plan_expired_renew"] = "Renouvelez votre formule pour retrouver tous les modules.";
+$lang["dash_plan_free_modules"] = "Accès à 2 modules gratuits.";
+$lang["dash_day_singular"] = "jour";
+$lang["dash_day_plural"] = "jours";
 
 // ============================================================
 // Connexion page (connexion.php)
@@ -2432,11 +2455,11 @@ $lang["con_member_access"] = "Accès membre";
 $lang["con_description"] = "Retrouvez vos formations et votre trajectoire de progression.";
 $lang["con_show_password"] = "Afficher le mot de passe";
 $lang["con_or_continue_with"] = "ou continuer avec";
-$lang["con_financial_intelligence"] = "L'intelligence financière avec ULIF";
+$lang["con_financial_intelligence"] = "L'intelligence financière avec ulif.app";
 $lang["con_hero_alt"] = "Apprenant suivant une formation financière sur ordinateur";
 $lang["con_learn_decide_progress"] = "Apprendre. Décider. Progresser.";
 $lang["con_your_pace"] = "Votre rythme, vos objectifs.";
-$lang["con_brand_tagline"] = "ULIF — Intelligence financière";
+$lang["con_brand_tagline"] = "ulif.app — Intelligence financière";
 $lang["con_hero_title"] = "Les bonnes décisions commencent par les bonnes connaissances.";
 $lang["con_description_resources"] = "Des ressources concrètes pour comprendre, structurer et faire grandir vos projets.";
 $lang["con_field_required"] = "Ce champ est requis.";
@@ -2466,7 +2489,7 @@ $lang["shop_prev"] = "Precedent";
 $lang["shop_next"] = "Suivant";
 $lang["shop_official_store"] = "Boutique officielle";
 $lang["shop_delivery"] = "Livraison";
-$lang["shop_quality"] = "Qualité ULiF";
+$lang["shop_quality"] = "Qualité de ulif.app";
 $lang["shop_whatsapp_order"] = "Commande WhatsApp";
 $lang["shop_best_sellers"] = "Best sellers";
 $lang["shop_whatsapp_buy_msg"] = "J'aimerais acheter cet article : ";
@@ -2496,11 +2519,11 @@ $lang["ins_quick_check"] = "Vérification rapide";
 $lang["ins_answer"] = "Réponse";
 $lang["ins_leave_empty"] = "Veuillez laisser ce champ vide :";
 $lang["ins_or_continue_with"] = "ou continuer avec";
-$lang["ins_financial_intelligence"] = "L'intelligence financière avec ULIF";
+$lang["ins_financial_intelligence"] = "L'intelligence financière avec ulif.app";
 $lang["ins_hero_alt"] = "Apprenant suivant une formation financière sur ordinateur";
 $lang["ins_learn_decide_progress"] = "Apprendre. Décider. Progresser.";
 $lang["ins_your_pace"] = "Votre rythme, vos objectifs.";
-$lang["ins_brand_tagline"] = "ULIF — Intelligence financière";
+$lang["ins_brand_tagline"] = "ulif.app — Intelligence financière";
 $lang["ins_hero_title"] = "Les bonnes décisions commencent par les bonnes connaissances.";
 $lang["ins_description_resources"] = "Des ressources concrètes pour comprendre, structurer et faire grandir vos projets.";
 $lang["ins_social_google"] = "Google";
@@ -2526,7 +2549,7 @@ $lang["shop_currency_local"] = "F CFA";
 $lang["admin_login_success"] = "Connexion réussie";
 $lang["admin_close_notification"] = "Fermer la notification";
 $lang["admin_dashboard_title"] = "Tableau de bord administrateur";
-$lang["admin_dashboard_subtitle"] = "Pilotez la croissance de ULiF depuis un centre de commande moderne.";
+$lang["admin_dashboard_subtitle"] = "Pilotez la croissance de ulif.app depuis un centre de commande moderne.";
 $lang["admin_dashboard_desc"] = "Suivez vos cours, vos adhésions, votre base d'apprenants et les revenus de la plateforme depuis une page d'accueil repensée pour une lecture rapide et une prise de décision fluide.";
 $lang["admin_manage_courses"] = "Gérer les cours";
 $lang["admin_view_users"] = "Voir les utilisateurs";
@@ -2565,6 +2588,31 @@ $lang["admin_total_users"] = "Total utilisateurs";
 $lang["admin_total_courses"] = "Total cours";
 $lang["admin_total_revenue_label"] = "Revenu total";
 $lang["admin_active_subscriptions_label"] = "Abonnements actifs";
+// Dashboard translations
+$lang["dash_search_label"] = "Rechercher une formation";
+$lang["dash_search_placeholder"] = "Rechercher une formation, un module...";
+$lang["dash_search_status"] = "Commencez à écrire pour explorer les formations";
+$lang["dash_view_all_results"] = "Voir tous les résultats";
+$lang["dash_plan_annual_title"] = "Plan annuel";
+$lang["dash_plan_monthly_title"] = "Plan mensuel";
+$lang["dash_plan_active"] = "actif";
+$lang["dash_plan_expired_title"] = "Plan expiré";
+$lang["dash_plan_discovery"] = "Formule découverte";
+$lang["dash_plan_free_title"] = "Plan gratuit";
+$lang["dash_plan_active_modules"] = "Accès à tous les modules.";
+$lang["dash_plan_expired_renew"] = "Renouvelez votre formule pour retrouver tous les modules.";
+$lang["dash_plan_free_modules"] = "Accès à 2 modules gratuits.";
+$lang["dash_next_renewal"] = "Prochain renouvellement";
+$lang["dash_time_remaining"] = "Temps restant";
+$lang["dash_day_singular"] = "jour";
+$lang["dash_day_plural"] = "jours";
+$lang["dash_manage_plan"] = "Gérer mon plan";
+$lang["dash_plan_current"] = "Plan actuel";
+$lang["dash_inactive"] = "Inactif";
+$lang["dash_free"] = "Gratuit";
+$lang["dash_subscribe_annual"] = "S'abonner au plan annuel";
+$lang["dash_unlock_modules"] = "Débloquer tous les modules";
+
 $lang["admin_dashboard_overview"] = "Aperçu du tableau de bord";
 $lang["admin_chart_revenue"] = "Graphique des revenus";
 $lang["admin_chart_users"] = "Graphique de croissance des utilisateurs";

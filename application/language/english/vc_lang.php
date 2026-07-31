@@ -261,7 +261,7 @@ $lang["hero_btn_start"] = "Start now";
 
 
 
-$lang["btn_inscription"] = "Register on ul<span class='i_ulif'>i</span>f.app";
+$lang["btn_inscription"] = "Register on ulif.app";
 
 
 
@@ -2428,6 +2428,29 @@ $lang["dash_continue_btn"] = "Continue";
 $lang["dash_plan_annual_full"] = "Annual plan";
 $lang["dash_subscription_ulif"] = "Ulif subscription";
 $lang["dash_my_learning_space"] = "My learning space";
+$lang["dash_search_status"] = "Start typing to explore trainings";
+$lang["dash_view_all_results"] = "View all results";
+$lang["dash_search_no_results"] = "No results found for";
+$lang["dash_search_try_another"] = "Try another module name or category.";
+$lang["dash_search_searching"] = "Searching…";
+$lang["dash_search_unavailable"] = "Instant search unavailable";
+$lang["dash_search_press_enter"] = "Press Enter to launch a full search.";
+$lang["dash_search_suggestions"] = "Suggestions for";
+$lang["dash_search_result"] = "result";
+$lang["dash_search_results"] = "results";
+$lang["dash_search_in_progress_msg"] = "We are looking for the closest modules.";
+$lang["dash_search_access_training"] = "Training";
+$lang["dash_subscribe_annual"] = "Subscribe to annual plan";
+$lang["dash_unlock_modules"] = "Unlock all modules";
+$lang["dash_plan_discovery"] = "Discovery plan";
+$lang["dash_plan_expired_short"] = "Expired plan";
+$lang["dash_next_renewal"] = "Next renewal";
+$lang["dash_time_remaining"] = "Time remaining";
+$lang["dash_plan_active_modules"] = "Access to all modules.";
+$lang["dash_plan_expired_renew"] = "Renew your plan to access all modules.";
+$lang["dash_plan_free_modules"] = "Access to 2 free modules.";
+$lang["dash_day_singular"] = "day";
+$lang["dash_day_plural"] = "days";
 
 // ============================================================
 // Connexion page (connexion.php)
@@ -2571,6 +2594,31 @@ $lang["admin_total_users"] = "Total users";
 $lang["admin_total_courses"] = "Total courses";
 $lang["admin_total_revenue_label"] = "Total revenue";
 $lang["admin_active_subscriptions_label"] = "Active subscriptions";
+// Dashboard translations
+$lang["dash_search_label"] = "Search for a training";
+$lang["dash_search_placeholder"] = "Search for a training, a module...";
+$lang["dash_search_status"] = "Start typing to explore trainings";
+$lang["dash_view_all_results"] = "View all results";
+$lang["dash_plan_annual_title"] = "Annual Plan";
+$lang["dash_plan_monthly_title"] = "Monthly Plan";
+$lang["dash_plan_active"] = "active";
+$lang["dash_plan_expired_title"] = "Expired Plan";
+$lang["dash_plan_discovery"] = "Discovery formula";
+$lang["dash_plan_free_title"] = "Free Plan";
+$lang["dash_plan_active_modules"] = "Access to all modules.";
+$lang["dash_plan_expired_renew"] = "Renew your formula to get all modules back.";
+$lang["dash_plan_free_modules"] = "Access to 2 free modules.";
+$lang["dash_next_renewal"] = "Next renewal";
+$lang["dash_time_remaining"] = "Time remaining";
+$lang["dash_day_singular"] = "day";
+$lang["dash_day_plural"] = "days";
+$lang["dash_manage_plan"] = "Manage my plan";
+$lang["dash_plan_current"] = "Current plan";
+$lang["dash_inactive"] = "Inactive";
+$lang["dash_free"] = "Free";
+$lang["dash_subscribe_annual"] = "Subscribe to annual plan";
+$lang["dash_unlock_modules"] = "Unlock all modules";
+
 $lang["admin_dashboard_overview"] = "Dashboard overview";
 $lang["admin_chart_revenue"] = "Revenue chart";
 $lang["admin_chart_users"] = "User growth chart";

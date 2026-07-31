@@ -114,18 +114,18 @@ $date_formatter = class_exists('IntlDateFormatter')
     <header class="ulif-dashboard-topbar">
         <form class="ulif-global-search" action="<?=site_url('u/search')?>" method="post" role="search" data-live-search data-search-endpoint="<?=site_url('u/search/suggestions')?>" data-fallback-image="<?=base_url('applogo.jpg')?>">
             <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'search')); ?>
-            <label class="sr-only" for="dashboard-search">Rechercher une formation</label>
-            <input id="dashboard-search" name="cle" type="search" placeholder="Rechercher une formation, un module..." autocomplete="off" aria-autocomplete="list" aria-controls="dashboard-search-results" aria-expanded="false">
+            <label class="sr-only" for="dashboard-search"><?=t("dash_search_label")?></label>
+            <input id="dashboard-search" name="cle" type="search" placeholder="<?=t("dash_search_placeholder")?>" autocomplete="off" aria-autocomplete="list" aria-controls="dashboard-search-results" aria-expanded="false">
             <span class="ulif-search-shortcut" aria-hidden="true">Ctrl K</span>
             <input type="hidden" name="web" value="1">
             <div class="ulif-search-panel" id="dashboard-search-results" hidden>
                 <div class="ulif-search-panel-head">
-                    <span class="ulif-search-status" role="status" aria-live="polite">Commencez à écrire pour explorer les formations</span>
+                    <span class="ulif-search-status" role="status" aria-live="polite"><?=t("dash_search_status")?></span>
                     <span class="ulif-search-count" aria-hidden="true"></span>
                 </div>
                 <div class="ulif-search-list" role="listbox" aria-label="Suggestions de formations"></div>
                 <button type="submit" class="ulif-search-all" hidden>
-                    <span>Voir tous les résultats</span>
+                    <span><?=t("dash_view_all_results")?></span>
                     <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'arrow')); ?>
                 </button>
             </div>
@@ -189,18 +189,19 @@ $date_formatter = class_exists('IntlDateFormatter')
             <?php endif; ?>
             <div class="ulif-plan-main">
                 <div class="ulif-plan-copy">
-                    <span class="ulif-plan-badge"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => $subscription_active ? 'award' : 'sparkles')); ?> <?=$subscription_active ? (($membership_level === 3 ? 'Plan annuel' : 'Plan mensuel') . ' — actif') : ($subscription_expired ? 'Plan expiré' : 'Formule découverte')?></span>
-                    <h2><?=$subscription_active ? ($membership_level === 3 ? 'Plan annuel' : 'Plan mensuel') : ($subscription_expired ? 'Plan expiré' : 'Plan gratuit')?></h2>
-                    <p><?=$subscription_active ? 'Accès à tous les modules.' : ($subscription_expired ? 'Renouvelez votre formule pour retrouver tous les modules.' : 'Accès à 2 modules gratuits.')?></p>
+                    <span class="ulif-plan-badge"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => $subscription_active ? 'award' : 'sparkles')); ?> <?=$subscription_active ? (($membership_level === 3 ? t("dash_plan_annual_title") : t("dash_plan_monthly_title")) . ' — ' . t("dash_plan_active")) : ($subscription_expired ? t("dash_plan_expired_title") : t("dash_plan_discovery"))?></span>
+                    <h2><?=$subscription_active ? ($membership_level === 3 ? t("dash_plan_annual_title") : t("dash_plan_monthly_title")) : ($subscription_expired ? t("dash_plan_expired_title") : t("dash_plan_free_title"))?></h2>
+                    <p><?=$subscription_active ? t("dash_plan_active_modules") : ($subscription_expired ? t("dash_plan_expired_renew") : t("dash_plan_free_modules"))?></p>
                 </div>
             </div>
             <div class="ulif-plan-meta">
                 <?php if ($subscription_active): ?>
-                    <div><small>Prochain renouvellement</small><strong><?=date('d/m/Y', $subscription_end)?></strong></div>
-                    <div class="ulif-plan-days"><small>Temps restant</small><strong><?=$days_remaining?> jour<?=$days_remaining === 1 ? '' : 's'?></strong></div>
-                    <a href="<?=site_url('u/paiements')?>" class="ulif-button ulif-button--glass">Gérer mon plan <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'arrow')); ?></a>
+                    <div><small><?=t("dash_next_renewal")?></small><strong><?=date('d/m/Y', $subscription_end)?></strong></div>
+                    <div class="ulif-plan-days"><small><?=t("dash_time_remaining")?></small><strong><?=$days_remaining?> <?=$days_remaining === 1 ? t("dash_day_singular") : t("dash_day_plural")?></strong></div>
+                    <a href="<?=site_url('u/paiements')?>" class="ulif-button ulif-button--glass"><?=t("dash_manage_plan")?> <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'arrow')); ?></a>
                 <?php else: ?>
-                    <button type="button" class="ulif-button ulif-button--subscribe" data-toggle="modal" data-target="#annuel"><span>S’abonner</span><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'arrow')); ?></button>
+                    <div><small><?=t("dash_plan_current")?></small><strong><?=$subscription_expired ? t("dash_inactive") : t("dash_free")?></strong></div>
+                    <button type="button" class="ulif-button ulif-button--subscribe" data-toggle="modal" data-target="#annuel"><span><strong><?=t("dash_subscribe_annual")?></strong><small><?=t("dash_unlock_modules")?></small></span><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'arrow')); ?></button>
                 <?php endif; ?>
             </div>
         </article>

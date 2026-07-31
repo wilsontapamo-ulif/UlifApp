@@ -53,7 +53,7 @@
                 <!-- Petit tag en bas -->
                 <div class="slogan-tag">
                     <i class="fa fa-heart" style="color: #E09620;"></i>
-                    <span><?=t("slogan_tag")?></span>
+                    <span style="color:black;"><?=t("slogan_tag")?></span>
                 </div>
                 </div>
             </div>
