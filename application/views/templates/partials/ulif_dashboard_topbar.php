@@ -26,11 +26,23 @@ $topbar_show_course_search = !in_array(isset($page) ? $page : '', array('stats',
 <div class="ulif-dashboard-topbar-shell<?=$topbar_show_course_search ? '' : ' is-searchless'?> offset-md-2 col-sm-12 col-md-10">
     <header class="ulif-dashboard-topbar">
         <?php if ($topbar_show_course_search): ?>
-        <form class="ulif-global-search" action="<?=site_url('u/search')?>" method="post" role="search">
+        <form class="ulif-global-search" action="<?=site_url('u/search')?>" method="post" role="search" data-live-search data-search-endpoint="<?=site_url('u/search/suggestions')?>" data-fallback-image="<?=base_url('applogo.jpg')?>">
             <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'search')); ?>
             <label class="sr-only" for="ulif-global-search-input"><?=htmlspecialchars(t('topbar_search_label'), ENT_QUOTES, 'UTF-8')?></label>
-            <input id="ulif-global-search-input" name="cle" type="search" placeholder="<?=htmlspecialchars(t('topbar_search_placeholder'), ENT_QUOTES, 'UTF-8')?>" autocomplete="off" required>
+            <input id="ulif-global-search-input" name="cle" type="search" placeholder="<?=htmlspecialchars(t('topbar_search_placeholder'), ENT_QUOTES, 'UTF-8')?>" autocomplete="off" aria-autocomplete="list" aria-controls="ulif-global-search-results" aria-expanded="false" required>
+            <span class="ulif-search-shortcut" aria-hidden="true">Ctrl K</span>
             <input type="hidden" name="web" value="1">
+            <div class="ulif-search-panel" id="ulif-global-search-results" hidden>
+                <div class="ulif-search-panel-head">
+                    <span class="ulif-search-status" role="status" aria-live="polite">Commencez à écrire pour explorer les formations</span>
+                    <span class="ulif-search-count" aria-hidden="true"></span>
+                </div>
+                <div class="ulif-search-list" role="listbox" aria-label="Suggestions de formations"></div>
+                <button type="submit" class="ulif-search-all" hidden>
+                    <span>Voir tous les résultats</span>
+                    <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'arrow')); ?>
+                </button>
+            </div>
         </form>
         <?php endif; ?>
         <div class="ulif-topbar-actions">
@@ -110,3 +122,4 @@ $topbar_show_course_search = !in_array(isset($page) ? $page : '', array('stats',
     });
 }());
 </script>
+<script src="<?=import_url('js/ulif-live-search.js')?>?v=20260731a" defer></script>
