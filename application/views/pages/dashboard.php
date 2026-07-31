@@ -114,14 +114,9 @@ $date_formatter = class_exists('IntlDateFormatter')
     <header class="ulif-dashboard-topbar">
         <form class="ulif-global-search" action="<?=site_url('u/search')?>" method="post" role="search" data-live-search data-search-endpoint="<?=site_url('u/search/suggestions')?>" data-fallback-image="<?=base_url('applogo.jpg')?>">
             <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'search')); ?>
-<<<<<<< Updated upstream
             <label class="sr-only" for="dashboard-search">Rechercher une formation</label>
             <input id="dashboard-search" name="cle" type="search" placeholder="Rechercher une formation, un module..." autocomplete="off" aria-autocomplete="list" aria-controls="dashboard-search-results" aria-expanded="false">
             <span class="ulif-search-shortcut" aria-hidden="true">Ctrl K</span>
-=======
-            <label class="sr-only" for="dashboard-search"><?=t("dash_search_label")?></label>
-            <input id="dashboard-search" name="cle" type="search" placeholder="<?=t("dash_search_placeholder")?>" autocomplete="off">
->>>>>>> Stashed changes
             <input type="hidden" name="web" value="1">
             <div class="ulif-search-panel" id="dashboard-search-results" hidden>
                 <div class="ulif-search-panel-head">
@@ -186,7 +181,6 @@ $date_formatter = class_exists('IntlDateFormatter')
     </section>
 
     <section class="ulif-dashboard-grid ulif-dashboard-grid--hero">
-<<<<<<< Updated upstream
         <article class="ulif-plan-card <?=$subscription_active ? 'is-active' : ($subscription_expired ? 'is-expired' : 'is-free')?>" style="--subscription-fill: <?=$subscription_fill?>%;" data-subscription-card<?=$subscription_active ? ' data-subscription-active' : ''?>>
             <?php if ($subscription_active): ?>
                 <span class="ulif-plan-liquid" aria-hidden="true">
@@ -208,22 +202,6 @@ $date_formatter = class_exists('IntlDateFormatter')
                 <?php else: ?>
                     <div><small>Plan actuel</small><strong><?=$subscription_expired ? 'Inactif' : 'Gratuit'?></strong></div>
                     <button type="button" class="ulif-button ulif-button--subscribe" data-toggle="modal" data-target="#annuel"><span><strong>S’abonner au plan annuel</strong><small>Débloquer tous les modules</small></span><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'arrow')); ?></button>
-=======
-        <article class="ulif-plan-card <?=$subscription_active ? 'is-active' : ($subscription_expired ? 'is-expired' : 'is-free')?>">
-            <div class="ulif-plan-copy">
-                <span class="ulif-plan-badge"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => $subscription_active ? 'award' : 'sparkles')); ?> <?=$subscription_active ? (($membership_level === 3 ? t("dash_plan_annual_title") : t("dash_plan_monthly_title")) . ' — ' . t("dash_plan_active")) : ($subscription_expired ? t("dash_plan_expired") : t("dash_plan_free"))?></span>
-                <h2><?=$subscription_active ? ($membership_level === 3 ? t("dash_plan_annual_title") : t("dash_plan_monthly_title")) : ($subscription_expired ? t("dash_plan_expired_title") : t("dash_plan_free_title"))?></h2>
-                <p><?=$subscription_active ? t("dash_plan_active_desc") : t("dash_plan_inactive_desc")?></p>
-            </div>
-            <div class="ulif-plan-meta">
-                <?php if ($subscription_active): ?>
-                    <div><small><?=t("dash_expires_on")?></small><strong><?=date('d/m/Y', $subscription_end)?></strong></div>
-                    <div><small><?=t("dash_days_remaining")?></small><strong><?=$days_remaining?> <?=t("dash_days")?></strong></div>
-                    <a href="<?=site_url('u/paiements')?>" class="ulif-button ulif-button--light"><?=t("dash_manage_plan")?> <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'arrow')); ?></a>
-                <?php else: ?>
-                    <div><small><?=t("dash_plan_current")?></small><strong><?=$subscription_expired ? t("dash_inactive") : t("dash_free")?></strong></div>
-                    <button type="button" class="ulif-button ulif-button--light" data-toggle="modal" data-target="#annuel"><?=t("dash_subscribe")?> <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'arrow')); ?></button>
->>>>>>> Stashed changes
                 <?php endif; ?>
             </div>
         </article>
