@@ -83,9 +83,6 @@ $subscription_contract_days = $membership_level === 3 ? 365 : 30;
 $subscription_grace_days = $membership_level === 3 ? 30 : 7;
 $subscription_term_days = $subscription_contract_days - $subscription_grace_days;
 $subscription_fill = $subscription_active ? min(100, max(1, (int) round(($days_remaining / $subscription_term_days) * 100))) : 0;
-$subscription_animation_key = $subscription_active
-    ? ((int) $_SESSION['id_user'] . '-' . date('Ymd', $subscription_end))
-    : '';
 $current_progress = 0;
 if ($current_module && (int) $current_module->nb_lesson > 0) {
     $current_progress = min(100, (int) round(((int) $current_module->niveau_progression / (int) $current_module->nb_lesson) * 100));
@@ -184,7 +181,7 @@ $date_formatter = class_exists('IntlDateFormatter')
     </section>
 
     <section class="ulif-dashboard-grid ulif-dashboard-grid--hero">
-        <article class="ulif-plan-card <?=$subscription_active ? 'is-active' : ($subscription_expired ? 'is-expired' : 'is-free')?>" style="--subscription-fill: <?=$subscription_fill?>%;" data-subscription-card<?=$subscription_active ? ' data-subscription-active data-subscription-key="' . htmlspecialchars($subscription_animation_key, ENT_QUOTES, 'UTF-8') . '"' : ''?>>
+        <article class="ulif-plan-card <?=$subscription_active ? 'is-active' : ($subscription_expired ? 'is-expired' : 'is-free')?>" style="--subscription-fill: <?=$subscription_fill?>%;" data-subscription-card<?=$subscription_active ? ' data-subscription-active' : ''?>>
             <?php if ($subscription_active): ?>
                 <span class="ulif-plan-liquid" aria-hidden="true">
                     <i></i><i></i><i></i><i></i><i></i>
@@ -325,17 +322,9 @@ $date_formatter = class_exists('IntlDateFormatter')
     var subscriptionCard = document.querySelector('[data-subscription-card]');
 
     if (subscriptionCard && subscriptionCard.hasAttribute('data-subscription-active')) {
-        var subscriptionKey = 'ulif:subscription-filled:' + subscriptionCard.getAttribute('data-subscription-key');
         var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var subscriptionAlreadySeen = false;
 
-        try {
-            subscriptionAlreadySeen = window.localStorage.getItem(subscriptionKey) === '1';
-        } catch (error) {
-            subscriptionAlreadySeen = false;
-        }
-
-        if (!prefersReducedMotion && !subscriptionAlreadySeen) {
+        if (!prefersReducedMotion) {
             subscriptionCard.classList.add('is-liquid-primed');
             void subscriptionCard.offsetWidth;
             window.requestAnimationFrame(function () {
@@ -348,7 +337,6 @@ $date_formatter = class_exists('IntlDateFormatter')
             if (subscriptionLiquid) {
                 subscriptionLiquid.addEventListener('transitionend', function () {
                     subscriptionCard.classList.remove('is-liquid-primed');
-                    try { window.localStorage.setItem(subscriptionKey, '1'); } catch (error) {}
                 }, { once: true });
             }
         } else {
