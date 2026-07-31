@@ -215,6 +215,8 @@ class Admin_model extends CI_Model
 
             ->or_like("description_module", $cle)
 
+            ->or_like("libelle_cat", $cle)
+
             ->group_end()
 
             ->get();
@@ -233,6 +235,35 @@ class Admin_model extends CI_Model
 
 
 
+    }
+
+
+
+    /**
+     * Suggestions legeres pour la recherche instantanee du tableau de bord.
+     * Les doublons de module sont volontairement conserves ici afin que le
+     * controleur puisse regrouper toutes les categories associees.
+     */
+    public function search_module_suggestions($cle="", $limit=32)
+    {
+        $this->db->select("m.id_module, m.data_id, m.titre_module, m.img_module, m.prix, c.libelle_cat");
+
+        $modules = $this->db
+            ->from("categorie c")
+            ->where('c.deleted', 0)
+            ->where('m.is_deleted', 0)
+            ->join("rel_cat_module r", "r.id_cat=c.id_cat")
+            ->join("module m", "m.id_module=r.id_module")
+            ->group_start()
+            ->like("m.titre_module", $cle)
+            ->or_like("m.description_module", $cle)
+            ->or_like("c.libelle_cat", $cle)
+            ->group_end()
+            ->order_by("m.titre_module", "ASC")
+            ->limit(max(1, min(64, (int) $limit)))
+            ->get();
+
+        return $modules->result();
     }
 
 

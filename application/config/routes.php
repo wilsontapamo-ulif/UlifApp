@@ -568,6 +568,8 @@ $route['(\w{2})?/?a/alist/search'] = 'Methods/search';
 
 $route['(\w{2})?/?u/search'] = 'Methods/search_c';
 
+$route['(\w{2})?/?u/search/suggestions'] = 'Methods/search_suggestions';
+
 $route['(\w{2})?/?u/courses/search'] = 'Methods/search_c';
 
 $route['(\w{2})?/?detail/add_favoris'] = 'Methods/add_favoris';

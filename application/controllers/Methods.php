@@ -1069,6 +1069,82 @@ class Methods extends REST_Controller
 
 
 
+    /**
+     * Recherche instantanee utilisee par la barre du tableau de bord.
+     * La reponse reste volontairement compacte pour garder l'interface rapide.
+     */
+    public function search_suggestions_get()
+    {
+        if (empty($_SESSION["id_user"]) || (!empty($_SESSION["type_compte"]) && $_SESSION["type_compte"] !== "user"))
+        {
+            $this->response(array("results" => array()), REST_Controller::HTTP_UNAUTHORIZED);
+            return;
+        }
+
+        $query = trim((string) $this->get("q"));
+        if ($query === "" || strlen($query) > 100)
+        {
+            $this->response(array("query" => $query, "results" => array()), REST_Controller::HTTP_OK);
+            return;
+        }
+
+        $rows = $this->admin_model->search_module_suggestions($query, 48);
+        $grouped = array();
+
+        foreach ($rows as $row)
+        {
+            $module_id = (int) $row->id_module;
+            if (!isset($grouped[$module_id]))
+            {
+                $image = trim((string) $row->img_module);
+                if ($image === "")
+                {
+                    $image = base_url() . "applogo.jpg";
+                }
+                elseif (!preg_match('#^(?:https?:)?//#i', $image) && strpos($image, 'data:') !== 0)
+                {
+                    $image = base_url() . ltrim($image, '/');
+                }
+
+                $grouped[$module_id] = array(
+                    "id" => $module_id,
+                    "title" => trim((string) $row->titre_module),
+                    "image" => $image,
+                    "categories" => array(),
+                    "access" => ((float) $row->prix <= 0) ? "Gratuit" : "Abonnement",
+                    "url" => base_url() . $this->lg . "/product/" . rawurlencode((string) $row->data_id),
+                );
+            }
+
+            $category = trim((string) $row->libelle_cat);
+            if ($category !== "" && !in_array($category, $grouped[$module_id]["categories"], true))
+            {
+                $grouped[$module_id]["categories"][] = $category;
+            }
+        }
+
+        $needle = function_exists('mb_strtolower') ? mb_strtolower($query, 'UTF-8') : strtolower($query);
+        $results = array_values($grouped);
+        usort($results, function ($left, $right) use ($needle) {
+            $left_title = function_exists('mb_strtolower') ? mb_strtolower($left["title"], 'UTF-8') : strtolower($left["title"]);
+            $right_title = function_exists('mb_strtolower') ? mb_strtolower($right["title"], 'UTF-8') : strtolower($right["title"]);
+            $left_categories = function_exists('mb_strtolower') ? mb_strtolower(implode(' ', $left["categories"]), 'UTF-8') : strtolower(implode(' ', $left["categories"]));
+            $right_categories = function_exists('mb_strtolower') ? mb_strtolower(implode(' ', $right["categories"]), 'UTF-8') : strtolower(implode(' ', $right["categories"]));
+
+            $left_score = ($left_title === $needle) ? 0 : ((strpos($left_title, $needle) === 0) ? 1 : ((strpos($left_categories, $needle) === 0) ? 2 : 3));
+            $right_score = ($right_title === $needle) ? 0 : ((strpos($right_title, $needle) === 0) ? 1 : ((strpos($right_categories, $needle) === 0) ? 2 : 3));
+
+            return ($left_score === $right_score) ? strcasecmp($left["title"], $right["title"]) : ($left_score - $right_score);
+        });
+
+        $this->response(array(
+            "query" => $query,
+            "results" => array_slice($results, 0, 6),
+        ), REST_Controller::HTTP_OK);
+    }
+
+
+
 
 
 
