@@ -45,7 +45,7 @@
             <div class="ulif-admin-home__hero-main">
                 <div class="ulif-admin-home__hero-badge">
                     <i class="fa fa-bolt" aria-hidden="true"></i>
-                    Tableau de bord administrateur
+                    Tableau de bord 
                 </div>
                 <h1 class="ulif-admin-home__hero-title">Pilotez la croissance de ULiF depuis un centre de commande moderne.</h1>
                 <p class="ulif-admin-home__hero-text">

@@ -653,7 +653,7 @@ $lang["description_citation"] = "L’éducation entrepreneuriale est notre passi
 
 
 
-$lang["sub_title_citation_2"] = "L'action bat la perfection";
+$lang["sub_title_citation_2"] = "L'action bat la perfection.";
 
 
 
@@ -661,7 +661,7 @@ $lang["description_citation_2"] = "Chaque jour est une opportunité de progresse
 
 
 
-$lang["sub_title_citation_3"] = "Investissez en vous-même";
+$lang["sub_title_citation_3"] = "Investissez en vous-même.";
 
 
 
