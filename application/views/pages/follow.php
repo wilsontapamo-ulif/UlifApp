@@ -73,7 +73,7 @@ if ($reader_initials === '') { $reader_initials = 'U'; }
 $reader_initials = strtoupper($reader_initials);
 ?>
 
-<link rel="stylesheet" href="<?=import_url('css/course-reader.css')?>?v=20260716e">
+<link rel="stylesheet" href="<?=import_url('css/course-reader.css')?>?v=20260731a">
 
 <main class="ulif-reader-page offset-md-2 col-sm-12 col-md-10" id="course-reader" data-initial-format="<?=htmlspecialchars($reader_initial_format, ENT_QUOTES, 'UTF-8')?>" data-media-proxy-url="<?=htmlspecialchars(base_url().'media_proxy.php', ENT_QUOTES, 'UTF-8')?>">
     <div class="ulif-reader-mobile-toolbar d-md-none">
@@ -214,4 +214,4 @@ $reader_initials = strtoupper($reader_initials);
 
 <script src="<?=base_url()?>importations/js/jszip.min.js"></script>
 <script src="<?=base_url()?>importations/js/epub.min.js"></script>
-<script src="<?=import_url('js/course-reader.js')?>?v=20260716d"></script>
+<script src="<?=import_url('js/course-reader.js')?>?v=20260731a"></script>

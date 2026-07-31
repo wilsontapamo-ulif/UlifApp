@@ -104,7 +104,7 @@ $date_formatter = class_exists('IntlDateFormatter')
     : null;
 ?>
 
-<link rel="stylesheet" href="<?=import_url('css/dashboard.css')?>?v=20260731c">
+<link rel="stylesheet" href="<?=import_url('css/dashboard.css')?>?v=20260731d">
 
 <main class="ulif-dashboard offset-md-2 col-sm-12 col-md-10" aria-label="<?=t("dash_my_learning_space")?>">
     <?php if (!empty($flash_message)): ?>
@@ -200,8 +200,7 @@ $date_formatter = class_exists('IntlDateFormatter')
                     <div class="ulif-plan-days"><small>Temps restant</small><strong><?=$days_remaining?> jour<?=$days_remaining === 1 ? '' : 's'?></strong></div>
                     <a href="<?=site_url('u/paiements')?>" class="ulif-button ulif-button--glass">Gérer mon plan <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'arrow')); ?></a>
                 <?php else: ?>
-                    <div><small>Plan actuel</small><strong><?=$subscription_expired ? 'Inactif' : 'Gratuit'?></strong></div>
-                    <button type="button" class="ulif-button ulif-button--subscribe" data-toggle="modal" data-target="#annuel"><span><strong>S’abonner au plan annuel</strong><small>Débloquer tous les modules</small></span><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'arrow')); ?></button>
+                    <button type="button" class="ulif-button ulif-button--subscribe" data-toggle="modal" data-target="#annuel"><span>S’abonner</span><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'arrow')); ?></button>
                 <?php endif; ?>
             </div>
         </article>

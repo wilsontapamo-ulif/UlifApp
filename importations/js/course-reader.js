@@ -27,6 +27,9 @@
     var epubBook = null;
     var epubRendition = null;
     var currentType = '';
+    var hideVideoControlsTimer = null;
+    var videoControlsDelay = 2800;
+    var videoControlsKeyboardFocus = false;
 
     function formatVideoTime(seconds) {
         if (!isFinite(seconds) || seconds < 0) { return '0:00'; }
@@ -52,11 +55,40 @@
         videoMuteButton.setAttribute('aria-label', video.muted || video.volume === 0 ? 'Réactiver le son' : 'Couper le son');
     }
 
+    function clearVideoControlsTimer() {
+        if (!hideVideoControlsTimer) { return; }
+        window.clearTimeout(hideVideoControlsTimer);
+        hideVideoControlsTimer = null;
+    }
+
+    function canHideVideoControls() {
+        return mobileVideoQuery.matches && stage && stage.classList.contains('is-video') && video && !video.paused && !video.ended && !videoControlsKeyboardFocus;
+    }
+
+    function hideVideoControls() {
+        clearVideoControlsTimer();
+        if (canHideVideoControls()) { stage.classList.add('are-video-controls-hidden'); }
+    }
+
+    function showVideoControls(scheduleHide) {
+        if (!stage) { return; }
+        stage.classList.remove('are-video-controls-hidden');
+        clearVideoControlsTimer();
+        if (scheduleHide && canHideVideoControls()) {
+            hideVideoControlsTimer = window.setTimeout(hideVideoControls, videoControlsDelay);
+        }
+    }
+
     function syncVideoControlMode() {
         if (!video || !videoControls) { return; }
         var useCompactControls = mobileVideoQuery.matches;
         video.controls = !useCompactControls;
         videoControls.hidden = !useCompactControls;
+        if (useCompactControls) {
+            showVideoControls(!video.paused);
+        } else {
+            showVideoControls(false);
+        }
     }
 
     if (video && videoControls) {
@@ -69,9 +101,9 @@
         video.addEventListener('loadedmetadata', updateVideoProgress);
         video.addEventListener('durationchange', updateVideoProgress);
         video.addEventListener('timeupdate', updateVideoProgress);
-        video.addEventListener('play', updateVideoButtons);
-        video.addEventListener('pause', updateVideoButtons);
-        video.addEventListener('ended', updateVideoButtons);
+        video.addEventListener('play', function () { updateVideoButtons(); showVideoControls(true); });
+        video.addEventListener('pause', function () { updateVideoButtons(); showVideoControls(false); });
+        video.addEventListener('ended', function () { updateVideoButtons(); showVideoControls(false); });
         video.addEventListener('volumechange', updateVideoButtons);
         videoPlayButton.addEventListener('click', function () {
             if (video.paused) {
@@ -82,12 +114,32 @@
             }
         });
         videoProgress.addEventListener('input', function () {
+            showVideoControls(true);
             if (isFinite(video.duration) && video.duration > 0) {
                 video.currentTime = (parseInt(videoProgress.value, 10) / 1000) * video.duration;
                 updateVideoProgress();
             }
         });
         videoMuteButton.addEventListener('click', function () { video.muted = !video.muted; });
+        ['pointermove', 'pointerdown', 'touchstart'].forEach(function (eventName) {
+            stage.addEventListener(eventName, function () {
+                if (eventName !== 'pointermove') { videoControlsKeyboardFocus = false; }
+                if (currentType === 'video') { showVideoControls(true); }
+            }, { passive: true });
+        });
+        document.addEventListener('keydown', function () {
+            videoControlsKeyboardFocus = true;
+            if (currentType === 'video' && videoControls.contains(document.activeElement)) { showVideoControls(false); }
+        });
+        videoControls.addEventListener('focusin', function () {
+            if (videoControlsKeyboardFocus) { showVideoControls(false); }
+        });
+        videoControls.addEventListener('focusout', function (event) {
+            if (!videoControls.contains(event.relatedTarget)) {
+                videoControlsKeyboardFocus = false;
+                showVideoControls(true);
+            }
+        });
         updateVideoProgress();
         updateVideoButtons();
     }
@@ -158,6 +210,8 @@
     }
 
     function resetMedia() {
+        clearVideoControlsTimer();
+        stage.classList.remove('are-video-controls-hidden');
         if (video) {
             video.pause();
             video.onerror = null;

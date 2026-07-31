@@ -187,8 +187,12 @@ body.ulif-reader-active .ulif_site_footer { display: none; }
         padding: 4px 5px;
         position: absolute;
         right: 8px;
+        opacity: 1;
+        transform: translateY(0);
+        transition: opacity .22s ease, transform .22s ease;
         z-index: 5;
     }
+    .ulif-reader-media-stage.is-video.are-video-controls-hidden .ulif-reader-video-controls:not([hidden]) { opacity: 0; pointer-events: none; transform: translateY(10px); }
     .ulif-reader-video-controls button {
         align-items: center;
         background: transparent;
@@ -225,5 +229,5 @@ body.ulif-reader-active .ulif_site_footer { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .ulif-reader-shell { transition: none; }
+    .ulif-reader-shell, .ulif-reader-video-controls { transition: none; }
 }
