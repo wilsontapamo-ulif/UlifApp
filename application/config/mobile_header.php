@@ -33,6 +33,8 @@ $config['mobile_header_profiles'] = array(
         'apaiements'  => array('label' => 'Transactions'), /* Transactions. */
         'comptable'   => array('label' => 'comptable_menu_label'), /* Comptabilité. */
         'acategories' => array('label' => 'admin_menu_categories'), /* Catégories. */
+        'cat_update'  => array('label' => 'acategories_update_title'), /* Édition catégorie. */
+        'cat_create'  => array('label' => 'acategories_create_title'), /* Création catégorie. */
         'atesti'      => array('label' => 'admin_menu_testimonials'), /* Témoignages. */
         'apartner'    => array('label' => 'admin_menu_partners'), /* Partenaires. */
         'aeval'       => array('label' => 'admin_menu_evaluations'), /* Évaluations. */

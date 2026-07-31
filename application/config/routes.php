@@ -414,6 +414,7 @@ $route['(\w{2})?/?p/add_locator'] = 'Methods/update_article';
 
 $route['(\w{2})?/?update_categorie'] = 'Methods/update_categorie';
 
+$route['(\w{2})?/?a/update_categorie'] = 'Methods/update_categorie';
 $route['(\w{2})?/?a/cat_update/update_categorie'] = 'Methods/update_categorie';
 
 $route['(\w{2})?/?a/ev_update/update_ev'] = 'Methods/update_event';

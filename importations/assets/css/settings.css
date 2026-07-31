@@ -19,8 +19,24 @@
 .content_userspace.ulif_settings_shell {
     width: 100%;
     max-width: none;
-    padding: 0;
-    background: transparent;
+    padding: 0 !important;
+    min-height: auto !important;
+    background: transparent !important;
+    background-image: none !important;
+}
+
+/* Admin shell: keep the same editorial surface as user profile. */
+.user_space:has(.ulif_settings_page) .ulif_mobile_header_bar--admin {
+    border-bottom: 1px solid rgba(229, 150, 24, 0.14) !important;
+    background: rgba(255, 255, 255, 0.56) !important;
+    box-shadow: none !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.user_space:has(.ulif_settings_page) .ulif_mobile_header_bar--admin .ulif_mobile_header_icon_link {
+    border-color: rgba(229, 150, 24, 0.18) !important;
+    background: rgba(255, 255, 255, 0.52) !important;
 }
 
 .ulif_settings_page {
@@ -176,6 +192,86 @@
     align-items: start;
 }
 
+.ulif_settings_form--platform {
+    display: flex;
+    max-width: 1180px;
+    margin: 0 auto;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.ulif_settings_form--platform > .ulif_settings_layout {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    align-items: stretch;
+}
+
+.ulif_settings_form--platform .ulif_settings_side {
+    position: static;
+    top: auto;
+    height: auto;
+    align-self: stretch;
+}
+
+.ulif_settings_form--platform .ulif_settings_status_list {
+    flex: 0 0 auto;
+}
+
+.ulif_settings_form--platform .ulif_settings_status_item {
+    flex: 0 0 auto;
+}
+
+@media (min-width: 992px) {
+    .ulif_settings_form--platform .ulif_settings_side {
+        height: 100%;
+        min-height: 100%;
+        justify-content: space-between;
+    }
+
+    .ulif_settings_form--platform .ulif_settings_status_list {
+        flex: 1 1 auto;
+        min-height: 0;
+        justify-content: space-between;
+        gap: 14px;
+    }
+
+    .ulif_settings_form--platform .ulif_settings_status_item {
+        flex: 1 1 0;
+        min-height: 64px;
+    }
+}
+
+.ulif_settings_card--terms {
+    width: 100%;
+}
+
+.ulif_settings_card--terms .ulif_settings_form_section:first-of-type {
+    margin-top: 12px;
+}
+
+.ulif_settings_card--terms .ulif_settings_btn {
+    margin-top: 8px;
+}
+
+.ulif_settings_card--terms .ulif_settings_ckeditor .cke_contents {
+    min-height: 0 !important;
+    width: 100% !important;
+    clear: both !important;
+}
+
+.ulif_settings_form--platform .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
 .ulif_settings_layout--split {
     grid-template-columns: minmax(260px, 0.68fr) minmax(0, 1.72fr);
     grid-template-areas: "side main";
@@ -218,6 +314,10 @@
     font-weight: 800;
     letter-spacing: 0.22em;
     transform: rotate(-90deg);
+}
+
+.ulif_settings_identity_card--platform::after {
+    content: "ULIF / PLATFORM";
 }
 
 .ulif_settings_identity_card__eyebrow {
@@ -516,6 +616,155 @@
     gap: 7px;
 }
 
+.ulif_settings_field--full {
+    grid-column: 1 / -1;
+}
+
+textarea.ulif_settings_input {
+    height: auto;
+    min-height: 140px;
+    padding: 12px 14px;
+    line-height: 1.55;
+    resize: vertical;
+}
+
+.ulif_settings_ckeditor {
+    width: 100%;
+    min-width: 0;
+}
+
+.ulif_settings_ckeditor .cke {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: hidden;
+    border: 1px solid rgba(28, 25, 20, 0.13) !important;
+    border-radius: 12px !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.ulif_settings_ckeditor .cke_inner {
+    width: 100% !important;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.ulif_settings_ckeditor .cke_top {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    padding: 8px 10px !important;
+    border-bottom: 1px solid var(--settings-line) !important;
+    background: #fffdfa !important;
+}
+
+.ulif_settings_ckeditor .cke_toolbox {
+    display: block !important;
+    width: 100% !important;
+    overflow: hidden !important;
+}
+
+.ulif_settings_ckeditor .cke_toolbar {
+    float: left !important;
+    display: block !important;
+    margin: 0 4px 0 0 !important;
+}
+
+.ulif_settings_ckeditor .cke_toolbar_break {
+    clear: left !important;
+    display: block !important;
+}
+
+.ulif_settings_ckeditor .cke_toolgroup {
+    float: left !important;
+    margin: 0 !important;
+}
+
+.ulif_settings_ckeditor .cke_button {
+    float: left !important;
+}
+
+.ulif_settings_ckeditor .cke_combo {
+    float: left !important;
+    margin-top: 1px !important;
+}
+
+.ulif_settings_ckeditor .cke_contents {
+    display: block !important;
+    width: 100% !important;
+    clear: both !important;
+    float: none !important;
+    background: #fff !important;
+}
+
+.ulif_settings_ckeditor .cke_bottom {
+    display: none !important;
+}
+
+.ulif_settings_ckeditor .cke_focus {
+    border-color: var(--settings-amber) !important;
+    box-shadow: 0 0 0 4px rgba(229, 150, 24, 0.12) !important;
+}
+
+.ulif_settings_identity_card__avatar .fa {
+    font-size: 1.35rem;
+}
+
+.ulif_settings_status_list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ulif_settings_status_item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 14px;
+    border: 1px solid var(--settings-line);
+    border-radius: 16px;
+    background: rgba(255, 253, 250, 0.86);
+    box-shadow: 0 10px 28px rgba(43, 34, 20, 0.05);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.ulif_settings_status_item__icon {
+    display: grid;
+    flex: 0 0 auto;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border: 1px solid rgba(28, 25, 20, 0.1);
+    border-radius: 11px;
+    color: var(--settings-muted);
+    background: #f4f1ea;
+    font-size: 0.82rem;
+}
+
+.ulif_settings_status_item strong {
+    display: block;
+    color: var(--settings-ink);
+    font-size: 0.74rem;
+    font-weight: 800;
+}
+
+.ulif_settings_status_item small {
+    color: var(--settings-muted);
+    font-size: 0.62rem;
+}
+
+.ulif_settings_status_item.is-ready .ulif_settings_status_item__icon {
+    color: var(--settings-amber-deep);
+    border-color: rgba(229, 150, 24, 0.25);
+    background: var(--settings-amber-pale);
+}
+
+.ulif_settings_status_item.is-ready small {
+    color: #3f7a52;
+    font-weight: 700;
+}
+
 .ulif_settings_field label {
     margin: 0;
     color: #4c473f;
@@ -600,7 +849,8 @@ select.ulif_settings_input {
     transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
-.ulif_settings_form > .ulif_settings_btn {
+.ulif_settings_form > .ulif_settings_btn,
+.ulif_settings_card--terms > .ulif_settings_btn {
     width: auto;
     min-width: 210px;
     margin-left: auto;
@@ -945,6 +1195,10 @@ select.ulif_settings_input {
     .ulif_settings_side--lang-only .ulif_settings_lang_chip {
         align-self: end;
     }
+
+    .ulif_settings_side--lang-only .ulif_settings_status_list {
+        grid-column: 1 / -1;
+    }
 }
 
 @media (max-width: 680px) {
@@ -1017,7 +1271,8 @@ select.ulif_settings_input {
         font-size: 0.84rem;
     }
 
-    .ulif_settings_form > .ulif_settings_btn {
+    .ulif_settings_form > .ulif_settings_btn,
+    .ulif_settings_card--terms > .ulif_settings_btn {
         width: 100%;
         min-width: 0;
     }

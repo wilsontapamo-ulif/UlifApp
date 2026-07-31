@@ -3345,6 +3345,20 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
 
             $data['categorie'] = $this->admin_model->get_categorie_data_id($id_param);
 
+            $data['cat_form_mode'] = 'update';
+
+        }
+
+
+
+        if($page == "cat_create")
+
+        {
+
+            $data['categorie'] = null;
+
+            $data['cat_form_mode'] = 'create';
+
         }
 
 
@@ -3444,6 +3458,20 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
         {
 
             $data['partner'] = $this->admin_model->get_citation($id_param);
+
+            $data['cit_form_mode'] = 'update';
+
+        }
+
+
+
+        if($page == "citation_create")
+
+        {
+
+            $data['partner'] = null;
+
+            $data['cit_form_mode'] = 'create';
 
         }
 

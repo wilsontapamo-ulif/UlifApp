@@ -1,0 +1,43 @@
+/* ==========================================================================
+   Admin citations — extensions sur admin-categories.css / settings.css
+   ========================================================================== */
+
+.user_space:has(.ulif_acit_page) > .container-fluid,
+.user_space:has(.ulif_acit_page) > .container-fluid > .row {
+    z-index: auto !important;
+}
+
+.ulif_settings_page.ulif_acit_page {
+    overflow: visible;
+}
+
+.user_space:has(.ulif_acit_page) .ulif_mobile_header_bar--admin {
+    border-bottom: 1px solid rgba(229, 150, 24, 0.14) !important;
+    background: rgba(255, 255, 255, 0.56) !important;
+    box-shadow: none !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+/* Visuels citation : format plus carré, adapté aux images de quotes */
+.ulif_acit_card__media {
+    aspect-ratio: 1 / 1;
+}
+
+.ulif_acit_preview img {
+    max-height: 320px;
+    object-fit: contain;
+    background: #f3eee4;
+}
+
+@media (max-width: 1100px) {
+    .ulif_acit_grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .ulif_acit_grid {
+        grid-template-columns: 1fr;
+    }
+}
