@@ -339,13 +339,18 @@ class StripePaymentController extends CI_Controller {
         $payment_id = 0;
         $metadata_user_id = 0;
 
-        if (isset($checkout_session->metadata->payment_id)) {
-            $payment_id = (int) $checkout_session->metadata->payment_id;
-        } elseif (!empty($checkout_session->client_reference_id)) {
+        // Support array-style access and property-style access on StripeObject
+        if (!empty($checkout_session->client_reference_id)) {
             $payment_id = (int) $checkout_session->client_reference_id;
+        } elseif (isset($checkout_session->metadata['payment_id'])) {
+            $payment_id = (int) $checkout_session->metadata['payment_id'];
+        } elseif (isset($checkout_session->metadata->payment_id)) {
+            $payment_id = (int) $checkout_session->metadata->payment_id;
         }
 
-        if (isset($checkout_session->metadata->user_id)) {
+        if (isset($checkout_session->metadata['user_id'])) {
+            $metadata_user_id = (int) $checkout_session->metadata['user_id'];
+        } elseif (isset($checkout_session->metadata->user_id)) {
             $metadata_user_id = (int) $checkout_session->metadata->user_id;
         }
 
@@ -360,7 +365,7 @@ class StripePaymentController extends CI_Controller {
             return false;
         }
 
-        if ($metadata_user_id <= 0 || (int) $paiement->id_user !== $metadata_user_id) {
+        if ($metadata_user_id > 0 && (int) $paiement->id_user !== $metadata_user_id) {
             log_message('error', 'Stripe payment/user metadata mismatch for payment ' . $payment_id);
             return false;
         }
@@ -376,7 +381,16 @@ class StripePaymentController extends CI_Controller {
             return false;
         }
 
-        $is_annual = (strcasecmp((string) $paiement->version, 'Annuel') === 0);
+        // Détection souple du plan annuel (par version, type, plan ID ou prix)
+        $version_str = strtolower(trim((string) ($paiement->version ?? '')));
+        $type_str = strtolower(trim((string) ($paiement->type ?? '')));
+        $is_annual = ($version_str === 'annuel' || $version_str === 'annual' || (int) ($paiement->id_plan ?? 0) === 2);
+        if (!$is_annual && ($version_str === 'adhesion' || $type_str === 'adhesion' || $type_str === 'abonnement')) {
+            if ((float) ($paiement->prix_achat ?? 0) >= 15000) {
+                $is_annual = true;
+            }
+        }
+
         $membership_level = $is_annual ? 3 : 2;
         // La date stockée inclut la période de grâce déjà utilisée par l'application.
         $extension_days = $is_annual ? (365 + 30) : (30 + 7);
@@ -406,7 +420,11 @@ class StripePaymentController extends CI_Controller {
         if (!$this->admin_model->claim_pending_paiement($payment_id)) {
             $this->db->trans_rollback();
             $latest = $this->admin_model->get_paiement_id($payment_id);
-            return $latest && (int) $latest->etat === 1;
+            $is_already_paid = ($latest && (int) $latest->etat === 1);
+            if ($is_already_paid) {
+                $this->refresh_subscription_session($paiement->id_user);
+            }
+            return $is_already_paid;
         }
 
         $user_updated = $this->admin_model->update_user($user_data, $paiement->id_user);

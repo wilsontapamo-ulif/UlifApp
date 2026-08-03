@@ -4859,44 +4859,7 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
             }
 
             $_SESSION["niveau_adhesion"] = $data["user"]->niveau_adhesion;
-
             $_SESSION["date_fin_abonnement"] = $data["user"]->date_fin_abonnement;
-
-
-
-            if($_SESSION["niveau_adhesion"] > 1)
-
-            {
-
-                if(strtotime($_SESSION["date_fin_abonnement"]) > strtotime(date("Y-m-d")))
-
-                {
-
-                    $unJour = 3600 * 24; // nombre de secondes dans une journée
-
-                    $nbre_jours_prolonge = 7;
-
-                    if($_SESSION["niveau_adhesion"] == 3)
-
-                        $nbre_jours_prolonge = 30;
-
-                    $date_fin_abonnement = strtotime($_SESSION["date_fin_abonnement"]) - $nbre_jours_prolonge * $unJour ;
-
-                    $_SESSION["date_fin_abonnement"] = date("Y-m-d H:i:s", $date_fin_abonnement);
-
-                }else
-
-                {
-
-//                    L'abonnement a expiré, faire rebasculer sur l'abonnement par défaut
-
-//                    $_SESSION["niveau_adhesion"] = 1;
-
-                }
-
-
-
-            }
 
 
 
@@ -4912,7 +4875,7 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
 
             //            si l'abonnement a expiré
 
-            if(strtotime($_SESSION["date_fin_abonnement"]) < strtotime(date("Y-m-d")))
+            if(!empty($_SESSION["date_fin_abonnement"]) && (strtotime($_SESSION["date_fin_abonnement"]) < strtotime(date("Y-m-d"))))
 
             {
 
@@ -4952,7 +4915,7 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
 
 //            si l'abonnement a expiré
 
-            if(strtotime($_SESSION["date_fin_abonnement"]) < strtotime(date("Y-m-d")))
+            if(!empty($_SESSION["date_fin_abonnement"]) && (strtotime($_SESSION["date_fin_abonnement"]) < strtotime(date("Y-m-d"))))
 
             {
 
