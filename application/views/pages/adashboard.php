@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="<?= import_url('css/admin-dashboard-home.css'); ?>?v=20260730e">
+<link rel="stylesheet" href="<?= import_url('css/admin-dashboard-home.css'); ?>?v=20260803d">
 
 <?php
     $admin_name = isset($_SESSION["nom"]) ? $_SESSION["nom"] : "Administrateur";
@@ -47,7 +47,7 @@
                     <i class="fa fa-bolt" aria-hidden="true"></i>
                     Tableau de bord 
                 </div>
-                <h1 class="ulif-admin-home__hero-title">Pilotez la croissance de ulif.app depuis un centre de commande moderne.</h1>
+                <h1 class="ulif-admin-home__hero-title">Pilotez la croissance de <span class="ulif-admin-home__brand">ulif.app</span> depuis un centre de commande moderne.</h1>
                 <p class="ulif-admin-home__hero-text">
                     Suivez vos cours, vos adhésions, votre base d'apprenants et les revenus de la plateforme
                     depuis une page d'accueil repensée pour une lecture rapide et une prise de décision fluide.
@@ -237,7 +237,7 @@
                             </tbody>
                         </table>
 
-                        <nav class="ulif-admin-home__table-mobile-pager" id="adminRankingMobilePager" aria-label="Pagination mobile du classement" hidden>
+                        <nav class="ulif-admin-home__table-mobile-pager" id="adminRankingMobilePager" aria-label="Pagination du classement">
                             <button type="button" class="ulif-admin-home__table-mobile-page is-active" data-page="0" aria-label="Page 1">1</button>
                             <span class="ulif-admin-home__table-mobile-dots" aria-hidden="true"></span>
                             <button type="button" class="ulif-admin-home__table-mobile-page" data-page="1" aria-label="Page 2">2</button>
@@ -390,7 +390,6 @@
 
         const buttons = Array.prototype.slice.call(pager.querySelectorAll("[data-page]"));
         const dots = Array.prototype.slice.call(pager.querySelectorAll(".ulif-admin-home__table-mobile-dots"));
-        const mediaQuery = window.matchMedia("(max-width: 767.98px)");
         let currentPage = 0;
         const maxPages = 4;
         const pageCount = Math.min(maxPages, Math.max(1, rows.length));
@@ -410,7 +409,7 @@
             const end = currentPage === pageCount - 1 ? rows.length : start + pageSize;
 
             rows.forEach(function (row, index) {
-                row.hidden = mediaQuery.matches ? (index < start || index >= end) : false;
+                row.hidden = index < start || index >= end;
             });
 
             buttons.forEach(function (button) {
@@ -420,7 +419,7 @@
                 button.setAttribute("aria-current", isActive ? "page" : "false");
             });
 
-            pager.hidden = !(mediaQuery.matches && pageCount > 1);
+            pager.hidden = pageCount <= 1;
         };
 
         buttons.forEach(function (button) {
@@ -429,16 +428,6 @@
             });
         });
 
-        const onViewportChange = function () {
-            showPage(mediaQuery.matches ? currentPage : 0);
-        };
-
-        if (typeof mediaQuery.addEventListener === "function") {
-            mediaQuery.addEventListener("change", onViewportChange);
-        } else if (typeof mediaQuery.addListener === "function") {
-            mediaQuery.addListener(onViewportChange);
-        }
-
-        onViewportChange();
+        showPage(0);
     })();
 </script>

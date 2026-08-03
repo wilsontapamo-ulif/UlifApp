@@ -1879,7 +1879,7 @@ body.ulif-home-intro-done .hero_stats_row
 
 
 
-/* CTA en bas du hero — centré sous tout le contenu. */
+/* CTA en bas du hero — à gauche sur PC, centré sur mobile. */
 .hero_cta_wrap--under-video,
 
 .hero_cta_wrap--hero-bottom
@@ -1924,13 +1924,23 @@ body.ulif-home-intro-done .hero_stats_row
 
 {
 
+    .hero_cta_wrap--under-video,
+
     .hero_cta_wrap--hero-bottom
 
     {
 
+        justify-content: flex-start;
+
+        text-align: left;
+
         margin-top: 36px;
 
         margin-bottom: 8px;
+
+        padding-left: 15px;
+
+        padding-right: 15px;
 
     }
 
@@ -11679,8 +11689,8 @@ body
 
 .section_categories.ulif-section-fit .ulif-coverflow__overlay-title
 {
-    padding: 12px 14px;
-    font-size: 13px;
+    padding: 16px 18px;
+    font-size: 15px;
 }
 
 .section_cours.ulif-section-fit
@@ -11939,10 +11949,110 @@ body
     aspect-ratio: unset;
 }
 
-.ulif-coverflow--categories .ulif-coverflow__card
+.ulif-coverflow--categories .ulif-coverflow__card,
+.ulif-coverflow--courses .ulif-coverflow__card
 {
     width: 100%;
     height: 100%;
+    cursor: pointer;
+}
+
+.ulif-coverflow__tap-hint
+{
+    position: relative;
+    z-index: 1;
+    flex: 0 0 auto;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin: 0 6px 0 0;
+    background: none;
+    border-radius: 0;
+    box-shadow: none;
+    color: #E09620;
+    pointer-events: none;
+    opacity: 0;
+    transform: none;
+}
+
+.ulif-coverflow--categories .ulif-coverflow__slide.is-active .ulif-coverflow__tap-hint,
+.ulif-coverflow--courses .ulif-coverflow__slide.is-active .ulif-coverflow__tap-hint
+{
+    display: inline-flex;
+    opacity: 1;
+    animation: ulif_tap_hint_hover 1.4s ease-in-out infinite;
+}
+
+.ulif-coverflow.is-hint-dismissed .ulif-coverflow__tap-hint,
+.ulif-coverflow--categories .ulif-coverflow__slide:not(.is-active) .ulif-coverflow__tap-hint,
+.ulif-coverflow--courses .ulif-coverflow__slide:not(.is-active) .ulif-coverflow__tap-hint
+{
+    display: none !important;
+    opacity: 0 !important;
+    animation: none !important;
+}
+
+.ulif-coverflow__tap-hand
+{
+    display: block;
+    width: 24px;
+    height: 26px;
+    overflow: visible;
+    /* Incline le doigt vers le texte à droite */
+    transform: rotate(68deg);
+    transform-origin: 45% 55%;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
+}
+
+.ulif-coverflow__tap-hand-rays
+{
+    transform-origin: 48px 20px;
+    animation: ulif_tap_hint_rays 1.4s ease-in-out infinite;
+}
+
+@keyframes ulif_tap_hint_hover
+{
+    0%, 100%
+    {
+        transform: translate(0, 0);
+    }
+    50%
+    {
+        /* Petit mouvement vers le texte (droite) */
+        transform: translate(3px, -1px);
+    }
+}
+
+@keyframes ulif_tap_hint_rays
+{
+    0%, 100%
+    {
+        opacity: 0.35;
+        transform: scale(0.92);
+    }
+    45%
+    {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+}
+
+@media (prefers-reduced-motion: reduce)
+{
+    .ulif-coverflow--categories .ulif-coverflow__slide.is-active .ulif-coverflow__tap-hint,
+    .ulif-coverflow--courses .ulif-coverflow__slide.is-active .ulif-coverflow__tap-hint,
+    .ulif-coverflow__tap-hand-rays
+    {
+        animation: none;
+    }
+
+    .ulif-coverflow--courses .ulif-coverflow__slide.is-active .ulif-coverflow__tap-hint--solo
+    {
+        animation: none;
+        transform: translate(-50%, -50%);
+    }
 }
 
 .ulif-coverflow__slide.is-active .ulif-coverflow__card
@@ -11976,21 +12086,80 @@ body
 .ulif-coverflow__overlay-title
 {
     position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    padding: clamp(0.65rem, 1.8vh, 0.95rem) clamp(0.7rem, 2vw, 1rem);
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+    padding: clamp(0.85rem, 2.2vh, 1.25rem) clamp(0.9rem, 2.4vw, 1.35rem);
     margin: 0;
     color: #ffffff;
     text-transform: uppercase;
     font-family: Candara, sans-serif;
-    font-weight: 700;
-    font-size: clamp(0.7rem, 2vw, 1rem);
-    letter-spacing: 0.03em;
-    line-height: 1.2;
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(51, 51, 51, 0.84) 100%);
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    font-weight: 800;
+    font-size: clamp(0.95rem, 2.5vw, 1.3rem);
+    letter-spacing: 0.05em;
+    line-height: 1.25;
+    background: rgba(0, 0, 0, 0.52);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75), 0 1px 2px rgba(0, 0, 0, 0.9);
     pointer-events: none;
+    box-sizing: border-box;
+    z-index: 4;
+}
+
+.ulif-coverflow__overlay-title-text
+{
+    display: inline-block;
+    max-width: min(100%, 14ch);
+}
+
+.ulif-coverflow--courses .ulif-coverflow__overlay-title
+{
+    padding: clamp(0.7rem, 1.8vh, 1rem) clamp(0.65rem, 1.8vw, 1rem);
+    font-size: clamp(0.78rem, 2vw, 1.05rem);
+    gap: 8px;
+}
+
+.ulif-coverflow--courses .ulif-coverflow__overlay-title-text
+{
+    max-width: min(100%, 12ch);
+}
+
+.ulif-coverflow--courses .ulif-coverflow__tap-hint--solo
+{
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 4;
+    margin: 0;
+    width: 32px;
+    height: 32px;
+    transform: translate(-50%, -50%);
+}
+
+.ulif-coverflow--courses .ulif-coverflow__tap-hint--solo .ulif-coverflow__tap-hand
+{
+    /* Doigt vers le centre de la couverture (sans titre à côté) */
+    transform: rotate(0deg);
+    transform-origin: center center;
+}
+
+.ulif-coverflow--courses .ulif-coverflow__slide.is-active .ulif-coverflow__tap-hint--solo
+{
+    animation: ulif_tap_hint_hover_solo 1.4s ease-in-out infinite;
+}
+
+@keyframes ulif_tap_hint_hover_solo
+{
+    0%, 100%
+    {
+        transform: translate(-50%, -50%);
+    }
+    50%
+    {
+        transform: translate(-50%, calc(-50% - 5px));
+    }
 }
 
 .ulif-coverflow__card--book
@@ -12203,8 +12372,8 @@ body
 
     .section_categories.ulif-section-fit .ulif-coverflow__overlay-title
     {
-        padding: 14px 16px;
-        font-size: 15px;
+        padding: 18px 20px;
+        font-size: 17px;
     }
 
     .section_cours.ulif-section-fit .ulif-coverflow

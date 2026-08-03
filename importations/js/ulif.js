@@ -453,11 +453,15 @@
         });
         this.$root.on('click.ulifCoverflow3d', '[data-ulif-coverflow-slide]', function (e) { /* Clic slide laterale */
             var idx = parseInt($(this).attr('data-ulif-coverflow-slide'), 10); /* Index cible */
+            self.$root.addClass('is-hint-dismissed'); /* Masque le curseur d'aide */
             if (isNaN(idx) || idx === self.index) { /* Ignore si centre */
                 return; /* Laisse le lien */
             }
             e.preventDefault(); /* Empêche navigation link */
             self.goTo(idx); /* Recentree la slide */
+        });
+        this.$root.on('click.ulifCoverflow3d', '[data-ulif-coverflow-prev], [data-ulif-coverflow-next]', function () { /* Interaction fleches */
+            self.$root.addClass('is-hint-dismissed'); /* Masque le curseur d'aide */
         });
         this.$root.on('mouseenter.ulifCoverflow3d', '[data-ulif-coverflow-slide], [data-ulif-coverflow-prev], [data-ulif-coverflow-next]', function () { /* Pause seulement sur elements interactifs */
             self.pause(); /* Stop autoplay */
@@ -470,6 +474,7 @@
             if (!touch) { /* Pas de touch */
                 return; /* Ignore */
             }
+            self.$root.addClass('is-hint-dismissed'); /* Masque le curseur d'aide */
             self.touchStartX = touch.clientX; /* Memorise X */
             self.touchDeltaX = 0; /* Reset delta */
             self.pause(); /* Pause pendant swipe */

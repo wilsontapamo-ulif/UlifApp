@@ -524,7 +524,7 @@
 
     <script src="<?= import_url('slick/slick.js'); ?>"></script>
 
-    <script src="<?= import_url('js/ulif.js'); ?>?v=20260714m"></script>
+    <script src="<?= import_url('js/ulif.js'); ?>?v=20260803a"></script>
 
     <!-- suzy tache mobapp 45 — Navbar scroll style Meriaz (transparente → fond solide). -->
     <script src="<?= import_url('js/navbar_scroll.js'); ?>"></script>

@@ -1,21 +1,21 @@
-/* Garantit le blanc même si admin-ui.css injecte encore un motif. */
+/* Garantit le fond page même si admin-ui.css injecte encore un motif. */
 .user_space:has(.ulif-admin-home),
 .user_space:has(.ulif-admin-home) > .container-fluid,
 .user_space:has(.ulif-admin-home) > .container-fluid > .row {
-    background: #ffffff !important;
+    background: #eceae6 !important;
     background-image: none !important;
 }
 
-/* Fond page d'accueil admin : blanc uni. */
+/* Fond page d'accueil admin : gris chaud discret (moins trop clair). */
 .content_userspace.ulif-admin-home {
-    background-color: #ffffff !important;
+    background-color: #eceae6 !important;
     background-image: none !important;
     background-size: auto !important;
 }
 
 .ulif-admin-home {
     position: relative;
-    color: #2a2118;
+    color: #1a1a1a;
     max-width: 100%;
     min-width: 0;
     overflow-x: hidden;
@@ -49,19 +49,19 @@
 
 .ulif-admin-home .ulif-admin-table thead th {
     background: #ffffff !important;
-    color: #2a2118 !important;
+    color: #1a1a1a !important;
     border-bottom: 1px solid rgba(42, 33, 24, 0.1) !important;
 }
 
 /* Blanc au repos uniquement — ne pas bloquer le :hover. */
 .ulif-admin-home .ulif-admin-table tbody tr:not(:hover) > td {
     background-color: #ffffff !important;
-    color: #2a2118 !important;
+    color: #1a1a1a !important;
     border-bottom: 1px solid rgba(42, 33, 24, 0.06) !important;
 }
 
 /*
- * Survol tableau classement = même orange que logo + hovers page (#ffd891 / #E09620).
+ * Survol tableau classement = orange charte (#E09620).
  * Spécificité forte pour écraser admin-tables.css (rgba pâle) et table-striped.
  */
 .content_userspace.ulif-admin-home .ulif-admin-table.table-hover tbody tr:hover > td,
@@ -73,9 +73,9 @@
 .content_userspace.ulif-admin-home .card.arrondi > .table.table-hover tbody tr:hover > td,
 .content_userspace.ulif-admin-home .card.arrondi > .table tbody tr:hover > td,
 .ulif-admin-home .ulif-admin-table tbody tr:hover > td {
-    background-color: #ffd891 !important;
+    background-color: rgba(224, 150, 32, 0.14) !important;
     background-image: none !important;
-    color: #2a2118 !important;
+    color: #1a1a1a !important;
     border-color: #E09620 !important;
 }
 
@@ -87,7 +87,7 @@
 
 .ulif-admin-home .ulif-admin-rank-badge {
     background: #ffffff !important;
-    color: #2a2118 !important;
+    color: #1a1a1a !important;
     border: 1px solid rgba(42, 33, 24, 0.1);
 }
 
@@ -117,7 +117,7 @@
 .ulif-admin-home .ulif-admin-table tbody tr:hover .ulif-admin-cell-title span,
 .ulif-admin-home .ulif-admin-table tbody tr:hover .ulif-admin-cell-meta,
 .ulif-admin-home .ulif-admin-table tbody tr:hover small {
-    color: #2a2118 !important;
+    color: #1a1a1a !important;
 }
 
 .content_userspace.ulif-admin-home .ulif-admin-table tbody tr:hover .ulif-admin-cell-title .fa,
@@ -153,7 +153,7 @@
 .ulif-admin-home .pagination strong,
 .ulif-admin-home .pagination .page-link {
     background: #ffffff !important;
-    color: #2a2118 !important;
+    color: #1a1a1a !important;
     border-color: rgba(224, 150, 32, 0.25) !important;
 }
 
@@ -177,9 +177,9 @@
 .ulif-admin-home__section-card,
 .ulif-admin-home__kpi-card {
     background: #ffffff;
-    border: 1px solid rgba(224, 150, 32, 0.12);
+    border: 1px solid rgba(26, 26, 26, 0.1);
     border-radius: 24px;
-    box-shadow: 0 22px 60px rgba(120, 76, 12, 0.08);
+    box-shadow: 0 14px 36px rgba(26, 26, 26, 0.06);
 }
 
 .ulif-admin-home__hero-main {
@@ -190,7 +190,8 @@
 .ulif-admin-home__hero-panel,
 .ulif-admin-home__section-card {
     padding: 24px;
-    background: rgba(244, 213, 213, 0.1);
+    background: #f7f6f3;
+    border-color: rgba(224, 150, 32, 0.22);
 }
 
 .ulif-admin-home__hero-badge,
@@ -214,7 +215,11 @@
     font-size: clamp(1.9rem, 3.3vw, 2.8rem);
     line-height: 1.08;
     font-weight: 800;
-    color: #2a2118;
+    color: #1a1a1a;
+}
+
+.ulif-admin-home__brand {
+    color: #E09620;
 }
 
 .ulif-admin-home__hero-text {
@@ -222,7 +227,7 @@
     margin: 0 0 24px;
     font-size: 1rem;
     line-height: 1.7;
-    color: #7d6d5b;
+    color: #555555;
 }
 
 .ulif-admin-home__hero-actions {
@@ -240,15 +245,15 @@
     border-radius: 12px !important;
     border: 1px solid rgba(224, 150, 32, 0.22) !important;
     background: #ffffff !important;
-    color: #2a2118 !important;
+    color: #1a1a1a !important;
     font-weight: 700 !important;
     padding: 0.65rem 1.15rem !important;
 }
 
 .ulif-admin-home__ghost-btn:hover {
-    background: #ffe8c2 !important;
-    color: #c97d08 !important;
-    border-color: #E09620 !important;
+    background: #1a1a1a !important;
+    color: #ffffff !important;
+    border-color: #1a1a1a !important;
 }
 
 .ulif-admin-home__hero-metrics {
@@ -270,7 +275,7 @@
     margin-bottom: 8px;
     font-size: 0.78rem;
     font-weight: 700;
-    color: #7d6d5b;
+    color: #555555;
     text-transform: uppercase;
     letter-spacing: 0.04em;
 }
@@ -278,12 +283,12 @@
 .ulif-admin-home__metric strong {
     font-size: 1.28rem;
     font-weight: 800;
-    color: #2a2118;
+    color: #1a1a1a;
 }
 
 .ulif-admin-home__metric small {
     font-size: 0.8rem;
-    color: #7d6d5b;
+    color: #555555;
 }
 
 .ulif-admin-home__profile {
@@ -302,25 +307,25 @@
     font-size: 1.2rem;
     font-weight: 800;
     color: #ffffff;
-    background: linear-gradient(135deg, #e09620, #f3bf67);
+    background: linear-gradient(135deg, #e09620, #c97d08);
     box-shadow: 0 16px 30px rgba(224, 150, 32, 0.25);
 }
 
 .ulif-admin-home__profile-kicker {
     margin: 0 0 4px;
     font-size: 0.82rem;
-    color: #7d6d5b;
+    color: #555555;
 }
 
 .ulif-admin-home__profile h2 {
     margin: 0 0 4px;
     font-size: 1.2rem;
     font-weight: 800;
-    color: #2a2118;
+    color: #1a1a1a;
 }
 
 .ulif-admin-home__profile p {
-    color: #7d6d5b;
+    color: #555555;
 }
 
 .ulif-admin-home__donut-card {
@@ -330,7 +335,7 @@
 }
 
 .ulif-admin-home__donut {
-    --ring-base: rgba(224, 150, 32, 0.12);
+    --ring-base: rgba(26, 26, 26, 0.08);
     width: 220px;
     height: 220px;
     border-radius: 50%;
@@ -339,7 +344,7 @@
     background:
         conic-gradient(
             #e09620 0 var(--annual-ratio),
-            #ffd391 var(--annual-ratio) calc(var(--annual-ratio) + var(--monthly-ratio)),
+            #1a1a1a var(--annual-ratio) calc(var(--annual-ratio) + var(--monthly-ratio)),
             var(--ring-base) calc(var(--annual-ratio) + var(--monthly-ratio)) 100%
         );
     position: relative;
@@ -367,13 +372,13 @@
     font-size: 2.1rem;
     line-height: 1;
     font-weight: 800;
-    color: #2a2118;
+    color: #1a1a1a;
 }
 
 .ulif-admin-home__donut-center span {
     margin-top: 6px;
     font-size: 0.92rem;
-    color: #7d6d5b;
+    color: #555555;
 }
 
 .ulif-admin-home__donut-legend {
@@ -397,11 +402,11 @@
 
 .ulif-admin-home__donut-legend strong {
     font-size: 1.15rem;
-    color: #2a2118;
+    color: #1a1a1a;
 }
 
 .ulif-admin-home__donut-legend small {
-    color: #7d6d5b;
+    color: #555555;
 }
 
 .ulif-admin-home__legend-dot {
@@ -417,7 +422,7 @@
 }
 
 .ulif-admin-home__legend-dot.is-monthly {
-    background: #ffd391;
+    background: #1a1a1a;
 }
 
 .ulif-admin-home__kpis {
@@ -445,10 +450,10 @@
     color: #ffffff;
 }
 
-.ulif-admin-home__kpi-icon.is-indigo { background: linear-gradient(135deg, #e09620, #f3bf67); }
-.ulif-admin-home__kpi-icon.is-cyan { background: linear-gradient(135deg, #d88909, #ffca72); }
-.ulif-admin-home__kpi-icon.is-emerald { background: linear-gradient(135deg, #11b681, #4fe0b2); }
-.ulif-admin-home__kpi-icon.is-amber { background: linear-gradient(135deg, #f0a321, #ffcb6b); }
+.ulif-admin-home__kpi-icon.is-indigo { background: linear-gradient(135deg, #e09620, #c97d08); }
+.ulif-admin-home__kpi-icon.is-cyan { background: linear-gradient(135deg, #1a1a1a, #3a3a3a); }
+.ulif-admin-home__kpi-icon.is-emerald { background: linear-gradient(135deg, #c97d08, #e09620); }
+.ulif-admin-home__kpi-icon.is-amber { background: linear-gradient(135deg, #2a2a2a, #e09620); }
 
 .ulif-admin-home__kpi-label {
     display: block;
@@ -456,7 +461,7 @@
     font-size: 0.78rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: #7d6d5b;
+    color: #555555;
     font-weight: 700;
 }
 
@@ -465,7 +470,7 @@
     font-size: 1.5rem;
     line-height: 1.1;
     font-weight: 800;
-    color: #2a2118;
+    color: #1a1a1a;
     margin-bottom: 8px;
 }
 
@@ -474,7 +479,7 @@
 .ulif-admin-home__task-item p,
 .ulif-admin-home__insight-list span,
 .ulif-admin-home__section-link {
-    color: #7d6d5b;
+    color: #555555;
 }
 
 .ulif-admin-home__content-grid {
@@ -482,13 +487,21 @@
     grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.9fr);
     gap: 22px;
     width: 100%;
+    align-items: start;
 }
 
 .ulif-admin-home__left-column,
 .ulif-admin-home__right-column {
     display: grid;
     gap: 22px;
+    align-content: start;
+    align-items: start;
+}
 
+.ulif-admin-home__right-column > .ulif-admin-home__section-card {
+    height: auto;
+    min-height: 0;
+    align-self: start;
 }
 
 .ulif-admin-home__section-carde{
@@ -515,7 +528,7 @@
     margin: 10px 0 0;
     font-size: 1.28rem;
     font-weight: 800;
-    color: #2a2118;
+    color: #1a1a1a;
 }
 
 .ulif-admin-home__section-link {
@@ -566,7 +579,7 @@
     margin: 18px 0 10px;
     font-size: 1.06rem;
     font-weight: 800;
-    color: #2a2118;
+    color: #1a1a1a;
 }
 
 .ulif-admin-home__featured-footer {
@@ -578,7 +591,7 @@
 .ulif-admin-home__featured-footer strong {
     font-size: 1.7rem;
     font-weight: 800;
-    color: #2a2118;
+    color: #1a1a1a;
 }
 
 
@@ -7528,7 +7541,7 @@
 
 
 oter span {
-    color: #7d6d5b;
+    color: #555555;
 }
 
 .ulif-admin-home__table-progress {
@@ -7544,7 +7557,7 @@ oter span {
 .ulif-admin-home__table-progress-bar {
     height: 100%;
     border-radius: inherit;
-    background: linear-gradient(90deg, #e09620, #ffd391);
+    background: linear-gradient(90deg, #e09620, #1a1a1a);
 }
 
 .ulif-admin-home__task-list,
@@ -7566,9 +7579,9 @@ oter span {
 }
 
 .ulif-admin-home__task-item:hover {
-    background: #ffd891;
+    background: rgba(224, 150, 32, 0.12);
     border-color: #E09620;
-    box-shadow: 0 10px 24px rgba(224, 150, 32, 0.28);
+    box-shadow: 0 8px 20px rgba(26, 26, 26, 0.08);
     transform: translateY(-1px);
 }
 
@@ -7592,7 +7605,7 @@ oter span {
 .ulif-admin-home__task-item strong {
     display: block;
     margin-bottom: 6px;
-    color: #2a2118;
+    color: #1a1a1a;
 }
 
 .ulif-admin-home__quick-links {
@@ -7610,7 +7623,7 @@ oter span {
     text-decoration: none !important;
     background: #ffffff;
     border: 1px solid rgba(224, 150, 32, 0.18);
-    color: #2a2118;
+    color: #1a1a1a;
     font-weight: 700;
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
@@ -7628,10 +7641,10 @@ oter span {
 
 .ulif-admin-home__quick-links a:hover {
     transform: translateY(-2px);
-    background: #ffd891;
-    box-shadow: 0 14px 30px rgba(224, 150, 32, 0.28);
-    border-color: #E09620;
-    color: #2a2118;
+    background: #1a1a1a;
+    box-shadow: 0 12px 26px rgba(26, 26, 26, 0.18);
+    border-color: #1a1a1a;
+    color: #ffffff;
 }
 
 .ulif-admin-home__quick-links a:hover i {
@@ -7653,14 +7666,14 @@ oter span {
 }
 
 .ulif-admin-home__insight-list > div:hover {
-    background: #ffd891;
+    background: rgba(224, 150, 32, 0.12);
     border-color: #E09620;
-    box-shadow: 0 10px 24px rgba(224, 150, 32, 0.28);
+    box-shadow: 0 8px 20px rgba(26, 26, 26, 0.08);
     transform: translateY(-1px);
 }
 
 .ulif-admin-home__insight-list strong {
-    color: #2a2118;
+    color: #1a1a1a;
     font-weight: 800;
     text-align: right;
     word-break: break-word;
@@ -7693,14 +7706,18 @@ oter span {
     max-width: 100%;
 }
 
-/* Pagination mobile (4 pages) du tableau classement */
+/* Pagination du tableau classement (web + mobile) */
 .ulif-admin-home__table-mobile-pager {
-    display: none;
+    display: flex;
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
     gap: 8px;
-    padding: 16px 12px 18px;
+    padding: 16px 12px 8px;
+}
+
+.ulif-admin-home__table-server-pager {
+    display: none !important;
 }
 
 .ulif-admin-home__table-mobile-page {
@@ -7709,7 +7726,7 @@ oter span {
     border-radius: 50%;
     border: 1px solid rgba(224, 150, 32, 0.35);
     background: #ffffff;
-    color: #2a2118;
+    color: #1a1a1a;
     font-size: 0.88rem;
     font-weight: 800;
     line-height: 1;
@@ -7993,9 +8010,8 @@ oter span {
         padding: 16px;
         gap: 12px;
         min-height: 188px;
-        background:
-            linear-gradient(165deg, #ffffff 0%, #fff7ea 100%);
-        border: 1px solid rgba(224, 150, 32, 0.16);
+        background: #ffffff;
+        border: 1px solid rgba(26, 26, 26, 0.1);
     }
 
     .ulif-admin-home__kpi-card > div:last-child {
@@ -8107,10 +8123,9 @@ oter span {
     .ulif-admin-home__featured-card {
         min-height: 220px;
         padding: 16px;
-        background:
-            linear-gradient(160deg, #ffffff 0%, #fff6e6 72%, #ffe8c2 140%);
-        border: 1px solid rgba(224, 150, 32, 0.16);
-        box-shadow: 0 12px 28px rgba(120, 76, 12, 0.08);
+        background: #ffffff;
+        border: 1px solid rgba(26, 26, 26, 0.1);
+        box-shadow: 0 10px 24px rgba(26, 26, 26, 0.06);
     }
 
     .ulif-admin-home__featured-card.is-empty {
@@ -8172,10 +8187,9 @@ oter span {
         min-height: 132px;
         padding: 16px;
         font-size: 0.92rem;
-        background:
-            linear-gradient(165deg, #ffffff 0%, #fff7ea 100%);
-        border: 1px solid rgba(224, 150, 32, 0.16);
-        box-shadow: 0 10px 24px rgba(120, 76, 12, 0.07);
+        background: #ffffff;
+        border: 1px solid rgba(26, 26, 26, 0.1);
+        box-shadow: 0 10px 24px rgba(26, 26, 26, 0.06);
     }
 
     .ulif-admin-home__quick-links a i {
@@ -8227,6 +8241,7 @@ oter span {
 
     .ulif-admin-home__table-mobile-pager {
         display: flex;
+        padding-bottom: 18px;
     }
 
     .ulif-admin-home__table-server-pager {
