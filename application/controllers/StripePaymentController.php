@@ -512,7 +512,7 @@ class StripePaymentController extends CI_Controller {
             $this->load->library('Mailer');
             @$this->mailer->sendMailMessage(
                 $affiliate->email,
-                "Nouveau Parrainage Réussi - Commission: " . $commission . " XAF - ULiF",
+                "Nouveau Parrainage Réussi - Commission: " . $commission . " XAF - ulif.app",
                 [
                     'username' => trim($affiliate->prenom . ' ' . $affiliate->nom),
                     'referred_name' => trim($user->prenom . ' ' . $user->nom),

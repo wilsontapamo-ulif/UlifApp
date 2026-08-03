@@ -1071,7 +1071,7 @@ class Admin extends REST_Controller
                         "aff_url" => base_url() . "fr/u/pay?affiliation_code=" . $new_data['affiliated_code'],
                         "profile_url" => base_url() . "fr/u/settings"
                     );
-                    @$this->mailer->sendMailMessage($generated_user->email, "Votre Code d'Affiliation Personnel ULiF", $mail_data, "affiliation_generated");
+                    @$this->mailer->sendMailMessage($generated_user->email, "Votre Code d'Affiliation Personnel ulif.app", $mail_data, "affiliation_generated");
                 }
             }
             if($web)
@@ -1332,7 +1332,7 @@ class Admin extends REST_Controller
                         "aff_url" => base_url() . "fr/u/pay?affiliation_code=" . $new_data['affiliated_code'],
                         "profile_url" => base_url() . "fr/u/settings"
                     );
-                    @$this->mailer->sendMailMessage($generated_user->email, "Votre Code d'Affiliation Personnel ULiF", $mail_data, "affiliation_generated");
+                    @$this->mailer->sendMailMessage($generated_user->email, "Votre Code d'Affiliation Personnel ulif.app", $mail_data, "affiliation_generated");
                 }
             }
             if($web)

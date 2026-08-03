@@ -1766,17 +1766,17 @@ body:has(.hero_services_v2) .ulif_header_flow_spacer {
                 <div class="floating_hero_images">
                     <div class="floating_img_entrance floating_img_entrance_1">
                         <div class="floating_img_card">
-                            <img src="<?=base_url().'importations/assets/img/formations.jpg'?>" alt="Formations ULiF">
+                            <img src="<?=base_url().'importations/assets/img/formations.jpg'?>" alt="Formations ulif.app">
                         </div>
                     </div>
                     <div class="floating_img_entrance floating_img_entrance_2">
                         <div class="floating_img_card">
-                            <img src="<?=base_url().'importations/assets/img/coaching_entreprises.jpg'?>" alt="Coaching ULiF">
+                            <img src="<?=base_url().'importations/assets/img/coaching_entreprises.jpg'?>" alt="Coaching ulif.app">
                         </div>
                     </div>
                     <div class="floating_img_entrance floating_img_entrance_3">
                         <div class="floating_img_card">
-                            <img src="<?=base_url().'importations/assets/img/seminaires.jpg'?>" alt="Séminaires ULiF">
+                            <img src="<?=base_url().'importations/assets/img/seminaires.jpg'?>" alt="Séminaires ulif.app">
                         </div>
                     </div>
                 </div>
@@ -1830,7 +1830,7 @@ body:has(.hero_services_v2) .ulif_header_flow_spacer {
                 <div class="logo_pulse_ring"></div>
                 <div class="logo_pulse_ring_2"></div>
                 <div class="bento_logo_wrapper">
-                    <img src="<?=base_url().'importations/assets/img/logo2.png'?>" alt="ULiF Logo" class="bento_logo_img">
+                    <img src="<?=base_url().'importations/assets/img/logo2.png'?>" alt="ulif.app Logo" class="bento_logo_img">
                 </div>
             </div>
 

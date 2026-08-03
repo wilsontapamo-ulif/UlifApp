@@ -5,7 +5,7 @@
             <a class="ulif-auth-back" href="<?=base_url().$lg.'/'?>" aria-label="<?=t("ins_back_home")?>"><i class="fa fa-chevron-left" aria-hidden="true"></i><span class="sr-only"><?=t("ins_back_home")?></span></a>
             <div class="ulif-auth-card">
                 <div class="ulif-auth-logo-row">
-                    <img src="<?=base_url().'importations/assets/img/logo2.png'?>" alt="ULIF" class="ulif-auth-logo">
+                    <img src="<?=base_url().'importations/assets/img/logo2.png'?>" alt="ulif.app" class="ulif-auth-logo">
                     <span class="ulif-auth-badge"><?=t("ins_uni_freedom")?></span>
                 </div>
 

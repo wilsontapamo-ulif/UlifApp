@@ -45,7 +45,7 @@ if ($mobile_header_title_space !== false) {
 <?php endif; ?>
         <div class="ulif_mobile_header_brand">
             <?php if ($mobile_header_show_logo): ?>
-            <a href="<?=base_url().$lg.'/'?>" class="ulif_mobile_header_logo_link"><img src="<?=base_url().'importations/assets/img/logo.png'?>" alt="ULiF" class="ulif_mobile_header_logo"></a>
+            <a href="<?=base_url().$lg.'/'?>" class="ulif_mobile_header_logo_link"><img src="<?=base_url().'importations/assets/img/logo.png'?>" alt="ulif.app" class="ulif_mobile_header_logo"></a>
             <?php endif; ?>
             <p class="ulif_mobile_header_title"><span class="ulif_mobile_header_title_line"><?php if ($mobile_header_title_part1 !== ''): ?><span class="ulif_mobile_header_title_part1"><?=htmlspecialchars($mobile_header_title_part1, ENT_QUOTES, 'UTF-8')?></span><?php endif; ?><?php if ($mobile_header_title_part2 !== ''): ?><span class="ulif_mobile_header_title_part2"><?=($mobile_header_title_part1 !== '' ? ' ' : '')?><?=htmlspecialchars($mobile_header_title_part2, ENT_QUOTES, 'UTF-8')?></span><?php endif; ?></span></p>
         </div>

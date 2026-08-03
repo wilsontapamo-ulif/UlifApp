@@ -16,7 +16,7 @@ $ulif_document_language = in_array($ulif_document_language, array('fr', 'en'), t
 <head>
 
     <?php
-    $ulif_meta_title = !empty($og_title) ? trim((string) $og_title) : 'ULiF';
+    $ulif_meta_title = !empty($og_title) ? trim((string) $og_title) : 'ulif.app';
     $ulif_meta_description = !empty($og_description)
         ? trim((string) $og_description)
         : ($ulif_document_language === 'en'
@@ -57,7 +57,7 @@ $ulif_document_language = in_array($ulif_document_language, array('fr', 'en'), t
 
 <!--    <meta http-equiv="Content-Security-Policy" content="script-src 'self' https://apis.google.com">-->
 
-    <meta name="copyright" content="ULiF" />
+    <meta name="copyright" content="ulif.app" />
 
 <!--    <meta name="google-signin-client_id" content="414180173875-ng5earr4vtletjdj253flcppgfov0r43.apps.googleusercontent.com">
 
@@ -67,19 +67,19 @@ $ulif_document_language = in_array($ulif_document_language, array('fr', 'en'), t
 
     <meta name="title" content="<?=htmlspecialchars($ulif_meta_title, ENT_QUOTES, 'UTF-8')?>">
 
-    <META NAME="AUTHOR" CONTENT="ULiF">
+    <META NAME="AUTHOR" CONTENT="ulif.app">
 
     <meta name="description" content="<?=htmlspecialchars($ulif_meta_description, ENT_QUOTES, 'UTF-8')?>">
 
-    <META NAME="KEYWORDS" CONTENT="ULiF, finances, libert?, formation, ?pargne, dettes">
+    <META NAME="KEYWORDS" CONTENT="ulif.app, finances, liberté, formation, épargne, dettes">
 
-    <META NAME="OWNER" CONTENT="ULiF">
+    <META NAME="OWNER" CONTENT="ulif.app">
 
     <META NAME="ROBOTS" CONTENT="index,all">
 
     <META NAME="REVISIT-AFTER" CONTENT="15">
 
-    <meta property="og:site_name" content="ULiF" />
+    <meta property="og:site_name" content="ulif.app" />
     <meta property="og:image" content="<?=htmlspecialchars($ulif_meta_image, ENT_QUOTES, 'UTF-8')?>" />
     <meta property="og:image:alt" content="<?=htmlspecialchars($ulif_meta_title, ENT_QUOTES, 'UTF-8')?>" />
     <meta property="og:title" content="<?=htmlspecialchars($ulif_meta_title, ENT_QUOTES, 'UTF-8')?>" />
@@ -103,7 +103,7 @@ $ulif_document_language = in_array($ulif_document_language, array('fr', 'en'), t
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="ULiF">
+    <meta name="apple-mobile-web-app-title" content="ulif.app">
     <link rel="apple-touch-icon" href="<?=base_url().'applogo.jpg'?>">
 
     <link rel="stylesheet" type="text/css" href="<?=import_url('css/bootstrap.css');?>" >
@@ -125,7 +125,7 @@ $ulif_document_language = in_array($ulif_document_language, array('fr', 'en'), t
 
 
 
-    <title><?=htmlspecialchars($ulif_meta_title === 'ULiF' ? 'ULiF' : $ulif_meta_title . ' · ULiF', ENT_QUOTES, 'UTF-8')?></title>
+    <title><?=htmlspecialchars($ulif_meta_title === 'ulif.app' ? 'ulif.app' : $ulif_meta_title . ' · ulif.app', ENT_QUOTES, 'UTF-8')?></title>
 
 <!--    <meta name="google-site-verification" content="eQA2ecPvDSN--JXmpSdVEFdtqwhTk8IrkxUayIsbTbY" />-->
 

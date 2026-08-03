@@ -1,6 +1,6 @@
 {
-  "name": "ULiF - Éducation Financière & Entrepreneuriat",
-  "short_name": "ULiF",
+  "name": "ulif.app - Éducation Financière & Entrepreneuriat",
+  "short_name": "ulif.app",
   "description": "Une plateforme d'éducation financière, de croissance personnelle et de développement entrepreneurial",
   "start_url": "./",
   "scope": "/",
@@ -41,7 +41,7 @@
     {
       "name": "Mon Espace",
       "short_name": "Espace",
-      "description": "Accéder à votre tableau de bord ULiF",
+      "description": "Accéder à votre tableau de bord ulif.app",
       "url": "./u/dashboard",
       "icons": [
     {

@@ -2709,7 +2709,7 @@ body.ulif-home-intro-done .hero_stats_row
 
     transition: transform 500ms ease-in-out, box-shadow 500ms linear;
 
-    text-transform: uppercase;
+    text-transform: none; /* Garde « ulif.app » en minuscules dans le CTA */
 
 }
 
@@ -3200,7 +3200,7 @@ background-color: #E09620; /* suzy tache mobapp 45 — Orange charte CTA */
 
     margin-top: clamp(0.5rem, 1.5vh, 1.25rem); /* suzy tache mobapp 45 — Marge haute adaptee viewport */
 
-    text-transform: uppercase; /* suzy tache mobapp 45 — Casse CTA */
+    text-transform: none; /* Garde « ulif.app » en minuscules dans le CTA */
 
     font-size: clamp(0.75rem, 2vw, 1rem); /* suzy tache mobapp 45 — Taille CTA fluide */
 
@@ -9535,7 +9535,7 @@ html
 
     font-family: Candara;
 
-    text-transform: capitalize;
+    text-transform: none; /* Garde « ulif.app » en minuscules */
 
 }
 

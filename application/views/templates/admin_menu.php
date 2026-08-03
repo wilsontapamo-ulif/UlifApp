@@ -15,8 +15,8 @@
     data-ulif-admin-sidebar>
     <div class="ulif-admin-sidebar__top">
         <div class="ulif-admin-sidebar__brand">
-            <a href="<?=base_url()?>" title="ULiF">
-                <img src="<?=base_url().'importations/assets/img/logo.png'?>" class="logo_user_space" alt="ULiF" />
+            <a href="<?=base_url()?>" title="ulif.app">
+                <img src="<?=base_url().'importations/assets/img/logo.png'?>" class="logo_user_space" alt="ulif.app" />
             </a>
         </div>
         <button type="button"

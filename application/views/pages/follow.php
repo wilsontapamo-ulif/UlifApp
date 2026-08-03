@@ -198,7 +198,7 @@ $reader_initials = strtoupper($reader_initials);
             <section class="ulif-reader-comments" aria-labelledby="reader-comments-title">
                 <div class="ulif-reader-comments-heading"><div><span>Discussion</span><h2 id="reader-comments-title">Commentaires</h2></div><span class="ulif-reader-comment-count">2 messages</span></div>
                 <div class="ulif-reader-comment-list">
-                    <article class="ulif-reader-comment"><span class="ulif-reader-comment-avatar is-orange">UL</span><div><p><strong>Équipe ULiF</strong><time>Il y a 2 h</time></p><span>N'hésitez pas à noter vos questions pendant cette leçon. Vous pourrez les retrouver ici.</span></div></article>
+                    <article class="ulif-reader-comment"><span class="ulif-reader-comment-avatar is-orange">UL</span><div><p><strong>Équipe ulif.app</strong><time>Il y a 2 h</time></p><span>N'hésitez pas à noter vos questions pendant cette leçon. Vous pourrez les retrouver ici.</span></div></article>
                     <article class="ulif-reader-comment"><span class="ulif-reader-comment-avatar"><?=htmlspecialchars($reader_initials, ENT_QUOTES, 'UTF-8')?></span><div><p><strong>Vous</strong><time>Maintenant</time></p><span>Votre espace d'échange autour de la leçon.</span></div></article>
                 </div>
                 <form class="ulif-reader-comment-form" action="#" onsubmit="return false;">

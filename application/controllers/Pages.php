@@ -1690,7 +1690,7 @@ class Pages extends REST_Controller
                             if (!empty($referred_last)) {
                                 $initials .= strtoupper(substr(trim($referred_last), 0, 1));
                             }
-                            $description = "Commission ULiF App " . $initials;
+                            $description = "Commission ulif.app " . $initials;
                             $external_reference = "PAYOUT-" . $affiliated_code;
 
                             log_message('debug', 'Initiating payout_commission to: ' . $sponsor_phone . ' with amount: ' . $commission);
@@ -1743,7 +1743,7 @@ class Pages extends REST_Controller
                             "commission_amount" => $commission,
                             "dashboard_url" => base_url() . "fr/u/dashboard"
                         );
-                        @$this->mailer->sendMailMessage($userAffiliation->email, "Nouveau Parrainage Réussi - Commission: " . $commission . " XAF - ULiF", $mail_data, "affiliation_used");
+                        @$this->mailer->sendMailMessage($userAffiliation->email, "Nouveau Parrainage Réussi - Commission: " . $commission . " XAF - ulif.app", $mail_data, "affiliation_used");
                     }
                 }
         }else
@@ -2441,7 +2441,7 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
                                 "commission_amount" => $commission,
                                 "dashboard_url" => base_url() . "fr/u/dashboard"
                             );
-                            @$this->mailer->sendMailMessage($userAffiliation->email, "Nouveau Parrainage Réussi - Commission: " . $commission . " XAF - ULiF", $mail_data, "affiliation_used");
+                            @$this->mailer->sendMailMessage($userAffiliation->email, "Nouveau Parrainage Réussi - Commission: " . $commission . " XAF - ulif.app", $mail_data, "affiliation_used");
                         }
                         // Nettoyer la session
                         unset($_SESSION['affiliated_code']);
@@ -2521,7 +2521,7 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
 
 //                Envoi le mail de l'adhesion
 
-                $titre = "Etat de votre paiement sur ULiF.APP";
+                $titre = "Etat de votre paiement sur ulif.app";
 
                 $template = "paiement";
 
@@ -2723,7 +2723,7 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
 
     {
 
-        $data["title"] = "La Boutique ULiF";
+        $data["title"] = "La Boutique ulif.app";
 
         $data["modules"] = $this->admin_model->get_modules(0, 100);
 
@@ -2761,7 +2761,7 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
 
 
 
-        $data["title"] = "La Boutique ULiF";
+        $data["title"] = "La Boutique ulif.app";
 
         $data["categorie"] = $this->admin_model->get_categorie_data_id($data_id_cat);
 

@@ -88,7 +88,7 @@ class Mailer {
 
      */
 
-    public $senderName = 'ULiF App';
+    public $senderName = 'ulif.app';
 
 
 

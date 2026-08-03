@@ -5,10 +5,10 @@
 <!-- Bloc marque ULiF réutilisable dans le footer public. -->
 <div class="ulif_footer_brand">
     <!-- Lien logo vers l'accueil du site public. -->
-    <a href="<?=base_url().$lg.'/'?>" class="ulif_footer_brand_logo_link" aria-label="ULiF">
+    <a href="<?=base_url().$lg.'/'?>" class="ulif_footer_brand_logo_link" aria-label="ulif.app">
         <!-- Logo officiel ULiF aligné sur la charte graphique. -->
         <img src="<?=base_url().'importations/assets/img/logo.png'?>"
-            alt="ULiF"
+            alt="ulif.app"
             class="ulif_footer_brand_logo" />
     </a>
     <!-- Résumé court basé sur les textes « À propos » et la meta description du site. -->

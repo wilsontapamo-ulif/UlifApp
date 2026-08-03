@@ -27,7 +27,7 @@ $ulif_nav_items = [
     <nav class="navbar fixed-top navbar-expand-lg navbar-custom ulif-navbar-at-top">
         <span class="navbar-brand">
             <a href="<?= base_url() . $lg . '/' ?>">
-                <img src="<?= base_url() . 'importations/assets/img/logo.png' ?>" class="logo_menu" alt="ULiF" />
+                <img src="<?= base_url() . 'importations/assets/img/logo.png' ?>" class="logo_menu" alt="ulif.app" />
             </a>
         </span>
 

@@ -202,7 +202,7 @@
     <div id="pwa-install-banner" class="pwa-banner" style="display: none;">
         <div class="pwa-banner-content">
             <div class="pwa-banner-header">
-                <img src="<?=base_url().'applogo.jpg'?>" alt="ULiF" class="pwa-banner-logo">
+                <img src="<?=base_url().'applogo.jpg'?>" alt="ulif.app" class="pwa-banner-logo">
                 <button id="pwa-close-btn" class="pwa-close-btn" aria-label="Fermer">&times;</button>
             </div>
             <div class="pwa-banner-body">
@@ -392,7 +392,7 @@
                 <span class="pwa-update-icon">&#x1f504;</span>
                 <div class="pwa-update-text">
                     <strong>Mise à jour disponible</strong>
-                    <p>Une nouvelle version de l'app ULiF est disponible. Rafraîchir pour profiter des dernières améliorations.</p>
+                    <p>Une nouvelle version de l'app ulif.app est disponible. Rafraîchir pour profiter des dernières améliorations.</p>
                 </div>
             </div>
             <div class="pwa-update-footer">

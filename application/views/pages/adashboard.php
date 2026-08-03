@@ -47,7 +47,7 @@
                     <i class="fa fa-bolt" aria-hidden="true"></i>
                     Tableau de bord 
                 </div>
-                <h1 class="ulif-admin-home__hero-title">Pilotez la croissance de ULiF depuis un centre de commande moderne.</h1>
+                <h1 class="ulif-admin-home__hero-title">Pilotez la croissance de ulif.app depuis un centre de commande moderne.</h1>
                 <p class="ulif-admin-home__hero-text">
                     Suivez vos cours, vos adhésions, votre base d'apprenants et les revenus de la plateforme
                     depuis une page d'accueil repensée pour une lecture rapide et une prise de décision fluide.

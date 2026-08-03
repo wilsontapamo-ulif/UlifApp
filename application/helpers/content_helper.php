@@ -3,7 +3,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 if (!function_exists('brand_ulif_text')) {
     /**
-     * Normalise la marque ULiF vers ULiF.app dans un texte affiché.
+     * Normalise la marque vers ulif.app (toujours en minuscules) dans un texte affiché.
      */
     function brand_ulif_text($text)
     {
@@ -11,8 +11,11 @@ if (!function_exists('brand_ulif_text')) {
             return $text;
         }
 
-        $text = preg_replace('/\bULiF(?!\s*\.\s*app)\b/i', 'ulif.app', $text);
-        $text = preg_replace('/\bULIF(?!\s*\.\s*app)\b/', 'ulif.app', $text);
+        // Toute casse de « ulif.app » / « ulif app » → ulif.app
+        $text = preg_replace('/\bulif\s*\.\s*app\b/i', 'ulif.app', $text);
+        $text = preg_replace('/\bulif\s+app\b/i', 'ulif.app', $text);
+        // « ULiF » / « ULIF » seuls (sans .app déjà présent) → ulif.app
+        $text = preg_replace('/\bulif\b(?!\s*\.\s*app)/i', 'ulif.app', $text);
 
         return $text;
     }
@@ -65,7 +68,7 @@ if (!function_exists('db_text_translation_map')) {
 
 if (!function_exists('localized_db_text')) {
     /**
-     * Applique le branding ULiF.app et la traduction EN si nécessaire.
+     * Applique le branding ulif.app et la traduction EN si nécessaire.
      * Utilise d'abord la map statique, puis l'API de traduction auto si configurée.
      */
     function localized_db_text($text, $lang = null)

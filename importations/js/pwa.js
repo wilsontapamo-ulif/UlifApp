@@ -4,8 +4,8 @@
         window.addEventListener('load', () => {
             const baseUrl = window.ulifBaseUrl || '/';
             navigator.serviceWorker.register(baseUrl + 'sw.js')
-                .then(reg => console.log('ULiF PWA Service Worker registered.'))
-                .catch(err => console.error('ULiF PWA SW registration failed:', err));
+                .then(reg => console.log('ulif.app PWA Service Worker registered.'))
+                .catch(err => console.error('ulif.app PWA SW registration failed:', err));
         });
     }
 
@@ -153,9 +153,9 @@
 
     bannerDiv.innerHTML = `
         <div class="pwa-banner-content">
-            <img src="${logoUrl}" alt="ULiF Logo" class="pwa-banner-logo">
+            <img src="${logoUrl}" alt="ulif.app Logo" class="pwa-banner-logo">
             <div class="pwa-banner-text">
-                <span class="pwa-banner-title">ULiF App</span>
+                <span class="pwa-banner-title">ulif.app</span>
                 <span class="pwa-banner-desc" id="pwa-banner-desc">Installez notre application pour un accès instantané.</span>
             </div>
             <button id="pwa-install-btn" class="pwa-banner-btn">Installer</button>
@@ -240,7 +240,7 @@
     });
 
     window.addEventListener('appinstalled', (evt) => {
-        console.log('ULiF was successfully installed.');
+        console.log('ulif.app was successfully installed.');
         localStorage.setItem('pwa_installed', 'true');
         closeBanner();
     });
