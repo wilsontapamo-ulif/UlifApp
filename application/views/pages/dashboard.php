@@ -104,7 +104,7 @@ $date_formatter = class_exists('IntlDateFormatter')
     : null;
 ?>
 
-<link rel="stylesheet" href="<?=import_url('css/dashboard.css')?>?v=20260731d">
+<link rel="stylesheet" href="<?=import_url('css/dashboard.css')?>?v=20260804a">
 
 <main class="ulif-dashboard offset-md-2 col-sm-12 col-md-10" aria-label="<?=t("dash_my_learning_space")?>">
     <?php if (!empty($flash_message)): ?>
@@ -142,7 +142,7 @@ $date_formatter = class_exists('IntlDateFormatter')
                         <?php if (!empty($announcements)): foreach (array_slice($announcements, 0, 3) as $topbar_announcement): ?>
                             <a href="<?=site_url('u/messages')?>" role="menuitem" class="ulif-dropdown-message">
                                 <span><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'messages')); ?></span>
-                                <div><strong><?=htmlspecialchars(localized_db_field($topbar_announcement, 'libelle'), ENT_QUOTES, 'UTF-8')?></strong><small><?=!empty($topbar_announcement->date_envoi) ? date('d/m/Y', strtotime($topbar_announcement->date_envoi)) : 'Ulif'?></small></div>
+                                <div><strong><?=htmlspecialchars(localized_db_field($topbar_announcement, 'libelle'), ENT_QUOTES, 'UTF-8')?></strong><small><?=!empty($topbar_announcement->date_envoi) ? date('d/m/Y', strtotime($topbar_announcement->date_envoi)) : 'ulif.app'?></small></div>
                             </a>
                         <?php endforeach; else: ?>
                             <div class="ulif-dropdown-empty"><?=t("dash_no_new_messages")?></div>
@@ -287,7 +287,7 @@ $date_formatter = class_exists('IntlDateFormatter')
             <div class="ulif-section-header"><div><span class="ulif-section-kicker"><?=t("dash_stay_informed")?></span><h2><?=t("dash_latest_announcements")?></h2></div><a href="<?=site_url('u/messages')?>"><?=t("dash_see_all")?></a></div>
             <div class="ulif-announcement-list">
                 <?php if (!empty($announcements)): foreach ($announcements as $announcement): ?>
-                    <a href="<?=site_url('u/messages')?>" class="ulif-announcement"><span><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'bell')); ?></span><div><strong><?=htmlspecialchars(localized_db_field($announcement, 'libelle'), ENT_QUOTES, 'UTF-8')?></strong><small><?=!empty($announcement->date_envoi) ? date('d/m/Y', strtotime($announcement->date_envoi)) : 'Ulif'?></small></div><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'arrow')); ?></a>
+                    <a href="<?=site_url('u/messages')?>" class="ulif-announcement"><span><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'bell')); ?></span><div><strong><?=htmlspecialchars(localized_db_field($announcement, 'libelle'), ENT_QUOTES, 'UTF-8')?></strong><small><?=!empty($announcement->date_envoi) ? date('d/m/Y', strtotime($announcement->date_envoi)) : 'ulif.app'?></small></div><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'arrow')); ?></a>
                 <?php endforeach; else: ?>
                     <div class="ulif-empty-compact"><span><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'bell')); ?></span><p><strong><?=t("dash_you_are_up_to_date")?></strong><small><?=t("dash_new_announcements_here")?></small></p></div>
                 <?php endif; ?>
@@ -438,7 +438,7 @@ $date_formatter = class_exists('IntlDateFormatter')
                 var title = document.createElement('strong');
                 appendHighlightedText(title, result.title, query);
                 var categories = document.createElement('small');
-                appendHighlightedText(categories, (result.categories || []).join(' · ') || 'Formation Ulif', query);
+                appendHighlightedText(categories, (result.categories || []).join(' · ') || 'Formation ulif.app', query);
                 var access = document.createElement('span');
                 access.className = 'ulif-search-item-access';
                 access.textContent = result.access || 'Formation';
@@ -590,7 +590,7 @@ $date_formatter = class_exists('IntlDateFormatter')
                         image.removeAttribute('src');
                     }
                     image.alt = '';
-                    titleNode.textContent = favorite.title || 'Formation Ulif';
+                    titleNode.textContent = favorite.title || 'Formation ulif.app';
                     metaNode.textContent = 'Favori';
                     copyNode.appendChild(titleNode);
                     copyNode.appendChild(metaNode);
@@ -640,7 +640,7 @@ $date_formatter = class_exists('IntlDateFormatter')
 
 <div class="modal fade" id="annuel" tabindex="-1" role="dialog" aria-labelledby="annualPlanTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered" role="document"><div class="modal-content ulif-plan-modal">
-        <div class="modal-header"><div><span class="ulif-section-kicker"><?=t("dash_subscription_ulif")?></span><h5 class="modal-title" id="annualPlanTitle"><?=t("dash_plan_modal_title")?></h5></div><button type="button" class="close" data-dismiss="modal" aria-label="<?=t("dash_close")?>"><span aria-hidden="true">&times;</span></button></div>
+        <div class="modal-header"><div><span class="ulif-section-kicker ulif-section-kicker--keep-case"><?=t("dash_subscription_ulif")?></span><h5 class="modal-title" id="annualPlanTitle"><?=t("dash_plan_modal_title")?></h5></div><button type="button" class="close" data-dismiss="modal" aria-label="<?=t("dash_close")?>"><span aria-hidden="true">&times;</span></button></div>
         <div class="modal-body">
             <?php
             $plan_annual = null; $plan_usd = null;

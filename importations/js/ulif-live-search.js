@@ -101,7 +101,7 @@
                 var title = document.createElement('strong');
                 appendHighlightedText(title, result.title, query);
                 var categories = document.createElement('small');
-                appendHighlightedText(categories, (result.categories || []).join(' · ') || 'Formation Ulif', query);
+                appendHighlightedText(categories, (result.categories || []).join(' · ') || 'Formation ulif.app', query);
                 var access = document.createElement('span');
                 access.className = 'ulif-search-item-access';
                 access.textContent = result.access || 'Formation';

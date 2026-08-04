@@ -57,7 +57,7 @@ $topbar_show_course_search = !in_array(isset($page) ? $page : '', array('stats',
                         <?php if (!empty($topbar_notifications)): foreach ($topbar_notifications as $topbar_notification): ?>
                             <a href="<?=site_url('u/messages')?>" role="menuitem" class="ulif-dropdown-message">
                                 <span><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'messages')); ?></span>
-                                <div><strong><?=htmlspecialchars(localized_db_field($topbar_notification, 'libelle'), ENT_QUOTES, 'UTF-8')?></strong><small><?=!empty($topbar_notification->date_envoi) ? date('d/m/Y', strtotime($topbar_notification->date_envoi)) : 'Ulif'?></small></div>
+                                <div><strong><?=htmlspecialchars(localized_db_field($topbar_notification, 'libelle'), ENT_QUOTES, 'UTF-8')?></strong><small><?=!empty($topbar_notification->date_envoi) ? date('d/m/Y', strtotime($topbar_notification->date_envoi)) : 'ulif.app'?></small></div>
                             </a>
                         <?php endforeach; else: ?>
                             <div class="ulif-dropdown-empty"><?=htmlspecialchars(t('topbar_no_messages'), ENT_QUOTES, 'UTF-8')?></div>

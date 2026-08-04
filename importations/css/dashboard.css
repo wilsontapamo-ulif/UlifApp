@@ -124,6 +124,7 @@
 
 .ulif-welcome { align-items: flex-end; display: flex; gap: 30px; justify-content: space-between; margin-bottom: 28px; }
 .ulif-eyebrow, .ulif-section-kicker { color: #8b877f; display: block; font-size: 10px; font-weight: 700; letter-spacing: .12em; margin: 0 0 7px; text-transform: uppercase; }
+.ulif-section-kicker--keep-case { text-transform: none; letter-spacing: .06em; }
 .ulif-welcome h1 { font-size: clamp(30px, 3.2vw, 48px); font-weight: 800; letter-spacing: -.045em; line-height: 1; margin: 0 0 10px; }
 .ulif-welcome h1 span { color: var(--ulif-orange); }
 .ulif-welcome > div:first-child > p:last-child { color: var(--ulif-muted); font-size: 13px; margin: 0; }

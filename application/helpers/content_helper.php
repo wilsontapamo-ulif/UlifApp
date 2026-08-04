@@ -58,6 +58,9 @@ if (!function_exists('db_text_translation_map')) {
             // --- FAQ / ACCORDÉON LINKS TRANSLATION ---
             // Exemple demandé : « Quelles sont les cibles de ULiF ? »
             // Hypothèse: ces textes existent en FR en base et on veut les afficher en EN côté frontend.
+            'Quelles sont les cibles de ulif.app ?' => 'What are the targets of ulif.app?',
+            'Quelles sont les cibles de ulif.app' => 'What are the targets of ulif.app',
+            'Quelles sont les cibles de ulif.app . Toute personne désireuse d\'atteindre la liberté financière.' => 'What are the targets of ulif.app ? Any person who wants to reach financial freedom.',
             'Quelles sont les cibles de ULiF ?' => 'What are the targets of ulif.app?',
             'Quelles sont les cibles de ULiF' => 'What are the targets of ulif.app',
             'Quelles sont les cibles de ULiF . Toute personne désireuse d\'atteindre la liberté financière.' => 'What are the targets of ulif.app ? Any person who wants to reach financial freedom.',

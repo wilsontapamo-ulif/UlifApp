@@ -3930,7 +3930,7 @@ background-color: #E09620; /* suzy tache mobapp 45 — Orange charte CTA */
 
     font-weight: 600;
 
-    text-transform: uppercase;
+    text-transform: none !important; /* Garde « ulif.app » en minuscules */
 
     letter-spacing: 0.06em;
 
@@ -5851,7 +5851,7 @@ background-color: #E09620; /* suzy tache mobapp 45 — Orange charte CTA */
     font-size: clamp(.65rem, 1.6vw, .8rem);
     font-weight: 600;
     letter-spacing: .12em;
-    text-transform: uppercase;
+    text-transform: none; /* Garde « ulif.app » en minuscules si présent dans le badge auth */
 }
 
 .ulif-auth-card-head h2 {
@@ -6360,7 +6360,7 @@ background-color: #E09620; /* suzy tache mobapp 45 — Orange charte CTA */
     font-size: .72rem;
     font-weight: 800;
     letter-spacing: .13em;
-    text-transform: uppercase;
+    text-transform: none; /* Garde « ulif.app » en minuscules dans le tagline auth */
 }
 
 .ulif-auth-visual-copy h1 {
@@ -11753,7 +11753,7 @@ body
     font-size: clamp(0.65rem, 1.6vw, 0.8rem);
     font-weight: 600;
     letter-spacing: 0.12em;
-    text-transform: uppercase;
+    text-transform: none !important; /* Impératif : ulif.app ne doit jamais passer en majuscules */
     padding: 0.35rem 1rem;
     border-radius: 30px;
     margin-bottom: 0.24rem;

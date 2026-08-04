@@ -62,7 +62,7 @@ if ($mobile_header_title_space !== false) {
                         <?php if (!empty($mobile_header_notifications)): foreach ($mobile_header_notifications as $mobile_notification): ?>
                         <a href="<?=site_url($mobile_header_messages_route)?>" role="menuitem" class="ulif_mobile_notification_item">
                             <span><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'messages-solid')); ?></span>
-                            <div><strong><?=htmlspecialchars(localized_db_field($mobile_notification, 'libelle'), ENT_QUOTES, 'UTF-8')?></strong><small><?=!empty($mobile_notification->date_envoi) ? date('d/m/Y', strtotime($mobile_notification->date_envoi)) : 'Ulif'?></small></div>
+                            <div><strong><?=htmlspecialchars(localized_db_field($mobile_notification, 'libelle'), ENT_QUOTES, 'UTF-8')?></strong><small><?=!empty($mobile_notification->date_envoi) ? date('d/m/Y', strtotime($mobile_notification->date_envoi)) : 'ulif.app'?></small></div>
                         </a>
                         <?php endforeach; else: ?>
                         <p class="ulif_mobile_notification_empty"><?=htmlspecialchars(t('topbar_no_messages'), ENT_QUOTES, 'UTF-8')?></p>

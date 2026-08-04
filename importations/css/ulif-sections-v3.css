@@ -124,6 +124,14 @@ body.ulif-page-home .ulif-coverflow-header__title {
     max-width: min(92%, 28rem);
     white-space: normal;
     line-height: 1.35;
+    text-transform: none !important; /* Garde « ulif.app » en minuscules */
+}
+
+.partner_v2 .ulif-coverflow-header__badge,
+.partner_v3 .ulif-coverflow-header__badge,
+.section_faq_home .ulif-coverflow-header__badge,
+.section_faq_v2 .ulif-coverflow-header__badge {
+    text-transform: none !important; /* Garde « ulif.app » en minuscules */
 }
 
 body.ulif-page-home .ulif-coverflow-header__text {

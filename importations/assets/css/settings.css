@@ -305,7 +305,7 @@
 }
 
 .ulif_settings_identity_card::after {
-    content: "ULIF / MEMBER";
+    content: "ulif.app / member";
     position: absolute;
     right: -34px;
     bottom: 76px;
@@ -317,7 +317,7 @@
 }
 
 .ulif_settings_identity_card--platform::after {
-    content: "ULIF / PLATFORM";
+    content: "ulif.app / platform";
 }
 
 .ulif_settings_identity_card__eyebrow {
