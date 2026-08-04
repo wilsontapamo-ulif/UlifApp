@@ -1,4 +1,8 @@
-<?php $this->load->view('templates/auth_toast'); ?>
+<?php
+$ulif_google_auth_enabled = false;
+$ulif_facebook_auth_enabled = false;
+$this->load->view('templates/auth_toast');
+?>
 <main class="ulif-auth-shell">
     <section class="ulif-auth-panel">
         <div class="ulif-auth-panel-inner">
@@ -41,8 +45,12 @@
 
                     <div class="ulif-auth-divider"><span><?=t("con_or_continue_with")?></span></div>
                     <div class="ulif-social-row">
+                        <?php if ($ulif_google_auth_enabled): ?>
                         <button type="button" class="ulif-social-btn"><i class="fa fa-google"></i><span><?=t("con_social_google")?></span></button>
+                        <?php endif; ?>
+                        <?php if ($ulif_facebook_auth_enabled): ?>
                         <button type="button" class="ulif-social-btn"><i class="fa fa-facebook"></i><span><?=t("con_social_facebook")?></span></button>
+                        <?php endif; ?>
                         <button type="button" class="ulif-social-btn"><i class="fa fa-apple"></i><span><?=t("con_social_apple")?></span></button>
                     </div>
 

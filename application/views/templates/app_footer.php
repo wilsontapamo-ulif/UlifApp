@@ -1,3 +1,4 @@
+<?php $ulif_footer_placeholder_links_enabled = false; ?>
 <footer class="ulif_site_footer">
     <div class="app_footer">
         <div class="container">
@@ -12,8 +13,10 @@
                     <div class="row ulif_footer_links_row">
                         <div class="col-6 col-md-3">
                             <h3 class="titre_footer"><?=t("program")?></h3>
+                            <?php if ($ulif_footer_placeholder_links_enabled): ?>
                             <p class="box_lien_footer"><a href="#" class="lien_footer"><?=t("all_programs")?></a></p>
                             <p class="box_lien_footer"><a href="#" class="lien_footer"><?=t("download_app")?></a></p>
+                            <?php endif; ?>
                             <p class="box_lien_footer"><a href="<?=base_url().$lg.'/inscription/'?>" class="lien_footer"><?=t("become_member")?></a></p>
                         </div>
                         <div class="col-6 col-md-3">
@@ -24,8 +27,10 @@
                         </div>
                         <div class="col-6 col-md-3">
                             <h3 class="titre_footer"><?=t("events")?></h3>
+                            <?php if ($ulif_footer_placeholder_links_enabled): ?>
                             <p class="box_lien_footer"><a href="#" class="lien_footer"><?=t("school_en")?></a></p>
                             <p class="box_lien_footer"><a href="#" class="lien_footer">Transform-Action</a></p>
+                            <?php endif; ?>
                             <p class="box_lien_footer"><a href="<?=base_url().$lg.'/events/'?>" class="lien_footer"><?=t("seminars")?></a></p>
                         </div>
                         <div class="col-6 col-md-3">
