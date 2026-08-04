@@ -124,14 +124,6 @@
     letter-spacing: 0.04em;
 }
 
-.ulif_cat_hero__choice {
-    margin: 0 0 8px;
-    color: var(--ulif-cat-muted);
-    font-size: clamp(0.92rem, 1.7vw, 1.05rem);
-    font-weight: 600;
-    line-height: 1.45;
-}
-
 .ulif_cat_hero__title {
     margin: 0 0 14px;
     color: var(--ulif-cat-ink);
@@ -420,8 +412,9 @@
 
 .ulif_cat_book__ribbon {
     position: absolute;
+    top: 10px;
     left: 10px;
-    bottom: 10px;
+    bottom: auto;
     z-index: 1;
     padding: 5px 10px;
     border-radius: 999px;
@@ -430,6 +423,7 @@
     font-size: 0.65rem;
     font-weight: 800;
     letter-spacing: 0.02em;
+    text-transform: none;
     pointer-events: none;
 }
 
@@ -535,7 +529,41 @@
     flex: 0 0 auto;
 }
 
+/* ——— Empty ——— */
+.ulif_cat_empty {
+    padding: 48px 24px;
+    border: 1px dashed rgba(224, 150, 32, 0.35);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.7);
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.ulif_cat_empty i {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--ulif-cat-orange);
+    font-size: 2rem;
+}
+
+.ulif_cat_empty strong {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+}
+
+.ulif_cat_empty p {
+    margin: 0 auto 18px;
+    max-width: 28rem;
+    color: var(--ulif-cat-muted);
+}
+
 /* ——— Autres catégories ——— */
+.ulif_cat_others {
+    margin-top: 40px;
+    padding-top: 8px;
+}
+
 .ulif_cat_others h2 {
     margin: 0 0 14px;
     font-size: 1.2rem;
@@ -572,34 +600,6 @@
     color: var(--ulif-cat-orange-dark) !important;
     transform: translateY(-1px);
     text-decoration: none !important;
-}
-
-/* ——— Empty ——— */
-.ulif_cat_empty {
-    padding: 48px 24px;
-    border: 1px dashed rgba(224, 150, 32, 0.35);
-    border-radius: 22px;
-    background: rgba(255, 255, 255, 0.7);
-    text-align: center;
-}
-
-.ulif_cat_empty i {
-    display: block;
-    margin-bottom: 12px;
-    color: var(--ulif-cat-orange);
-    font-size: 2rem;
-}
-
-.ulif_cat_empty strong {
-    display: block;
-    margin-bottom: 8px;
-    font-size: 1.1rem;
-}
-
-.ulif_cat_empty p {
-    margin: 0 auto 18px;
-    max-width: 28rem;
-    color: var(--ulif-cat-muted);
 }
 
 /* ——— Responsive ——— */

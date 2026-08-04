@@ -40,7 +40,7 @@ $ulif_cat_shop_url = base_url() . $ulif_cat_lg . '/shop/';
 $ulif_cat_connexion_url = base_url() . $ulif_cat_lg . '/connexion';
 $ulif_cat_placeholder = base_url('importations/assets/img/ulif/service.png');
 ?>
-<link rel="stylesheet" href="<?= base_url('importations/assets/css/category-detail.css') ?>?v=20260804f">
+<link rel="stylesheet" href="<?= base_url('importations/assets/css/category-detail.css') ?>?v=20260804g">
 
 <main class="ulif_cat" data-ulif-cat-page aria-labelledby="ulif-cat-title">
     <div class="ulif_cat_inner">
@@ -55,7 +55,6 @@ $ulif_cat_placeholder = base_url('importations/assets/img/ulif/service.png');
                     <i class="fa fa-bookmark" aria-hidden="true"></i>
                     <?= htmlspecialchars(t('cat_detail_eyebrow'), ENT_QUOTES, 'UTF-8') ?>
                 </span>
-                <p class="ulif_cat_hero__choice"><?= htmlspecialchars(t('cat_detail_choice_label'), ENT_QUOTES, 'UTF-8') ?></p>
                 <h1 id="ulif-cat-title" class="ulif_cat_hero__title"><?= htmlspecialchars($ulif_cat_name, ENT_QUOTES, 'UTF-8') ?></h1>
                 <p class="ulif_cat_hero__desc"><?= htmlspecialchars($ulif_cat_desc, ENT_QUOTES, 'UTF-8') ?></p>
                 <div class="ulif_cat_hero__actions">
@@ -169,7 +168,7 @@ $ulif_cat_placeholder = base_url('importations/assets/img/ulif/service.png');
                                     onerror="this.onerror=null;this.src='<?= htmlspecialchars($ulif_cat_placeholder, ENT_QUOTES, 'UTF-8') ?>';"
                                 >
                                 <span class="ulif_cat_book__ribbon<?= $book_is_free ? ' is-free' : '' ?>">
-                                    <?= htmlspecialchars($book_is_free ? t('access_free') : t('access_pay'), ENT_QUOTES, 'UTF-8') ?>
+                                    <?= htmlspecialchars($book_is_free ? t('library_free') : t('library_subscription'), ENT_QUOTES, 'UTF-8') ?>
                                 </span>
                             </a>
                             <div class="ulif_cat_book__body">
