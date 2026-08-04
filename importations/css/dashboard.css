@@ -189,7 +189,9 @@
 .ulif-button--subscribe { background: var(--ulif-orange); border: 1px solid #cf7e0a; border-radius: 14px; box-shadow: 0 12px 28px rgba(229,150,24,.36), inset 0 1px rgba(255,255,255,.3); color: #fff; margin: 0; min-height: 58px; overflow: hidden; padding: 8px 56px 8px 20px; position: relative; text-align: center; text-shadow: 0 1px 2px rgba(91,48,2,.3); transition: background .2s ease, box-shadow .2s ease, transform .2s ease; width: 100%; }
 .ulif-button--subscribe::before { background: linear-gradient(90deg, transparent, rgba(255,255,255,.42), transparent); content: ""; height: 1px; left: 8%; position: absolute; right: 8%; top: 2px; }
 .ulif-button--subscribe:hover, .ulif-button--subscribe:focus-visible { background: var(--ulif-orange-dark); box-shadow: 0 15px 32px rgba(195,113,8,.42), inset 0 1px rgba(255,255,255,.26); color: #fff; outline: 0; transform: translateY(-2px); }
-.ulif-button--subscribe > span { display: block; font-size: 14px; font-weight: 900; letter-spacing: .01em; }
+.ulif-button--subscribe > span { display: block; font-size: 14px; font-weight: 900; letter-spacing: .01em; line-height: 1.15; }
+.ulif-button--subscribe > span strong { display: block; font-size: 14px; line-height: 1.15; margin: 0; }
+.ulif-button--subscribe > span small { display: block; font-size: 8px; font-weight: 800; left: 20px; letter-spacing: .055em; line-height: 1.2; opacity: .84; position: absolute; right: 56px; text-transform: uppercase; top: calc(50% + 10px); }
 .ulif-button--subscribe > .ulif-icon { background: rgba(255,255,255,.17); border: 1px solid rgba(255,255,255,.42); border-radius: 50%; color: #fff; height: 34px; margin: 0; padding: 9px; position: absolute; right: 11px; transition: background .2s ease, transform .2s ease; width: 34px; }
 .ulif-button--subscribe:hover > .ulif-icon, .ulif-button--subscribe:focus-visible > .ulif-icon { transform: translateX(2px); }
 .ulif-button--dark { background: var(--ulif-orange); color: #fff!important; }
@@ -354,7 +356,8 @@
     .ulif-plan-meta .ulif-button { margin: 0; width: 100%; }
     .ulif-plan-card.is-free .ulif-plan-meta, .ulif-plan-card.is-expired .ulif-plan-meta { grid-template-columns: 1fr; }
     .ulif-button--subscribe { min-height: 49px; padding: 6px 46px 6px 16px; }
-    .ulif-button--subscribe > span { font-size: 12px; }
+    .ulif-button--subscribe > span, .ulif-button--subscribe > span strong { font-size: 12px; }
+    .ulif-button--subscribe > span small { font-size: 7px; left: 16px; right: 46px; top: calc(50% + 8px); }
     .ulif-button--subscribe > .ulif-icon { height: 29px; right: 9px; width: 29px; }
     .ulif-plan-card.is-active .ulif-plan-meta { grid-template-columns: auto auto minmax(0, 1fr); }
     .ulif-plan-card.is-active .ulif-button--glass { min-height: 39px; padding: 0 12px; white-space: nowrap; }

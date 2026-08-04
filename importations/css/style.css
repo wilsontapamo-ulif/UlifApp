@@ -6230,7 +6230,7 @@ background-color: #E09620; /* suzy tache mobapp 45 — Orange charte CTA */
 }
 
 .ulif-auth-toast.is-visible .ulif-auth-toast__progress {
-    animation: ulifAuthToastProgress var(--ulif-auth-toast-duration, 4s) linear forwards;
+    animation: ulifAuthToastProgress var(--ulif-auth-toast-duration, 7s) linear forwards;
 }
 
 @keyframes ulifAuthToastProgress {
@@ -13145,7 +13145,7 @@ body.ulif-page-home .section_categories.ulif-section-fit
 
 .ulif-app-toast.is-visible .ulif-app-toast__progress
 {
-    animation: ulifAppToastProgress var(--ulif-app-toast-duration, 5s) linear forwards;
+    animation: ulifAppToastProgress var(--ulif-app-toast-duration, 9s) linear forwards;
 }
 
 @keyframes ulifAppToastProgress
