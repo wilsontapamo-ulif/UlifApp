@@ -44,11 +44,11 @@ $ulif_shop_gadgets = isset($gadgets) && is_array($gadgets) ? $gadgets : [];
                                 <a
                                     href="<?= base_url() . $ulif_shop_lg . '/product/' . $module->data_id ?>"
                                     class="lien_categorie ulif-coverflow__card ulif-coverflow__card--book"
-                                    aria-label="<?= htmlspecialchars($module->titre_module, ENT_QUOTES, 'UTF-8') ?>"
+                                    aria-label="<?= htmlspecialchars(localized_db_field($module, 'titre_module'), ENT_QUOTES, 'UTF-8') ?>"
                                 >
                                     <img
                                         src="<?= htmlspecialchars(media_url($module->img_module), ENT_QUOTES, 'UTF-8') ?>"
-                                        alt="<?= htmlspecialchars($module->titre_module, ENT_QUOTES, 'UTF-8') ?>"
+                                        alt="<?= htmlspecialchars(localized_db_field($module, 'titre_module'), ENT_QUOTES, 'UTF-8') ?>"
                                         class="ulif-coverflow__img ulif-coverflow__img--book"
                                         loading="lazy"
                                         onerror="this.onerror=null;this.src='<?= htmlspecialchars(base_url('importations/assets/img/ulif/service.png'), ENT_QUOTES, 'UTF-8') ?>';"

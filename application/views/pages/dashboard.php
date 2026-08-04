@@ -91,7 +91,7 @@ $current_lesson_title = '';
 if (!empty($dashboard_current_lesson)) {
     foreach (array('titre_lesson', 'titre_lecon', 'titre', 'libelle') as $lesson_field) {
         if (!empty($dashboard_current_lesson->{$lesson_field})) {
-            $current_lesson_title = $dashboard_current_lesson->{$lesson_field};
+            $current_lesson_title = localized_db_field($dashboard_current_lesson, $lesson_field);
             break;
         }
     }
@@ -100,7 +100,7 @@ if ($current_lesson_title === '' && $current_module) {
     $current_lesson_title = t("dash_module_on") . ' ' . max(1, (int) $current_module->niveau_progression) . ' ' . t("dash_module_of") . ' ' . max(1, (int) $current_module->nb_lesson);
 }
 $date_formatter = class_exists('IntlDateFormatter')
-    ? new IntlDateFormatter('fr_FR', IntlDateFormatter::LONG, IntlDateFormatter::NONE)
+    ? new IntlDateFormatter((get_instance()->config->item('language_abbr') === 'en' ? 'en_US' : 'fr_FR'), IntlDateFormatter::LONG, IntlDateFormatter::NONE)
     : null;
 ?>
 
@@ -123,7 +123,7 @@ $date_formatter = class_exists('IntlDateFormatter')
                     <span class="ulif-search-status" role="status" aria-live="polite"><?=t("dash_search_status")?></span>
                     <span class="ulif-search-count" aria-hidden="true"></span>
                 </div>
-                <div class="ulif-search-list" role="listbox" aria-label="Suggestions de formations"></div>
+                <div class="ulif-search-list" role="listbox" aria-label="<?=t("dash_search_suggestions_aria")?>"></div>
                 <button type="submit" class="ulif-search-all" hidden>
                     <span><?=t("dash_view_all_results")?></span>
                     <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'arrow')); ?>
@@ -201,7 +201,7 @@ $date_formatter = class_exists('IntlDateFormatter')
                     <a href="<?=site_url('u/paiements')?>" class="ulif-button ulif-button--glass"><?=t("dash_manage_plan")?> <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'arrow')); ?></a>
                 <?php else: ?>
                     <div><small><?=t("dash_plan_current")?></small><strong><?=$subscription_expired ? t("dash_inactive") : t("dash_free")?></strong></div>
-                    <button type="button" class="ulif-button ulif-button--subscribe" data-toggle="modal" data-target="#annuel"><span><strong><?=t("dash_subscribe_annual")?></strong>  <small><?=t("dash_unlock_modules")?></small></span><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'arrow')); ?></button>
+                    <button type="button" class="ulif-button ulif-button--subscribe" data-toggle="modal" data-target="#annuel"><span><strong><?=t("dash_subscribe_annual")?></strong><small><?=t("dash_unlock_modules")?></small></span><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'arrow')); ?></button>
                 <?php endif; ?>
             </div>
         </article>
@@ -212,7 +212,7 @@ $date_formatter = class_exists('IntlDateFormatter')
                 <span class="ulif-round-icon"><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'flame')); ?></span>
             </div>
             <div class="ulif-week-calendar">
-                <?php $day_names = array('L', 'M', 'M', 'J', 'V', 'S', 'D'); foreach ($week_days as $index => $week_day): ?>
+                <?php $day_names = explode('|', t("dash_day_names")); foreach ($week_days as $index => $week_day): ?>
                     <div class="ulif-day <?=$week_day['active'] ? 'is-active' : ''?> <?=$week_day['date']->format('Y-m-d') === date('Y-m-d') ? 'is-today' : ''?>">
                         <span><?=(int) $week_day['date']->format('d')?></span><small><?=$day_names[$index]?></small>
                     </div>
@@ -233,7 +233,7 @@ $date_formatter = class_exists('IntlDateFormatter')
                     </a>
                     <div class="ulif-current-course-copy<?=$current_progress >= 100 ? ' is-completed' : ''?>">
                         <span class="ulif-course-label"><?=$current_progress >= 100 ? t("dash_completed") : t("dash_in_progress")?></span>
-                        <h3><?=htmlspecialchars($current_module->titre_module, ENT_QUOTES, 'UTF-8')?></h3>
+                        <h3><?=htmlspecialchars(localized_db_field($current_module, 'titre_module'), ENT_QUOTES, 'UTF-8')?></h3>
                         <p class="ulif-trainer"><?=t("dash_trainer")?></p>
                         <?php if ($current_progress >= 100): ?>
                             <div class="ulif-course-complete-message" role="status">
@@ -307,7 +307,7 @@ $date_formatter = class_exists('IntlDateFormatter')
             <div class="ulif-section-header"><div><span class="ulif-section-kicker"><?=t("dash_go_further")?></span><h2><?=t("dash_to_discover")?></h2></div><a href="<?=site_url('u/courses')?>"><?=t("dash_view_courses")?></a></div>
             <div class="ulif-mini-courses">
                 <?php foreach (array_slice($suggested_courses, 0, 3) as $course): ?>
-                    <a href="<?=base_url().$lg.'/f/'.$course->id_module?>"><img src="<?=htmlspecialchars($course->img_module, ENT_QUOTES, 'UTF-8')?>" alt=""><span><strong><?=htmlspecialchars($course->titre_module, ENT_QUOTES, 'UTF-8')?></strong><small><?=t("dash_trainer")?></small></span><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'arrow')); ?></a>
+                    <a href="<?=base_url().$lg.'/f/'.$course->id_module?>"><img src="<?=htmlspecialchars($course->img_module, ENT_QUOTES, 'UTF-8')?>" alt=""><span><strong><?=htmlspecialchars(localized_db_field($course, 'titre_module'), ENT_QUOTES, 'UTF-8')?></strong><small><?=t("dash_trainer")?></small></span><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'arrow')); ?></a>
                 <?php endforeach; ?>
             </div>
         </article>
@@ -406,15 +406,15 @@ $date_formatter = class_exists('IntlDateFormatter')
             activeSearchIndex = -1;
 
             if (!results.length) {
-                searchStatus.textContent = 'Aucun module trouvé pour « ' + query + ' »';
-                searchCount.textContent = '0 résultat';
-                renderSearchFeedback('Essayez un autre nom de module ou une catégorie.', false);
+                searchStatus.textContent = <?=json_encode(sprintf(t("dash_search_no_results_js"), ''))?>.replace('«  »', '« ' + query + ' »');
+                searchCount.textContent = <?=json_encode(t("dash_search_zero_results"))?>;
+                renderSearchFeedback(<?=json_encode(t("dash_search_try_another_js"))?>, false);
                 searchAllButton.hidden = true;
                 return;
             }
 
-            searchStatus.textContent = 'Suggestions pour « ' + query + ' »';
-            searchCount.textContent = results.length + (results.length === 1 ? ' résultat' : ' résultats');
+            searchStatus.textContent = <?=json_encode(sprintf(t("dash_search_suggestions_js"), ''))?>.replace('«  »', '« ' + query + ' »');
+            searchCount.textContent = results.length + (results.length === 1 ? ' ' + <?=json_encode(t("dash_search_result_js"))?> : ' ' + <?=json_encode(t("dash_search_results_js"))?>);
             searchAllButton.hidden = false;
 
             results.forEach(function (result, index) {
@@ -438,10 +438,10 @@ $date_formatter = class_exists('IntlDateFormatter')
                 var title = document.createElement('strong');
                 appendHighlightedText(title, result.title, query);
                 var categories = document.createElement('small');
-                appendHighlightedText(categories, (result.categories || []).join(' · ') || 'Formation ulif.app', query);
+                appendHighlightedText(categories, (result.categories || []).join(' · ') || <?=json_encode(t("dash_search_training_js"))?>, query);
                 var access = document.createElement('span');
                 access.className = 'ulif-search-item-access';
-                access.textContent = result.access || 'Formation';
+                access.textContent = result.access || <?=json_encode(t("dash_search_access_training_js"))?>;
                 copy.appendChild(title);
                 copy.appendChild(categories);
                 copy.appendChild(access);
@@ -483,10 +483,10 @@ $date_formatter = class_exists('IntlDateFormatter')
             }
 
             setSearchOpen(true);
-            searchStatus.textContent = 'Recherche en cours…';
+            searchStatus.textContent = <?=json_encode(t("dash_search_searching_js"))?>;
             searchCount.textContent = '';
             searchAllButton.hidden = true;
-            renderSearchFeedback('Nous cherchons les modules les plus proches.', true);
+            renderSearchFeedback(<?=json_encode(t("dash_search_in_progress_js"))?>, true);
 
             searchTimer = window.setTimeout(function () {
                 var requestId = ++searchRequestId;
@@ -506,9 +506,9 @@ $date_formatter = class_exists('IntlDateFormatter')
                     })
                     .catch(function (error) {
                         if (error.name === 'AbortError' || requestId !== searchRequestId) { return; }
-                        searchStatus.textContent = 'La recherche instantanée est indisponible';
+                        searchStatus.textContent = <?=json_encode(t("dash_search_unavailable_js"))?>;
                         searchCount.textContent = '';
-                        renderSearchFeedback('Validez avec Entrée pour lancer la recherche complète.', false);
+                        renderSearchFeedback(<?=json_encode(t("dash_search_press_enter_js"))?>, false);
                         searchAllButton.hidden = false;
                     });
             }, 220);
@@ -590,8 +590,8 @@ $date_formatter = class_exists('IntlDateFormatter')
                         image.removeAttribute('src');
                     }
                     image.alt = '';
-                    titleNode.textContent = favorite.title || 'Formation ulif.app';
-                    metaNode.textContent = 'Favori';
+                    titleNode.textContent = favorite.title || <?=json_encode(t("dash_search_training_js"))?>;
+                    metaNode.textContent = <?=json_encode(t("dash_favorite_js"))?>;
                     copyNode.appendChild(titleNode);
                     copyNode.appendChild(metaNode);
                     link.appendChild(image);

@@ -2663,3 +2663,71 @@ $lang["cat_detail_other_categories"] = "Explore other categories";
 $lang["cat_detail_empty_title"] = "No books in this category yet";
 $lang["cat_detail_empty_text"] = "No book has been published here yet. Browse the shop to continue.";
 $lang["admin_chart_courses"] = "Course popularity chart";
+
+// ============================================================
+// Courses page (courses.php) - Additional keys
+// ============================================================
+$lang["courses_hours"] = "h";
+$lang["courses_author"] = "T. G. SONFFO";
+
+// ============================================================
+// Follow page (follow.php) - Course reader additional keys
+// ============================================================
+$lang["follow_lesson_on"] = "Lesson";
+$lang["follow_lesson_of"] = "of";
+$lang["follow_open_outline"] = "Open outline";
+$lang["follow_close_outline"] = "Close outline";
+$lang["follow_my_trainings"] = "My trainings";
+$lang["follow_current_training"] = "Current training";
+$lang["follow_lessons_count"] = "lessons";
+$lang["follow_progress_label"] = "progress";
+$lang["follow_hours_label"] = "hours";
+$lang["follow_outline_title"] = "Outline";
+$lang["follow_lesson_short"] = "Lesson";
+$lang["follow_hide_outline"] = "Hide outline";
+$lang["follow_no_format"] = "No format available for this lesson.";
+$lang["follow_i_finished"] = "I'm done";
+$lang["follow_course_support"] = "Course material";
+$lang["follow_fullscreen"] = "View fullscreen";
+$lang["follow_fullscreen_title"] = "Fullscreen";
+$lang["follow_video_progress"] = "Video progress";
+$lang["follow_mute"] = "Mute";
+$lang["follow_audio_version"] = "Audio version of the lesson";
+$lang["follow_select_format"] = "Select an available format to start reading.";
+$lang["follow_lesson_navigation"] = "Lesson navigation";
+$lang["follow_previous"] = "Previous";
+$lang["follow_next"] = "Next";
+$lang["follow_first_lesson"] = "First lesson";
+$lang["follow_last_lesson"] = "Last lesson";
+$lang["follow_discussion"] = "Discussion";
+$lang["follow_comments"] = "Comments";
+$lang["follow_messages_count"] = "messages";
+$lang["follow_team_ulif"] = "ulif.app Team";
+$lang["follow_2h_ago"] = "2 hours ago";
+$lang["follow_comment_hint"] = "Feel free to note your questions during this lesson. You can find them here.";
+$lang["follow_you"] = "You";
+$lang["follow_now"] = "Now";
+$lang["follow_comment_space"] = "Your space to discuss around the lesson.";
+$lang["follow_add_comment"] = "Add a comment";
+$lang["follow_write_comment"] = "Write a comment...";
+$lang["follow_send_comment"] = "Send comment";
+$lang["follow_coming_soon"] = "Coming soon";
+
+// ============================================================
+// Dashboard page (dashboard.php) - Additional JS keys
+// ============================================================
+$lang["dash_search_suggestions_aria"] = "Training suggestions";
+$lang["dash_search_no_results_js"] = "No module found for « %s »";
+$lang["dash_search_zero_results"] = "0 result";
+$lang["dash_search_try_another_js"] = "Try another module name or category.";
+$lang["dash_search_suggestions_js"] = "Suggestions for « %s »";
+$lang["dash_search_result_js"] = "result";
+$lang["dash_search_results_js"] = "results";
+$lang["dash_search_training_js"] = "ulif.app training";
+$lang["dash_search_access_training_js"] = "Training";
+$lang["dash_search_searching_js"] = "Searching…";
+$lang["dash_search_in_progress_js"] = "We are looking for the closest modules.";
+$lang["dash_search_unavailable_js"] = "Instant search unavailable";
+$lang["dash_search_press_enter_js"] = "Press Enter to launch a full search.";
+$lang["dash_favorite_js"] = "Favorite";
+$lang["dash_day_names"] = "M|T|W|T|F|S|S";

@@ -26,13 +26,13 @@ foreach ($ulif_stats_modules_raw as $ulif_stats_mod) {
         $ulif_stats_completed++;
     }
 
-    $ulif_stats_chart_labels[] = $ulif_stats_mod->titre_module;
+    $ulif_stats_chart_labels[] = localized_db_field($ulif_stats_mod, 'titre_module');
     $ulif_stats_chart_progress[] = $pct;
     $ulif_stats_chart_notes[] = $note;
 
     $ulif_stats_rows[] = [
         'id' => (int) $ulif_stats_mod->id_module,
-        'title' => $ulif_stats_mod->titre_module,
+        'title' => localized_db_field($ulif_stats_mod, 'titre_module'),
         'date' => date('d/m/Y', strtotime($ulif_stats_mod->date_achat)),
         'date_full' => date('d-m-Y H:i:s', strtotime($ulif_stats_mod->date_achat)),
         'last_activity_ts' => strtotime($ulif_stats_mod->date_achat),
@@ -276,7 +276,7 @@ $ulif_stats_least = array_slice($ulif_stats_least, 0, 5);
                                 <td>
                                     <div class="ulif_stats_ranking_title_cell">
                                         <i class="fa fa-book" aria-hidden="true"></i>
-                                        <strong><?= htmlspecialchars($rubrique->titre_module, ENT_QUOTES, 'UTF-8') ?></strong>
+                                        <strong><?= htmlspecialchars(localized_db_field($rubrique, 'titre_module'), ENT_QUOTES, 'UTF-8') ?></strong>
                                     </div>
                                 </td>
                                 <td>
@@ -330,7 +330,7 @@ $ulif_stats_least = array_slice($ulif_stats_least, 0, 5);
                     <article class="ulif_stats_ranking_mobile_card">
                         <div class="ulif_stats_ranking_mobile_card__top">
                             <span class="ulif_stats_rank_badge"><?= $i++ ?></span>
-                            <strong><?= htmlspecialchars($rubrique->titre_module, ENT_QUOTES, 'UTF-8') ?></strong>
+                            <strong><?= htmlspecialchars(localized_db_field($rubrique, 'titre_module'), ENT_QUOTES, 'UTF-8') ?></strong>
                         </div>
                         <div class="ulif_stats_ranking_mobile_card__meta">
                             <span><i class="fa fa-calendar" aria-hidden="true"></i> <?= date('d-m-Y H:i', strtotime($rubrique->date_achat)) ?></span>

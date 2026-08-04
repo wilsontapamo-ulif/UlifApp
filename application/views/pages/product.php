@@ -1,7 +1,7 @@
 <?php
 $product_is_account_layout = !empty($product_in_account_layout);
 $product_favorite_owner = ($product_is_account_layout && !empty($_SESSION['id_user'])) ? 'user-' . (int) $_SESSION['id_user'] : 'guest';
-$product_title = trim((string) $module->titre_module);
+$product_title = trim((string) localized_db_field($module, 'titre_module'));
 $product_category = !empty($module->libelle_cat) ? trim((string) $module->libelle_cat) : t('library_uncategorized');
 $product_description_source = !empty($module->description_module) ? $module->description_module : (!empty($module->resume_module) ? $module->resume_module : '');
 $product_description = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags((string) $product_description_source), ENT_QUOTES, 'UTF-8')));
@@ -212,7 +212,7 @@ $product_formats = array(
                                 <?php
                                 $lesson_number = $lesson_index + 1;
                                 $lesson_position = !empty($product_lesson->position) ? (int) $product_lesson->position : $lesson_number;
-                                $lesson_title = !empty($product_lesson->titre) ? trim((string) $product_lesson->titre) : t('product_lesson') . ' ' . $lesson_number;
+                                $lesson_title = !empty($product_lesson->titre) ? trim((string) localized_db_field($product_lesson, 'titre')) : t('product_lesson') . ' ' . $lesson_number;
                                 $lesson_follow_url = base_url() . $lg . '/f/' . rawurlencode((string) $module->id_module) . '/' . rawurlencode((string) $lesson_position) . '/1';
                                 ?>
                                 <li>
@@ -314,7 +314,7 @@ $product_formats = array(
                 <div class="ulif-product-related-grid">
                     <?php foreach ($product_related as $related_item): ?>
                         <?php
-                        $related_title = trim((string) $related_item->titre_module);
+                        $related_title = trim((string) localized_db_field($related_item, 'titre_module'));
                         $related_image = !empty($related_item->img_module) ? trim((string) $related_item->img_module) : base_url() . 'applogo.jpg';
                         if (!preg_match('#^(?:https?:)?//#i', $related_image) && strpos($related_image, 'data:') !== 0) {
                             $related_image = base_url() . ltrim($related_image, '/');

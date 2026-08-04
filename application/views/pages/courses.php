@@ -15,7 +15,7 @@ foreach ($courses_source as $course_item) {
     }
 
     $course_identity = isset($course_item->id_module) ? (string) $course_item->id_module : spl_object_hash($course_item);
-    $course_category_label = !empty($course_item->libelle_cat) ? trim((string) $course_item->libelle_cat) : t('library_uncategorized');
+    $course_category_label = !empty($course_item->libelle_cat) ? trim((string) localized_db_field($course_item, 'libelle_cat')) : t('library_uncategorized');
     if (!isset($courses_categories[$course_category_label])) {
         $courses_categories[$course_category_label] = 'category-' . substr(md5($course_category_label), 0, 10);
     }
@@ -90,9 +90,9 @@ unset($_SESSION['resultat_c'], $_SESSION['resultat_c_count'], $_SESSION['resulta
     <section class="ulif-courses-grid" id="courses-library-grid" aria-label="<?=htmlspecialchars(t('all_courses'), ENT_QUOTES, 'UTF-8')?>">
         <?php foreach ($courses_visible as $course_item): ?>
             <?php
-            $course_title = trim((string) $course_item->titre_module);
+            $course_title = trim((string) localized_db_field($course_item, 'titre_module'));
             $course_identity = isset($course_item->id_module) ? (string) $course_item->id_module : spl_object_hash($course_item);
-            $course_category_label = !empty($course_item->libelle_cat) ? trim((string) $course_item->libelle_cat) : t('library_uncategorized');
+            $course_category_label = !empty($course_item->libelle_cat) ? trim((string) localized_db_field($course_item, 'libelle_cat')) : t('library_uncategorized');
             $course_category_keys = isset($courses_module_categories[$course_identity]) ? implode(' ', array_keys($courses_module_categories[$course_identity])) : $courses_categories[$course_category_label];
             $course_product_url = base_url() . $lg . '/product/' . rawurlencode((string) $course_item->data_id);
             $course_follow_url = base_url() . $lg . '/f/' . rawurlencode((string) $course_item->id_module);
@@ -115,13 +115,13 @@ unset($_SESSION['resultat_c'], $_SESSION['resultat_c_count'], $_SESSION['resulta
                 </a>
                 <div class="ulif-course-card-body">
                     <div class="ulif-course-card-meta">
-                        <span><i class="fa fa-clock-o" aria-hidden="true"></i> <?=htmlspecialchars($course_duration, ENT_QUOTES, 'UTF-8')?> h</span>
+                        <span><i class="fa fa-clock-o" aria-hidden="true"></i> <?=htmlspecialchars($course_duration, ENT_QUOTES, 'UTF-8')?> <?=t('courses_hours')?></span>
                         <span><i class="fa fa-globe" aria-hidden="true"></i> <?=htmlspecialchars(t('online'), ENT_QUOTES, 'UTF-8')?></span>
                     </div>
                     <a class="ulif-course-card-title" href="<?=htmlspecialchars($course_product_url, ENT_QUOTES, 'UTF-8')?>">
                         <h2><?=htmlspecialchars($course_title, ENT_QUOTES, 'UTF-8')?></h2>
                     </a>
-                    <p class="ulif-course-card-author"><?=htmlspecialchars(t('by'), ENT_QUOTES, 'UTF-8')?> <strong>T. G. SONFFO</strong></p>
+                    <p class="ulif-course-card-author"><?=htmlspecialchars(t('by'), ENT_QUOTES, 'UTF-8')?> <strong><?=htmlspecialchars(t('courses_author'), ENT_QUOTES, 'UTF-8')?></strong></p>
                     <div class="ulif-course-card-actions">
                         <a class="ulif-learning-primary" href="<?=htmlspecialchars($course_follow_url, ENT_QUOTES, 'UTF-8')?>">
                             <i class="fa fa-play" aria-hidden="true"></i>

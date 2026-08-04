@@ -28,10 +28,10 @@
                     <div class="ulif-coverflow__track"> <?php /* Piste des slides */ ?>
                         <?php $ulif_coverflow_i = 0; foreach ($modules as $module): ?>
                             <div class="ulif-coverflow__slide" data-ulif-coverflow-slide="<?=$ulif_coverflow_i?>">
-                                <a href="<?=base_url().$lg.'/product/'.$module->data_id?>" class="lien_categorie ulif-coverflow__card ulif-coverflow__card--book" aria-label="<?=htmlspecialchars($module->titre_module, ENT_QUOTES, 'UTF-8')?>">
+                                <a href="<?=base_url().$lg.'/product/'.$module->data_id?>" class="lien_categorie ulif-coverflow__card ulif-coverflow__card--book" aria-label="<?=htmlspecialchars(localized_db_field($module, 'titre_module'), ENT_QUOTES, 'UTF-8')?>">
                                     <img
                                         src="<?=$module->img_module?>"
-                                        alt="<?=htmlspecialchars($module->titre_module, ENT_QUOTES, 'UTF-8')?>"
+                                        alt="<?=htmlspecialchars(localized_db_field($module, 'titre_module'), ENT_QUOTES, 'UTF-8')?>"
                                         class="ulif-coverflow__img ulif-coverflow__img--book"
                                         loading="lazy"
                                     >

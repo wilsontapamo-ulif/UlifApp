@@ -5681,7 +5681,7 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
 
     {
 
-        redirect("f/".$id_param.'/'.$id_param2.'/'.$id_param3);
+        redirect(base_url().$this->lg."/f/".$id_param.'/'.$id_param2.'/'.$id_param3);
 
     }
 
@@ -5909,7 +5909,7 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
 
 
 
-                redirect("f/".$new_data["id_module"].'/'.$data["position"].'/0');
+                redirect(base_url().$this->lg."/f/".$new_data["id_module"].'/'.$data["position"].'/0');
 
                 return;
 

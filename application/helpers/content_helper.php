@@ -27,6 +27,9 @@ if (!function_exists('normalize_db_text_key')) {
         $plain = html_entity_decode(strip_tags((string) $text), ENT_QUOTES, 'UTF-8');
         $plain = preg_replace('/\s+/u', ' ', trim($plain));
 
+        // Normaliser les apostrophes courbes (U+2019, U+2018) en apostrophes droites
+        $plain = str_replace(array("\xe2\x80\x99", "\xe2\x80\x98"), "'", $plain);
+
         return $plain;
     }
 }
@@ -65,6 +68,14 @@ if (!function_exists('db_text_translation_map')) {
             'Quelles sont les cibles de ULiF' => 'What are the targets of ulif.app',
             'Quelles sont les cibles de ULiF . Toute personne désireuse d\'atteindre la liberté financière.' => 'What are the targets of ulif.app ? Any person who wants to reach financial freedom.',
             'Toute personne désireuse d\'atteindre la liberté financière.' => 'Any person who wishes to achieve financial freedom.',
+
+            // --- MODULE TITLES & DESCRIPTIONS (from database) ---
+            'SIX CHOSES ESSENTIELLES QU\'UN ENTREPRENEUR DOIT ABSOLUMENT MAÎTRISER' => 'SIX ESSENTIAL THINGS AN ENTREPRENEUR MUST ABSOLUTELY MASTER',
+            'HUIT RAISONS POUR LESQUELLES VOUS DEVEZ ABSOLUMENT SORTIR DE DETTES' => 'EIGHT REASONS WHY YOU MUST ABSOLUTELY GET OUT OF DEBT',
+            'LIBERTÉ FINANCIÈRE ET LEADERSHIP-SERVITEUR' => 'FINANCIAL FREEDOM AND SERVANT LEADERSHIP',
+            'Chaque homme porte la forme entière de l\'humaine condition » disait Montaigne. Notre caractère multidimensionnel est donc avéré. Mais la diversité et l\'inconnu se résument très souvent en un mot : la connaissance. l\'un des principes fondamentaux de l\'entr' => 'Every man carries the entire form of the human condition, said Montaigne. Our multidimensional nature is therefore proven. But diversity and the unknown very often come down to one word: knowledge. one of the fundamental principles of entr',
+            'Chaque homme porte la forme entière de l\'humaine condition » disait Montaigne. Notre caractère multidimensionnel est donc avéré. Mais la diversité et l\'inconnu se résument très souvent en un mot : la connaissance.' => 'Every man carries the entire form of the human condition, said Montaigne. Our multidimensional nature is therefore proven. But diversity and the unknown very often come down to one word: knowledge.',
+            'La littératie (ou éducation) financière consiste à se doter des connaissances et des outils nécessaires pour bien comprendre l\'importance de la gestion des finances personnelles, ce qu\'il est avantageux de faire le plus tôt possible dans la vie.' => 'Financial literacy (or education) consists of acquiring the knowledge and tools needed to fully understand the importance of managing personal finances, which is best done as early as possible in life.',
         ];
     }
 }
@@ -99,13 +110,16 @@ if (!function_exists('localized_db_text')) {
 
         // 2. Essayer de remplacer dans le HTML à partir de la map statique
         $translated = $text;
+        // Normaliser aussi les apostrophes du texte source pour la recherche partielle
+        $translated_normalized = normalize_db_text_key($translated);
         uksort($map, function ($a, $b) {
             return strlen($b) - strlen($a);
         });
 
         foreach ($map as $source => $target) {
-            if (stripos($translated, $source) !== false) {
+            if (stripos($translated_normalized, $source) !== false) {
                 $translated = str_ireplace($source, $target, $translated);
+                $translated_normalized = str_ireplace($source, $target, $translated_normalized);
             }
         }
 
