@@ -1664,11 +1664,23 @@ class Methods extends REST_Controller
 
             $data = $this->admin_model->get_categorie_data_id($new_data["data_id"]);
 
-
+            if (!$data) {
+                if ($web) {
+                    $this->session->set_flashdata('message', t('no_data'));
+                    $_SESSION["message_prive"] = t("no_data");
+                    redirect("a/acategories");
+                    return;
+                }
+                $this->reponse->body = t('no_data');
+                $this->reponse->code = "104";
+                $this->reponse->status = "failed";
+                $this->response($this->reponse, REST_Controller::HTTP_OK);
+                return;
+            }
 
 //            upload de l'image de la rubrique
 
-            if ($_FILES["image"]["size"] > 0)
+            if (isset($_FILES["image"]) && (int) $_FILES["image"]["size"] > 0)
 
             {
 
@@ -1678,7 +1690,7 @@ class Methods extends REST_Controller
 
 
 
-                if ($data->img_cat != null) {
+                if ($data && $data->img_cat != null) {
 
                     $data->img_cat = str_replace($this->adresse, "", $data->img_cat);
 

@@ -96,8 +96,12 @@ class MY_Lang extends CI_Lang
                 /* remove the invalid abbreviation */
                 $URI->uri_string = preg_replace("|^\/?$uri_abbr\/?|", '', $URI->uri_string);
 
-                /* redirect */
-                header('Location: '.$config['base_url'].$index_page.$URI->uri_string.$query_suffix);
+                /* redirect — conserver la méthode HTTP (POST multipart, etc.) */
+                $redirect_status = (isset($_SERVER['REQUEST_METHOD'])
+                    && !in_array(strtoupper((string) $_SERVER['REQUEST_METHOD']), array('GET', 'HEAD'), true))
+                    ? 307
+                    : 302;
+                header('Location: '.$config['base_url'].$index_page.$URI->uri_string.$query_suffix, true, $redirect_status);
                 exit;
             }
 
@@ -151,12 +155,20 @@ class MY_Lang extends CI_Lang
 
                 if (strlen($lang_abbr) == 2) {
 
-                    /* remove invalid abbreviation */
-                    $URI->uri_string = preg_replace("|^\/?$lang_abbr|", '', $URI->uri_string);
+                    /* Ne pas retirer les racines d’app (a/u/p/…) prises pour des codes langue */
+                    $app_uri_roots = array('a', 'u', 'p', 'f', 'c', 'l', 'r');
+                    if (!in_array(strtolower($lang_abbr), $app_uri_roots, true)) {
+                        /* remove invalid abbreviation */
+                        $URI->uri_string = preg_replace("|^\/?$lang_abbr|", '', $URI->uri_string);
+                    }
                 }
 
-                /* redirect */
-                header('Location: '.$config['base_url'].$index_page.$URI->uri_string.$query_suffix);
+                /* redirect — conserver la méthode HTTP (POST multipart, etc.) */
+                $redirect_status = (isset($_SERVER['REQUEST_METHOD'])
+                    && !in_array(strtoupper((string) $_SERVER['REQUEST_METHOD']), array('GET', 'HEAD'), true))
+                    ? 307
+                    : 302;
+                header('Location: '.$config['base_url'].$index_page.$URI->uri_string.$query_suffix, true, $redirect_status);
                 exit;
             }
 

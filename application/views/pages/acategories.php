@@ -3,9 +3,9 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 $categories_list = (!empty($categories) && is_array($categories)) ? $categories : [];
 $categories_count = count($categories_list);
-$cat_create_url = base_url('a/cat_create');
-$update_action = base_url('a/update_categorie');
-$add_action = base_url('a/add_categorie');
+$cat_create_url = site_url('a/cat_create');
+$update_action = site_url('a/update_categorie');
+$add_action = site_url('a/add_categorie');
 ?>
 <link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/settings.css' ?>?v=20260731j">
 <link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/admin-categories.css' ?>?v=20260731c">
@@ -203,7 +203,7 @@ $add_action = base_url('a/add_categorie');
                     $delay = min(80 + ($i * 40), 360);
                     $label_esc = htmlspecialchars($label, ENT_QUOTES, 'UTF-8');
                     $modal_id_esc = htmlspecialchars($modal_id, ENT_QUOTES, 'UTF-8');
-                    $edit_url = base_url('a/cat_update/' . rawurlencode($data_id));
+                    $edit_url = site_url('a/cat_update/' . rawurlencode($data_id));
                 ?>
                     <article class="ulif_acat_card ulif_settings_reveal" style="--ulif-settings-delay: <?= (int) $delay ?>ms;">
                         <div class="ulif_acat_card__media">

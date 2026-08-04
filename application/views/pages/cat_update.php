@@ -11,8 +11,8 @@ $img = ($has_cat && !empty($categorie->img_cat)) ? (string) $categorie->img_cat 
 $data_id = ($has_cat && !empty($categorie->data_id)) ? (string) $categorie->data_id : '';
 
 $form_action = $is_create
-    ? base_url('a/add_categorie')
-    : base_url('a/cat_update/update_categorie');
+    ? site_url('a/add_categorie')
+    : site_url('a/cat_update/update_categorie');
 
 $page_badge = $is_create ? t('acategories_create_badge') : t('acategories_update_badge');
 $page_title = $is_create ? t('acategories_create_title') : t('acategories_update_title');
@@ -41,7 +41,7 @@ $image_label = $is_create ? t('acategories_choose_image') : t('acategories_repla
 
             <header class="ulif_settings_hero ulif_settings_reveal" style="--ulif-settings-delay: 0ms;">
                 <div class="ulif_settings_hero__copy">
-                    <a class="ulif_acat_back" href="<?= base_url('a/acategories') ?>">
+                    <a class="ulif_acat_back" href="<?= site_url('a/acategories') ?>">
                         <i class="fa fa-arrow-left" aria-hidden="true"></i>
                         <span><?= t('acategories_back_list') ?></span>
                     </a>
@@ -118,7 +118,7 @@ $image_label = $is_create ? t('acategories_choose_image') : t('acategories_repla
                     <input type="hidden" name="web" value="1">
 
                     <div class="ulif_acat_form__actions">
-                        <a class="ulif_settings_btn ulif_settings_btn--ghost" href="<?= base_url('a/acategories') ?>">
+                        <a class="ulif_settings_btn ulif_settings_btn--ghost" href="<?= site_url('a/acategories') ?>">
                             <?= t('acategories_cancel') ?>
                         </a>
                         <button type="submit" class="ulif_settings_btn ulif_settings_btn--primary">
