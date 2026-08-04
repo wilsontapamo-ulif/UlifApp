@@ -1710,6 +1710,13 @@ class Methods extends REST_Controller
 
                 }
 
+                if ($data && !empty($data->img_cat_min)) {
+                    $old_min = str_replace($this->adresse, "", $data->img_cat_min);
+                    if (is_file($old_min) && $old_min !== (isset($data->img_cat) ? $data->img_cat : '')) {
+                        unlink($old_min);
+                    }
+                }
+
 
 
                 $adresse = base_url();
@@ -2272,48 +2279,42 @@ class Methods extends REST_Controller
 
      */
 
-    function resizing($chemin="")
-
+    function resizing($chemin = "")
     {
+        $chemin = ltrim(str_replace('\\', '/', (string) $chemin), '/');
+        if ($chemin === '' || !is_file($chemin)) {
+            return $chemin;
+        }
 
-        $nom = explode("/", $chemin);
+        $pathInfo = pathinfo($chemin);
+        $filename = isset($pathInfo['filename']) ? $pathInfo['filename'] : 'image';
+        $extension = isset($pathInfo['extension']) ? strtolower($pathInfo['extension']) : 'jpg';
+        $new = 'uploads/articles/' . $filename . '_min.' . $extension;
 
-        $i = count($nom)-1;
+        $this->image_lib->clear();
 
-        $new = 'uploads/articles/'.$nom[$i];
-
-        $config['image_library'] = 'gd2';
-
-        $config['source_image'] = $chemin;
-
-        $config['new_image'] = $new;
-
-        $config['create_thumb'] = FALSE;
-
-        $config['maintain_ratio'] = TRUE;
-
-        $config['width']         = 300;
-
-        $config['height']       = 300;
+        $config = array(
+            'image_library'  => 'gd2',
+            'source_image'   => $chemin,
+            'new_image'      => $new,
+            'create_thumb'   => FALSE,
+            'maintain_ratio' => TRUE,
+            'width'          => 300,
+            'height'         => 300,
+            'quality'        => '90%',
+        );
 
         $this->image_lib->initialize($config);
 
-
-
-        if ( ! $this->image_lib->resize())
-
-        {
-
-//            echo "Fail<br/>";
-
-            echo $this->image_lib->display_errors();
-
+        if (!$this->image_lib->resize()) {
+            log_message('error', 'resizing failed: ' . $this->image_lib->display_errors('', ''));
+            $this->image_lib->clear();
+            return $chemin;
         }
 
+        $this->image_lib->clear();
 
-
-        return $new;
-
+        return is_file($new) ? $new : $chemin;
     }
 
 
@@ -2326,48 +2327,43 @@ class Methods extends REST_Controller
 
      */
 
-    function resizing2($chemin="", $dossier="categories")
-
+    function resizing2($chemin = "", $dossier = "categories")
     {
+        $chemin = ltrim(str_replace('\\', '/', (string) $chemin), '/');
+        if ($chemin === '' || !is_file($chemin)) {
+            return $chemin;
+        }
 
-        $nom = explode("/", $chemin);
+        $pathInfo = pathinfo($chemin);
+        $filename = isset($pathInfo['filename']) ? $pathInfo['filename'] : 'image';
+        $extension = isset($pathInfo['extension']) ? strtolower($pathInfo['extension']) : 'jpg';
+        // Miniature séparée : ne plus écraser l'original en 300×300
+        $new = 'uploads/' . trim($dossier, '/') . '/' . $filename . '_min.' . $extension;
 
-        $i = count($nom)-1;
+        $this->image_lib->clear();
 
-        $new = 'uploads/'.$dossier.'/'.$nom[$i];
-
-        $config['image_library'] = 'gd2';
-
-        $config['source_image'] = $chemin;
-
-        $config['new_image'] = $new;
-
-        $config['create_thumb'] = FALSE;
-
-        $config['maintain_ratio'] = TRUE;
-
-        $config['width']         = 300;
-
-        $config['height']       = 300;
+        $config = array(
+            'image_library'  => 'gd2',
+            'source_image'   => $chemin,
+            'new_image'      => $new,
+            'create_thumb'   => FALSE,
+            'maintain_ratio' => TRUE,
+            'width'          => 300,
+            'height'         => 300,
+            'quality'        => '90%',
+        );
 
         $this->image_lib->initialize($config);
 
-
-
-        if ( ! $this->image_lib->resize())
-
-        {
-
-//            echo "Fail<br/>";
-
-            echo $this->image_lib->display_errors();
-
+        if (!$this->image_lib->resize()) {
+            log_message('error', 'resizing2 failed: ' . $this->image_lib->display_errors('', ''));
+            $this->image_lib->clear();
+            return $chemin;
         }
 
+        $this->image_lib->clear();
 
-
-        return $new;
-
+        return is_file($new) ? $new : $chemin;
     }
 
 
