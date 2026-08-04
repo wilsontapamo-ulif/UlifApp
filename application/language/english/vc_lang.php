@@ -336,7 +336,7 @@ $lang["description_citation"] = "Entrepreneurial education is our passion. We le
 
 
 
-$lang["sub_title_citation_2"] = "Action beats perfection";
+$lang["sub_title_citation_2"] = "Action beats perfection.";
 
 
 
@@ -344,7 +344,7 @@ $lang["description_citation_2"] = "Every day is an opportunity to grow. At ulif.
 
 
 
-$lang["sub_title_citation_3"] = "Invest in yourself";
+$lang["sub_title_citation_3"] = "Invest in yourself.";
 
 
 
