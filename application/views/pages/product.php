@@ -7,10 +7,10 @@ $product_description_source = !empty($module->description_module) ? $module->des
 $product_description = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags((string) $product_description_source), ENT_QUOTES, 'UTF-8')));
 $product_long_description_source = !empty($module->resume_module) ? $module->resume_module : $product_description_source;
 $product_long_description = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags((string) $product_long_description_source), ENT_QUOTES, 'UTF-8')));
-$product_image = !empty($module->img_module) ? trim((string) $module->img_module) : base_url() . 'applogo.jpg';
-if (!preg_match('#^(?:https?:)?//#i', $product_image) && strpos($product_image, 'data:') !== 0) {
-    $product_image = base_url() . ltrim($product_image, '/');
-}
+$product_image = media_url(
+    !empty($module->img_module) ? $module->img_module : null,
+    base_url('applogo.jpg')
+);
 
 $product_safe_content_url = function ($value) {
     $url = trim(html_entity_decode((string) $value, ENT_QUOTES, 'UTF-8'));
@@ -353,7 +353,7 @@ $product_formats = array(
             </div>
             <div class="modal-body p-0">
                 <div id="product-preview-body" class="ulif-product-preview-body is-frame">
-                    <iframe id="product-preview-frame" class="ulif-product-preview-frame" title="<?=htmlspecialchars(t('product_preview'), ENT_QUOTES, 'UTF-8')?>" sandbox="allow-scripts allow-forms allow-popups allow-presentation" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+                    <iframe id="product-preview-frame" class="ulif-product-preview-frame" title="<?=htmlspecialchars(t('product_preview'), ENT_QUOTES, 'UTF-8')?>" sandbox="allow-scripts allow-forms allow-popups allow-presentation" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture"></iframe>
                     <video id="product-video-player" class="ulif-product-video-player" controls playsinline preload="metadata" controlsList="nodownload"></video>
                     <audio id="product-audio-player" class="ulif-product-audio-player" controls preload="metadata" controlsList="nodownload"></audio>
                 </div>
@@ -399,6 +399,7 @@ $product_formats = array(
         image: <?=json_encode($product_image)?>,
         url: <?=json_encode($product_url)?>
     };
+    var appBaseUrl = <?=json_encode(rtrim(base_url(), '/') . '/')?>;
     var copy = {
         favoriteAdd: <?=json_encode(t('product_add_favorite'))?>,
         favoriteRemove: <?=json_encode(t('product_remove_favorite'))?>,
@@ -518,7 +519,22 @@ $product_formats = array(
     async function getShareImageFile() {
         if (!window.fetch || !window.File || !product.image) { return null; }
         try {
-            var response = await window.fetch(product.image, { credentials: 'same-origin' });
+            var imageUrl = String(product.image);
+            var uploadsMatch = imageUrl.match(/(?:https?:\/\/[^/\s]+\/)?(uploads\/[^\s?#]+)/i);
+            if (uploadsMatch) {
+                imageUrl = appBaseUrl + uploadsMatch[1];
+            }
+
+            var absolute = new URL(imageUrl, window.location.href);
+            // Same-origin only — avoids CORS console errors on remote CDNs
+            if (absolute.origin !== window.location.origin) {
+                return null;
+            }
+
+            var response = await window.fetch(absolute.href, {
+                credentials: 'same-origin',
+                mode: 'same-origin'
+            });
             if (!response.ok) { return null; }
             var blob = await response.blob();
             if (blob.type.indexOf('image/') !== 0) { return null; }

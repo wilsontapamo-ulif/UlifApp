@@ -2755,40 +2755,44 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
 
     // Accès à la page des modules par catégorie
 
-    public function r_get($data_id_cat="shop")
-
+    public function r_get($data_id_cat = "shop")
     {
+        $categorie = $this->admin_model->get_categorie_data_id($data_id_cat);
 
+        // Éviter show_404() : Pages/not_found redirige les admins vers a/adashboard.
+        if (!$categorie || (!empty($categorie->deleted) && (int) $categorie->deleted === 1)) {
+            $this->session->set_flashdata('message', t('cat_detail_empty_title'));
+            redirect($this->lg . '/shop');
+            return;
+        }
 
+        $cat_name = !empty($categorie->libelle_cat) ? trim((string) $categorie->libelle_cat) : 'ulif.app';
+        $modules = $this->admin_model->get_modules_by_cat($data_id_cat, 0, 100);
+        $other_categories = $this->admin_model->get_categories(0, 24);
 
-        $data["title"] = "La Boutique ulif.app";
-
-        $data["categorie"] = $this->admin_model->get_categorie_data_id($data_id_cat);
-
-        $data["modules"] = $this->admin_model->get_modules_by_cat($data_id_cat, 0, 100);
-
-        $data["gadgets"] = $this->admin_model->get_gadgets(0, 100);
-
+        $data["title"] = $cat_name . " · ulif.app";
+        $data["og_title"] = $cat_name;
+        $data["og_description"] = !empty($categorie->description_cat)
+            ? trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags((string) $categorie->description_cat), ENT_QUOTES, 'UTF-8')))
+            : t('cat_detail_default_desc');
+        if (!empty($categorie->img_cat)) {
+            $data["og_image"] = $categorie->img_cat;
+        } elseif (!empty($categorie->img_cat_min)) {
+            $data["og_image"] = $categorie->img_cat_min;
+        }
+        $data["categorie"] = $categorie;
+        $data["modules"] = is_array($modules) ? $modules : array();
+        $data["other_categories"] = is_array($other_categories) ? $other_categories : array();
+        $data["is_logged_in"] = isset($_SESSION["id_user"]);
         $data["lg"] = $this->lg;
-
         $data["footer"] = $this->footer;
 
-
-
         $this->load->view('templates/header', $data);
-
         $this->load->view('templates/menu_principal');
-
-        $this->load->view('pages/shop_c');
-
+        $this->load->view('pages/category_detail', $data);
         $this->load->view('templates/app_footer');
-
         $this->load->view('templates/footer');
-
         return;
-
-
-
     }
 
 

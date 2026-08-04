@@ -156,7 +156,7 @@ $reader_initials = strtoupper($reader_initials);
                     <button type="button" class="ulif-reader-fullscreen" id="reader-fullscreen" aria-label="Afficher en plein écran" title="Plein écran"><i class="fa fa-expand" aria-hidden="true"></i></button>
                 </div>
                 <div class="ulif-reader-media-stage" id="reader-media-stage">
-                    <iframe id="reader-frame" title="Support de cours" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+                    <iframe id="reader-frame" title="Support de cours" allow="autoplay; fullscreen; picture-in-picture"></iframe>
                     <video id="reader-video" controls controlsList="nodownload" playsinline preload="metadata"></video>
                     <div class="ulif-reader-video-controls" id="reader-video-controls" role="group" aria-label="<?=t("follow_video_controls")?>" hidden>
                         <button type="button" id="reader-video-play" aria-label="<?=t("follow_play_video")?>"><i class="fa fa-play" aria-hidden="true"></i></button>

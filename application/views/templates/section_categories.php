@@ -28,7 +28,7 @@
                     <div class="ulif-coverflow__track"> <?php /* Piste des slides */ ?>
                         <?php $ulif_coverflow_i = 0; foreach ($categories as $rubrique): ?>
                             <div class="ulif-coverflow__slide" data-ulif-coverflow-slide="<?=$ulif_coverflow_i?>">
-                                <a href="<?=$lg.'/r/'.$rubrique->data_id?>" class="lien_categorie ulif-coverflow__card">
+                                <a href="<?=base_url().$lg.'/r/'.$rubrique->data_id?>" class="lien_categorie ulif-coverflow__card">
                                     <img
                                         src="<?=$rubrique->img_cat?>"
                                         alt="<?=htmlspecialchars($rubrique->libelle_cat, ENT_QUOTES, 'UTF-8')?>"

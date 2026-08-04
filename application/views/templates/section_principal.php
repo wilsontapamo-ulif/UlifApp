@@ -168,7 +168,7 @@
 
                     <div class="embed-responsive embed-responsive-16by9 image_accueil hero_video_frame">
 
-                        <iframe class="embed-responsive-item cadre_video hero_cadre_video" src="about:blank" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                        <iframe class="embed-responsive-item cadre_video hero_cadre_video" src="about:blank" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"></iframe>
 
                     </div>
 

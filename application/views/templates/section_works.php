@@ -31,8 +31,7 @@ $ulif_works_steps = [
                     data-ulif-works-video="rbR_hhP7QX4"
                     src="about:blank"
                     title="<?= htmlspecialchars(strip_tags(t('titre_works')), ENT_QUOTES, 'UTF-8') ?>"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowfullscreen></iframe>
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"></iframe>
             </div>
         </div>
 

@@ -2617,3 +2617,40 @@ $lang["admin_dashboard_overview"] = "Aperçu du tableau de bord";
 $lang["admin_chart_revenue"] = "Graphique des revenus";
 $lang["admin_chart_users"] = "Graphique de croissance des utilisateurs";
 $lang["admin_chart_courses"] = "Graphique de popularité des cours";
+
+// ============================================================
+// Page détail catégorie (/r/{data_id}) — category_detail.php
+// ============================================================
+$lang["cat_detail_eyebrow"] = "Catégorie ulif.app";
+$lang["cat_detail_choice_label"] = "Vous avez choisi la catégorie";
+$lang["cat_detail_choice_html"] = "Vous avez choisi la catégorie %s";
+$lang["cat_detail_default_desc"] = "Explorez les livres et formations associés pour progresser vers la liberté financière.";
+$lang["cat_detail_back_shop"] = "Retour à la boutique";
+$lang["cat_detail_browse_books"] = "Voir les livres";
+$lang["cat_detail_see_all_shop"] = "Toute la boutique";
+$lang["cat_detail_stats_label"] = "Chiffres de la catégorie";
+$lang["cat_detail_book_singular"] = "livre disponible";
+$lang["cat_detail_book_plural"] = "livres disponibles";
+$lang["cat_detail_free_access"] = "accès gratuits";
+$lang["cat_detail_premium_access"] = "avec abonnement";
+$lang["cat_detail_perk1_title"] = "Sélection ciblée";
+$lang["cat_detail_perk1_text"] = "Chaque livre de cette catégorie répond à un objectif concret de progression.";
+$lang["cat_detail_perk2_title"] = "Multi-formats";
+$lang["cat_detail_perk2_text"] = "PDF, audio, vidéo, ePub et PowerPoint pour apprendre à votre rythme.";
+$lang["cat_detail_perk3_title"] = "Passage à l’action";
+$lang["cat_detail_perk3_text"] = "Des contenus conçus pour transformer la théorie en décisions utiles.";
+$lang["cat_detail_books_title"] = "Livres de cette catégorie";
+$lang["cat_detail_books_subtitle"] = "Choisissez un ouvrage, consultez la fiche, puis commencez la lecture.";
+$lang["cat_detail_marquee_rtl"] = "À la une";
+$lang["cat_detail_marquee_ltr"] = "À découvrir";
+$lang["cat_detail_scroll_hint"] = "Faites glisser pour voir plus de livres";
+$lang["cat_detail_filter_label"] = "Filtrer les livres";
+$lang["cat_detail_filter_all"] = "Tous";
+$lang["cat_detail_filter_empty"] = "Aucun livre ne correspond à ce filtre.";
+$lang["cat_detail_login_to_read"] = "Se connecter pour lire";
+$lang["cat_detail_login_required"] = "Connectez-vous d’abord pour commencer la lecture.";
+$lang["cat_detail_nudge_title"] = "Prêt à ouvrir un livre ?";
+$lang["cat_detail_nudge_text"] = "Créez votre compte ou connectez-vous pour démarrer la lecture et suivre votre progression sur ulif.app.";
+$lang["cat_detail_other_categories"] = "Explorer d’autres catégories";
+$lang["cat_detail_empty_title"] = "Aucun livre dans cette catégorie";
+$lang["cat_detail_empty_text"] = "Aucun livre n’est encore publié ici. Parcourez la boutique pour continuer.";
