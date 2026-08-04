@@ -283,9 +283,10 @@ class StripePaymentController extends CI_Controller {
             if ($checkout_session->payment_status === 'paid'
                 && $this->finalize_checkout_session($checkout_session)) {
                 unset($_SESSION['stripe_checkout_session_id']);
+                $this->session->set_flashdata('message_type', 'success');
                 $this->session->set_flashdata(
                     'message',
-                    "Paiement confirmé. Votre abonnement est maintenant actif."
+                    "Félicitations ! Votre paiement est confirmé et votre abonnement est maintenant actif."
                 );
             } else {
                 $this->session->set_flashdata(

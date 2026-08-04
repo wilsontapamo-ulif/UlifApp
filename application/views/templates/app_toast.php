@@ -10,12 +10,12 @@ if ($ulif_toast_message !== ''):
         $ulif_toast_message_lower = function_exists('mb_strtolower')
             ? mb_strtolower($ulif_toast_message, 'UTF-8')
             : strtolower($ulif_toast_message);
-        if (strpos($ulif_toast_message_lower, 'abonnement') !== false || strpos($ulif_toast_message_lower, 'souscri') !== false || strpos($ulif_toast_message_lower, 'expir') !== false) {
-            $ulif_toast_type = 'warning';
-        } elseif (strpos($ulif_toast_message_lower, 'succ') !== false || strpos($ulif_toast_message_lower, 'félicitation') !== false || strpos($ulif_toast_message_lower, 'bravo') !== false) {
+        if (strpos($ulif_toast_message_lower, 'succ') !== false || strpos($ulif_toast_message_lower, 'félicitation') !== false || strpos($ulif_toast_message_lower, 'bravo') !== false || strpos($ulif_toast_message_lower, 'confirmé') !== false) {
             $ulif_toast_type = 'success';
         } elseif (strpos($ulif_toast_message_lower, 'erreur') !== false || strpos($ulif_toast_message_lower, 'échou') !== false || strpos($ulif_toast_message_lower, 'introuvable') !== false) {
             $ulif_toast_type = 'error';
+        } elseif (strpos($ulif_toast_message_lower, 'abonnement') !== false || strpos($ulif_toast_message_lower, 'souscri') !== false || strpos($ulif_toast_message_lower, 'expir') !== false) {
+            $ulif_toast_type = 'warning';
         } else {
             $ulif_toast_type = 'info';
         }
@@ -29,7 +29,7 @@ if ($ulif_toast_message !== ''):
     );
 ?>
 <div class="ulif-app-toast-region" aria-live="polite" aria-atomic="true">
-    <aside class="ulif-app-toast ulif-app-toast--<?=$ulif_toast_type?>" role="<?=$ulif_toast_type === 'error' ? 'alert' : 'status'?>" data-app-toast data-duration="5000">
+    <aside class="ulif-app-toast ulif-app-toast--<?=$ulif_toast_type?>" role="<?=$ulif_toast_type === 'error' ? 'alert' : 'status'?>" data-app-toast data-duration="9000">
         <span class="ulif-app-toast__icon" aria-hidden="true"><i class="fa <?=$ulif_toast_icons[$ulif_toast_type]?>"></i></span>
         <div class="ulif-app-toast__content"><p><?=htmlspecialchars($ulif_toast_message, ENT_QUOTES, 'UTF-8')?></p></div>
         <button type="button" class="ulif-app-toast__close" data-app-toast-close aria-label="Fermer"><i class="fa fa-times" aria-hidden="true"></i></button>
@@ -40,7 +40,7 @@ if ($ulif_toast_message !== ''):
 (function () {
     var toast = document.querySelector('[data-app-toast]');
     if (!toast) { return; }
-    var duration = parseInt(toast.getAttribute('data-duration'), 10) || 5000;
+    var duration = parseInt(toast.getAttribute('data-duration'), 10) || 9000;
     var closeButton = toast.querySelector('[data-app-toast-close]');
     var dismissed = false;
     var timer;

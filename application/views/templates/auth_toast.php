@@ -53,7 +53,7 @@ if ($ulif_auth_message !== ''):
     <aside class="ulif-auth-toast ulif-auth-toast--<?=htmlspecialchars($ulif_auth_type, ENT_QUOTES, 'UTF-8')?>"
         role="<?=htmlspecialchars($ulif_auth_role, ENT_QUOTES, 'UTF-8')?>"
         data-auth-toast
-        data-duration="4000">
+        data-duration="7000">
         <span class="ulif-auth-toast__icon" aria-hidden="true">
             <i class="fa <?=htmlspecialchars($ulif_auth_icons[$ulif_auth_type], ENT_QUOTES, 'UTF-8')?>"></i>
         </span>
