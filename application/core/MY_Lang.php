@@ -48,14 +48,16 @@ class MY_Lang extends CI_Lang
             return;
         }
 
-        // Les webhooks sont des endpoints machine : Stripe ne suit pas les
-        // redirections de langue et n'envoie pas forcément Accept-Language.
-        // Ils doivent donc atteindre directement leur contrôleur.
+        // Les callbacks Stripe sont des endpoints techniques. Le webhook ne
+        // suit pas les redirections et le retour Checkout doit conserver son
+        // identifiant de session : ils atteignent directement le contrôleur.
         $request_uri = trim((string) $URI->uri_string, '/');
-        if ($request_uri === 'stripe/webhook') {
+        $is_stripe_callback = $request_uri === 'stripe/webhook'
+            || preg_match('#^stripe_success(?:/|$)#', $request_uri) === 1;
+        if ($is_stripe_callback) {
             $config['language'] = $lang_uri_abbr[$default_abbr];
             $config['language_abbr'] = $default_abbr;
-            log_message('debug', 'Language_Identifier Class Initialized (Stripe webhook)');
+            log_message('debug', 'Language_Identifier Class Initialized (Stripe callback)');
             return;
         }
 
