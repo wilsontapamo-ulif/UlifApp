@@ -7,7 +7,7 @@
     var toasts = document.querySelectorAll('[data-auth-toast]');
 
     Array.prototype.forEach.call(toasts, function (toast) {
-        var duration = parseInt(toast.getAttribute('data-duration'), 10) || 4000;
+        var duration = parseInt(toast.getAttribute('data-duration'), 10) || 7000;
         var closeButton = toast.querySelector('[data-auth-toast-close]');
         var dismissed = false;
         toast.style.setProperty('--ulif-auth-toast-duration', duration + 'ms');

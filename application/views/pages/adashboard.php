@@ -368,7 +368,7 @@
                 toast.classList.add("is-visible");
             }, 100);
 
-            window.setTimeout(dismissToast, 5200);
+            window.setTimeout(dismissToast, 8000);
 
             if (closeButton) {
                 closeButton.addEventListener("click", dismissToast);

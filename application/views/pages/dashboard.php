@@ -201,7 +201,7 @@ $date_formatter = class_exists('IntlDateFormatter')
                     <a href="<?=site_url('u/paiements')?>" class="ulif-button ulif-button--glass"><?=t("dash_manage_plan")?> <?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'arrow')); ?></a>
                 <?php else: ?>
                     <div><small><?=t("dash_plan_current")?></small><strong><?=$subscription_expired ? t("dash_inactive") : t("dash_free")?></strong></div>
-                    <button type="button" class="ulif-button ulif-button--subscribe" data-toggle="modal" data-target="#annuel"><span><strong><?=t("dash_subscribe_annual")?></strong><small><?=t("dash_unlock_modules")?></small></span><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'arrow')); ?></button>
+                    <button type="button" class="ulif-button ulif-button--subscribe" data-toggle="modal" data-target="#annuel"><span><strong><?=t("dash_subscribe_annual")?></strong>  <small><?=t("dash_unlock_modules")?></small></span><?php $this->load->view('templates/partials/ulif_icon', array('icon_name' => 'arrow')); ?></button>
                 <?php endif; ?>
             </div>
         </article>
