@@ -71,6 +71,7 @@ if (!empty($user->prenom)) { $reader_initials .= substr($user->prenom, 0, 1); }
 if (!empty($user->nom)) { $reader_initials .= substr($user->nom, 0, 1); }
 if ($reader_initials === '') { $reader_initials = 'U'; }
 $reader_initials = strtoupper($reader_initials);
+$reader_comments_enabled = false;
 ?>
 
 <link rel="stylesheet" href="<?=import_url('css/course-reader.css')?>?v=20260731a">
@@ -195,6 +196,7 @@ $reader_initials = strtoupper($reader_initials);
                 <?php endif; ?>
             </nav>
 
+            <?php if ($reader_comments_enabled): ?>
             <section class="ulif-reader-comments" aria-labelledby="reader-comments-title">
                 <div class="ulif-reader-comments-heading"><div><span>Discussion</span><h2 id="reader-comments-title">Commentaires</h2></div><span class="ulif-reader-comment-count">2 messages</span></div>
                 <div class="ulif-reader-comment-list">
@@ -208,6 +210,7 @@ $reader_initials = strtoupper($reader_initials);
                     <button type="button" aria-label="Envoyer le commentaire" title="Disponible prochainement"><i class="fa fa-paper-plane" aria-hidden="true"></i></button>
                 </form>
             </section>
+            <?php endif; ?>
         </section>
     </div>
 </main>
