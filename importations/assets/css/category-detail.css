@@ -192,7 +192,13 @@
 .ulif_cat_hero__visual {
     position: relative;
     z-index: 1;
-    min-height: 240px;
+    align-self: center;
+    width: 100%;
+    max-width: 360px;
+    margin-left: auto;
+    aspect-ratio: 4 / 3;
+    max-height: 260px;
+    min-height: 0;
     border-radius: 22px;
     overflow: hidden;
     background: linear-gradient(145deg, #eee7da, #f8f1e4);
@@ -202,7 +208,10 @@
 .ulif_cat_hero__visual img {
     width: 100%;
     height: 100%;
+    max-width: 100%;
+    max-height: 100%;
     object-fit: cover;
+    object-position: center;
     display: block;
 }
 
@@ -212,9 +221,9 @@
     justify-content: center;
     width: 100%;
     height: 100%;
-    min-height: 240px;
+    min-height: 0;
     color: var(--ulif-cat-orange);
-    font-size: 3.5rem;
+    font-size: 3rem;
     background:
         radial-gradient(circle at 30% 30%, rgba(224, 150, 32, 0.25), transparent 55%),
         linear-gradient(145deg, #f4ebe0, #fff8ee);
@@ -470,15 +479,18 @@
 .ulif_cat_book__actions {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    gap: 6px;
     margin-top: auto;
 }
 
 .ulif_cat_book__actions .ulif_cat_btn {
-    min-height: 40px;
-    padding: 0 10px;
-    font-size: 0.75rem;
+    min-height: 36px;
+    padding: 0 6px;
+    font-size: 0.7rem;
     border-radius: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .ulif_cat_filter_empty {
@@ -615,7 +627,10 @@
 
     .ulif_cat_hero__visual {
         order: 1;
-        min-height: 200px;
+        max-width: 100%;
+        max-height: 200px;
+        aspect-ratio: 16 / 10;
+        margin-left: 0;
     }
 
     .ulif_cat_grid {
@@ -692,7 +707,14 @@
     }
 
     .ulif_cat_book__actions {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+    }
+
+    .ulif_cat_book__actions .ulif_cat_btn {
+        min-height: 34px;
+        padding: 0 4px;
+        font-size: 0.68rem;
     }
 
     .ulif_cat_scroll_hint {

@@ -40,7 +40,7 @@ $ulif_cat_shop_url = base_url() . $ulif_cat_lg . '/shop/';
 $ulif_cat_connexion_url = base_url() . $ulif_cat_lg . '/connexion';
 $ulif_cat_placeholder = base_url('importations/assets/img/ulif/service.png');
 ?>
-<link rel="stylesheet" href="<?= base_url('importations/assets/css/category-detail.css') ?>?v=20260804g">
+<link rel="stylesheet" href="<?= base_url('importations/assets/css/category-detail.css') ?>?v=20260804h">
 
 <main class="ulif_cat" data-ulif-cat-page aria-labelledby="ulif-cat-title">
     <div class="ulif_cat_inner">
@@ -180,7 +180,7 @@ $ulif_cat_placeholder = base_url('importations/assets/img/ulif/service.png');
                                 <?php endif; ?>
                                 <div class="ulif_cat_book__actions">
                                     <a class="ulif_cat_btn ulif_cat_btn--ghost" href="<?= htmlspecialchars($book_product_url, ENT_QUOTES, 'UTF-8') ?>">
-                                        <?= htmlspecialchars(t('know_more'), ENT_QUOTES, 'UTF-8') ?>
+                                        <?= htmlspecialchars(t('cat_detail_btn_more'), ENT_QUOTES, 'UTF-8') ?>
                                     </a>
                                     <a
                                         class="ulif_cat_btn ulif_cat_btn--primary"
@@ -189,7 +189,7 @@ $ulif_cat_placeholder = base_url('importations/assets/img/ulif/service.png');
                                             title="<?= htmlspecialchars(t('cat_detail_login_required'), ENT_QUOTES, 'UTF-8') ?>"
                                         <?php endif; ?>
                                     >
-                                        <?= htmlspecialchars($ulif_cat_logged_in ? t('product_start') : t('cat_detail_login_to_read'), ENT_QUOTES, 'UTF-8') ?>
+                                        <?= htmlspecialchars($ulif_cat_logged_in ? t('cat_detail_btn_start') : t('cat_detail_btn_login'), ENT_QUOTES, 'UTF-8') ?>
                                     </a>
                                 </div>
                             </div>
