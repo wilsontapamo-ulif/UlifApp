@@ -120,6 +120,10 @@ $route['(\w{2})?/?(:any)/connexion'] = 'Pages/connexion';
 
 
 
+$route['stripe_success/(:any)'] = 'StripePaymentController/success/$1';
+
+$route['(\w{2})/stripe_success/(:any)'] = 'StripePaymentController/success/$2';
+
 $route['(\w{2})?/?stripe_success'] = 'StripePaymentController/success';
 
 $route['(\w{2})?/?(:any)/stripe_success'] = 'StripePaymentController/success';

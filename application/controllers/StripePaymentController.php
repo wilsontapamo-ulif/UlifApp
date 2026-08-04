@@ -58,7 +58,9 @@ class StripePaymentController extends CI_Controller {
                     'quantity' => 1,
                 ]],
                 'mode' => 'payment',
-                'success_url' => $YOUR_DOMAIN . 'stripe_success?session_id={CHECKOUT_SESSION_ID}',
+                // L'identifiant est placé dans le chemin afin qu'un proxy ou une
+                // redirection HTTPS ne puisse pas perdre la query string.
+                'success_url' => $YOUR_DOMAIN . 'stripe_success/{CHECKOUT_SESSION_ID}',
                 'cancel_url' => $YOUR_DOMAIN . 'stripe_cancel',
                 'client_reference_id' => (string) $payment_id,
                 'metadata' => [
@@ -70,6 +72,10 @@ class StripePaymentController extends CI_Controller {
                     'enabled' => false,
                 ],
             ]);
+
+            // Secours pour le retour dans le même navigateur. Le webhook reste
+            // la source de vérité lorsque le paiement est terminé ailleurs.
+            $_SESSION['stripe_checkout_session_id'] = (string) $checkout_session->id;
 
             header("HTTP/1.1 303 See Other");
             header("Location: " . $checkout_session->url);
@@ -247,11 +253,23 @@ class StripePaymentController extends CI_Controller {
      * Retour du navigateur après Stripe Checkout.
      * La session est vérifiée auprès de Stripe et non depuis la session PHP.
      */
-    public function success()
+    public function success($session_id = null)
     {
-        $session_id = trim((string) $this->input->get('session_id', TRUE));
+        $session_id = trim((string) $session_id);
 
+        // Compatibilité avec les anciennes sessions Checkout déjà créées.
         if ($session_id === '') {
+            $session_id = trim((string) $this->input->get('session_id', TRUE));
+        }
+
+        // Dernier secours si une redirection intermédiaire a supprimé le
+        // paramètre ou le segment du retour Stripe.
+        if ($session_id === '' && !empty($_SESSION['stripe_checkout_session_id'])) {
+            $session_id = trim((string) $_SESSION['stripe_checkout_session_id']);
+        }
+
+        if (!preg_match('/^cs_(?:test|live)_[A-Za-z0-9]+$/', $session_id)) {
+            log_message('error', 'Stripe success return has no valid Checkout Session ID.');
             $this->session->set_flashdata('message', "Impossible de vérifier le paiement Stripe.");
             redirect(isset($_SESSION["id_user"]) ? 'u/dashboard' : 'connexion');
             return;
@@ -264,6 +282,7 @@ class StripePaymentController extends CI_Controller {
 
             if ($checkout_session->payment_status === 'paid'
                 && $this->finalize_checkout_session($checkout_session)) {
+                unset($_SESSION['stripe_checkout_session_id']);
                 $this->session->set_flashdata(
                     'message',
                     "Paiement confirmé. Votre abonnement est maintenant actif."

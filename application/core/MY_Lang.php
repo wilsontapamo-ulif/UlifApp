@@ -48,6 +48,24 @@ class MY_Lang extends CI_Lang
             return;
         }
 
+        // Les webhooks sont des endpoints machine : Stripe ne suit pas les
+        // redirections de langue et n'envoie pas forcément Accept-Language.
+        // Ils doivent donc atteindre directement leur contrôleur.
+        $request_uri = trim((string) $URI->uri_string, '/');
+        if ($request_uri === 'stripe/webhook') {
+            $config['language'] = $lang_uri_abbr[$default_abbr];
+            $config['language_abbr'] = $default_abbr;
+            log_message('debug', 'Language_Identifier Class Initialized (Stripe webhook)');
+            return;
+        }
+
+        // Conserver les paramètres lors de l'ajout/retrait automatique du
+        // préfixe de langue (notamment session_id au retour de Stripe).
+        $raw_query_string = isset($_SERVER['QUERY_STRING'])
+            ? preg_replace('/[\r\n]/', '', (string) $_SERVER['QUERY_STRING'])
+            : '';
+        $query_suffix = $raw_query_string !== '' ? '?' . $raw_query_string : '';
+
         /* get the language abbreviation from uri */
         $uri_abbr = $URI->segment(1);
 
@@ -77,7 +95,7 @@ class MY_Lang extends CI_Lang
                 $URI->uri_string = preg_replace("|^\/?$uri_abbr\/?|", '', $URI->uri_string);
 
                 /* redirect */
-                header('Location: '.$config['base_url'].$index_page.$URI->uri_string);
+                header('Location: '.$config['base_url'].$index_page.$URI->uri_string.$query_suffix);
                 exit;
             }
 
@@ -117,7 +135,10 @@ class MY_Lang extends CI_Lang
             if ( ! $lang_ignore) {
 
                 /* Check the browser's language */
-                $lang_browser = substr($_SERVER['HTTP_ACCEPT_LANGUAGE'], 0, 2);
+                $accept_language = isset($_SERVER['HTTP_ACCEPT_LANGUAGE'])
+                    ? (string) $_SERVER['HTTP_ACCEPT_LANGUAGE']
+                    : $default_abbr;
+                $lang_browser = substr($accept_language, 0, 2);
                 if (isset($lang_uri_abbr[$lang_browser])) {
                     $index_page .= empty($index_page) ? $lang_browser : "/$lang_browser";
                 }
@@ -133,7 +154,7 @@ class MY_Lang extends CI_Lang
                 }
 
                 /* redirect */
-                header('Location: '.$config['base_url'].$index_page.$URI->uri_string);
+                header('Location: '.$config['base_url'].$index_page.$URI->uri_string.$query_suffix);
                 exit;
             }
 
