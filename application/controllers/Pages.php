@@ -3403,6 +3403,20 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
 
             $data['testi'] = $this->admin_model->get_testimony($id_param);
 
+            $data['testi_form_mode'] = 'update';
+
+        }
+
+
+
+        if($page == "testi_create")
+
+        {
+
+            $data['testi'] = null;
+
+            $data['testi_form_mode'] = 'create';
+
         }
 
 
