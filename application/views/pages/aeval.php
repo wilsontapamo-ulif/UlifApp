@@ -15,7 +15,7 @@ $truncate = function ($text, $len) {
 };
 ?>
 <link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/settings.css' ?>?v=20260805a">
-<link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/admin-categories.css' ?>?v=20260805a">
+<link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/admin-categories.css' ?>?v=20260805b">
 <link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/admin-list.css' ?>?v=20260805k">
 
 <div class="col-12 col-md-10 offset-md-2 ulif_settings_col">
@@ -95,15 +95,17 @@ $truncate = function ($text, $len) {
                                     <input name="rep1" type="text" class="ulif_settings_input" id="add_rep1"
                                         placeholder="<?= t('aeval_placeholder_answer') ?>" required>
                                 </div>
-                                <div class="ulif_acat_field">
-                                    <label for="add_prop1"><?= t('aeval_label_prop1') ?></label>
-                                    <input name="prop1" type="text" class="ulif_settings_input" id="add_prop1"
-                                        placeholder="<?= t('aeval_placeholder_prop') ?>" required>
-                                </div>
-                                <div class="ulif_acat_field">
-                                    <label for="add_prop2"><?= t('aeval_label_prop2') ?></label>
-                                    <input name="prop2" type="text" class="ulif_settings_input" id="add_prop2"
-                                        placeholder="<?= t('aeval_placeholder_prop') ?>" required>
+                                <div class="ulif_acat_field_row">
+                                    <div class="ulif_acat_field">
+                                        <label for="add_prop1"><?= t('aeval_label_prop1') ?></label>
+                                        <input name="prop1" type="text" class="ulif_settings_input" id="add_prop1"
+                                            placeholder="<?= t('aeval_placeholder_prop') ?>" required>
+                                    </div>
+                                    <div class="ulif_acat_field">
+                                        <label for="add_prop2"><?= t('aeval_label_prop2') ?></label>
+                                        <input name="prop2" type="text" class="ulif_settings_input" id="add_prop2"
+                                            placeholder="<?= t('aeval_placeholder_prop') ?>" required>
+                                    </div>
                                 </div>
                                 <div class="ulif_acat_field">
                                     <label for="add_prop3"><?= t('aeval_label_prop3') ?></label>

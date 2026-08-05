@@ -7,7 +7,7 @@ $citation_create_url = base_url('a/citation_create');
 $add_action = base_url('a/add_citation');
 ?>
 <link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/settings.css' ?>?v=20260731j">
-<link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/admin-categories.css' ?>?v=20260731c">
+<link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/admin-categories.css' ?>?v=20260805b">
 <link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/admin-citations.css' ?>?v=20260731a">
 
 <div class="col-12 col-md-10 offset-md-2 ulif_settings_col">

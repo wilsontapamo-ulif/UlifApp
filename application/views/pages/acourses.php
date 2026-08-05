@@ -7,7 +7,7 @@ $categories_list = (!empty($categories) && is_array($categories)) ? $categories 
 $add_action = site_url('a/add_module');
 ?>
 <link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/settings.css' ?>?v=20260805a">
-<link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/admin-categories.css' ?>?v=20260805a">
+<link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/admin-categories.css' ?>?v=20260805b">
 
 <div class="col-12 col-md-10 offset-md-2 ulif_settings_col">
     <div class="content_userspace w-100 h-100 ulif_settings_shell" id="admin-courses">
@@ -73,34 +73,38 @@ $add_action = site_url('a/add_module');
                                     <input name="titre_module" type="text" class="ulif_settings_input" id="add_titre_module"
                                         placeholder="<?= t('acourses_placeholder_title') ?>" required>
                                 </div>
-                                <div class="ulif_acat_field">
-                                    <label for="add_id_cat"><?= t('acourses_label_category') ?></label>
-                                    <select name="id_cat" class="ulif_settings_input" id="add_id_cat" required>
-                                        <?php foreach ($categories_list as $cat): ?>
-                                        <option value="<?= htmlspecialchars((string) $cat->id_cat, ENT_QUOTES, 'UTF-8') ?>">
-                                            <?= htmlspecialchars((string) $cat->libelle_cat, ENT_QUOTES, 'UTF-8') ?>
-                                        </option>
-                                        <?php endforeach; ?>
-                                    </select>
+                                <div class="ulif_acat_field_row">
+                                    <div class="ulif_acat_field">
+                                        <label for="add_id_cat"><?= t('acourses_label_category') ?></label>
+                                        <select name="id_cat" class="ulif_settings_input" id="add_id_cat" required>
+                                            <?php foreach ($categories_list as $cat): ?>
+                                            <option value="<?= htmlspecialchars((string) $cat->id_cat, ENT_QUOTES, 'UTF-8') ?>">
+                                                <?= htmlspecialchars((string) $cat->libelle_cat, ENT_QUOTES, 'UTF-8') ?>
+                                            </option>
+                                            <?php endforeach; ?>
+                                        </select>
+                                    </div>
+                                    <div class="ulif_acat_field">
+                                        <label for="add_duree"><?= t('acourses_label_duration') ?></label>
+                                        <input name="duree" type="number" class="ulif_settings_input" id="add_duree"
+                                            placeholder="<?= t('acourses_label_duration') ?>" required>
+                                    </div>
                                 </div>
-                                <div class="ulif_acat_field">
-                                    <label for="add_prix"><?= t('acourses_label_price_fcfa') ?></label>
-                                    <input name="prix" type="number" class="ulif_settings_input" id="add_prix"
-                                        placeholder="<?= t('acourses_label_price_fcfa') ?>" required>
-                                </div>
-                                <div class="ulif_acat_field">
-                                    <label for="add_prix_promo"><?= t('acourses_label_price_usd') ?></label>
-                                    <input name="prix_promo" type="number" class="ulif_settings_input" id="add_prix_promo"
-                                        placeholder="<?= t('acourses_label_price_usd') ?>" required>
-                                </div>
-                                <div class="ulif_acat_field">
-                                    <label for="add_duree"><?= t('acourses_label_duration') ?></label>
-                                    <input name="duree" type="number" class="ulif_settings_input" id="add_duree"
-                                        placeholder="<?= t('acourses_label_duration') ?>" required>
+                                <div class="ulif_acat_field_row">
+                                    <div class="ulif_acat_field">
+                                        <label for="add_prix"><?= t('acourses_label_price_fcfa') ?></label>
+                                        <input name="prix" type="number" class="ulif_settings_input" id="add_prix"
+                                            placeholder="<?= t('acourses_label_price_fcfa') ?>" required>
+                                    </div>
+                                    <div class="ulif_acat_field">
+                                        <label for="add_prix_promo"><?= t('acourses_label_price_usd') ?></label>
+                                        <input name="prix_promo" type="number" class="ulif_settings_input" id="add_prix_promo"
+                                            placeholder="<?= t('acourses_label_price_usd') ?>" required>
+                                    </div>
                                 </div>
                                 <div class="ulif_acat_field">
                                     <label for="add_description_module"><?= t('acourses_label_desc') ?></label>
-                                    <textarea rows="5" class="ulif_settings_input" name="description_module" id="add_description_module"
+                                    <textarea rows="2" class="ulif_settings_input" name="description_module" id="add_description_module"
                                         placeholder="<?= t('acourses_placeholder_desc') ?>"></textarea>
                                 </div>
                                 <div class="ulif_acat_field">

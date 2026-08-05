@@ -26,7 +26,7 @@ $submit_label = $is_create ? t('atesti_submit_add') : t('atesti_submit_update');
 $image_label = $is_create ? t('atesti_choose_image') : t('atesti_replace_image');
 ?>
 <link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/settings.css' ?>?v=20260805a">
-<link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/admin-categories.css' ?>?v=20260805a">
+<link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/admin-categories.css' ?>?v=20260805b">
 <link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/admin-testi.css' ?>?v=20260805a">
 
 <div class="col-12 col-md-10 offset-md-2 ulif_settings_col">

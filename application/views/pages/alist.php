@@ -9,7 +9,7 @@ $has_no_results = isset($_SESSION['resultat']) && !$_SESSION['resultat'];
 $search_results = $has_search_results ? $_SESSION['resultat'] : [];
 ?>
 <link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/settings.css' ?>?v=20260805a">
-<link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/admin-categories.css' ?>?v=20260805a">
+<link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/admin-categories.css' ?>?v=20260805b">
 <link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/admin-list.css' ?>?v=20260805k">
 
 <div class="col-12 col-md-10 offset-md-2 ulif_settings_col">

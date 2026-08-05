@@ -6,7 +6,7 @@ $gadgets_count = count($gadgets_list);
 $add_action = site_url('a/add_product');
 ?>
 <link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/settings.css' ?>?v=20260805a">
-<link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/admin-categories.css' ?>?v=20260805a">
+<link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/admin-categories.css' ?>?v=20260805b">
 
 <div class="col-12 col-md-10 offset-md-2 ulif_settings_col">
     <div class="content_userspace w-100 h-100 ulif_settings_shell" id="admin-gadgets">
@@ -67,29 +67,33 @@ $add_action = site_url('a/add_product');
                                 </button>
                             </div>
                             <div class="modal-body">
-                                <div class="ulif_acat_field">
-                                    <label for="add_gadget_libelle"><?= t('agadgets_label_name') ?></label>
-                                    <input name="libelle" type="text" class="ulif_settings_input" id="add_gadget_libelle"
-                                        placeholder="<?= t('agadgets_placeholder_name') ?>" required>
+                                <div class="ulif_acat_field_row">
+                                    <div class="ulif_acat_field">
+                                        <label for="add_gadget_libelle"><?= t('agadgets_label_name') ?></label>
+                                        <input name="libelle" type="text" class="ulif_settings_input" id="add_gadget_libelle"
+                                            placeholder="<?= t('agadgets_placeholder_name') ?>" required>
+                                    </div>
+                                    <div class="ulif_acat_field">
+                                        <label for="add_gadget_type"><?= t('agadgets_label_type') ?></label>
+                                        <input name="type" type="text" class="ulif_settings_input" id="add_gadget_type"
+                                            placeholder="<?= t('agadgets_placeholder_type') ?>" required>
+                                    </div>
                                 </div>
-                                <div class="ulif_acat_field">
-                                    <label for="add_gadget_type"><?= t('agadgets_label_type') ?></label>
-                                    <input name="type" type="text" class="ulif_settings_input" id="add_gadget_type"
-                                        placeholder="<?= t('agadgets_placeholder_type') ?>" required>
-                                </div>
-                                <div class="ulif_acat_field">
-                                    <label for="add_gadget_prix"><?= t('agadgets_label_price_fcfa') ?></label>
-                                    <input name="prix" type="number" class="ulif_settings_input" id="add_gadget_prix"
-                                        placeholder="<?= t('agadgets_label_price_fcfa') ?>" required>
-                                </div>
-                                <div class="ulif_acat_field">
-                                    <label for="add_gadget_prix_promo"><?= t('agadgets_label_price_usd') ?></label>
-                                    <input name="prix_promo" type="number" class="ulif_settings_input" id="add_gadget_prix_promo"
-                                        placeholder="<?= t('agadgets_label_price_usd') ?>" required>
+                                <div class="ulif_acat_field_row">
+                                    <div class="ulif_acat_field">
+                                        <label for="add_gadget_prix"><?= t('agadgets_label_price_fcfa') ?></label>
+                                        <input name="prix" type="number" class="ulif_settings_input" id="add_gadget_prix"
+                                            placeholder="<?= t('agadgets_label_price_fcfa') ?>" required>
+                                    </div>
+                                    <div class="ulif_acat_field">
+                                        <label for="add_gadget_prix_promo"><?= t('agadgets_label_price_usd') ?></label>
+                                        <input name="prix_promo" type="number" class="ulif_settings_input" id="add_gadget_prix_promo"
+                                            placeholder="<?= t('agadgets_label_price_usd') ?>" required>
+                                    </div>
                                 </div>
                                 <div class="ulif_acat_field">
                                     <label for="add_gadget_description"><?= t('agadgets_label_desc') ?></label>
-                                    <textarea rows="5" class="ulif_settings_input" name="description" id="add_gadget_description"
+                                    <textarea rows="2" class="ulif_settings_input" name="description" id="add_gadget_description"
                                         placeholder="<?= t('agadgets_placeholder_desc') ?>"></textarea>
                                 </div>
                                 <div class="ulif_acat_field">

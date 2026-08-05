@@ -23,7 +23,7 @@ $submit_label = $is_create ? t('acitation_submit_add') : t('acitation_submit_upd
 $image_label = $is_create ? t('acitation_choose_image') : t('acitation_replace_image');
 ?>
 <link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/settings.css' ?>?v=20260731j">
-<link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/admin-categories.css' ?>?v=20260731c">
+<link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/admin-categories.css' ?>?v=20260805b">
 <link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/admin-citations.css' ?>?v=20260731a">
 
 <div class="col-12 col-md-10 offset-md-2 ulif_settings_col">

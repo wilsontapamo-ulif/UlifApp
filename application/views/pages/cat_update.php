@@ -24,7 +24,7 @@ $submit_label = $is_create ? t('acategories_submit_add') : t('acategories_submit
 $image_label = $is_create ? t('acategories_choose_image') : t('acategories_replace_image');
 ?>
 <link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/settings.css' ?>?v=20260731j">
-<link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/admin-categories.css' ?>?v=20260731c">
+<link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/admin-categories.css' ?>?v=20260805b">
 
 <div class="col-12 col-md-10 offset-md-2 ulif_settings_col">
     <div class="content_userspace w-100 h-100 ulif_settings_shell" id="admin-category-form">

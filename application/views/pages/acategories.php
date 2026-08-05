@@ -8,7 +8,7 @@ $update_action = site_url('a/update_categorie');
 $add_action = site_url('a/add_categorie');
 ?>
 <link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/settings.css' ?>?v=20260731j">
-<link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/admin-categories.css' ?>?v=20260731c">
+<link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/admin-categories.css' ?>?v=20260805b">
 
 <div class="col-12 col-md-10 offset-md-2 ulif_settings_col">
     <div class="content_userspace w-100 h-100 ulif_settings_shell" id="admin-categories">
@@ -81,7 +81,7 @@ $add_action = site_url('a/add_categorie');
                                 </div>
                                 <div class="ulif_acat_field">
                                     <label for="add_description_cat"><?= t('acategories_label_desc') ?></label>
-                                    <textarea rows="5" class="ulif_settings_input" name="description_cat" id="add_description_cat"
+                                    <textarea rows="2" class="ulif_settings_input" name="description_cat" id="add_description_cat"
                                         placeholder="<?= t('acategories_placeholder_desc') ?>"></textarea>
                                 </div>
                                 <div class="ulif_acat_field">
@@ -133,7 +133,7 @@ $add_action = site_url('a/add_categorie');
                                 </div>
                                 <div class="ulif_acat_field">
                                     <label for="edit_description_cat"><?= t('acategories_label_desc') ?></label>
-                                    <textarea rows="5" class="ulif_settings_input" name="description_cat" id="edit_description_cat"
+                                    <textarea rows="2" class="ulif_settings_input" name="description_cat" id="edit_description_cat"
                                         placeholder="<?= t('acategories_placeholder_desc') ?>"></textarea>
                                 </div>
                                 <div class="ulif_acat_field">

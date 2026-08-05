@@ -7,7 +7,7 @@ $events_count = count($events_list);
 $add_action = site_url('a/add_seminar');
 ?>
 <link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/settings.css' ?>?v=20260805a">
-<link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/admin-categories.css' ?>?v=20260805a">
+<link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/admin-categories.css' ?>?v=20260805b">
 
 <div class="col-12 col-md-10 offset-md-2 ulif_settings_col">
     <div class="content_userspace w-100 h-100 ulif_settings_shell" id="admin-seminars">
@@ -75,21 +75,23 @@ $add_action = site_url('a/add_seminar');
                                 </div>
                                 <div class="ulif_acat_field">
                                     <label for="add_description_cat"><?= t('aseminars_label_desc') ?></label>
-                                    <textarea rows="5" class="ulif_settings_input" name="description_cat" id="add_description_cat"
+                                    <textarea rows="2" class="ulif_settings_input" name="description_cat" id="add_description_cat"
                                         placeholder="<?= t('aseminars_placeholder_desc') ?>"></textarea>
                                 </div>
-                                <div class="ulif_acat_field">
-                                    <label for="add_seminar_date"><?= t('aseminars_label_date') ?></label>
-                                    <input name="date" type="date" class="ulif_settings_input" id="add_seminar_date">
-                                </div>
-                                <div class="ulif_acat_field">
-                                    <label for="add_seminar_image"><?= t('aseminars_label_image') ?></label>
-                                    <div class="ulif_acat_file">
-                                        <input name="image" type="file" id="add_seminar_image" accept="image/*" data-ulif-aseminars-file="add">
-                                        <span class="ulif_acat_file__label" data-ulif-aseminars-file-label="add">
-                                            <i class="fa fa-image" aria-hidden="true"></i>
-                                            <span><?= t('aseminars_choose_image') ?></span>
-                                        </span>
+                                <div class="ulif_acat_field_row">
+                                    <div class="ulif_acat_field">
+                                        <label for="add_seminar_date"><?= t('aseminars_label_date') ?></label>
+                                        <input name="date" type="date" class="ulif_settings_input" id="add_seminar_date">
+                                    </div>
+                                    <div class="ulif_acat_field">
+                                        <label for="add_seminar_image"><?= t('aseminars_label_image') ?></label>
+                                        <div class="ulif_acat_file">
+                                            <input name="image" type="file" id="add_seminar_image" accept="image/*" data-ulif-aseminars-file="add">
+                                            <span class="ulif_acat_file__label" data-ulif-aseminars-file-label="add">
+                                                <i class="fa fa-image" aria-hidden="true"></i>
+                                                <span><?= t('aseminars_choose_image') ?></span>
+                                            </span>
+                                        </div>
                                     </div>
                                 </div>
                                 <input type="hidden" name="web" value="1">

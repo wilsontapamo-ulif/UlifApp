@@ -23,7 +23,7 @@ $year = date('Y');
 $today = $year . '-' . $month . '-' . $day;
 ?>
 <link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/settings.css' ?>?v=20260805a">
-<link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/admin-categories.css' ?>?v=20260805a">
+<link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/admin-categories.css' ?>?v=20260805b">
 <link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/admin-list.css' ?>?v=20260805k">
 <link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/admin-comptable.css' ?>?v=20260805k">
 

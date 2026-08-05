@@ -14,7 +14,7 @@ $truncate = function ($text, $len) {
 };
 ?>
 <link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/settings.css' ?>?v=20260805a">
-<link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/admin-categories.css' ?>?v=20260805a">
+<link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/admin-categories.css' ?>?v=20260805b">
 <link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/admin-list.css' ?>?v=20260805k">
 <script src="https://cdn.ckeditor.com/4.21.0/standard/ckeditor.js"></script>
 
@@ -84,7 +84,7 @@ $truncate = function ($text, $len) {
                                 </div>
                                 <div class="ulif_acat_field">
                                     <label for="add_description_faq"><?= t('afaq_label_answer') ?></label>
-                                    <textarea rows="5" class="ulif_settings_input" name="description" id="add_description_faq"
+                                    <textarea rows="2" class="ulif_settings_input" name="description" id="add_description_faq"
                                         placeholder="<?= t('afaq_placeholder_answer') ?>"></textarea>
                                 </div>
                                 <input type="hidden" name="web" value="1">

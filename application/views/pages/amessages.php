@@ -1,4 +1,4 @@
-﻿<link rel="stylesheet" href="<?=base_url().'importations/assets/css/messages.css'?>?v=20260721c">
+﻿<link rel="stylesheet" href="<?=base_url().'importations/assets/css/messages.css'?>?v=20260805b">
 <div class="offset-md-2 col-sm-12 col-md-10">
     <div class="content_userspace w-100 h-100 messages-modern-wrapper">
         <div class="msg-page-shell" id="msg_page_shell">
@@ -294,7 +294,7 @@
 
                     <div class="msg-form-group">
                         <label class="msg-form-label" for="description_cat"><i class="fa fa-file-text"></i> <?=t('message_content')?></label>
-                        <textarea rows="6" class="msg-form-control msg-form-control-modern" name="description" id="description_cat" placeholder="<?=t('message_content_placeholder')?>"></textarea>
+                        <textarea rows="3" class="msg-form-control msg-form-control-modern" name="description" id="description_cat" placeholder="<?=t('message_content_placeholder')?>"></textarea>
                     </div>
 
                     <input type="hidden" name="web" value="1">

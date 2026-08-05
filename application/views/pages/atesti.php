@@ -7,7 +7,7 @@ $testi_create_url = site_url('a/testi_create');
 $add_action = site_url('a/add_testi');
 ?>
 <link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/settings.css' ?>?v=20260805a">
-<link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/admin-categories.css' ?>?v=20260805a">
+<link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/admin-categories.css' ?>?v=20260805b">
 <link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/admin-testi.css' ?>?v=20260805a">
 
 <div class="col-12 col-md-10 offset-md-2 ulif_settings_col">
@@ -80,18 +80,20 @@ $add_action = site_url('a/add_testi');
                                 </div>
                                 <div class="ulif_acat_field">
                                     <label for="add_description"><?= t('atesti_label_desc') ?></label>
-                                    <textarea rows="5" class="ulif_settings_input" name="description" id="add_description"
+                                    <textarea rows="2" class="ulif_settings_input" name="description" id="add_description"
                                         placeholder="<?= t('atesti_placeholder_desc') ?>" required></textarea>
                                 </div>
-                                <div class="ulif_acat_field">
-                                    <label for="add_nom_auteur"><?= t('atesti_label_author') ?></label>
-                                    <input name="nom_auteur" type="text" class="ulif_settings_input" id="add_nom_auteur"
-                                        placeholder="<?= t('atesti_placeholder_author') ?>" required>
-                                </div>
-                                <div class="ulif_acat_field">
-                                    <label for="add_profession_auteur"><?= t('atesti_label_job') ?></label>
-                                    <input name="profession_auteur" type="text" class="ulif_settings_input" id="add_profession_auteur"
-                                        placeholder="<?= t('atesti_placeholder_job') ?>" required>
+                                <div class="ulif_acat_field_row">
+                                    <div class="ulif_acat_field">
+                                        <label for="add_nom_auteur"><?= t('atesti_label_author') ?></label>
+                                        <input name="nom_auteur" type="text" class="ulif_settings_input" id="add_nom_auteur"
+                                            placeholder="<?= t('atesti_placeholder_author') ?>" required>
+                                    </div>
+                                    <div class="ulif_acat_field">
+                                        <label for="add_profession_auteur"><?= t('atesti_label_job') ?></label>
+                                        <input name="profession_auteur" type="text" class="ulif_settings_input" id="add_profession_auteur"
+                                            placeholder="<?= t('atesti_placeholder_job') ?>" required>
+                                    </div>
                                 </div>
                                 <div class="ulif_acat_field">
                                     <label for="add_img_auteur"><?= t('atesti_label_image') ?></label>
