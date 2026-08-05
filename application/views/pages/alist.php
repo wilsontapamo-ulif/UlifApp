@@ -10,7 +10,7 @@ $search_results = $has_search_results ? $_SESSION['resultat'] : [];
 ?>
 <link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/settings.css' ?>?v=20260805a">
 <link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/admin-categories.css' ?>?v=20260805a">
-<link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/admin-list.css' ?>?v=20260805h">
+<link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/admin-list.css' ?>?v=20260805k">
 
 <div class="col-12 col-md-10 offset-md-2 ulif_settings_col">
     <div class="content_userspace w-100 h-100 ulif_settings_shell" id="admin-list">

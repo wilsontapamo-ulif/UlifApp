@@ -5,41 +5,47 @@
 
 .content_userspace .ulif-comptable-table-card.ulif-admin-table-card,
 .content_userspace .ulif_alist_table_wrap.ulif-comptable-table-card {
-    overflow: auto !important;
-    -webkit-overflow-scrolling: touch;
+    overflow-x: hidden !important;
+    width: 100%;
 }
 
 .content_userspace .ulif-comptable-table {
-    width: max-content;
-    min-width: 100%;
-    table-layout: auto;
+    width: 100% !important;
+    max-width: 100%;
+    min-width: 0 !important;
+    table-layout: fixed;
 }
 
 .content_userspace .ulif-comptable-table thead th {
-    white-space: nowrap !important;
-    line-height: 1.35;
+    white-space: normal !important;
+    word-break: break-word;
+    line-height: 1.3;
     vertical-align: middle;
-    padding-left: 0.85rem !important;
-    padding-right: 0.85rem !important;
+    padding-left: 0.45rem !important;
+    padding-right: 0.45rem !important;
 }
 
 .content_userspace .ulif-comptable-table tbody td {
-    white-space: nowrap;
-    overflow: visible !important;
-    text-overflow: unset !important;
+    white-space: normal !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    padding-left: 0.45rem !important;
+    padding-right: 0.45rem !important;
 }
 
 .content_userspace .ulif-comptable-table tbody td:nth-child(3) {
     white-space: normal;
-    min-width: 140px;
-    max-width: 220px;
+    min-width: 0;
+    max-width: none;
 }
 
 .content_userspace .ulif-comptable-table .ulif-admin-cell-title,
 .content_userspace .ulif-comptable-table .ulif-admin-cell-meta {
-    white-space: inherit;
-    flex-wrap: nowrap;
-    max-width: none;
+    white-space: normal;
+    flex-wrap: wrap;
+    max-width: 100%;
 }
 
 .content_userspace .ulif-comptable-table .ulif-admin-cell-title {
@@ -48,10 +54,10 @@
 }
 
 .content_userspace .ulif-comptable-table .action-btn {
-    white-space: nowrap !important;
+    white-space: normal !important;
     line-height: 1.25;
     text-transform: none !important;
-    max-width: none !important;
+    max-width: 100% !important;
 }
 
 .hide {
@@ -165,4 +171,31 @@
 .close-modal-btn:hover {
     opacity: 1;
     color: #E09620;
+}
+
+/* Mobile : scroll horizontal autorisé */
+@media (max-width: 991.98px) {
+    .content_userspace .ulif-comptable-table-card.ulif-admin-table-card,
+    .content_userspace .ulif_alist_table_wrap.ulif-comptable-table-card {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .content_userspace .ulif-comptable-table {
+        table-layout: auto !important;
+        width: max-content !important;
+        min-width: 900px !important;
+        max-width: none !important;
+    }
+
+    .content_userspace .ulif-comptable-table thead th,
+    .content_userspace .ulif-comptable-table tbody td {
+        white-space: nowrap !important;
+        word-break: normal;
+        overflow-wrap: normal;
+    }
+
+    .content_userspace .ulif-comptable-table .action-btn {
+        white-space: nowrap !important;
+    }
 }
