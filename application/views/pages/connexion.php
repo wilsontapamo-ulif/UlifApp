@@ -1,8 +1,4 @@
-<?php
-$ulif_google_auth_enabled = false;
-$ulif_facebook_auth_enabled = false;
-$this->load->view('templates/auth_toast');
-?>
+<?php $this->load->view('templates/auth_toast'); ?>
 <main class="ulif-auth-shell">
     <section class="ulif-auth-panel">
         <div class="ulif-auth-panel-inner">
@@ -42,17 +38,6 @@ $this->load->view('templates/auth_toast');
 
                     <input name="web" type="hidden" value="1">
                     <button type="submit" class="btn btn-lg ulif_works_btn_more ulif-auth-submit"><?=t("connexion")?></button>
-
-                    <div class="ulif-auth-divider"><span><?=t("con_or_continue_with")?></span></div>
-                    <div class="ulif-social-row">
-                        <?php if ($ulif_google_auth_enabled): ?>
-                        <button type="button" class="ulif-social-btn"><i class="fa fa-google"></i><span><?=t("con_social_google")?></span></button>
-                        <?php endif; ?>
-                        <?php if ($ulif_facebook_auth_enabled): ?>
-                        <button type="button" class="ulif-social-btn"><i class="fa fa-facebook"></i><span><?=t("con_social_facebook")?></span></button>
-                        <?php endif; ?>
-                        <button type="button" class="ulif-social-btn"><i class="fa fa-apple"></i><span><?=t("con_social_apple")?></span></button>
-                    </div>
 
                     <p class="ulif-auth-switch"><?=t("no_account")?> <a href="<?=base_url().$lg.'/inscription/'?>"><?=t("subscribe")?></a></p>
                 </form>
