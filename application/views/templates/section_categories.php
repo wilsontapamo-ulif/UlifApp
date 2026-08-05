@@ -37,15 +37,14 @@
                                     >
                                     <span class="ulif-coverflow__overlay-title">
                                         <span class="ulif-coverflow__tap-hint" aria-hidden="true">
-                                            <svg class="ulif-coverflow__tap-hand" viewBox="0 0 64 72" width="24" height="26" focusable="false">
-                                                <g class="ulif-coverflow__tap-hand-rays" fill="none" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round">
-                                                    <path d="M42 4v7"/>
-                                                    <path d="M52 10l-5 4"/>
-                                                    <path d="M56 22h-7"/>
-                                                    <path d="M51 34l-5-3.5"/>
-                                                </g>
-                                                <path fill="#E09620" stroke="#1a1a1a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" d="M22 6c2.4 0 4.2 1.9 4.2 4.3V28.5l2.2-1.8c1.5-1.2 3.7-1.1 5 .3 1.1 1.1 1.3 2.8.6 4.1l7.4-3.2c2.4-1 5.1.2 6.1 2.6.6 1.4.4 3-.5 4.2l4.6-.9c2.5-.5 4.9 1.2 5.3 3.8.2 1.4-.3 2.8-1.3 3.8L40.8 60.2c-2.1 2.4-5.2 3.8-8.5 3.8H21.4c-5 0-9.3-3.6-10.2-8.5L7.4 33.8c-.6-3 1.1-6 4-7 1.6-.6 3.4-.3 4.7.8V10.3C16.1 7.9 17.9 6 20.3 6H22z"/>
-                                            </svg>
+                                            <img
+                                                class="ulif-coverflow__tap-hand"
+                                                src="<?= base_url('importations/assets/img/image.png') ?>"
+                                                alt=""
+                                                width="24"
+                                                height="26"
+                                                loading="lazy"
+                                            >
                                         </span>
                                         <span class="ulif-coverflow__overlay-title-text"><?=$rubrique->libelle_cat?></span>
                                     </span>

@@ -11999,17 +11999,18 @@ body
     display: block;
     width: 24px;
     height: 26px;
+    object-fit: contain;
     overflow: visible;
-    /* Incline le doigt vers le texte à droite */
+    /* Incline le curseur vers le texte à droite */
     transform: rotate(68deg);
     transform-origin: 45% 55%;
-    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
+    /* Ombre légère pour contraster sur les visuels clairs */
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
 }
 
 .ulif-coverflow__tap-hand-rays
 {
-    transform-origin: 48px 20px;
-    animation: ulif_tap_hint_rays 1.4s ease-in-out infinite;
+    display: none;
 }
 
 @keyframes ulif_tap_hint_hover
@@ -12106,6 +12107,13 @@ body
     pointer-events: none;
     box-sizing: border-box;
     z-index: 4;
+}
+
+/* Catégories : overlay plus léger pour laisser voir l’image */
+.ulif-coverflow--categories .ulif-coverflow__overlay-title
+{
+    background: rgba(0, 0, 0, 0.22);
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.7);
 }
 
 .ulif-coverflow__overlay-title-text
