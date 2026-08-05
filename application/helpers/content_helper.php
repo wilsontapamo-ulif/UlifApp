@@ -73,9 +73,28 @@ if (!function_exists('db_text_translation_map')) {
             'SIX CHOSES ESSENTIELLES QU\'UN ENTREPRENEUR DOIT ABSOLUMENT MAÎTRISER' => 'SIX ESSENTIAL THINGS AN ENTREPRENEUR MUST ABSOLUTELY MASTER',
             'HUIT RAISONS POUR LESQUELLES VOUS DEVEZ ABSOLUMENT SORTIR DE DETTES' => 'EIGHT REASONS WHY YOU MUST ABSOLUTELY GET OUT OF DEBT',
             'LIBERTÉ FINANCIÈRE ET LEADERSHIP-SERVITEUR' => 'FINANCIAL FREEDOM AND SERVANT LEADERSHIP',
+            'Comment développer le sens de la responsabilité' => 'How to develop a sense of responsibility',
+            'COMMENT DÉVELOPPER LE SENS DE LA RESPONSABILITÉ' => 'HOW TO DEVELOP A SENSE OF RESPONSIBILITY',
+            'COMMENT GÉRER EFFICACEMENT LES PRESSIONS FINANCIÈRES' => 'HOW TO EFFECTIVELY MANAGE FINANCIAL PRESSURES',
+            'COMMENT RESTER FOCALISÉ SUR VOS RÊVES' => 'HOW TO STAY FOCUSED ON YOUR DREAMS',
+            'DÉVELOPPER L\'ÉTOFFE D\'ENTREPRENEUR' => 'DEVELOPING THE ENTREPRENEURIAL MINDSET',
             'Chaque homme porte la forme entière de l\'humaine condition » disait Montaigne. Notre caractère multidimensionnel est donc avéré. Mais la diversité et l\'inconnu se résument très souvent en un mot : la connaissance. l\'un des principes fondamentaux de l\'entr' => 'Every man carries the entire form of the human condition, said Montaigne. Our multidimensional nature is therefore proven. But diversity and the unknown very often come down to one word: knowledge. one of the fundamental principles of entr',
             'Chaque homme porte la forme entière de l\'humaine condition » disait Montaigne. Notre caractère multidimensionnel est donc avéré. Mais la diversité et l\'inconnu se résument très souvent en un mot : la connaissance.' => 'Every man carries the entire form of the human condition, said Montaigne. Our multidimensional nature is therefore proven. But diversity and the unknown very often come down to one word: knowledge.',
             'La littératie (ou éducation) financière consiste à se doter des connaissances et des outils nécessaires pour bien comprendre l\'importance de la gestion des finances personnelles, ce qu\'il est avantageux de faire le plus tôt possible dans la vie.' => 'Financial literacy (or education) consists of acquiring the knowledge and tools needed to fully understand the importance of managing personal finances, which is best done as early as possible in life.',
+            'La vraie science est une ignorance qui se sait, disait Montaigne. Bâtir une mentalité de responsabilité est dans ce sens un voyage auquel nous invite T. G. SONFFO dans cet ouvrage ô combien porteur de sens et qui va à coup sûr transcender des générations.' => 'True science is an ignorance that knows itself, said Montaigne. Building a mindset of responsibility is in this sense a journey to which T. G. SONFFO invites us in this work, full of meaning and which will surely transcend generations.',
+            'Bâtir la richesse exige d\'effectuer une transition vers  un état d\'esprit d\'entrepreneur. Cet état d\'esprit  implique la mise en exergue de certaines variables de réussite dans l\'entrepreneuriat. Celles-ci sont traduites par T. G. SONFFO à travers cet ouv' => 'Building wealth requires a transition to an entrepreneurial mindset. This mindset involves highlighting certain success variables in entrepreneurship. These are translated by T. G. SONFFO through this work',
+            'Toutes les grandes réalisations sont nées d\'un rêve, d\'une idée dans l\'esprit d\'une personne. C\'est la raison pour laquelle les scientifiques, les artistes, les physiciens, les inventeurs, les architectes utilisent un puissant instrument qu\'est l\'imaginat' => 'All great achievements are born from a dream, from an idea in a person\'s mind. This is why scientists, artists, physicists, inventors, and architects use a powerful instrument: the imaginat',
+            'Savoir tirer parti d\'une situation, quelle qu\'elle soit, est un talent qui peut être travaillé, affûté. Développer ce qu\'il est convenu d\'appeler l\'intelligence des situations, pour retrouver intelligemment l\'équilibre en transformant nos pressions financ' => 'Knowing how to make the most of any situation is a talent that can be worked on and sharpened. Developing what is commonly called situational intelligence, to intelligently regain balance by transforming our financial press',
+
+            // --- CATEGORY LABELS (from database) ---
+            'Épargne' => 'Savings',
+
+            // --- LESSON TITLES (from database) ---
+            'Introduction' => 'Introduction',
+            'Conclusion' => 'Conclusion',
+            'Leçon #7 : Le leadership-serviteur vous permet de maintenir et d\'accroître votre pouvoir financier.' => 'Lesson #7: Servant leadership allows you to maintain and increase your financial power.',
+            'Leçon #8 : Le leadership-serviteur vous permet de laisser un héritage noble après vous.' => 'Lesson #8: Servant leadership allows you to leave a noble legacy after you.',
+            'Avoir le sens des responsabilités impliquent ces deux types de responsabilités. Néanmoins, comme nul n\'est censé enfreindre la loi (ou le règlement d\'une entreprise, les termes d\'un contrat, etc.), la responsabilité éthique est souvent le facteur déterminant pour dire d\'une personne qu\'elle a le sens des responsabilités.' => 'Having a sense of responsibility implies these two types of responsibilities. However, since no one is supposed to break the law (or a company\'s regulations, the terms of a contract, etc.), ethical responsibility is often the determining factor in saying that a person has a sense of responsibility.',
         ];
     }
 }

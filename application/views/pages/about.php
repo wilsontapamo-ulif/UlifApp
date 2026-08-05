@@ -140,7 +140,7 @@
                                 <i class="fa fa-book"></i>
                             </div>
                             <div class="stat-content">
-                                <span class="stat-number" data-count="50">0</span>
+                                <span class="stat-number" data-count="30">0</span>
                                 <span class="stat-label"><?=t("stat_formations")?></span>
                             </div>
                             <div class="stat-progress">
@@ -152,7 +152,7 @@
                                 <i class="fa fa-globe"></i>
                             </div>
                             <div class="stat-content">
-                                <span class="stat-number" data-count="35">0</span>
+                                <span class="stat-number" data-count="3">0</span>
                                 <span class="stat-label"><?=t("stat_pays")?></span>
                             </div>
                             <div class="stat-progress">
@@ -203,18 +203,18 @@
                     <p class="vision-card-text"><?=t("vision_step2_texte")?></p>
                     <div class="vision-card-stats">
                         <div class="vision-stat">
-                            <span class="vision-stat-number">100K+</span>
-                            <span class="vision-stat-label">Utilisateurs</span>
+<span class="vision-stat-number">100K+</span>
+                            <span class="vision-stat-label"><?=t("vision_stat_utilisateurs")?></span>
                         </div>
                         <div class="vision-stat-divider"></div>
                         <div class="vision-stat">
                             <span class="vision-stat-number">98%</span>
-                            <span class="vision-stat-label">Satisfaction</span>
+                            <span class="vision-stat-label"><?=t("vision_stat_satisfaction")?></span>
                         </div>
                     </div>
                     <div class="vision-card-pulse">
                         <span class="pulse-dot"></span>
-                        <span>En croissance</span>
+                        <span><?=t("vision_step2_croissance")?></span>
                     </div>
                 </div>
             </div>
@@ -230,8 +230,8 @@
                             </div>
                             <h3 class="vision-card-title"><?=t("vision_step1_titre")?></h3>
                             <p class="vision-card-text"><?=t("vision_step1_texte")?></p>
-                            <div class="vision-card-progress">
-                                <span>Objectif 2025</span>
+<div class="vision-card-progress">
+                                <span><?=t("vision_step1_objectif")?></span>
                                 <div class="vision-progress-bar">
                                     <div class="vision-progress-fill" style="width: 85%;"></div>
                                 </div>
@@ -243,13 +243,13 @@
                         <div class="vision-card-back">
                             <div class="vision-card-back-content">
                                 <i class="fa fa-check-circle"></i>
-                                <h4>Impact 2025</h4>
+                                <h4><?=t("vision_step1_impact_titre")?></h4>
                                 <ul>
-                                    <li><i class="fa fa-check"></i> +50 000 bénéficiaires</li>
-                                    <li><i class="fa fa-check"></i> 20 pays touchés</li>
-                                    <li><i class="fa fa-check"></i> 100% accessible</li>
+                                    <li><i class="fa fa-check"></i> <?=t("vision_step1_impact_1")?></li>
+                                    <li><i class="fa fa-check"></i> <?=t("vision_step1_impact_2")?></li>
+                                    <li><i class="fa fa-check"></i> <?=t("vision_step1_impact_3")?></li>
                                 </ul>
-                                <span class="vision-card-tag">En cours</span>
+                                <span class="vision-card-tag"><?=t("vision_step1_tag")?></span>
                             </div>
                         </div>
                     </div>
@@ -267,23 +267,23 @@
                     </div>
                     <h3 class="vision-card-title"><?=t("vision_step3_titre")?></h3>
                     <p class="vision-card-text"><?=t("vision_step3_texte")?></p>
-                    <div class="vision-card-timeline">
+<div class="vision-card-timeline">
                         <div class="vision-timeline-item">
                             <span class="vision-timeline-dot"></span>
-                            <span>2024 - Lancement</span>
+                            <span><?=t("vision_timeline_2024")?></span>
                         </div>
                         <div class="vision-timeline-item">
                             <span class="vision-timeline-dot"></span>
-                            <span>2025 - Expansion</span>
+                            <span><?=t("vision_timeline_2025")?></span>
                         </div>
                         <div class="vision-timeline-item">
                             <span class="vision-timeline-dot active"></span>
-                            <span>2026 - Impact Global</span>
+                            <span><?=t("vision_timeline_2026")?></span>
                         </div>
                     </div>
                     <div class="vision-card-badge">
                         <i class="fa fa-flag-checkered"></i>
-                        Objectif atteint
+                        <?=t("vision_badge_objectif")?>
                     </div>
                 </div>
             </div>

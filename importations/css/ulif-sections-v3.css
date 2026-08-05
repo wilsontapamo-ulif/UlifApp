@@ -1017,10 +1017,11 @@ body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text
 }
 
 .section_categories.ulif-categories-pro .ulif-coverflow__overlay-title {
-    background: rgba(0, 0, 0, 0.55);
+    background: rgba(0, 0, 0, 0.22);
     padding: 16px 18px;
     font-size: 14px;
     font-weight: 800;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.7);
 }
 
 /* ========== CATÉGORIES PRO — TABLETTE (agrandi style shop) ========== */
@@ -1105,8 +1106,8 @@ body.ulif-page-home .ulif-coverflow-header--inverse .ulif-coverflow-header__text
         letter-spacing: 0.05em;
         padding: 18px 20px;
         font-size: 16px;
-        background: rgba(0, 0, 0, 0.55);
-        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8), 0 1px 2px rgba(0, 0, 0, 0.95);
+        background: rgba(0, 0, 0, 0.22);
+        text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.7);
     }
 
     .section_categories.ulif-categories-pro .ulif-coverflow--categories .ulif-coverflow__slide {

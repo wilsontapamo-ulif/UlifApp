@@ -36,6 +36,8 @@ $config['mobile_header_profiles'] = array(
         'cat_update'  => array('label' => 'acategories_update_title'), /* Édition catégorie. */
         'cat_create'  => array('label' => 'acategories_create_title'), /* Création catégorie. */
         'atesti'      => array('label' => 'admin_menu_testimonials'), /* Témoignages. */
+        'testi_update'=> array('label' => 'atesti_update_title'), /* Édition témoignage. */
+        'testi_create'=> array('label' => 'atesti_create_title'), /* Création témoignage. */
         'apartner'    => array('label' => 'admin_menu_partners'), /* Partenaires. */
         'aeval'       => array('label' => 'admin_menu_evaluations'), /* Évaluations. */
         'agadgets'    => array('label' => 'admin_menu_gadgets'), /* Gadgets. */

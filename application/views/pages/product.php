@@ -2,10 +2,10 @@
 $product_is_account_layout = !empty($product_in_account_layout);
 $product_favorite_owner = ($product_is_account_layout && !empty($_SESSION['id_user'])) ? 'user-' . (int) $_SESSION['id_user'] : 'guest';
 $product_title = trim((string) localized_db_field($module, 'titre_module'));
-$product_category = !empty($module->libelle_cat) ? trim((string) $module->libelle_cat) : t('library_uncategorized');
-$product_description_source = !empty($module->description_module) ? $module->description_module : (!empty($module->resume_module) ? $module->resume_module : '');
+$product_category = !empty($module->libelle_cat) ? trim((string) localized_db_field($module, 'libelle_cat')) : t('library_uncategorized');
+$product_description_source = !empty($module->description_module) ? localized_db_field($module, 'description_module') : (!empty($module->resume_module) ? localized_db_field($module, 'resume_module') : '');
 $product_description = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags((string) $product_description_source), ENT_QUOTES, 'UTF-8')));
-$product_long_description_source = !empty($module->resume_module) ? $module->resume_module : $product_description_source;
+$product_long_description_source = !empty($module->resume_module) ? localized_db_field($module, 'resume_module') : $product_description_source;
 $product_long_description = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags((string) $product_long_description_source), ENT_QUOTES, 'UTF-8')));
 $product_image = media_url(
     !empty($module->img_module) ? $module->img_module : null,
