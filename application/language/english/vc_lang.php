@@ -146,9 +146,6 @@ $lang["more"] = "More";
 
 
 
-$lang["seminars"] = "Seminars";
-
-
 
 $lang["contact_us"] = "Contact us";
 $lang["reponse_24h"]="Reponse sous 24h ouvrees";
