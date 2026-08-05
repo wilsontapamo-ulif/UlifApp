@@ -1994,6 +1994,22 @@ $lang["vision_step2_texte"] = "Turn every lesson into action: budgeting, investi
 $lang["vision_step3_titre"] = "Thrive";
 $lang["vision_step3_texte"] = "Help each person build a solid and lasting future.";
 
+// Vision cards - stats, progress, impact, timeline & badges
+$lang["vision_stat_utilisateurs"] = "Users";
+$lang["vision_stat_satisfaction"] = "Satisfaction";
+$lang["vision_step2_croissance"] = "Growing";
+$lang["vision_step1_objectif"] = "Objective 2025";
+$lang["vision_step1_impact_titre"] = "Impact 2025";
+$lang["vision_step1_impact_1"] = "+50,000 beneficiaries";
+$lang["vision_step1_impact_2"] = "20 countries reached";
+$lang["vision_step1_impact_3"] = "100% accessible";
+$lang["vision_step1_tag"] = "In progress";
+$lang["vision_timeline_2024"] = "2024 - Launch";
+$lang["vision_timeline_2025"] = "2025 - Expansion";
+$lang["vision_timeline_2026"] = "2026 - Global Impact";
+$lang["vision_badge_objectif"] = "Goal achieved";
+$lang["swipe_hint"] = "Swipe to see more";
+
 // Values
 $lang["valeurs_badge"] = "Our values";
 $lang["valeurs_titre"] = "Values that guide our choices";

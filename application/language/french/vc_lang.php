@@ -2013,6 +2013,22 @@ $lang['vision_step2_texte'] = 'Donner les outils pour maîtriser son avenir fina
 $lang['vision_step3_titre'] = 'Transformation Digitale';
 $lang['vision_step3_texte'] = 'Utiliser la technologie pour simplifier l\'apprentissage...';
 
+// Cartes de la section Vision - stats, progression, impact, timeline & badges
+$lang['vision_stat_utilisateurs'] = 'Utilisateurs';
+$lang['vision_stat_satisfaction'] = 'Satisfaction';
+$lang['vision_step2_croissance'] = 'En croissance';
+$lang['vision_step1_objectif'] = 'Objectif 2025';
+$lang['vision_step1_impact_titre'] = 'Impact 2025';
+$lang['vision_step1_impact_1'] = '+1 000 bénéficiaires';
+$lang['vision_step1_impact_2'] = '3 pays touchés';
+$lang['vision_step1_impact_3'] = '100% accessible';
+$lang['vision_step1_tag'] = 'En cours';
+$lang['vision_timeline_2024'] = '2024 - Lancement';
+$lang['vision_timeline_2025'] = '2025 - Expansion';
+$lang['vision_timeline_2026'] = '2026 - Impact Global';
+$lang['vision_badge_objectif'] = 'Objectif atteint';
+$lang['swipe_hint'] = 'Glissez pour voir plus';
+
 
 // HERO
 $lang['slogan_about'] = 'Découvrez qui nous sommes';
