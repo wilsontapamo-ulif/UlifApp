@@ -291,7 +291,7 @@ $lang["close"] = "Close";
 
 
 
-$lang["titre_works"] = "How does UL<span class='i_ulif'>i</span>F.app work ?";
+$lang["titre_works"] = "How does ulif.app work ?";
 
 
 
@@ -355,20 +355,7 @@ $lang["check_citation"] = "View all quotes";
 
 $lang["titre_partners"] = "Our partners";
 
-
-
-
-
-
-
-
-
-
-
-//About
-
-
-
+// about
 
 $lang["titre_about"] = "about ulif.app";
 

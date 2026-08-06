@@ -80,7 +80,7 @@
 
 
 
-                            <span class="etiquette_cours d-none"><?=$module->libelle_cat?></span>
+                            <span class="etiquette_cours d-none"><?=htmlspecialchars(localized_db_field($module, 'libelle_cat'), ENT_QUOTES, 'UTF-8')?></span>
 
 
 
@@ -108,7 +108,8 @@
 
 
 
-                                    <?= substr($module->description_module, 0, 73)."..."?>
+                                    <?php $module_desc = !empty($module->description_module) ? localized_db_field($module, 'description_module') : localized_db_field($module, 'resume_module'); ?>
+                                    <?= htmlspecialchars(mb_strlen($module_desc) <= 73 ? $module_desc : mb_substr($module_desc, 0, 73) . '...', ENT_QUOTES, 'UTF-8') ?>
 
 
 
@@ -190,7 +191,7 @@
 
 
 
-                            <span class="etiquette_cours d-none"><?=$module->libelle_cat?></span>
+                            <span class="etiquette_cours d-none"><?=htmlspecialchars(localized_db_field($module, 'libelle_cat'), ENT_QUOTES, 'UTF-8')?></span>
 
 
 
@@ -218,7 +219,8 @@
 
 
 
-                                    <?= substr($module->description_module, 0, 73)."..."?>
+                                    <?php $module_desc = !empty($module->description_module) ? localized_db_field($module, 'description_module') : localized_db_field($module, 'resume_module'); ?>
+                                    <?= htmlspecialchars(mb_strlen($module_desc) <= 73 ? $module_desc : mb_substr($module_desc, 0, 73) . '...', ENT_QUOTES, 'UTF-8') ?>
 
 
 
