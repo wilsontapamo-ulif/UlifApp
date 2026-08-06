@@ -118,6 +118,9 @@ $ulif_document_language = in_array($ulif_document_language, array('fr', 'en'), t
 
     <link rel="stylesheet" type="text/css" href="<?=import_url('css/style.css');?>?v=20260805a"/>
     <link rel="stylesheet" type="text/css" href="<?=import_url('css/ulif-sections-v3.css');?>?v=20260805a"/>
+    <?php if (isset($title) && $title === 'pay'): ?>
+        <link rel="stylesheet" type="text/css" href="<?=import_url('assets/css/payment-checkout.css');?>?v=20260806a"/>
+    <?php endif; ?>
 
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 

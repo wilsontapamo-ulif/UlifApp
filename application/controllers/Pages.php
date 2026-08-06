@@ -1937,7 +1937,18 @@ class Pages extends REST_Controller
                         log_message('error', 'FB CAPI operator InitiateCheckout error: ' . $e->getMessage());
                     }
 
-                    $message = t('please_1').$paiement["ussd_code"].t("please_2");
+                    $ussd_code = isset($paiement["ussd_code"])
+                        ? trim((string) $paiement["ussd_code"])
+                        : '';
+
+                    if ($ussd_code !== '') {
+                        $message = t('please_1').$ussd_code.t("please_2");
+                    } else {
+                        // CamPay peut déclencher directement la demande Mobile Money
+                        // sans renvoyer de code USSD dans la réponse d'initialisation.
+                        $message = t('payment_request_sent_to_phone');
+                        log_message('debug', 'CamPay collect response has no ussd_code; mobile push request initiated.');
+                    }
 
                     $this->session->set_flashdata('message',$message);
                     $_SESSION["message"] = $message;

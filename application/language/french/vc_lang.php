@@ -195,6 +195,7 @@ $lang["please_1"] = "Veuillez composez le ";
 
 
 $lang["please_2"] = " et suivre la procédure jusqu'au bout pour valider le paiement !";
+$lang["payment_request_sent_to_phone"] = "Une demande de paiement a été envoyée sur votre téléphone. Veuillez la valider pour terminer le paiement !";
 
 
 
@@ -2233,6 +2234,32 @@ $lang["payment_have_affiliation_code"] = "J'ai un code d'affiliation";
 $lang["payment_affiliation_code_placeholder"] = "Entrez votre code d'affiliation";
 
 $lang["operator"] = "Opérateur";
+
+// Page de confirmation d'achat par Mobile Money
+$lang["checkout_secure_kicker"] = "Paiement mobile sécurisé";
+$lang["checkout_title"] = "Confirmez sur votre téléphone.";
+$lang["checkout_intro"] = "Vérifiez votre commande, puis recevez la demande de paiement directement sur votre mobile.";
+$lang["checkout_order_summary"] = "Votre commande";
+$lang["checkout_ready"] = "Prête";
+$lang["checkout_version"] = "Version :";
+$lang["checkout_original_price"] = "Prix initial";
+$lang["checkout_member_saving"] = "Votre avantage membre";
+$lang["checkout_total_due"] = "Total à payer";
+$lang["checkout_phone_handoff_label"] = "Étape suivante";
+$lang["checkout_phone_handoff_title"] = "La validation se poursuit sur votre mobile";
+$lang["checkout_mobile_payment"] = "Mobile Money";
+$lang["checkout_form_title"] = "Où envoyer la demande ?";
+$lang["checkout_form_intro"] = "Utilisez le numéro Orange Money ou MTN MoMo qui servira au paiement.";
+$lang["checkout_receipt_email"] = "E-mail de réception";
+$lang["checkout_phone_help"] = "Saisissez les 9 chiffres, sans l'indicatif +237.";
+$lang["checkout_flow_label"] = "Déroulement du paiement";
+$lang["checkout_flow_send"] = "Envoi";
+$lang["checkout_flow_approve"] = "Validation mobile";
+$lang["checkout_flow_access"] = "Accès débloqué";
+$lang["checkout_submit"] = "Envoyer la demande de paiement";
+$lang["checkout_processing"] = "Envoi de la demande…";
+$lang["checkout_trust_title"] = "Transaction protégée";
+$lang["checkout_trust_text"] = "Le paiement est confirmé par votre opérateur mobile.";
 
 $lang["date_error"] = "Erreur de date";
 

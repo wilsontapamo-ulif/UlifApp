@@ -1359,6 +1359,7 @@ $lang["please_1"] = "Please dial";
 
 
 $lang["please_2"] = "and follow the procedure to the end to validate the payment!";
+$lang["payment_request_sent_to_phone"] = "A payment request was sent to your phone. Please approve it to complete the payment!";
 
 
 
@@ -2062,6 +2063,32 @@ $lang["payment_have_affiliation_code"] = "I have an affiliation code";
 $lang["payment_affiliation_code_placeholder"] = "Enter your affiliation code";
 
 $lang["operator"] = "Operator";
+
+// Mobile Money purchase confirmation page
+$lang["checkout_secure_kicker"] = "Secure mobile payment";
+$lang["checkout_title"] = "Confirm on your phone.";
+$lang["checkout_intro"] = "Review your order, then receive the payment request directly on your mobile.";
+$lang["checkout_order_summary"] = "Your order";
+$lang["checkout_ready"] = "Ready";
+$lang["checkout_version"] = "Version:";
+$lang["checkout_original_price"] = "Original price";
+$lang["checkout_member_saving"] = "Your member saving";
+$lang["checkout_total_due"] = "Total due";
+$lang["checkout_phone_handoff_label"] = "Next step";
+$lang["checkout_phone_handoff_title"] = "Continue the confirmation on your mobile";
+$lang["checkout_mobile_payment"] = "Mobile Money";
+$lang["checkout_form_title"] = "Where should we send the request?";
+$lang["checkout_form_intro"] = "Use the Orange Money or MTN MoMo number that will make the payment.";
+$lang["checkout_receipt_email"] = "Receipt email";
+$lang["checkout_phone_help"] = "Enter all 9 digits without the +237 country code.";
+$lang["checkout_flow_label"] = "Payment steps";
+$lang["checkout_flow_send"] = "Send";
+$lang["checkout_flow_approve"] = "Mobile approval";
+$lang["checkout_flow_access"] = "Access unlocked";
+$lang["checkout_submit"] = "Send payment request";
+$lang["checkout_processing"] = "Sending request…";
+$lang["checkout_trust_title"] = "Protected transaction";
+$lang["checkout_trust_text"] = "Your payment is confirmed by your mobile operator.";
 
 $lang["date_error"] = "Date error";
 
