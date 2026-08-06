@@ -1214,7 +1214,7 @@ class Pages extends REST_Controller
 
 
 
-        $response = curl_exec($curl); 
+        $response = curl_exec($curl);
 
         $err = curl_error($curl);
 
@@ -1374,7 +1374,9 @@ class Pages extends REST_Controller
 
             "description" => $description,
 
-            "external_reference" => $external_reference . "-" . time(),
+            // Cette référence est volontairement stable : CamPay peut ainsi
+            // dédupliquer une relance et nous pouvons rapprocher le paiement.
+            "external_reference" => $external_reference,
 
             "currency" => "XAF"
 
@@ -1400,7 +1402,9 @@ class Pages extends REST_Controller
 
             CURLOPT_MAXREDIRS => 10,
 
-            CURLOPT_TIMEOUT => 0,
+            CURLOPT_CONNECTTIMEOUT => 8,
+
+            CURLOPT_TIMEOUT => 30,
 
             CURLOPT_FOLLOWLOCATION => true,
 
@@ -1426,6 +1430,8 @@ class Pages extends REST_Controller
 
         $err = curl_error($curl);
 
+        $http_code = (int) curl_getinfo($curl, CURLINFO_HTTP_CODE);
+
         curl_close($curl);
 
 
@@ -1438,11 +1444,11 @@ class Pages extends REST_Controller
 
 
 
-        if($err)
+        if($err || $http_code < 200 || $http_code >= 300)
 
         {
 
-            log_message('error', 'cURL Error (Withdraw): ' . $err);
+            log_message('error', 'cURL Error (Withdraw): HTTP ' . $http_code . ' ' . $err);
 
             return false;
 
@@ -1458,355 +1464,340 @@ class Pages extends REST_Controller
 
 
 
-    public function pay_notification_get()
-
+    private function campay_transaction($reference)
     {
-
-//        récupération des paramètres du paiement précédement initié!
-
-
-
-        $data = $this->get();
-
-        $web = 1;
-
-
-
-        if(!$this->get())
-
-        {
-
-            if($web)
-
-            {
-
-                $this->session->set_flashdata('message', t('no_data'));
-
-                $_SESSION["message_prive"] = t("no_data");
-
-                redirect("u/dashboard");
-
-                return;
-
-            }
-
-
-
-            $this->reponse->body = t('no_data');
-
-            $this->reponse->code = "104";
-
-            $this->reponse->status = "failed";
-
-            $this->response($this->reponse, REST_Controller::HTTP_OK);
-
-            return;
-
+        $reference = trim((string) $reference);
+        if ($reference === '' || empty($this->token_permanent_api_d)) {
+            return false;
         }
 
-
-
-//        $save["lien_download"] = json_encode($data);
-
-//        $update = $this->admin_model->update_paiement(1, $save);
-
-
-
-
-
-//        use data of API
-
-        $message ="";
-
-        $paiement = $this->admin_model->get_paiement($data["reference"]);
-
-        $user = $this->admin_model->get_user($paiement->id_user);
-        $affiliated_code = $paiement->affiliated_code;
-
-
-
-/*        json_encode(var_dump($data));
-
-        die();*/
-
-
-
-//        check state of paiement
-
-        if($data["status"] == "SUCCESSFUL")
-
-        {
-
-            $message = t('paiement_done');
-
-//            mise à jour du paiement et envoi du mail
-
-             $new_data["etat"] = 1;
-
-             $new_data["campay"] = $data["code"];
-
-
-
-            $update = $this->admin_model->update_paiement($paiement->id_paiement, $new_data);
-
-            // Track Purchase in Facebook CAPI
-            try {
-                $this->load->library('facebookcapi');
-                $capi_user_data = [
-                    'email' => $user->email ?? '',
-                    'phone' => $user->telephone ?? '',
-                    'first_name' => $user->prenom ?? '',
-                    'last_name' => $user->nom ?? ''
-                ];
-                $capi_custom_data = [
-                    'value' => (float)($paiement->prix_achat ?? 0),
-                    'currency' => 'XAF',
-                    'content_name' => $paiement->type ?? $paiement->version ?? 'Adhesion'
-                ];
-                $this->facebookcapi->send_event('Purchase', $capi_user_data, $capi_custom_data);
-            } catch (Exception $e) {
-                log_message('error', 'FB CAPI Campay Purchase error: ' . $e->getMessage());
-            }
-
-
-
-
-
-//            Vérifier le type de paiement (Livre ou Adhesion)
-
-            if($paiement->type == "livre")
-
-            {
-
-
-
-                $module = $this->admin_model->get_module($paiement->id_module);
-
-//                PDF/PPTX/EBOOK
-
-                $lien = $module->{"t_".strtolower($paiement->version)};
-
-                $data_livre["lien_download"] = $lien;
-
-//                Envoi de mail avec le lien du fichier
-
-                $titre = t('paiement_state');
-
-                $template = "paiement";
-
-                $new_data["nom"] = $user->nom." ".$user->prenom;
-
-                $new_data["message"] = t('paiement_message');
-
-
-
-//                Mise à jour du lien de téléchargement
-
-                $this->admin_model->update_paiement($paiement->id_paiement, $data_livre);
-
-
-
-                $mail = $this->mailer->sendMail_paiement($user->email, $titre, $new_data, $template, $lien);
-
-
-
-            }else
-
-            {
-
-//                Adhesion
-
-//              Envoi le mail de l'adhesion
-
-                $titre = t('paiement_state');
-
-                $template = "paiement";
-
-                $new_data["message"] = t('paiement_message');
-
-
-
-                $data_adhesion["date_abonnement"] = date("Y-m-d H:i:s");
-                $data_adhesion["niveau_adhesion"] = 3;
-                $data_adhesion["etat"] = 1;
-
-//                Si c'est la première adhésion, inscrire la date d'adhésion. Dans le cas contraire, conserver la date en BD
-                if($user->date_abonnement)
-                    unset($data_adhesion["date_abonnement"]);
-
-//                Mise à jour du plan d'adhésion (Toujours annuel)
-                $nbre_jours_prolonge = 365+30;
-                $today = date("Y-m-d");
-                $td_2 = strtotime($today);
-                $unJour = 3600 * 24; // nombre de secondes dans une journée
-                $td_2 += $nbre_jours_prolonge * $unJour; // nbre_jours jours de plus
-                $data_adhesion["date_fin_abonnement"] = date("Y-m-d H:i:s", $td_2);
-                $this->admin_model->update_user($data_adhesion, $paiement->id_user);
-
-
-
-                $new_data["nom"] = $user->nom." ".$user->prenom;
-
-                $mail = $this->mailer->sendMail_paiement($user->email, $titre, $new_data, $template);
-
-
-
-            }
-
-            /*ULPHAZ2-153 anguemnang - 14.04.2026 - the session is not reliable. use the db instead*/
-            if($affiliated_code != "" && $affiliated_code != null)
-                {
-                    $userAffiliation = $this->admin_model->get_affiliate_user($affiliated_code);
-                    if($userAffiliation != null)
-                    {
-                        // Calculer la commission: 20% du prix d'achat
-                        $commission = round($paiement->prix_achat * 0.20, 2);
-                        
-                        // Récupérer et formater le numéro de téléphone du parrain
-                        $sponsor_phone = isset($userAffiliation->telephone) ? trim($userAffiliation->telephone) : '';
-                        $payout_success = false;
-                        $campay_payout_ref = null;
-                        $payout_tx_id = null;
-
-                        if (!empty($sponsor_phone)) {
-                            // Supprimer les espaces, tirets et signes plus
-                            $sponsor_phone = preg_replace('/[\s\-\+]/', '', $sponsor_phone);
-                            // Enlever 00 si présent au début
-                            if (strpos($sponsor_phone, '00') === 0) {
-                                $sponsor_phone = substr($sponsor_phone, 2);
-                            }
-                            // Formater vers 237... si 9 chiffres
-                            if (strlen($sponsor_phone) == 9 && (strpos($sponsor_phone, '6') === 0 || strpos($sponsor_phone, '2') === 0)) {
-                                $sponsor_phone = '237' . $sponsor_phone;
-                            }
-
-                            // Construire le libellé avec les initiales du filleul
-                            $referred_first = $user->prenom ?? '';
-                            $referred_last = $user->nom ?? '';
-                            $initials = '';
-                            if (!empty($referred_first)) {
-                                $initials .= strtoupper(substr(trim($referred_first), 0, 1));
-                            }
-                            if (!empty($referred_last)) {
-                                $initials .= strtoupper(substr(trim($referred_last), 0, 1));
-                            }
-                            $description = "Commission ulif.app " . $initials;
-                            $external_reference = "PAYOUT-" . $affiliated_code;
-
-                            log_message('debug', 'Initiating payout_commission to: ' . $sponsor_phone . ' with amount: ' . $commission);
-                            
-                            $payout_response = $this->payout_commission($commission, $sponsor_phone, $description, $external_reference);
-
-                            if ($payout_response && is_array($payout_response)) {
-                                if (isset($payout_response['reference'])) {
-                                    $campay_payout_ref = $payout_response['reference'];
-                                    $payout_tx_id = $payout_response['reference'];
-                                    
-                                    $status = $payout_response['status'] ?? '';
-                                    if ($status === 'SUCCESSFUL' || $status === 'PENDING' || $status === '') {
-                                        $payout_success = true;
-                                        log_message('debug', 'CamPay payout succeeded or pending: ' . $campay_payout_ref);
-                                    } else {
-                                        log_message('error', 'CamPay payout status was failed: ' . $status);
-                            }
-                                } else {
-                                    log_message('error', 'CamPay payout response lacked reference: ' . json_encode($payout_response));
-                                }
-                            } else {
-                                log_message('error', 'CamPay payout call failed to return a valid response.');
-                            }
-                        } else {
-                            log_message('error', 'Sponsor phone number is empty, cannot perform automatic payout.');
-                        }
-
-                        $data_code["affiliated_user_id"] = $userAffiliation->id_user;
-                        $data_code["affiliated_code"] = $affiliated_code;
-                        $data_code["subscriber_id"] = $paiement->id_user;
-                        $data_code["is_regularized"] = $payout_success ? 1 : 0;
-                        $data_code["subscription_date"] = date("Y-m-d H:i:s");
-                        $data_code["paid_out_amount"] = $commission;
-                        $data_code["paid_out_date"] = date("Y-m-d H:i:s");
-                        
-                        if ($payout_success) {
-                            $data_code["campay_payout_reference"] = $campay_payout_ref;
-                            $data_code["payout_transaction_id"] = $payout_tx_id;
-                        }
-
-                        $this->admin_model->add_affiliate($data_code);
-
-                        // Send email to sponsor/affiliate
-                        $this->load->library("Mailer");
-                        $referred_name = ($user->prenom ?? '') . " " . ($user->nom ?? '');
-                        $mail_data = array(
-                            "username" => $userAffiliation->prenom . " " . $userAffiliation->nom,
-                            "referred_name" => $referred_name,
-                            "commission_amount" => $commission,
-                            "dashboard_url" => base_url() . "fr/u/dashboard"
-                        );
-                        @$this->mailer->sendMailMessage($userAffiliation->email, "Nouveau Parrainage Réussi - Commission: " . $commission . " XAF - ulif.app", $mail_data, "affiliation_used");
-                    }
-                }
-        }else
-
-        {
-
-            //                Adhesion
-
-//                Envoi le mail de l'adhesion
-
-            $titre = t('paiement_state');
-
-            $template = "paiement";
-
-            $new_data["nom"] = $user->nom." ".$user->prenom;
-
-            $new_data["message"] = t('paiement_message_failed');
-
-
-
-            $mail = $this->mailer->sendMail_paiement($user->email, $titre, $new_data, $template);
-
-
-
+        $curl = curl_init();
+        curl_setopt_array($curl, array(
+            CURLOPT_URL => 'https://campay.net/api/transaction/' . rawurlencode($reference) . '/',
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_CONNECTTIMEOUT => 8,
+            CURLOPT_TIMEOUT => 20,
+            CURLOPT_HTTPHEADER => array(
+                'Authorization: Token ' . $this->token_permanent_api_d,
+                'Accept: application/json'
+            )
+        ));
+
+        $response = curl_exec($curl);
+        $error = curl_error($curl);
+        $http_code = (int) curl_getinfo($curl, CURLINFO_HTTP_CODE);
+        curl_close($curl);
+
+        if ($error || $http_code < 200 || $http_code >= 300) {
+            log_message('error', 'CamPay status error for ' . $reference . ': HTTP ' . $http_code . ' ' . $error);
+            return false;
         }
 
-
-
-
-
-        if($web)
-
-        {
-
-            $this->session->set_flashdata('message', t($message));
-
-            $_SESSION["message_prive"] = t($message);
-
-            redirect("u/dashboard");
-
-            return;
-
-        }
-
-
-
-        $this->reponse->body = t($message);
-
-        $this->reponse->code = "200";
-
-        $this->reponse->status = "success";
-
-        $this->response($this->reponse, REST_Controller::HTTP_OK);
-
-        return;
-
-
-
-
-
+        $transaction = json_decode($response, true);
+        return is_array($transaction) ? $transaction : false;
     }
 
+    private function campay_json_response($status_code, $data)
+    {
+        $this->output
+            ->set_status_header($status_code)
+            ->set_content_type('application/json', 'utf-8')
+            ->set_output(json_encode($data));
+    }
 
+    public function campay_status_get()
+    {
+        if (empty($_SESSION['id_user'])) {
+            $this->campay_json_response(401, array('status' => 'UNAUTHORIZED'));
+            return;
+        }
+
+        $reference = trim((string) $this->input->get('reference', true));
+        $paiement = $reference !== '' ? $this->admin_model->get_paiement($reference) : null;
+        if (!$paiement || (int) $paiement->id_user !== (int) $_SESSION['id_user']) {
+            $this->campay_json_response(404, array('status' => 'NOT_FOUND'));
+            return;
+        }
+
+        $transaction = $this->campay_transaction($reference);
+        if (!$transaction) {
+            $this->campay_json_response(502, array('status' => 'UNAVAILABLE'));
+            return;
+        }
+
+        $status = strtoupper(trim((string) ($transaction['status'] ?? 'PENDING')));
+        $finalized = false;
+        if ($status === 'SUCCESSFUL') {
+            $finalized = $this->finalize_campay_payment($paiement, $transaction);
+        }
+
+        $this->campay_json_response(200, array(
+            'status' => $status,
+            'finalized' => $finalized,
+            'redirect_url' => site_url($this->lg . '/u/dashboard')
+        ));
+    }
+
+    public function pay_notification_post()
+    {
+        $this->process_campay_notification();
+    }
+
+    public function pay_notification_get()
+    {
+        $this->process_campay_notification();
+    }
+
+    private function process_campay_notification()
+    {
+        $payload = json_decode($this->input->raw_input_stream, true);
+        if (!is_array($payload)) {
+            $payload = array();
+        }
+        $reference = trim((string) (
+            $payload['reference']
+            ?? $this->input->post('reference', true)
+            ?? $this->input->get('reference', true)
+            ?? ''
+        ));
+
+        $paiement = $reference !== '' ? $this->admin_model->get_paiement($reference) : null;
+        if (!$paiement) {
+            $this->campay_json_response(404, array('status' => 'NOT_FOUND'));
+            return;
+        }
+
+        // Ne jamais faire confiance au statut envoyé au callback : on le
+        // confirme directement auprès de CamPay avec le jeton serveur.
+        $transaction = $this->campay_transaction($reference);
+        if (!$transaction) {
+            $this->campay_json_response(502, array('status' => 'UNAVAILABLE'));
+            return;
+        }
+
+        $status = strtoupper(trim((string) ($transaction['status'] ?? 'PENDING')));
+        $finalized = $status === 'SUCCESSFUL'
+            ? $this->finalize_campay_payment($paiement, $transaction)
+            : false;
+
+        $this->campay_json_response(200, array('status' => $status, 'finalized' => $finalized));
+    }
+
+    private function finalize_campay_payment($paiement, $transaction)
+    {
+        $payment_id = (int) $paiement->id_paiement;
+        if ((int) $paiement->etat === 1) {
+            $this->refresh_campay_subscription_session($paiement->id_user);
+            $this->process_campay_affiliation($paiement);
+            return true;
+        }
+
+        $provider_reference = trim((string) ($transaction['reference'] ?? $paiement->code_transaction));
+        if ($provider_reference !== (string) $paiement->code_transaction
+            || strtoupper((string) ($transaction['status'] ?? '')) !== 'SUCCESSFUL') {
+            log_message('error', 'CamPay verification mismatch for payment ' . $payment_id);
+            return false;
+        }
+
+        if (isset($transaction['amount'])
+            && abs((float) $transaction['amount'] - (float) $paiement->prix_achat) > 0.01) {
+            log_message('error', 'CamPay amount mismatch for payment ' . $payment_id);
+            return false;
+        }
+
+        $user = $this->admin_model->get_user($paiement->id_user);
+        if (!$user) {
+            log_message('error', 'CamPay payment user not found: ' . $paiement->id_user);
+            return false;
+        }
+
+        $payment_data = array(
+            'etat' => 1,
+            'campay' => (string) ($transaction['code'] ?? $provider_reference)
+        );
+        $user_data = array();
+
+        if ((string) $paiement->type === 'livre') {
+            $module = $this->admin_model->get_module($paiement->id_module);
+            if ($module) {
+                $download_field = 't_' . strtolower((string) $paiement->version);
+                if (isset($module->{$download_field})) {
+                    $payment_data['lien_download'] = $module->{$download_field};
+                }
+            }
+        } else {
+            $version = strtolower(trim((string) ($paiement->version ?? '')));
+            $is_annual = ($version === 'annuel' || $version === 'annual' || (float) $paiement->prix_achat >= 15000);
+            $extension_days = $is_annual ? 395 : 37;
+            $current_end = !empty($user->date_fin_abonnement) ? strtotime($user->date_fin_abonnement) : false;
+            $extension_start = ($current_end !== false && $current_end > time()) ? $current_end : time();
+            $user_data = array(
+                'niveau_adhesion' => $is_annual ? 3 : 2,
+                'etat' => 1,
+                'date_fin_abonnement' => date('Y-m-d H:i:s', strtotime('+' . $extension_days . ' days', $extension_start))
+            );
+            if (empty($user->date_abonnement)) {
+                $user_data['date_abonnement'] = date('Y-m-d H:i:s');
+            }
+        }
+
+        $this->db->trans_begin();
+        if (!$this->admin_model->claim_pending_paiement($payment_id)) {
+            $this->db->trans_rollback();
+            $latest = $this->admin_model->get_paiement_id($payment_id);
+            if ($latest && (int) $latest->etat === 1) {
+                $this->refresh_campay_subscription_session($paiement->id_user);
+                $this->process_campay_affiliation($latest);
+                return true;
+            }
+            return false;
+        }
+
+        $user_updated = empty($user_data) || $this->admin_model->update_user($user_data, $paiement->id_user);
+        $payment_updated = $this->admin_model->update_paiement($payment_id, $payment_data);
+        if (!$user_updated || !$payment_updated || $this->db->trans_status() === false) {
+            $this->db->trans_rollback();
+            log_message('error', 'CamPay activation transaction failed for payment ' . $payment_id);
+            return false;
+        }
+        $this->db->trans_commit();
+
+        $this->refresh_campay_subscription_session($paiement->id_user);
+        $this->send_campay_confirmation($paiement, $user, $payment_data);
+        $this->process_campay_affiliation($paiement, $user);
+        return true;
+    }
+
+    private function refresh_campay_subscription_session($user_id)
+    {
+        if (!empty($_SESSION['id_user']) && (int) $_SESSION['id_user'] === (int) $user_id) {
+            $user = $this->admin_model->get_user($user_id);
+            if ($user) {
+                $_SESSION['niveau_adhesion'] = $user->niveau_adhesion;
+                $_SESSION['date_fin_abonnement'] = $user->date_fin_abonnement;
+            }
+        }
+    }
+
+    private function send_campay_confirmation($paiement, $user, $payment_data)
+    {
+        try {
+            $link = $payment_data['lien_download'] ?? null;
+            $this->mailer->sendMail_paiement(
+                $user->email,
+                t('paiement_state'),
+                array('nom' => trim($user->nom . ' ' . $user->prenom), 'message' => t('paiement_message')),
+                'paiement',
+                $link
+            );
+        } catch (Exception $e) {
+            log_message('error', 'CamPay confirmation email error: ' . $e->getMessage());
+        }
+
+        try {
+            $this->load->library('facebookcapi');
+            $this->facebookcapi->send_event('Purchase', array(
+                'email' => $user->email ?? '', 'phone' => $user->telephone ?? '',
+                'first_name' => $user->prenom ?? '', 'last_name' => $user->nom ?? ''
+            ), array(
+                'value' => (float) ($paiement->prix_achat ?? 0), 'currency' => 'XAF',
+                'content_name' => $paiement->type ?? $paiement->version ?? 'Adhesion'
+            ));
+        } catch (Exception $e) {
+            log_message('error', 'FB CAPI CamPay Purchase error: ' . $e->getMessage());
+        }
+    }
+
+    private function process_campay_affiliation($paiement, $user = null)
+    {
+        $code = trim((string) ($paiement->affiliated_code ?? ''));
+        if ($code === '') {
+            return;
+        }
+
+        $external_reference = 'PAYOUT-' . (int) $paiement->id_paiement;
+        $existing_affiliation = $this->admin_model->get_affiliation_by_payout_transaction_id($external_reference);
+        if ($existing_affiliation
+            && ((int) $existing_affiliation->is_regularized === 1
+                || !empty($existing_affiliation->campay_payout_reference))) {
+            return;
+        }
+
+        $affiliate = $this->admin_model->get_affiliate_user($code);
+        $user = $user ?: $this->admin_model->get_user($paiement->id_user);
+        if (!$affiliate || !$user || (int) $affiliate->id_user === (int) $paiement->id_user) {
+            return;
+        }
+
+        $phone = preg_replace('/\D+/', '', (string) ($affiliate->telephone ?? ''));
+        if (strpos($phone, '00') === 0) {
+            $phone = substr($phone, 2);
+        }
+        if (strlen($phone) === 9) {
+            $phone = '237' . $phone;
+        }
+        if (!preg_match('/^2376\d{8}$/', $phone)) {
+            log_message('error', 'Invalid affiliate payout phone for user ' . $affiliate->id_user);
+            return;
+        }
+
+        $plan = $this->admin_model->get_first_subscription_plan();
+        $rate = !empty($plan->commission_percentage) ? (float) $plan->commission_percentage / 100 : 0.20;
+        $commission = round((float) $paiement->prix_achat * $rate, 2);
+        if ($commission <= 0) {
+            return;
+        }
+
+        // Réserver la commission avant l'appel externe empêche deux callbacks
+        // concurrents de déclencher deux retraits CamPay.
+        if (!$existing_affiliation) {
+            $affiliation_id = $this->admin_model->add_affiliate(array(
+                'affiliated_user_id' => $affiliate->id_user,
+                'affiliated_code' => $code,
+                'subscriber_id' => $paiement->id_user,
+                'is_regularized' => 0,
+                'subscription_date' => date('Y-m-d H:i:s'),
+                'paid_out_amount' => $commission,
+                'payout_transaction_id' => $external_reference
+            ));
+            if (!$affiliation_id) {
+                return;
+            }
+        }
+
+        $initials = strtoupper(substr(trim((string) $user->prenom), 0, 1) . substr(trim((string) $user->nom), 0, 1));
+        $response = $this->payout_commission($commission, $phone, 'Commission ulif.app ' . $initials, $external_reference);
+        $status = strtoupper((string) ($response['status'] ?? ''));
+        $payout_reference = trim((string) ($response['reference'] ?? ''));
+        if (!$response || $payout_reference === '' || $status === 'FAILED') {
+            log_message('error', 'CamPay affiliate payout failed for payment ' . $paiement->id_paiement . ': ' . json_encode($response));
+            return;
+        }
+
+        $this->admin_model->update_affiliation_by_payout_transaction_id($external_reference, array(
+            'is_regularized' => 1,
+            'campay_payout_reference' => $payout_reference,
+            'paid_out_date' => date('Y-m-d H:i:s')
+        ));
+
+        try {
+            $this->load->library('Mailer');
+            @$this->mailer->sendMailMessage($affiliate->email,
+                'Nouveau Parrainage Réussi - Commission: ' . $commission . ' XAF - ulif.app',
+                array(
+                    'username' => trim($affiliate->prenom . ' ' . $affiliate->nom),
+                    'referred_name' => trim($user->prenom . ' ' . $user->nom),
+                    'commission_amount' => $commission,
+                    'dashboard_url' => base_url() . 'fr/u/dashboard'
+                ), 'affiliation_used');
+        } catch (Exception $e) {
+            log_message('error', 'CamPay affiliation email error: ' . $e->getMessage());
+        }
+
+        if (isset($_SESSION['affiliation_code']) && $_SESSION['affiliation_code'] === $code) {
+            unset($_SESSION['affiliation_code']);
+        }
+    }
 
     public function handlePayment($amount = 100, $currency="usd", $token="token", $description="description opération")
 
@@ -1912,7 +1903,9 @@ class Pages extends REST_Controller
                     $data_new["uuid"] = $paiement["reference"];
                     $data_new["operator"] = $paiement["operator"] ?? "Orange";
                     $data_new["date_transaction"] = date("Y-m-d H:i:s");
-                    $data_new["affiliated_code"] = isset($data["affiliated_code"]) ? $data["affiliated_code"] : null;
+                    $data_new["affiliated_code"] = !empty($data["affiliated_code"])
+                        ? trim((string) $data["affiliated_code"])
+                        : ($_SESSION["affiliation_code"] ?? null);
 
                     $this->admin_model->add_paiement($data_new);
                     log_message('debug', 'Payment record added to DB: ' . json_encode($data_new));
@@ -1955,8 +1948,6 @@ class Pages extends REST_Controller
 
                     $data["title"] = $page;
                     $data["reference"] = $paiement["reference"];
-                    $data["token"] = $this->token_permanent_api_d;
-
                     $this->load->view('templates/header', $data);
                     $this->load->view('templates/menu_principal');
                     $this->load->view('pages/'.$page);
@@ -2170,6 +2161,16 @@ class Pages extends REST_Controller
     public function inscription_get($page="inscription")
 
     {
+
+        $affiliate_code = trim((string) (
+            $this->input->get('affiliation_code', true)
+            ?: $this->input->get('codeAffiliation', true)
+        ));
+        if ($affiliate_code !== ''
+            && preg_match('/^[A-Za-z0-9_-]{3,100}$/', $affiliate_code)
+            && $this->admin_model->get_affiliate_user($affiliate_code)) {
+            $_SESSION['affiliation_code'] = $affiliate_code;
+        }
 
 
 

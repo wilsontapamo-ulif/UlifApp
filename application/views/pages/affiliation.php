@@ -19,7 +19,7 @@ foreach ($ulif_affiliations as $aff) {
 }
 
 $aff_url = $ulif_has_code
-    ? base_url() . $lg . '/u/pay?affiliation_code=' . $user->affiliated_code
+    ? base_url() . $lg . '/inscription?affiliation_code=' . rawurlencode($user->affiliated_code)
     : '';
 ?>
 <link rel="stylesheet" href="<?= base_url() . 'importations/assets/css/affiliation.css' ?>?v=20260722a">

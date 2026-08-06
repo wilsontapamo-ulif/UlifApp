@@ -14,7 +14,7 @@ $initials = strtoupper(substr($first_name !== '' ? $first_name : 'U', 0, 1) . su
 $has_affiliate = isset($_SESSION['niveau_adhesion']) && (int) $_SESSION['niveau_adhesion'] === 3;
 $aff_url = '';
 if ($has_affiliate && !empty($user->affiliated_code)) {
-    $aff_url = base_url() . $lg . '/u/pay?affiliation_code=' . $user->affiliated_code;
+    $aff_url = base_url() . $lg . '/inscription?affiliation_code=' . rawurlencode($user->affiliated_code);
 }
 $settings_target_lang = ($lg === 'en') ? 'fr' : 'en';
 $settings_lang_code = strtoupper($lg === 'en' ? 'en' : 'fr');

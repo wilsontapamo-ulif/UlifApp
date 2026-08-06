@@ -30,6 +30,7 @@
                     <div class="ulif-captcha"><label for="captcha_answer"><i class="fa fa-shield" aria-hidden="true"></i> <?=t("ins_quick_check")?></label><div><span><?= isset($captcha_num1) ? $captcha_num1 : rand(1,9) ?> + <?= isset($captcha_num2) ? $captcha_num2 : rand(1,9) ?> =</span><input type="number" name="captcha_answer" id="captcha_answer" placeholder="<?=t("ins_answer")?>" required></div></div>
                     <div class="ulif-honeypot" aria-hidden="true"><label for="honeypot_email"><?=t("ins_leave_empty")?></label><input type="text" name="honeypot_email" id="honeypot_email" value="" tabindex="-1" autocomplete="off"></div>
                     <input name="web" type="hidden" value="1">
+                    <input name="affiliation_code" type="hidden" value="<?=htmlspecialchars($_SESSION['affiliation_code'] ?? '', ENT_QUOTES, 'UTF-8')?>">
                     <button type="submit" class="btn btn-lg ulif_works_btn_more ulif-auth-submit"><?=t("register")?></button>
                     <p class="ulif-auth-switch"><?=t("already_account")?> <a href="<?=base_url().$lg.'/connexion/'?>"><?=t("login")?></a></p>
                 </form>

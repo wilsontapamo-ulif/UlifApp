@@ -317,6 +317,7 @@ Base par défaut en local : **`ulif_db`**
 | `subscription_reminder.sql` | Table rappels d'abonnement |
 | `message_read_user.sql` | Colonne `is_read_user` sur `message` |
 | `add_payout_transaction_id.sql` | Colonnes CamPay sur `affiliation` |
+| `add_unique_payout_transaction_id.sql` | Anti-doublon des commissions CamPay (après la migration précédente) |
 | `update_ulif_branding.sql` | Mise à jour branding |
 
 ---

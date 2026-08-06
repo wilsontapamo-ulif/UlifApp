@@ -2186,6 +2186,22 @@ class Admin_model extends CI_Model
 
     }
 
+    public function get_affiliation_by_payout_transaction_id($transaction_id)
+    {
+        return $this->db->select('*')
+            ->where('payout_transaction_id', $transaction_id)
+            ->limit(1)
+            ->get('affiliation')
+            ->row();
+    }
+
+    public function update_affiliation_by_payout_transaction_id($transaction_id, $data)
+    {
+        return $this->db
+            ->where('payout_transaction_id', $transaction_id)
+            ->update('affiliation', $data);
+    }
+
     //ULPHAZ 2-65 Wilson TAPAMO 24/10/2024
 
     // update  affliation db

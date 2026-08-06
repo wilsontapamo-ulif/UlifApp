@@ -211,6 +211,7 @@ $route['(\w{2})?/?pay_adhesion_s/pay_version'] = 'Pages/pay_stripe';
 $route['(\w{2})?/?collect'] = 'Pages/collect_paiement';
 
 $route['(\w{2})?/?pay_notification'] = 'Pages/pay_notification';
+$route['(\w{2})?/?campay/status'] = 'Pages/campay_status';
 
 // Cron CLI — rappels de renouvellement (HTTP bloque dans Cron::__construct)
 $route['cron/renewal_reminders'] = 'Cron/renewal_reminders';

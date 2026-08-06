@@ -511,6 +511,14 @@ class Admin extends REST_Controller
 
         $web = (isset($data['web']))? $data['web']: 0;
 
+        $affiliate_code = trim((string) ($data['affiliation_code'] ?? ($_SESSION['affiliation_code'] ?? '')));
+        unset($data['affiliation_code']);
+        if ($affiliate_code !== ''
+            && preg_match('/^[A-Za-z0-9_-]{3,100}$/', $affiliate_code)
+            && $this->admin_model->get_affiliate_user($affiliate_code)) {
+            $_SESSION['affiliation_code'] = $affiliate_code;
+        }
+
 
 
 
@@ -722,6 +730,9 @@ class Admin extends REST_Controller
 //        envoi du mail
 
         $data["lien"] = $this->adresse."fr/activation/".$data["token"];
+        if ($affiliate_code !== '' && isset($_SESSION['affiliation_code'])) {
+            $data["lien"] .= '?affiliation_code=' . rawurlencode($affiliate_code);
+        }
 
         $_SESSION["user_tmp"] = $user;
 
@@ -1068,7 +1079,7 @@ class Admin extends REST_Controller
                     $mail_data = array(
                         "username" => $generated_user->prenom . " " . $generated_user->nom,
                         "code" => $new_data['affiliated_code'],
-                        "aff_url" => base_url() . "fr/u/pay?affiliation_code=" . $new_data['affiliated_code'],
+                        "aff_url" => base_url() . "fr/inscription?affiliation_code=" . rawurlencode($new_data['affiliated_code']),
                         "profile_url" => base_url() . "fr/u/settings"
                     );
                     @$this->mailer->sendMailMessage($generated_user->email, "Votre Code d'Affiliation Personnel ulif.app", $mail_data, "affiliation_generated");
@@ -1329,7 +1340,7 @@ class Admin extends REST_Controller
                     $mail_data = array(
                         "username" => $generated_user->prenom . " " . $generated_user->nom,
                         "code" => $new_data['affiliated_code'],
-                        "aff_url" => base_url() . "fr/u/pay?affiliation_code=" . $new_data['affiliated_code'],
+                        "aff_url" => base_url() . "fr/inscription?affiliation_code=" . rawurlencode($new_data['affiliated_code']),
                         "profile_url" => base_url() . "fr/u/settings"
                     );
                     @$this->mailer->sendMailMessage($generated_user->email, "Votre Code d'Affiliation Personnel ulif.app", $mail_data, "affiliation_generated");
