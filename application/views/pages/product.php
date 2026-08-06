@@ -1,6 +1,8 @@
 <?php
 $product_is_account_layout = !empty($product_in_account_layout);
-$product_favorite_owner = ($product_is_account_layout && !empty($_SESSION['id_user'])) ? 'user-' . (int) $_SESSION['id_user'] : 'guest';
+$product_is_logged_in = !empty($_SESSION['id_user']);
+$product_login_url = base_url() . $lg . '/connexion';
+$product_favorite_owner = ($product_is_account_layout && $product_is_logged_in) ? 'user-' . (int) $_SESSION['id_user'] : 'guest';
 $product_title = trim((string) localized_db_field($module, 'titre_module'));
 $product_category = !empty($module->libelle_cat) ? trim((string) localized_db_field($module, 'libelle_cat')) : t('library_uncategorized');
 $product_description_source = !empty($module->description_module) ? localized_db_field($module, 'description_module') : (!empty($module->resume_module) ? localized_db_field($module, 'resume_module') : '');
@@ -279,7 +281,12 @@ $product_formats = array(
                     </header>
                     <div class="ulif-product-formats">
                         <?php foreach ($product_formats as $product_format): ?>
-                            <?php if ($product_format['external'] && $product_format['url'] !== ''): ?>
+                            <?php if ($product_format['url'] !== '' && !$product_is_logged_in): ?>
+                                <a class="ulif-product-format" href="<?=htmlspecialchars($product_login_url, ENT_QUOTES, 'UTF-8')?>">
+                                    <span><i class="fa <?=htmlspecialchars($product_format['icon'], ENT_QUOTES, 'UTF-8')?>" aria-hidden="true"></i></span>
+                                    <span><strong><?=htmlspecialchars($product_format['label'], ENT_QUOTES, 'UTF-8')?></strong></span>
+                                </a>
+                            <?php elseif ($product_format['external'] && $product_format['url'] !== ''): ?>
                                 <a class="ulif-product-format" href="<?=htmlspecialchars($product_format['url'], ENT_QUOTES, 'UTF-8')?>" target="_blank" rel="noopener noreferrer">
                                     <span><i class="fa <?=htmlspecialchars($product_format['icon'], ENT_QUOTES, 'UTF-8')?>" aria-hidden="true"></i></span>
                                     <span><strong><?=htmlspecialchars($product_format['label'], ENT_QUOTES, 'UTF-8')?></strong><small><?=htmlspecialchars(t('product_open'), ENT_QUOTES, 'UTF-8')?></small></span>
@@ -344,6 +351,7 @@ $product_formats = array(
     </div>
 </main>
 
+<?php if ($product_is_logged_in): ?>
 <div class="modal fade" id="product-format-preview" tabindex="-1" role="dialog" aria-labelledby="product-format-preview-title" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
         <div class="modal-content ulif-product-preview-modal">
@@ -364,6 +372,7 @@ $product_formats = array(
         </div>
     </div>
 </div>
+<?php endif; ?>
 
 <div class="ulif-product-share-layer" id="product-share-layer" hidden>
     <button type="button" class="ulif-product-share-backdrop" data-share-close tabindex="-1" aria-label="<?=htmlspecialchars(t('close'), ENT_QUOTES, 'UTF-8')?>"></button>

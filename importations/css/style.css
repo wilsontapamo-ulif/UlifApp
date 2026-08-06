@@ -5507,10 +5507,144 @@ background-color: #E09620; /* suzy tache mobapp 45 — Orange charte CTA */
     text-align: center;
 }
 
-.ulif-auth-modal .modal-content {
+/* Modale reset : carte arrondie, contenu centré. */
+.ulif-auth-modal .modal-dialog {
+    width: calc(100% - 28px);
+    max-width: 420px;
+    margin: 1.25rem auto;
+}
+
+.ulif-auth-modal .modal-content,
+.ulif-auth-modal-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #e2e8ef;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 24px 70px rgba(16, 28, 44, 0.14);
+}
+
+.ulif-auth-modal-card {
+    padding: 36px 28px 30px;
+    text-align: center;
+}
+
+.ulif-auth-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    color: #667489;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.ulif-auth-modal-close:hover,
+.ulif-auth-modal-close:focus {
+    color: #151515;
+    background: rgba(16, 28, 44, 0.05);
+    border-color: #dfe6ee;
+    outline: none;
+}
+
+.ulif-auth-modal .ulif-auth-card-head {
+    margin-bottom: 22px;
+    padding-right: 0;
+    text-align: center;
+}
+
+.ulif-auth-modal .ulif-auth-card-head .ulif-coverflow-header__badge {
+    display: inline-block;
+}
+
+.ulif-auth-modal .ulif-auth-card-head h2 {
+    margin: 10px 0 8px;
+    font-size: clamp(1.45rem, 4vw, 1.85rem);
+    text-align: center;
+}
+
+.ulif-auth-modal .ulif-auth-card-head p {
+    max-width: 34ch;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+.ulif-auth-modal .ulif-auth-form {
+    gap: 16px;
+    text-align: center;
+}
+
+.ulif-auth-modal .ulif-field {
+    text-align: left;
+}
+
+.ulif-auth-modal .ulif-field input {
+    border-radius: 16px;
+}
+
+.ulif-auth-modal .ulif-auth-submit {
+    width: 100%;
+    margin-top: 4px;
+    border-radius: 16px;
+}
+
+.ulif-auth-modal .ulif-auth-switch {
+    margin: 2px 0 0;
+    text-align: center;
+}
+
+.ulif-auth-modal-link {
+    padding: 0;
     border: 0;
-    border-radius: 6px;
-    box-shadow: 0 28px 90px rgba(18, 22, 31, 0.22);
+    background: none;
+    color: #E09620;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.ulif-auth-modal-link:hover,
+.ulif-auth-modal-link:focus {
+    color: #C88400;
+    outline: none;
+    text-decoration: underline;
+}
+
+@media (max-width: 575.98px) {
+    .ulif-auth-modal .modal-dialog {
+        width: calc(100% - 24px);
+        max-width: none;
+        margin: 12px auto;
+    }
+
+    .ulif-auth-modal-card {
+        padding: 30px 18px 24px;
+        border-radius: 20px;
+    }
+
+    .ulif-auth-modal .ulif-auth-card-head {
+        margin-bottom: 18px;
+    }
+
+    .ulif-auth-modal .ulif-auth-card-head h2 {
+        font-size: 1.4rem;
+    }
+
+    .ulif-auth-modal .ulif-field input,
+    .ulif-auth-modal .ulif-auth-submit {
+        border-radius: 14px;
+    }
 }
 
 @keyframes ulifAuthRise {
@@ -6271,10 +6405,6 @@ background-color: #E09620; /* suzy tache mobapp 45 — Orange charte CTA */
     .ulif-auth-toast.is-visible .ulif-auth-toast__progress {
         animation: none;
     }
-}
-
-.ulif-auth-modal .modal-content {
-    border-radius: 6px;
 }
 
 .ulif-auth-brand {
@@ -13036,13 +13166,13 @@ body.ulif-page-home .section_categories.ulif-section-fit
     }
 }
 
-/* Toast global : apparition depuis la droite, en haut de l'écran. */
+/* Toast global : sous le header, depuis la droite. */
 .ulif-app-toast-region
 {
     pointer-events: none;
     position: fixed;
     right: 22px;
-    top: 22px;
+    top: 102px;
     width: min(430px, calc(100vw - 44px));
     z-index: 12000;
 }
@@ -13153,7 +13283,7 @@ body.ulif-page-home .section_categories.ulif-section-fit
 
 .ulif-app-toast.is-visible .ulif-app-toast__progress
 {
-    animation: ulifAppToastProgress var(--ulif-app-toast-duration, 9s) linear forwards;
+    animation: ulifAppToastProgress var(--ulif-app-toast-duration, 6s) linear forwards;
 }
 
 @keyframes ulifAppToastProgress
@@ -13166,7 +13296,7 @@ body.ulif-page-home .section_categories.ulif-section-fit
     .ulif-app-toast-region
     {
         right: 12px;
-        top: 84px;
+        top: 110px;
         width: calc(100vw - 24px);
     }
 

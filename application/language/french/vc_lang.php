@@ -1330,6 +1330,7 @@ $lang["reset_pass_mail"] = "Un mot de passe temporaire vous a été envoyé. Con
 
 
 $lang["text_pass"] = "Si vous avez oublié votre mot de passe, veuillez saisir votre adresse mail et cliquer sur Réinitialiser. Un mot de passe temporaire vous sera envoyé. Après votre connexion, n'oubliez pas de le changer.";
+$lang["reset_pass_help"] = "Saisissez votre e-mail. Un mot de passe temporaire vous sera envoyé.";
 
 
 

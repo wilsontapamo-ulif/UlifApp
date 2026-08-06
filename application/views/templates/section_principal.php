@@ -3,25 +3,15 @@
 
     <div class="container">
 
-        <?php if(isset($_SESSION["message"])):?>
-
-            <div class="row">
-
-                <div class="mt-3 text-center bg-danger text-white col-sm-12 col-md-8 offset-md-2 rounded shadow-sm p-1" style="font-size: medium;">
-
-                    <?=$_SESSION["message"]?>
-
-                </div>
-
-            </div>
-
-        <?php endif;?>
+        <?php if (!empty($_SESSION['message'])): ?>
+            <?php
+            $flash_message = $_SESSION['message'];
+            $this->load->view('templates/app_toast', array('flash_message' => $flash_message));
+            unset($_SESSION['message']);
+            ?>
+        <?php endif; ?>
 
         <?php
-
-        if(isset($_SESSION["message"]))
-
-            unset($_SESSION["message"]);
 
         /* suzy tache mobapp 45 — Mots du titre hero pour animation intro et typewriter accent. */
         $hero_words_part1 = preg_split('/\s+/u', trim(t('hero_title_part1')), -1, PREG_SPLIT_NO_EMPTY);

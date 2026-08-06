@@ -996,6 +996,7 @@ $lang["reset_pass_mail"] = "A temporary password has been sent to you. Check you
 
 
 $lang["text_pass"] = "If you forgot your password, please enter your email address and click Reset. A temporary password will be sent to you. After logging in, don't forget to change it.";
+$lang["reset_pass_help"] = "Enter your email. A temporary password will be sent to you.";
 
 
 

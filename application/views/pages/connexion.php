@@ -60,24 +60,38 @@
     </aside>
 </main>
 
-<div class="modal fade ulif-auth-modal" id="modal_reset" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
-        <form id="email_reset" action="<?='reset'?>" method="post">
-            <div class="modal-header"><h5 class="modal-title" id="exampleModalLabel"><?=t("reset_pass")?></h5><button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>
-            <div class="modal-body">
-                <p><?=t("text_pass")?></p>
-                <div class="ulif-field"><i class="fa fa-envelope-o" aria-hidden="true"></i><input name="email_reset" type="email" id="email_reset_input" placeholder=" " required><label for="email_reset_input"><?=t("email")?></label></div>
+<div class="modal fade ulif-auth-modal" id="modal_reset" tabindex="-1" role="dialog" aria-labelledby="modal_reset_title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content ulif-auth-modal-card">
+            <button type="button" class="ulif-auth-modal-close" data-dismiss="modal" aria-label="<?=htmlspecialchars(t('cancel'), ENT_QUOTES, 'UTF-8')?>">
+                <i class="fa fa-times" aria-hidden="true"></i>
+            </button>
+            <form id="email_reset" class="ulif-auth-form" action="<?='reset'?>" method="post" novalidate>
+                <div class="ulif-auth-card-head">
+                    <span class="ulif-coverflow-header__badge"><?=htmlspecialchars(t('con_member_access'), ENT_QUOTES, 'UTF-8')?></span>
+                    <h2 id="modal_reset_title"><?=htmlspecialchars(t('forget_pass'), ENT_QUOTES, 'UTF-8')?></h2>
+                    <p><?=htmlspecialchars(t('reset_pass_help'), ENT_QUOTES, 'UTF-8')?></p>
+                </div>
+                <div class="ulif-field">
+                    <i class="fa fa-envelope-o" aria-hidden="true"></i>
+                    <input name="email_reset" type="email" id="email_reset_input" placeholder=" " autocomplete="email" required>
+                    <label for="email_reset_input"><?=htmlspecialchars(t('email'), ENT_QUOTES, 'UTF-8')?></label>
+                    <span class="ulif-field-error"></span>
+                </div>
                 <input name="web" type="hidden" value="1">
-            </div>
-            <div class="modal-footer"><button type="button" class="btn btn-secondary" data-dismiss="modal"><?=t("cancel")?></button><button type="submit" class="btn btn-danger"><?=t("reset")?></button></div>
-        </form>
-    </div></div>
+                <button type="submit" class="ulif-auth-submit"><?=htmlspecialchars(t('reset'), ENT_QUOTES, 'UTF-8')?></button>
+                <p class="ulif-auth-switch">
+                    <button type="button" class="ulif-auth-modal-link" data-dismiss="modal"><?=htmlspecialchars(t('cancel'), ENT_QUOTES, 'UTF-8')?></button>
+                </p>
+            </form>
+        </div>
+    </div>
 </div>
 
 <script>
 (function () {
     var form = document.getElementById('fsign');
-    if (!form) return;
+    var resetForm = document.getElementById('email_reset');
 
     Array.prototype.forEach.call(document.querySelectorAll('.ulif-password-toggle'), function (toggle) {
         toggle.addEventListener('click', function (event) {
@@ -102,14 +116,22 @@
         return !message;
     }
 
-    Array.prototype.forEach.call(form.querySelectorAll('input[required]'), function (field) {
-        field.addEventListener('input', function () { validateField(field); });
-        field.addEventListener('blur', function () { validateField(field); });
-    });
-    form.addEventListener('submit', function (event) {
-        var valid = true;
-        Array.prototype.forEach.call(form.querySelectorAll('input[required]'), function (field) { valid = validateField(field) && valid; });
-        if (!valid) event.preventDefault();
-    });
+    function bindFormValidation(targetForm) {
+        if (!targetForm) return;
+        Array.prototype.forEach.call(targetForm.querySelectorAll('input[required]'), function (field) {
+            field.addEventListener('input', function () { validateField(field); });
+            field.addEventListener('blur', function () { validateField(field); });
+        });
+        targetForm.addEventListener('submit', function (event) {
+            var valid = true;
+            Array.prototype.forEach.call(targetForm.querySelectorAll('input[required]'), function (field) {
+                valid = validateField(field) && valid;
+            });
+            if (!valid) event.preventDefault();
+        });
+    }
+
+    bindFormValidation(form);
+    bindFormValidation(resetForm);
 })();
 </script>

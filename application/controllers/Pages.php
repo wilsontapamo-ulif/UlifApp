@@ -4571,6 +4571,10 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
 
                 $this->session->set_flashdata('message',t('no_data'));
 
+                $_SESSION["message"] = t('no_data');
+
+                $_SESSION["message_type"] = 'error';
+
                 redirect('index');
 
                 return;
@@ -4608,6 +4612,10 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
             {
 
                 $this->session->set_flashdata('message',t('no_data'));
+
+                $_SESSION["message"] = t('no_data');
+
+                $_SESSION["message_type"] = 'error';
 
                 redirect('index');
 
@@ -4657,7 +4665,9 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
 
         $this->session->set_flashdata('message', t('reset_pass_mail'));
 
-        $_SESSION["message"] = t('reset_pass');
+        $_SESSION["message"] = t('reset_pass_mail');
+
+        $_SESSION["message_type"] = 'success';
 
 
 
@@ -4672,6 +4682,8 @@ if(isset($_SESSION['affiliated_code']) && $_SESSION['affiliated_code'] != null &
             $this->session->set_flashdata('message', t('sending_mail_reset_failed'));
 
             $_SESSION["message"] = t('sending_mail_reset_failed');
+
+            $_SESSION["message_type"] = 'error';
 
         }
 
