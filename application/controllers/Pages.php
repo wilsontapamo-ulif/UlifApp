@@ -1290,7 +1290,9 @@ class Pages extends REST_Controller
 
             CURLOPT_MAXREDIRS => 10,
 
-            CURLOPT_TIMEOUT => 0,
+            CURLOPT_CONNECTTIMEOUT => 8,
+
+            CURLOPT_TIMEOUT => 25,
 
             CURLOPT_FOLLOWLOCATION => true,
 
@@ -1592,10 +1594,11 @@ class Pages extends REST_Controller
             return true;
         }
 
-        $provider_reference = trim((string) ($transaction['reference'] ?? $paiement->code_transaction));
-        if ($provider_reference !== (string) $paiement->code_transaction
-            || strtoupper((string) ($transaction['status'] ?? '')) !== 'SUCCESSFUL') {
-            log_message('error', 'CamPay verification mismatch for payment ' . $payment_id);
+        // On vérifie uniquement le statut CamPay (la référence interne CamPay
+        // peut différer de code_transaction selon la version de l'API).
+        if (strtoupper((string) ($transaction['status'] ?? '')) !== 'SUCCESSFUL') {
+            log_message('error', 'CamPay status not SUCCESSFUL for payment ' . $payment_id
+                . ' – status: ' . ($transaction['status'] ?? 'empty'));
             return false;
         }
 
@@ -1657,7 +1660,10 @@ class Pages extends REST_Controller
         $payment_updated = $this->admin_model->update_paiement($payment_id, $payment_data);
         if (!$user_updated || !$payment_updated || $this->db->trans_status() === false) {
             $this->db->trans_rollback();
-            log_message('error', 'CamPay activation transaction failed for payment ' . $payment_id);
+            // BUGFIX: Libérer le verrou etat=2 pour permettre une nouvelle tentative
+            $this->db->where('id_paiement', $payment_id)->where('etat', 2)
+                     ->update('paiement', array('etat' => 0));
+            log_message('error', 'CamPay activation transaction failed for payment ' . $payment_id . ' – lock released');
             return false;
         }
         $this->db->trans_commit();
