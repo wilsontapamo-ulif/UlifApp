@@ -1743,7 +1743,7 @@ class Pages extends REST_Controller
 
     private function process_campay_affiliation($paiement, $user = null)
     {
-        $code = trim((string) ($paiement->affiliated_code ?? ''));
+        $code = trim((string) ($paiement->affiliated_code ?? $_SESSION['affiliation_code'] ?? $_SESSION['affiliated_code'] ?? ''));
         if ($code === '') {
             return;
         }
