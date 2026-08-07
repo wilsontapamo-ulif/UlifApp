@@ -1627,7 +1627,35 @@ class Pages extends REST_Controller
             }
         } else {
             $version = strtolower(trim((string) ($paiement->version ?? '')));
-            $is_annual = ($version === 'annuel' || $version === 'annual' || (float) $paiement->prix_achat >= 15000);
+            $type = strtolower(trim((string) ($paiement->type ?? '')));
+            $id_plan = (int) ($paiement->id_plan ?? 0);
+
+            // Détection dynamique (Dev, Preprod, Prod) sans ID en dur
+            $is_annual = false;
+
+            // 1. Détection via la table subscription_plans en BD
+            if ($id_plan > 0) {
+                $plan_obj = $this->plan_model->get_plan_by_id($id_plan);
+                if ($plan_obj) {
+                    $duree = (int) ($plan_obj->duree_mois ?? 0);
+                    $nom = strtolower((string) ($plan_obj->nom_plan ?? ''));
+                    if ($duree >= 12 || strpos($nom, 'annuel') !== false || strpos($nom, 'annual') !== false) {
+                        $is_annual = true;
+                    }
+                }
+            }
+
+            // 2. Détection via la chaîne $version (e.g. "Annuel XAF", "Annuel EUR", "annuel")
+            if (!$is_annual) {
+                $is_annual = (strpos($version, 'annuel') !== false || strpos($version, 'annual') !== false);
+            }
+
+            // 3. Fallback souple si version ou type est "adhesion" / "abonnement"
+            if (!$is_annual && ($version === 'adhesion' || $type === 'adhesion' || $type === 'abonnement')) {
+                if ((float) ($paiement->prix_achat ?? 0) >= 15000) {
+                    $is_annual = true;
+                }
+            }
             $extension_days = $is_annual ? 395 : 37;
             $current_end = !empty($user->date_fin_abonnement) ? strtotime($user->date_fin_abonnement) : false;
             $extension_start = ($current_end !== false && $current_end > time()) ? $current_end : time();
@@ -1898,7 +1926,8 @@ class Pages extends REST_Controller
                     $data_new["id_module"] = $data["id_module"];
                     $data_new["prix_achat"] = $data["prix"];
                     $data_new["type"] = $data["type"];
-                    $data_new["version"] = $data["version"];
+                    $data_new["id_plan"] = $id_plan;
+                    $data_new["version"] = (!empty($plan) && !empty($plan->nom_plan)) ? $plan->nom_plan : $data["version"];
                     $data_new["code_transaction"] = $paiement["reference"];
                     $data_new["uuid"] = $paiement["reference"];
                     $data_new["operator"] = $paiement["operator"] ?? "Orange";
