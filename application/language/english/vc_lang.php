@@ -662,7 +662,7 @@ $lang["faq"] = "ulif.app FAQs";
 
 
 
-$lang["freqaq"] = "Frequently asked questions about ul<span class='i_ulif'>i</span>f.app";
+$lang["freqaq"] = "Frequently asked questions about ulif.app";
 
 $lang["home_faq_see_all"] = "View all FAQs";
 
