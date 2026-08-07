@@ -1290,9 +1290,7 @@ class Pages extends REST_Controller
 
             CURLOPT_MAXREDIRS => 10,
 
-            CURLOPT_CONNECTTIMEOUT => 8,
-
-            CURLOPT_TIMEOUT => 25,
+            CURLOPT_TIMEOUT => 0,
 
             CURLOPT_FOLLOWLOCATION => true,
 
@@ -1594,11 +1592,10 @@ class Pages extends REST_Controller
             return true;
         }
 
-        // On vérifie uniquement le statut CamPay (la référence interne CamPay
-        // peut différer de code_transaction selon la version de l'API).
-        if (strtoupper((string) ($transaction['status'] ?? '')) !== 'SUCCESSFUL') {
-            log_message('error', 'CamPay status not SUCCESSFUL for payment ' . $payment_id
-                . ' – status: ' . ($transaction['status'] ?? 'empty'));
+        $provider_reference = trim((string) ($transaction['reference'] ?? $paiement->code_transaction));
+        if ($provider_reference !== (string) $paiement->code_transaction
+            || strtoupper((string) ($transaction['status'] ?? '')) !== 'SUCCESSFUL') {
+            log_message('error', 'CamPay verification mismatch for payment ' . $payment_id);
             return false;
         }
 
@@ -1630,28 +1627,7 @@ class Pages extends REST_Controller
             }
         } else {
             $version = strtolower(trim((string) ($paiement->version ?? '')));
-            $type = strtolower(trim((string) ($paiement->type ?? '')));
-            $id_plan = (int) ($paiement->id_plan ?? 0);
-
-            $is_annual = false;
-            if ($id_plan === 2 || $id_plan === 3 || $id_plan === 4) {
-                $is_annual = true;
-            } elseif ($id_plan > 0) {
-                $plan_obj = $this->plan_model->get_plan_by_id($id_plan);
-                if ($plan_obj && ((int) ($plan_obj->duree_mois ?? 0) >= 12 || stripos($plan_obj->nom_plan ?? '', 'annuel') !== false)) {
-                    $is_annual = true;
-                }
-            }
-
-            if (!$is_annual) {
-                $is_annual = (strpos($version, 'annuel') !== false || strpos($version, 'annual') !== false);
-            }
-
-            if (!$is_annual && ($version === 'adhesion' || $type === 'adhesion' || $type === 'abonnement')) {
-                if ((float) ($paiement->prix_achat ?? 0) >= 15000 || ($id_plan > 0 && $id_plan !== 1)) {
-                    $is_annual = true;
-                }
-            }
+            $is_annual = ($version === 'annuel' || $version === 'annual' || (float) $paiement->prix_achat >= 15000);
             $extension_days = $is_annual ? 395 : 37;
             $current_end = !empty($user->date_fin_abonnement) ? strtotime($user->date_fin_abonnement) : false;
             $extension_start = ($current_end !== false && $current_end > time()) ? $current_end : time();
@@ -1681,10 +1657,7 @@ class Pages extends REST_Controller
         $payment_updated = $this->admin_model->update_paiement($payment_id, $payment_data);
         if (!$user_updated || !$payment_updated || $this->db->trans_status() === false) {
             $this->db->trans_rollback();
-            // BUGFIX: Libérer le verrou etat=2 pour permettre une nouvelle tentative
-            $this->db->where('id_paiement', $payment_id)->where('etat', 2)
-                     ->update('paiement', array('etat' => 0));
-            log_message('error', 'CamPay activation transaction failed for payment ' . $payment_id . ' – lock released');
+            log_message('error', 'CamPay activation transaction failed for payment ' . $payment_id);
             return false;
         }
         $this->db->trans_commit();
@@ -1925,8 +1898,7 @@ class Pages extends REST_Controller
                     $data_new["id_module"] = $data["id_module"];
                     $data_new["prix_achat"] = $data["prix"];
                     $data_new["type"] = $data["type"];
-                    $data_new["id_plan"] = $id_plan;
-                    $data_new["version"] = (!empty($plan) && !empty($plan->nom_plan)) ? $plan->nom_plan : $data["version"];
+                    $data_new["version"] = $data["version"];
                     $data_new["code_transaction"] = $paiement["reference"];
                     $data_new["uuid"] = $paiement["reference"];
                     $data_new["operator"] = $paiement["operator"] ?? "Orange";
