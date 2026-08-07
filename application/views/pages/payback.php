@@ -40,12 +40,22 @@
             .then(function (result) {
                 if (result.status === 'SUCCESSFUL' && result.finalized) {
                     clearInterval(timer);
-                    Swal.fire('Votre paiement a bien été accepté !').then(function () {
+                    document.querySelector('.spinner-border').style.display = 'none';
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Paiement accepté !',
+                        text: 'Redirection vers votre espace...',
+                        timer: 2000,
+                        timerProgressBar: true,
+                        showConfirmButton: false,
+                        allowOutsideClick: false
+                    }).then(function () {
                         window.location.href = result.redirect_url;
                     });
                 } else if (result.status === 'FAILED') {
                     clearInterval(timer);
-                    Swal.fire("Votre paiement n'a pas été accepté. Vérifiez votre solde puis réessayez.");
+                    document.querySelector('.spinner-border').style.display = 'none';
+                    Swal.fire({icon: 'error', title: 'Paiement refusé', text: "Votre paiement n'a pas été accepté. Vérifiez votre solde puis réessayez."});
                 }
             })
             .catch(function (error) { console.error(error); });
