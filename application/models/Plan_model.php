@@ -59,5 +59,16 @@ class Plan_model extends CI_Model
         return $this->db->update($this->table_name, $data);
     }
 
-    
+    public function get_annual_plan()
+    {
+        if (!$this->table_exists()) return null;
+        $this->db->where("statut", 1);
+        $this->db->group_start();
+        $this->db->where("duree_mois >=", 12);
+        $this->db->or_like("nom_plan", "Annuel");
+        $this->db->group_end();
+        $this->db->order_by("id_plan", "ASC");
+        $query = $this->db->get($this->table_name, 1);
+        return $query->row();
+    }
 }

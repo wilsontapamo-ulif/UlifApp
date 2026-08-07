@@ -1650,9 +1650,14 @@ class Pages extends REST_Controller
                 $is_annual = (strpos($version, 'annuel') !== false || strpos($version, 'annual') !== false);
             }
 
-            // 3. Fallback souple si version ou type est "adhesion" / "abonnement"
-            if (!$is_annual && ($version === 'adhesion' || $type === 'adhesion' || $type === 'abonnement')) {
-                if ((float) ($paiement->prix_achat ?? 0) >= 15000) {
+            // 3. Pour CamPay, l'offre par défaut d'adhésion/abonnement est le plan annuel (12 mois)
+            if (!$is_annual && ($type === 'adhesion' || $type === 'abonnement' || $version === 'adhesion')) {
+                if ($id_plan > 0) {
+                    $plan_check = $this->plan_model->get_plan_by_id($id_plan);
+                    if (!$plan_check || (int) ($plan_check->duree_mois ?? 0) !== 1) {
+                        $is_annual = true;
+                    }
+                } else {
                     $is_annual = true;
                 }
             }
